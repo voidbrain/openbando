@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "reviewed": "2026-11-26T17:32:15.422Z",
+  "reviewed": "2026-12-01T08:38:34.145Z",
   "policy": "c2daa817f722a37f9cdbee4de239adb5fabce21daaeae844db8b14b460823b8d",
   "inputs": {
     "AGENTS.md": "3754525b0135abaf4e4f577f84196cf4288a5bb25452b4f3fd39627e43796f87",
@@ -40,11 +40,11 @@
     "tools/coverage-table.mjs": "55f7f10f6cdde9cf3bc5445f2e5e011be62c4385ebfa93259d592dae55bc90f3",
     "tools/friction.mjs": "0b9956d4a2d1aa8a56d2def0f209faf1e8013f15c73a3dbd06b60ba25be0c3f9",
     "tools/maintenance.mjs": "91aee7a3ea79aea32172cbf5d06644719f6b0d4522fccbb0598e44c85174008e",
-    "tools/work-items.mjs": "e5c668687039afd52e1e9ce533c2755304909855ef05de5d971e06a0c7339bc0"
+    "tools/work-items.mjs": "c522770983008bff7679ff210e8e007bfae3f365c1289dad226ed12e32508223"
   },
   "measurements": {
-    "samples": 1,
-    "latestAt": "2026-11-23T20:14:45.987Z",
+    "samples": 2,
+    "latestAt": "2026-12-01T08:38:33.994Z",
     "operations": {
       "adoption": {
         "samples": 0,
@@ -70,25 +70,25 @@
         }
       },
       "reconciliation": {
-        "samples": 1,
+        "samples": 2,
         "durationMs": {
-          "observed": 1,
+          "observed": 2,
           "missing": 0,
-          "median": 107805
+          "median": 60955
         },
         "conflicts": {
-          "observed": 1,
+          "observed": 2,
           "missing": 0,
           "median": 0
         },
         "unnecessaryPrompts": {
           "observed": 1,
-          "missing": 0,
+          "missing": 1,
           "median": 0
         },
         "repeatedContextLoads": {
           "observed": 0,
-          "missing": 1,
+          "missing": 2,
           "median": null
         }
       }
@@ -123,6 +123,12 @@
       "kind": "none",
       "disposition": "no-change",
       "evidence": "Reconciled to harness v10.24.2: coordinator-only pages moved to the solution stack; openbando has no copies to delete; copied tools and pages match the tag, AGENTS.md row adapted. No rule or tool change needed."
+    },
+    {
+      "kind": "tool",
+      "disposition": "implemented",
+      "target": "tools/work-items.mjs",
+      "evidence": "2026-12-01: reconcile to project-harness v10.26.0 (from v10.24.2): copied tools/work-items.mjs, docs/agents/parallel-work.md and docs/agents/solution-profile.md byte-identically from tag v10.26.0; merged the optional step runner bullet into adapted docs/backlog/steps.md; coordinator-only files skipped. check-harness --strict, check:work, check:backlog, check:rules, check:audits and check:maintenance pass."
     }
   ]
 }
