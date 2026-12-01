@@ -77,3 +77,7 @@ Completed documentation and backlog changes, with PR links and verification evid
 ## 2026-11-27 — main `1c7ef9b`
 
 PRs #293–#303 merged on green CI. Closed B-050 (#295), B-051 (#296), F-054 (#297), B-059 (#298) and F-055-T01/T02 (#298); B-045 (#294) awaits owner check; F-056 (#299) and F-057 (#300, #303) planned; #293, #301, #302 harness reconciles (no record).
+
+## 2026-12-01 — main `e6064d6`
+
+PRs #304–#307 merged on green CI (#304 reconcile; #305/#306 B-060 fix and close; #307 relative template path). Reconciling `project-harness v10.26.0` (from v10.24.2) and adding the 2026-12-01 periodic full audit.
