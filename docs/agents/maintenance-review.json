@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "reviewed": "2026-12-01T08:38:34.145Z",
+  "reviewed": "2026-12-03T12:19:11.285Z",
   "policy": "c2daa817f722a37f9cdbee4de239adb5fabce21daaeae844db8b14b460823b8d",
   "inputs": {
     "AGENTS.md": "3754525b0135abaf4e4f577f84196cf4288a5bb25452b4f3fd39627e43796f87",
@@ -40,7 +40,7 @@
     "tools/coverage-table.mjs": "55f7f10f6cdde9cf3bc5445f2e5e011be62c4385ebfa93259d592dae55bc90f3",
     "tools/friction.mjs": "0b9956d4a2d1aa8a56d2def0f209faf1e8013f15c73a3dbd06b60ba25be0c3f9",
     "tools/maintenance.mjs": "91aee7a3ea79aea32172cbf5d06644719f6b0d4522fccbb0598e44c85174008e",
-    "tools/work-items.mjs": "c522770983008bff7679ff210e8e007bfae3f365c1289dad226ed12e32508223"
+    "tools/work-items.mjs": "d19386997ae311e68b2044638be16878763cbfa2e8cd21ec28d3b1b130300595"
   },
   "measurements": {
     "samples": 2,
@@ -96,39 +96,15 @@
   },
   "outcomes": [
     {
-      "kind": "rule",
-      "disposition": "implemented",
-      "target": "AGENTS.md",
-      "evidence": "Coverage project line: coverage.enforce is true (owner, chat 2026-11-26, \"coverage enforcement all\"); CI's coverage table now fails on a drop over coverage.drop (F-055-T01)."
-    },
-    {
       "kind": "tool",
       "disposition": "implemented",
-      "target": ".github/workflows/ci.yml",
-      "evidence": "CI type check also runs tsconfig.spec.json and the new tsconfig.e2e.json (B-059-T01, dormant-checks sweep T4/T5); both pass with no error."
-    },
-    {
-      "kind": "none",
-      "disposition": "backlog",
-      "target": "F-055",
-      "evidence": "Dormant-checks sweep 2026-11-26: reviews (30 days), workUsage and behaviour.runner set in .harness.json; first architecture review written; token and skills reviews are F-055-T03; work-usage and behaviour tools arrive at the next reconcile (project-harness, sweep proposal 11)."
-    },
-    {
-      "kind": "rule",
-      "disposition": "implemented",
-      "target": "AGENTS.md",
-      "evidence": "2026-11-26: reconcile to project-harness v10.24.1: copied files byte-identical from the tag, behaviour-checks page registered, procedures table and agent-rule lines merged, project lines kept; owner authorised the reconcile in chat 2026-11-26 ('ok to all') although the template backlog is not empty."
+      "target": "tools/work-items.mjs",
+      "evidence": "Harness v10.27.0 reconcile: optional step areas field accepted by the work-items check; one-time owner exception 2026-12-03, coordinator:F-035-T01."
     },
     {
       "kind": "none",
       "disposition": "no-change",
-      "evidence": "Reconciled to harness v10.24.2: coordinator-only pages moved to the solution stack; openbando has no copies to delete; copied tools and pages match the tag, AGENTS.md row adapted. No rule or tool change needed."
-    },
-    {
-      "kind": "tool",
-      "disposition": "implemented",
-      "target": "tools/work-items.mjs",
-      "evidence": "2026-12-01: reconcile to project-harness v10.26.0 (from v10.24.2): copied tools/work-items.mjs, docs/agents/parallel-work.md and docs/agents/solution-profile.md byte-identically from tag v10.26.0; merged the optional step runner bullet into adapted docs/backlog/steps.md; coordinator-only files skipped. check-harness --strict, check:work, check:backlog, check:rules, check:audits and check:maintenance pass."
+      "evidence": "parallel-work.md and steps.md gain only the areas field description; no rule changes."
     }
   ]
 }
