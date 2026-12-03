@@ -32,5 +32,8 @@
     "ownerHours": 0.25,
     "ownerKind": "procedure"
   },
-  "ownerLink": "docs/owner-checks.md#b-045-stuck-video-after-a-timeline-click"
+  "ownerLink": "docs/owner-checks.md#b-045-stuck-video-after-a-timeline-click",
+  "areas": [
+    "replay"
+  ]
 }

@@ -37,5 +37,8 @@
     "ownerHours": 0,
     "baselineAgentHours": 4,
     "estimateAgentHours": 4
-  }
+  },
+  "areas": [
+    "replay"
+  ]
 }

@@ -37,5 +37,8 @@
     "ownerHours": 0.25,
     "ownerKind": "decision"
   },
-  "ownerLink": "docs/work/records/F-057.md"
+  "ownerLink": "docs/work/records/F-057.md",
+  "areas": [
+    "maintenance"
+  ]
 }

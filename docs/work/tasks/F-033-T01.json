@@ -31,5 +31,8 @@
     "ownerHours": 0.5,
     "ownerKind": "procedure"
   },
-  "ownerLink": "docs/agents/impact-map.md"
+  "ownerLink": "docs/agents/impact-map.md",
+  "areas": [
+    "maintenance"
+  ]
 }

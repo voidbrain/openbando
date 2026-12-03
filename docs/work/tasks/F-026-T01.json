@@ -31,5 +31,8 @@
     "ownerHours": 0.25,
     "ownerKind": "decision"
   },
-  "ownerLink": "docs/owner-checks.md#f-026--tips-decision"
+  "ownerLink": "docs/owner-checks.md#f-026--tips-decision",
+  "areas": [
+    "flying"
+  ]
 }

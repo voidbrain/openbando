@@ -85,3 +85,7 @@ PRs #304–#307 merged on green CI (#304 reconcile; #305/#306 B-060 fix and clos
 ## 2026-12-03 — harness v10.27.0
 
 PR [#309](https://github.com/voidbrain/openbando/pull/309) reconciles `project-harness` to v10.27.0 (from v10.26.0: optional step `areas` field in work-items/parallel-work/steps). One-time owner exception (🚦 Coordinator:F-035-T01): reconciled although the harness backlog is not empty; 10.27.1 and 11.0.0 skipped.
+
+## 2026-12-03 — areas (🚦 Coordinator:F-035-T03)
+
+PR [#310](https://github.com/voidbrain/openbando/pull/310) adds `docs/areas.json` (this project's ordered area list) and tags every open step with its record's area. Owner decision 2026-12-03; the owner confirms the lists in 🚦 Coordinator:F-035-T04.
