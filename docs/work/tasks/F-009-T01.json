@@ -31,5 +31,8 @@
     "ownerHours": 3,
     "ownerKind": "procedure"
   },
-  "ownerLink": "docs/owner-checks.md#f-009-racing-on-two-real-devices"
+  "ownerLink": "docs/owner-checks.md#f-009-racing-on-two-real-devices",
+  "areas": [
+    "flying"
+  ]
 }
