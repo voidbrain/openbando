@@ -81,3 +81,7 @@ PRs #293–#303 merged on green CI. Closed B-050 (#295), B-051 (#296), F-054 (#2
 ## 2026-12-01 — main `e6064d6`
 
 PRs #304–#307 merged on green CI (#304 reconcile; #305/#306 B-060 fix and close; #307 relative template path). Reconciling `project-harness v10.26.0` (from v10.24.2) and adding the 2026-12-01 periodic full audit.
+
+## 2026-12-03 — harness v10.27.0
+
+PR [#309](https://github.com/voidbrain/openbando/pull/309) reconciles `project-harness` to v10.27.0 (from v10.26.0: optional step `areas` field in work-items/parallel-work/steps). One-time owner exception (🚦 Coordinator:F-035-T01): reconciled although the harness backlog is not empty; 10.27.1 and 11.0.0 skipped.
