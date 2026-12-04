@@ -2,11 +2,12 @@
   "version": 1,
   "id": "B-009-T01",
   "parent": "B-009",
-  "title": "Owner runs the simulator and selected-flight replay check",
+  "title": "Agent runs the simulator and selected-flight replay check",
   "goal": "Run the B-009 check on the live site and reply pass or the failing step",
   "status": "planned",
   "acceptance": [
-    "The owner replies pass, or names the failing step and what was seen"
+    "The owner replies pass, or names the failing step and what was seen",
+    "Owner 2026-12-04 in a 𖣂 nerv session (\"revaluate human steps, convert to agent where possible\"): the agent runs this check itself (browser automation with screenshots, the CLI, logs or CI on this Mac, the dev stack or the base) and records the evidence; a part only a person or a physical device can show goes back to the owner as a new step"
   ],
   "dependsOn": [],
   "resources": [
@@ -17,21 +18,20 @@
   ],
   "privacy": "The owner's reply is recorded without coordinates, addresses or private flight data",
   "validation": [
-    "The owner's dated reply in the record"
+    "Evidence (screenshot, command output or log) in the record"
   ],
   "escalation": [
     "A failure reopens the record with a failing case before any fix"
   ],
   "effort": {
     "size": "small",
-    "estimate": "0.5 h owner",
-    "basis": "Three short manual checks on the live site. Estimated 2026-11-26 from the record's scope at the harness 10.21.3 reconcile; no calibration samples exist yet (first hour estimates here). Estimate, not a measurement.",
-    "reviewed": "2026-11-26",
-    "agentHours": 0,
-    "ownerHours": 0.5,
-    "ownerKind": "procedure"
+    "estimate": "0.5 h agent",
+    "basis": "Re-estimated 2026-12-04 at agent speed: owner check became agent work. Not a measurement.",
+    "reviewed": "2026-12-04",
+    "agentHours": 0.5,
+    "baselineAgentHours": 0.5,
+    "estimateAgentHours": 0.5
   },
-  "ownerLink": "docs/owner-checks.md#b-009-simulator-and-selected-flight-replay",
   "areas": [
     "replay"
   ]
