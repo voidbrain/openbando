@@ -712,6 +712,37 @@ Current work ledger, reviewed 27 November 2026 against main `1c7ef9b` (#302; CI 
 </details>
 
 ---
+### <a id="f-058"></a>[✨ F-058](#top)
+
+**Reconcile to the current 🦺 Harness release, with built backlog views**
+
+| Status | Priority | Effort | Remaining | Procedures | Decisions |
+|---|---|---|---|:---:|:---:|
+| 🔴 Open | 🔶 P2 | 🟡 Medium | 3 h | — | — |
+
+💻 **→** Next: F-057-T01, pin gauntlet-protocol and validate in CI.
+
+| | |
+|---|---|
+| **Issue** | 🦺 Harness F-140 (NERV owner 2026-12-10, "yes"): every project stops committing docs/BACKLOG.md and builds it on the backlog-views branch, so parallel PRs no longer conflict on it; this project is on Harness 10.27.0, and built views arrive with its reconcile. |
+| **Reproduce** | `npm run check:freshness` reports the harness release behind. |
+| **Check** | `F-058-T01`: reconciled to the release that ships project-harness:F-140-T01 (APPLY.md, Reconciling); docs/BACKLOG.md no longer tracked, ignored, and published on backlog-views; check:fast and the tests pass. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/F-058.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Recorded 2026-12-10 |
+| Opened | 2026-12-10 |
+| Verification | Pending |
+| Reviewed | 2026-12-10 |
+
+</details>
+
+---
 ## Other changes
 
 Older entries: [reconciliation log](archive/reconciliation-2026.md).
