@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "reviewed": "2026-12-03T12:19:11.285Z",
+  "reviewed": "2026-12-10T07:32:23.388Z",
   "policy": "c2daa817f722a37f9cdbee4de239adb5fabce21daaeae844db8b14b460823b8d",
   "inputs": {
-    "AGENTS.md": "3754525b0135abaf4e4f577f84196cf4288a5bb25452b4f3fd39627e43796f87",
+    "AGENTS.md": "0234d7be250684ee763e9df47bab0a45357142b5bb95b50d128f130e310bb95d",
     "design-system/README.md": "e02c8a201588ec39bdbd323708069d2ae1df0f4c96d3045267473f8cd006f3d9",
-    "docs/BACKLOG-RULES.md": "2d5615069069328a4076e3905ee12c5144c64c25217b000a1e8528ea8e421555",
+    "docs/BACKLOG-RULES.md": "da5bfb839e33215c7f09583c61fa1b32d468910568a91ae5285af9f8553dce41",
     "docs/agents/adding-things.md": "36acde3c36530665aa9e113dea0ef4b1a6b190c0c7a65c630084f60c796fc06b",
-    "docs/agents/angular.md": "f69c7713c4e8744ebda92d86d545c773947f93b837df008897f120e8715d7cd0",
+    "docs/agents/angular.md": "fc0d02d5dc7f167bb383b7062d6814b13538008d1ad85fd598c56378fc4853a6",
     "docs/agents/areas.md": "0daacda1e35deef9f4b01620b1cfc4ab4a5cb7175cfb72e9d825e9269fa7571c",
     "docs/agents/areas/buildings.md": "8564f89d44a9ca54d47678dafe3adc4772848936537a0359647c5bde60c2e856",
     "docs/agents/areas/editor-geometry.md": "239de69c8fa55c16e48b3733f3fd6754a2ab8d74671bad0a7b01c76f6923a3fc",
@@ -21,30 +21,30 @@
     "docs/agents/areas/terrain.md": "11c57030c0e1b015e36a2cd1f75abdd5548f7702996f6f5a304793b64f859bf8",
     "docs/agents/areas/ui-chrome.md": "cb901371da976d9f2a3678d233dd273c5c557be3481ee4ff37c503b665df3d5e",
     "docs/agents/areas/welcome.md": "776dccf506de28490a762f91ca583c64abf9a37441ab1115bdc16e5089ba6992",
-    "docs/agents/audit.md": "e58480c21e8afe9a825df4726fa93b8a7f841557f4267f1fc2c61ac3dac8f642",
+    "docs/agents/audit.md": "8c070e6d0751f32b6371004552d320e77c82815726a8ad47d7ee26f59c5a0d8e",
     "docs/agents/e2e.md": "cf9d1e0f358d5efc09eb942178b7445bd04862ca038f628432cdf400b9dbb73d",
-    "docs/agents/maintenance.md": "32c077eeab35a9bbe769ea4afa93454ca15631b398794b0bc423591e62f0cbe9",
-    "docs/agents/pull-requests.md": "3d3c62baf2901684369aad4bdd028fe8a2bbc162a8675f850828365d770041dc",
-    "docs/agents/session-start.md": "79a15ec63225d15ce85eb4baf3015ca3028732562b000e7a67d6ab783317766f",
+    "docs/agents/maintenance.md": "610dc91d22a60d9f7c0131f0f360101ef75667ae21be7d714ef0a50a6cb0b26b",
+    "docs/agents/pull-requests.md": "90db32dc3ac2983a0db12ae93bf756595414f9ec05de10907f6ce2d0c88e1d83",
+    "docs/agents/session-start.md": "b19929609633780b0dd104819079672b4cb19e8f28ed3f136a356d242c3ef0f3",
     "docs/backlog/closure.md": "5f85956517207edde97d13ee3e6470876c775433b1f6fce578cf22be16c5d872",
-    "docs/backlog/documentation.md": "f646b5699dc0e64ba2af39c1bcd86cea2b32ddecde9dee86e9f356428d13a830",
-    "docs/backlog/human-action.md": "8c1e2e47da82dae9b6b533988d73d10bbeaa06e0c613fbd4e6d0e58e939c66ae",
-    "docs/backlog/ledger-header.md": "933a71e153faf8ab36f52f416de956b38338dc5f1dfe0851244136ede3b61c4c",
-    "docs/backlog/records.md": "d80a28c394282d1000b17ca23563922b281b04ab74de54fb5c7283e6e52d2d92",
-    "docs/backlog/review.md": "ef87c07f91c8bf43b56d200dc3ab5d32326fcc35d13733e99a0da2cf5c094d2a",
-    "tools/check-audits.mjs": "7c9d6ebfdb4e9341b07a80329015fd771d8ab66afb42321d25899b204d826ec8",
-    "tools/check-freshness.mjs": "060a041f8c71ce22d27dee9b7c77d4426f5ec43eb97d209a7ea60b7e4deef802",
-    "tools/check-harness.mjs": "6961d181cdae5b9deb53c58f1063fc73b5513b08ef3a8faa33fc4841c35e0c5b",
+    "docs/backlog/documentation.md": "ae2b1c03929cd19cd62c478567fc0371715ed713bac904dcc03a1df5b743db3c",
+    "docs/backlog/human-action.md": "b260512f54a80f0cda65e7b3ff9a45d3b8005de8653071d62b285bd57637c68a",
+    "docs/backlog/ledger-header.md": "fd567f899c50abc9980af3351d5f475db62df57c52299e2d2021dd08b7d48996",
+    "docs/backlog/records.md": "d744c3736ecbdfe4d028cc302f99ee66e305e0e474ef5d9431d8bf77c246adeb",
+    "docs/backlog/review.md": "31e5355b18733bd5b4dac6c3428cc3aceab03026b9ac306f955c29630dba9046",
+    "tools/check-audits.mjs": "f3560c105e3f4ac81d4b194637a0505532df99cf7a49ab0732baf3cab2547e93",
+    "tools/check-freshness.mjs": "11c8803d89d4230ede43f1412a9fc02832157d91cb1d7ac6b01a43991c6d99da",
+    "tools/check-harness.mjs": "e7214ff8ff0f2b3cce1597d1b5beceb3382fe413d6cb8e5a75c59b31fc05c573",
     "tools/check-rules.mjs": "78bbe906bfe93a3d00bd7c5e9b078d660002ef9b5aa579f26eb2f6c3507f994e",
-    "tools/check-tooling.mjs": "c2362c9c06ead61ef1febad395cd59396a16719fce8a0b411fdf8caeb06cf2e4",
+    "tools/check-tooling.mjs": "a833abe340581cb36edae28b977271991c7e9cce8247208e811ff0fd7e57b573",
     "tools/coverage-table.mjs": "55f7f10f6cdde9cf3bc5445f2e5e011be62c4385ebfa93259d592dae55bc90f3",
     "tools/friction.mjs": "0b9956d4a2d1aa8a56d2def0f209faf1e8013f15c73a3dbd06b60ba25be0c3f9",
-    "tools/maintenance.mjs": "91aee7a3ea79aea32172cbf5d06644719f6b0d4522fccbb0598e44c85174008e",
-    "tools/work-items.mjs": "d19386997ae311e68b2044638be16878763cbfa2e8cd21ec28d3b1b130300595"
+    "tools/maintenance.mjs": "3b65cc21e397ad253b13098e965c4f4cfc5bf0587756c013615ff12c20ed4212",
+    "tools/work-items.mjs": "e9c67aa1c8156c32f87ac961eef40527f78907a0ae2a545a50d5fdea71df0085"
   },
   "measurements": {
-    "samples": 2,
-    "latestAt": "2026-12-01T08:38:33.994Z",
+    "samples": 3,
+    "latestAt": "2026-12-10T07:32:23.259Z",
     "operations": {
       "adoption": {
         "samples": 0,
@@ -70,41 +70,54 @@
         }
       },
       "reconciliation": {
-        "samples": 2,
+        "samples": 3,
         "durationMs": {
-          "observed": 2,
+          "observed": 3,
           "missing": 0,
-          "median": 60955
+          "median": 107805
         },
         "conflicts": {
-          "observed": 2,
+          "observed": 3,
           "missing": 0,
           "median": 0
         },
         "unnecessaryPrompts": {
-          "observed": 1,
+          "observed": 2,
           "missing": 1,
           "median": 0
         },
         "repeatedContextLoads": {
-          "observed": 0,
+          "observed": 1,
           "missing": 2,
-          "median": null
+          "median": 0
         }
       }
     }
   },
   "outcomes": [
     {
+      "kind": "rule",
+      "disposition": "implemented",
+      "target": "AGENTS.md",
+      "evidence": "2026-12-10 (F-058-T01, PR #312, NERV Queue B batch 3 on the owner's queue order): reconcile v10.27.0 -> v12.7.0. 24 copied files updated from the tag and 8 tools added (check-conflict-markers, check-pr-record, install-deps, check-source-sizes, test-timing-reporter, dependency-audit, new, overlap) with their scripts (check:fast added from the core list) and CI steps; dependabot.yml added; 12 adapted files three-way merged from the v10.27.0 base, 3 conflicts resolved: BACKLOG-RULES records row (template text, the project's source note kept and marked), records.md (template text, the project's ID-date sentence kept), ci.yml (the project's four-shard browser job kept). check-harness --strict matches v12.7.0."
+    },
+    {
       "kind": "tool",
       "disposition": "implemented",
-      "target": "tools/work-items.mjs",
-      "evidence": "Harness v10.27.0 reconcile: optional step areas field accepted by the work-items check; one-time owner exception 2026-12-03, coordinator:F-035-T01."
+      "target": ".github/workflows/deploy-gh-pages.yml",
+      "evidence": "check:tooling fails an unpinned action since 12.0.0: the five Pages deploy actions pinned to the commits their major tags point to, with the exact release in a comment, resolved from the actions' own repositories."
+    },
+    {
+      "kind": "none",
+      "disposition": "backlog",
+      "target": "F-058",
+      "evidence": "Owner-approved options not adopted in this reconcile, each a step: built views and the UI baseline (F-058-T02, after project-harness:F-140-T01 and F-139-T04); records as JSON, which need feature plans and owner steps, and the queue order, which needs the work queue (F-058-T03); the axe pass per route (F-058-T04). Adopted: entities registry, estimation. Audit finding on duplicate Pt and Vec types: B-061."
     },
     {
       "kind": "none",
       "disposition": "no-change",
-      "evidence": "parallel-work.md and steps.md gain only the areas field description; no rule changes."
+      "target": "",
+      "evidence": "Friction measured with tools/friction.mjs start/finish (wall-clock, including waits for the shared test lock and the parallel FPVBuddy reconcile): 3 conflicts, 0 unnecessary prompts. No rule or tool change justified: the conflicts were older template wording around project lines."
     }
   ]
 }

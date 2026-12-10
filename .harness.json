@@ -3,7 +3,7 @@
     "path": "../project-harness",
     "repo": "https://github.com/voidbrain/project-harness"
   },
-  "version": "10.27.0",
+  "version": "12.7.0",
   "stacks": [
     "core",
     "angular"
@@ -54,7 +54,16 @@
     "docs/agents/mcp-commands.md": "core/docs/agents/mcp-commands.md",
     "docs/agents/claims.md": "core/docs/agents/claims.md",
     "tools/work-items.mjs": "core/tools/work-items.mjs",
-    "docs/agents/skills-discovery.md": "core/docs/agents/skills-discovery.md"
+    "docs/agents/skills-discovery.md": "core/docs/agents/skills-discovery.md",
+    ".github/dependabot.yml": "core/.github/dependabot.yml",
+    "tools/check-conflict-markers.mjs": "core/tools/check-conflict-markers.mjs",
+    "tools/check-pr-record.mjs": "core/tools/check-pr-record.mjs",
+    "tools/install-deps.mjs": "core/tools/install-deps.mjs",
+    "tools/check-source-sizes.mjs": "core/tools/check-source-sizes.mjs",
+    "tools/test-timing-reporter.mjs": "core/tools/test-timing-reporter.mjs",
+    "tools/dependency-audit.mjs": "core/tools/dependency-audit.mjs",
+    "tools/new.mjs": "core/tools/new.mjs",
+    "tools/overlap.mjs": "core/tools/overlap.mjs"
   },
   "forked": {},
   "adapted": {
@@ -597,7 +606,10 @@
     "layout": "docs/work/layout.json",
     "records": "docs/work/records",
     "tasks": "docs/work/tasks",
-    "profiles": "docs/agents/model-profiles.json"
+    "profiles": "docs/agents/model-profiles.json",
+    "estimation": {
+      "since": "2026-12-10"
+    }
   },
   "workUsage": {
     "enabled": true,

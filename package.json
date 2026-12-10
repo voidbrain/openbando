@@ -44,7 +44,15 @@
     "work:close": "node tools/work-items.mjs close",
     "work:next": "node tools/work-items.mjs next",
     "work:pr": "node tools/work-items.mjs pr",
-    "work:tasks": "node tools/work-items.mjs tasks"
+    "work:tasks": "node tools/work-items.mjs tasks",
+    "deps:install": "node tools/install-deps.mjs",
+    "deps:audit": "node tools/dependency-audit.mjs",
+    "check:source-sizes": "node tools/check-source-sizes.mjs",
+    "check:pr-record": "node tools/check-pr-record.mjs",
+    "check:conflict-markers": "node tools/check-conflict-markers.mjs",
+    "check:overlap": "node tools/overlap.mjs",
+    "new": "node tools/new.mjs",
+    "check:fast": "npm run -s format:check && npm run -s lint && npm run -s check:backlog && npm run -s check:work && npm run -s check:rules && npm run -s check:tooling && npm run -s check:maintenance && npm run -s check:conflict-markers"
   },
   "private": true,
   "packageManager": "npm@11.17.0",
