@@ -166,6 +166,37 @@ Current work ledger, reviewed 27 November 2026 against main `1c7ef9b` (#302; CI 
 
 ---
 
+### <a id="b-061"></a>[🐞 B-061](#top)
+
+**One point type and one vector type in the core**
+
+| Status | Priority | Effort | Remaining | Procedures | Decisions |
+|---|---|---|---|:---:|:---:|
+| 🔴 Open | 🔹 P3 | 🟢 Small | 1 h | — | — |
+
+💻 **→** Next: B-061-T01, compare the Pt and Vec declarations and merge or rename them.
+
+| | |
+|---|---|
+| **Issue** | The 2026-12-10 audit (F-058-T01, #312) found the point type Pt declared in src/app/core/elements.ts, footprint.ts, measure.ts and scatter.ts, and Vec in math3d.ts and shapes.ts. They may differ on purpose; if they do not, one concept lives in several modules (audit procedure, code written twice). |
+| **Reproduce** | git grep -nE 'export (interface\|type) (Pt\|Vec)\\b' -- src/app/core |
+| **Check** | Each Pt and Vec is either one shared type registered in docs/entities.json or a distinct name for a distinct shape; check:conventions passes. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/B-061.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Opened | 2026-12-10 |
+| Verification | Pending |
+| Reviewed | 2026-12-10 |
+
+</details>
+
+---
 ## Features and limitations
 
 ### <a id="f-001"></a>[✨ F-001](#top)
@@ -718,15 +749,15 @@ Current work ledger, reviewed 27 November 2026 against main `1c7ef9b` (#302; CI 
 
 | Status | Priority | Effort | Remaining | Procedures | Decisions |
 |---|---|---|---|:---:|:---:|
-| 🔴 Open | 🔶 P2 | 🟡 Medium | 3 h | — | — |
+| 🔴 Open | 🔶 P2 | 🟣 Very large | 8.5 h | — | — |
 
-💻 **→** Next: F-057-T01, pin gauntlet-protocol and validate in CI.
+💻 **→** Next: F-058-T02 once the Harness ships built views and the UI baseline; F-058-T03 and F-058-T04 can start now.
 
 | | |
 |---|---|
-| **Issue** | 🦺 Harness F-140 (NERV owner 2026-12-10, "yes"): every project stops committing docs/BACKLOG.md and builds it on the backlog-views branch, so parallel PRs no longer conflict on it; this project is on Harness 10.27.0, and built views arrive with its reconcile. |
+| **Issue** | 🦺 Harness F-140 (NERV owner 2026-12-10, "yes"): every project stops committing docs/BACKLOG.md and builds it on the backlog-views branch, so parallel PRs no longer conflict on it; this project was on Harness 10.27.0. F-058-T01 reconciles to the published 12.7.0 now (#312), so the weekly maintenance review, the audit and CI pass again; built views and the UI baseline follow in F-058-T02, records as JSON in F-058-T03, the axe pass per route in F-058-T04. |
 | **Reproduce** | `npm run check:freshness` reports the harness release behind. |
-| **Check** | `F-058-T01`: reconciled to the release that ships project-harness:F-140-T01 (APPLY.md, Reconciling); docs/BACKLOG.md no longer tracked, ignored, and published on backlog-views; check:fast and the tests pass. |
+| **Check** | `F-058-T01`: reconciled to v12.7.0, timed, maintenance review and audit recorded; check:fast and the tests pass. `F-058-T02`: reconciled to the release that ships project-harness:F-140-T01 and F-139-T04; docs/BACKLOG.md no longer tracked, ignored and published on backlog-views; docs/ui-baseline.json checked in CI. |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -735,7 +766,7 @@ Current work ledger, reviewed 27 November 2026 against main `1c7ef9b` (#302; CI 
 
 | Field | Value |
 |---|---|
-| PR / evidence | Recorded 2026-12-10 |
+| PR / evidence | #312 |
 | Opened | 2026-12-10 |
 | Verification | Pending |
 | Reviewed | 2026-12-10 |

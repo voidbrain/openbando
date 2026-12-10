@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "id": "F-058-T04",
+  "parent": "F-058",
+  "title": "The axe pass per route in the browser suite",
+  "goal": "Each main route gets its own axe pass in CI",
+  "status": "planned",
+  "acceptance": [
+    "NERV owner 2026-12-10 \"yes\" to the axe pass per route (Harness 12.0.0, tools/axe-routes.mjs)",
+    "tools/axe-routes.mjs copied and listed in .harness.json; one @axe browser test with the main ROUTES; the sharded browser job runs the @axe tests as their own step before the others (Harness angular ci.yml), keeping the four shards",
+    "Found 2026-12-10 (F-058-T01): the browser tests already run axe inside contrast.ts and the guide tests; the per-route pass is added, not swapped for them"
+  ],
+  "dependsOn": [
+    "F-058-T01"
+  ],
+  "resources": [
+    ".github/workflows/ci.yml",
+    "tools/axe-routes.mjs",
+    "e2e"
+  ],
+  "capabilities": [
+    "bounded-edit",
+    "regression-design"
+  ],
+  "privacy": "Neutral invented data only; no secrets, tokens or personal data in Git.",
+  "validation": [
+    "npx playwright test --grep @axe"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "2 h agent",
+    "basis": "Estimated 2026-12-10 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-10",
+    "agentHours": 2,
+    "baselineAgentHours": 2,
+    "estimateAgentHours": 2,
+    "ownerHours": 0
+  }
+}
