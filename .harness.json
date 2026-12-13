@@ -620,6 +620,7 @@
   "workItems": {
     "enabled": true,
     "featurePlans": true,
+    "order": "queue",
     "layout": "docs/work/layout.json",
     "records": "docs/work/records",
     "tasks": "docs/work/tasks",
