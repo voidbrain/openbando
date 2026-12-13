@@ -774,6 +774,37 @@ Current work ledger, reviewed 27 November 2026 against main `1c7ef9b` (#302; CI 
 </details>
 
 ---
+### <a id="f-059"></a>[✨ F-059](#top)
+
+**Replace app-panel with 🧱 Bricks' bx-floating-panel**
+
+| Status | Priority | Effort | Remaining | Procedures | Decisions |
+|---|---|---|---|:---:|:---:|
+| 🔴 Open | 🔹 P3 | 🟡 Medium | 2 h | — | — |
+
+💻 **→** Next: F-059-T01 once 🧱 Bricks:F-055-T01 is released.
+
+| | |
+|---|---|
+| **Issue** | Owner 2026-12-13 ~22:30 (via the coordinator): 'a floating panel you can drag and minimize by clicking its title bar, keeping its position. OpenBando already has something similar that isn't from Bricks'. OpenBando's floating windows are its own app-panel (src/app/ui/panel/panel.ts); Bricks first (F-058-T02: Bricks adopted where it is missing) asks for the shared part once Bricks has it. |
+| **Reproduce** | src/app/ui/panel/panel.ts builds the drag, collapse and position memory by hand; no @voidbrain/bricks part is used |
+| **Check** | Every floating panel is a bricks:F-055-T01 bx-floating-panel (in the Bricks release that publishes it): drag, minimise, remembered position and stacking unchanged for the user, the transparent and tips buttons in its header actions; app-panel's own drag, collapse and position code removed with its tests moved to the new wiring; e2e and axe pass; ui-baseline counts do not rise |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/F-059.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | [PR #319](https://github.com/voidbrain/openbando/pull/319) recorded |
+| Opened | 2026-12-13 |
+| Verification | Pending |
+| Reviewed | 2026-12-13 |
+
+</details>
+
+---
 ## Other changes
 
 Older entries: [reconciliation log](archive/reconciliation-2026.md).
