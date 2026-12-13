@@ -4,9 +4,10 @@
   "parent": "B-063",
   "title": "Bump the lockfile and the Pages workflow actions; write the first token and skills reviews",
   "goal": "Bump the lockfile and the Pages workflow actions; write the first token and skills reviews",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
-    "After the PR merges: npm audit 0, the five Dependabot alerts read fixed, #313-#318 close, the Pages deploy on main passes with the new actions, docs/reviews/token and docs/reviews/skills hold a 2026-12-13 report."
+    "After the PR merges: npm audit 0, the five Dependabot alerts read fixed, #313-#318 close, the Pages deploy on main passes with the new actions, docs/reviews/token and docs/reviews/skills hold a 2026-12-13 report.",
+    "2026-12-13, implemented in #322: npm audit 0; docs/reviews/token/2026-12-13.md and docs/reviews/skills/2026-12-13.md written."
   ],
   "dependsOn": [],
   "resources": [
