@@ -4,6 +4,18 @@ Closed records, moved from the [active backlog](../BACKLOG.md) with their full h
 
 One file per year; records follow their closing date, under a heading per day.
 
+<!-- archive-recap:start -->
+## Weekly closure recaps
+
+Closed records in this archive, grouped by closing date (Monday–Sunday). Links open the first section for that week; current status stays in the active backlog.
+
+| Closing week | Features closed | Bugs closed |
+|---|---:|---:|
+| [2026-11-23 – 2026-11-29](#archive-week-2026-11-23) | 6 | 5 |
+| [2026-11-02 – 2026-11-08](#archive-week-2026-11-02) | 1 | 5 |
+| [2026-10-26 – 2026-11-01](#archive-week-2026-10-26) | 27 | 24 |
+<!-- archive-recap:end -->
+
 ## Closed 27–29 October 2026, before the record layout
 
 | ID | Item | Closure evidence | PR |
@@ -107,6 +119,7 @@ Closed after inspecting every job in [run 40708072276](https://github.com/voidbr
 |:---: |---|---|---|---|---|---|---|---|---|---|
 | 🔵 | F-016 | ◻️ P3 | Closed | Indigo/purple interface chrome trial | Dark blue/purple panels, buttons, fields and overlays replace green chrome; lime active controls and existing semantic/data/tool colours retained. Accepted by the user on 28 October; retained as the current palette. Closed after all #144 CI jobs passed. | [#144](https://github.com/voidbrain/openbando/pull/144) | 2026-10-28 | Documentation + contrast checks · 2026-10-28 · semantic/tool tokens unchanged; text, dim, warning and danger >=4.5:1 on opaque surfaces, active buttons 12.49:1; Browser/accessibility · 2026-10-28 · all jobs passed in [#144 CI](https://github.com/voidbrain/openbando/actions/runs/40730326801); Human · 2026-10-28 · “nice, keep new colors” accepted | 2026-10-28 | **No**<br />No action remains. |
 
+<a id="archive-week-2026-10-26"></a>
 ## Closed 2026-10-28
 
 ### B-021
@@ -1313,6 +1326,7 @@ Closed after reading every job of the listed runs with `npm run ci:status`.
 
 ---
 
+<a id="archive-week-2026-11-02"></a>
 ## Closed 2026-11-04
 
 ### B-041
@@ -1519,6 +1533,7 @@ Closed after reading every job of the listed runs with `npm run ci:status`.
 
 ---
 
+<a id="archive-week-2026-11-23"></a>
 ## Closed 2026-11-23
 
 ### B-052

@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "F-053",
+  "kind": "feature",
+  "title": "Rebuild a bando as a point cloud from a flight's video, placed by its blackbox and GPS",
+  "priority": "P3",
+  "opened": "2026-11-24",
+  "reviewed": "2026-11-24"
+}

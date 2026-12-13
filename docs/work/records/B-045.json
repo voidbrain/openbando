@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "id": "B-045",
+  "kind": "bug",
+  "title": "After a timeline click the video can stay stuck on an old frame",
+  "priority": "P2",
+  "opened": "2026-10-31",
+  "reviewed": "2026-11-27",
+  "hold": {
+    "state": "Investigate",
+    "why": "Not reproduced in CI browsers: try it on the machine where it happened and report what you see: [steps and expected results](../../owner-checks.md#b-045-stuck-video-after-a-timeline-click)."
+  }
+}

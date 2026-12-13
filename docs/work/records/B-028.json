@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "B-028",
+  "kind": "bug",
+  "title": "New bando: grey map after a hidden bando, full addresses not found, Generate before a place",
+  "priority": "P2",
+  "opened": "2026-10-29",
+  "reviewed": "2026-10-31"
+}
