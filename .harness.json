@@ -73,12 +73,6 @@
     "tools/backlog-dependencies.mjs": "core/tools/backlog-dependencies.mjs",
     "tools/backlog-queue.mjs": "core/tools/backlog-queue.mjs",
     "tools/task-claims.mjs": "core/tools/task-claims.mjs",
-    "tools/work-usage.mjs": "core/tools/work-usage.mjs",
-    "docs/agents/work-usage.md": "core/docs/agents/work-usage.md",
-    "tools/usage-launch.mjs": "core/tools/usage-launch.mjs",
-    "docs/agents/work-usage-sources.md": "core/docs/agents/work-usage-sources.md",
-    "docs/agents/work-usage-effectiveness.md": "core/docs/agents/work-usage-effectiveness.md",
-    "docs/agents/work-usage-launch.md": "core/docs/agents/work-usage-launch.md",
     "tools/axe-routes.mjs": "angular/tools/axe-routes.mjs",
     ".github/workflows/backlog-views.yml": "core/.github/workflows/backlog-views.yml"
   },

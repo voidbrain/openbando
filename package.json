@@ -60,9 +60,7 @@
     "coverage:browser": "node tools/browser-coverage.mjs",
     "check:dependencies": "node tools/backlog-dependencies.mjs --check",
     "check:queue": "node tools/backlog-queue.mjs --check",
-    "work:claims": "node tools/task-claims.mjs",
-    "work:usage": "node tools/work-usage.mjs",
-    "work:launch": "node tools/usage-launch.mjs"
+    "work:claims": "node tools/task-claims.mjs"
   },
   "private": true,
   "packageManager": "npm@11.17.0",
