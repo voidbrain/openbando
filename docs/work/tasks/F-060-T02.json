@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "id": "F-060-T02",
+  "parent": "F-060",
+  "title": "OpenBando's look on Bricks tokens",
+  "goal": "OpenBando's look on Bricks tokens",
+  "status": "planned",
+  "acceptance": [
+    "@voidbrain/bricks is a dependency; OpenBando's design-system tokens are mapped onto Bricks' token names in one theme file, so a bx part takes the OpenBando look; design-system/README.md says which tokens are Bricks' and which stay OpenBando's",
+    "check:fast, unit, e2e and axe pass; contrast tests unchanged"
+  ],
+  "dependsOn": [
+    "F-060-T01"
+  ],
+  "resources": [
+    "AGENTS.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "medium",
+    "estimate": "3 h agent",
+    "basis": "Estimated 2026-12-13 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-13",
+    "agentHours": 3
+  },
+  "category": "code",
+  "prs": [],
+  "areas": [
+    "maintenance"
+  ]
+}
