@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "F-026",
+  "kind": "feature",
+  "title": "Rework the panels' \"?\" tips: what they cover, checked automatically",
+  "priority": "P3",
+  "opened": "2026-10-29",
+  "reviewed": "2026-10-31"
+}

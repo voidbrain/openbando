@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "id": "F-058-T01",
+  "parent": "F-058",
+  "title": "Reconcile to Harness 12.7.0",
+  "goal": "The project is on the current published harness and its weekly maintenance review and audit pass again",
+  "status": "implemented",
+  "acceptance": [
+    "Reconciled to v12.7.0 (APPLY.md, Reconciling): copied files updated, adapted files reconciled by hand, .harness.json version moved; timed with tools/friction.mjs and recorded with node tools/maintenance.mjs review",
+    "NERV owner 2026-12-10 \"yes\" to the optional harness parts, the ones adopted here: CI actions pinned by commit (check:tooling fails an unpinned action by default since Harness 12.0.0; NERV keeps its ciActionPins table for its own test, which no tool here reads); docs/entities.json (Harness 12.2.0), a first pass that check:conventions holds; workItems.estimation, so the steps forecast in NERV",
+    "Records as JSON and workItems.order: queue move to F-058-T03; the axe pass per route to F-058-T04",
+    "The lander lands in trains by default (project-harness:B-152, 12.7.0); the reconcile targets 12.7.0 or later"
+  ],
+  "dependsOn": [],
+  "resources": [
+    ".harness.json",
+    "package.json",
+    ".github/workflows/ci.yml",
+    "docs/entities.json"
+  ],
+  "capabilities": [
+    "bounded-edit",
+    "regression-design"
+  ],
+  "privacy": "Neutral invented data only; no secrets, tokens or personal data in Git.",
+  "validation": [
+    "npm run check:fast",
+    "npm test"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "2 h agent",
+    "basis": "Estimated 2026-12-10 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-10",
+    "agentHours": 2,
+    "baselineAgentHours": 2,
+    "estimateAgentHours": 2,
+    "ownerHours": 0
+  }
+}

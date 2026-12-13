@@ -1,0 +1,38 @@
+{
+ "src/app/core/": {
+  "lines": 93.9,
+  "statements": 90.9,
+  "branches": 82.1,
+  "functions": 90.2
+ },
+ "src/app/three/": {
+  "lines": 69.1,
+  "statements": 70,
+  "branches": 60,
+  "functions": 67.2
+ },
+ "src/app/services/": {
+  "lines": 40.9,
+  "statements": 39.8,
+  "branches": 34.5,
+  "functions": 42
+ },
+ "src/app/state/": {
+  "lines": 90.3,
+  "statements": 84.2,
+  "branches": 73.7,
+  "functions": 81.2
+ },
+ "src/app/ui/": {
+  "lines": 0.7,
+  "statements": 0.8,
+  "branches": 0.7,
+  "functions": 0.7
+ },
+ "all": {
+  "lines": 54,
+  "statements": 54.1,
+  "branches": 48.2,
+  "functions": 50.8
+ }
+}

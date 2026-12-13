@@ -1,0 +1,250 @@
+/* Global design tokens and the small set of shared control styles used by every panel. */
+:root {
+  --bg: #10101d;
+  --panel: rgba(27, 25, 47, 0.94);
+  --panel-solid: #211e38;
+  --line: #504968;
+  --text: #f1eff8;
+  --dim: #b8b2cb;
+  --accent: #b7ed83;
+  --accent-ink: #12200b;
+  --warn: #ff9a2e;
+  --danger: #ff6b6b;
+  --control: #302b49;
+  --control-hover: #352f50;
+  --field: #161425;
+  --map-ground: #0c0b17;
+  --overlay: rgba(15, 13, 28, 0.96);
+  --overlay-soft: rgba(15, 13, 28, 0.9);
+  --badge: rgba(15, 13, 28, 0.9);
+  --badge-ink: #f1eff8;
+  --frame-shade: rgba(12, 10, 25, 0.5);
+  --radius: 10px;
+  --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+  font:
+    12px/1.4 system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+/* text fields stay selectable inside areas that turn selection off (the editor's plan) */
+input,
+textarea {
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.btn {
+  background: var(--control);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 4px 9px;
+  cursor: pointer;
+  white-space: nowrap;
+  &:hover:not(:disabled) {
+    background: var(--control-hover);
+    color: var(--text);
+  }
+  &:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+  &.on {
+    background: var(--accent);
+    color: var(--accent-ink);
+    border-color: var(--accent);
+  }
+  &.primary {
+    background: var(--accent);
+    color: var(--accent-ink);
+    border-color: var(--accent);
+    font-weight: 600;
+  }
+  &.danger {
+    background: #4a2626;
+    border-color: #7a3b3b;
+  }
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 5px 0;
+}
+.col {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.grow {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.dim {
+  color: var(--dim);
+}
+.mono {
+  font-family: var(--mono);
+}
+.small {
+  font-size: 11px;
+}
+.sep {
+  height: 1px;
+  background: var(--line);
+  margin: 8px 0;
+}
+h4 {
+  margin: 8px 0 3px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--dim);
+  font-weight: 600;
+}
+
+label.check {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+}
+
+input[type='number'],
+input[type='text'],
+input[type='url'],
+select {
+  background: var(--field);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 3px 6px;
+  min-width: 0;
+}
+input[type='number'] {
+  width: 70px;
+}
+input[type='range'] {
+  accent-color: var(--accent);
+  min-width: 0;
+}
+input[type='checkbox'],
+input[type='radio'] {
+  accent-color: var(--accent);
+}
+
+/* Ghost mode: hide the panel background and everything except the content marked .keep (and the title-bar buttons). */
+app-panel.ghost {
+  background: none;
+  border-color: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+app-panel.ghost > .grip {
+  border-bottom-color: transparent;
+}
+app-panel.ghost .grip .title {
+  visibility: hidden;
+}
+app-panel.ghost > .body > *:not(.keep) {
+  display: none !important;
+}
+
+/* Author styles like display:flex would otherwise beat the UA [hidden] rule and leave the black video layer on top of the 3D canvas. */
+[hidden] {
+  display: none !important;
+}
+
+/* Main page: the video (when it replaces the 3D model), the FPV overlay and the toast. */
+.vmain {
+  position: fixed;
+  inset: 0;
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  video {
+    max-width: 100%;
+    max-height: 100%;
+  }
+}
+app-video-panel .slot video {
+  width: 100%;
+  max-height: 60vh;
+  background: #000;
+  border-radius: 6px;
+}
+.osd {
+  position: fixed;
+  left: 50%;
+  bottom: 70px;
+  transform: translateX(-50%);
+  font: 600 14px var(--mono);
+  text-shadow: 0 0 4px #000;
+  pointer-events: none;
+}
+.ret {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  width: 26px;
+  height: 26px;
+  margin: -13px 0 0 -13px;
+  border: 2px solid rgba(255, 255, 255, 0.55);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  transform: translate(-50%, 20px);
+  background: var(--overlay);
+  border: 1px solid var(--line);
+  padding: 7px 14px;
+  border-radius: 8px;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.2s,
+    transform 0.2s;
+  max-width: 80vw;
+  z-index: 100000;
+  &.show {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+  /* while a guide plays, the caption bar owns the bottom centre: the toast drops in from the top instead */
+  &.top {
+    bottom: auto;
+    top: 14px;
+    transform: translate(-50%, -20px);
+    &.show {
+      transform: translate(-50%, 0);
+    }
+  }
+}

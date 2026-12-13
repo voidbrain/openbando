@@ -1,0 +1,30 @@
+/node_modules
+.angular/
+dist/
+flight_data/
+flight-data/*
+
+# full-size originals of the guide's demo flight (local only, never pushed; public/guide-demo/ is the published cut)
+public/demo/
+
+# end-to-end runs
+/test-results/
+/playwright-report/
+
+# macOS folder metadata
+.DS_Store
+/coverage
+
+# Harness: shared agents/commands are versioned; only client-local state is ignored.
+.claude/settings.local.json
+.claude/worktrees/
+
+# Private numeric harness observations and running timers
+.harness/
+
+# Local harness measurements (tools/friction.mjs, tools/maintenance.mjs)
+.harness/friction-session.json
+.harness/review-outcomes.json
+
+# Built backlog view: npm run work:build writes it; CI publishes it to the backlog-views branch
+docs/BACKLOG.md

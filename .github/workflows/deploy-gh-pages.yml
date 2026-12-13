@@ -1,0 +1,78 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  # Allow running this workflow manually from the Actions tab
+  workflow_dispatch:
+
+# Permissions required for GitHub Pages deployment
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Allow only one concurrent deployment, skipping runs queued between the run in-progress and latest queued.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  checks:
+    # the fast checks of the CI (unit, types, translations, examples, build); the browser tests run on pull requests
+    uses: ./.github/workflows/ci.yml
+    with:
+      e2e: false
+
+  build:
+    needs: checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Stamp version
+        # Version = commits on main, so it grows with every push (run_number is a fallback-free monotonic counter)
+        run: |
+          printf "export const APP_VERSION = '1.%s';\nexport const APP_COMMIT = '%s';\n" "${{ github.run_number }}" "${GITHUB_SHA::7}" > src/app/version.ts
+
+      - name: Build the block catalogue
+        # library/blocks/*.json -> public/library/catalog.json (fails on a bad id or file name)
+        run: node tools/build-catalog.mjs
+
+      - name: Build
+        # Production build (baseHref /openbando/ set in angular.json);
+        # artifacts land in dist/openbando/browser
+        run: npm run build
+
+      - name: Disable Jekyll
+        # GitHub Pages must serve the Angular bundle as-is, not process it with Jekyll
+        run: touch dist/openbando/browser/.nojekyll
+
+      - name: Configure Pages
+        uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5.0.0
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1
+        with:
+          path: dist/openbando/browser
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: "${{ steps.deployment.outputs.page_url }}"
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4.0.5

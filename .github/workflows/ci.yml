@@ -1,0 +1,228 @@
+name: CI
+
+# Every pull request (a new block in library/blocks, or code): build the catalogue, run the tests, build the app.
+on:
+  pull_request:
+    branches: [main]
+  # the deploy workflow runs the fast checks (unit, types, translations, examples, build) before it publishes, without
+  # the browser tests: with software WebGL a guide step takes minutes there and times out now and then, which would hold
+  # back every deploy. They still run on every pull request.
+  workflow_call:
+    inputs:
+      e2e:
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # check:freshness compares the backlog's commit with main and lists merged branches
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      # Known vulnerabilities in production dependencies: warn by default, `audit.dependencies` in .harness.json (F-106).
+      - run: npm run deps:audit
+
+      # SBOM for every stack: docs/apply/write-ci.md, "SBOM" (F-108-T06).
+      - name: Generate CycloneDX SBOM
+        run: npm sbom --sbom-format cyclonedx > sbom.cdx.json
+
+      - name: Upload CycloneDX SBOM
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: dependency-sbom
+          path: sbom.cdx.json
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Optional integration recommendation metadata
+        run: npm run check:integrations
+
+      - name: Ledger matches its record sources (docs/work/records; F-052)
+        # Before every step that reads docs/BACKLOG.md: with workItems.views "built" it writes the fresh ledger (F-096).
+        run: npm run check:work
+
+      - name: Which backlog views
+        id: views
+        run: echo "built=$(node -p "const w = require('./.harness.json').workItems; Boolean(w?.enabled && (w.views ?? 'built') === 'built')")" >> "$GITHUB_OUTPUT"
+
+      - name: Built backlog views, attached to the run (F-096)
+        if: steps.views.outputs.built == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: backlog-views
+          path: docs/BACKLOG.md
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Required maintenance evidence
+        run: npm run check:maintenance
+
+      - name: Scope-aware audit evidence
+        run: npm run check:audits -- --github
+
+      - name: Safety rules in AGENTS, procedures on demand
+        run: npm run check:rules
+      - name: Rule load budgets (warnings only)
+        run: npm run check:rule-load
+
+      - name: Build the block catalogue
+        run: node tools/build-catalog.mjs
+
+      - name: Example bandos match their script
+        # tools/examples/build-examples.ts rebuilds them from the map data and survey in tools/examples/data; a change to
+        # the generator, a block or the script that is not rebuilt shows up here
+        run: npm run examples && git diff --exit-code -- library/bandos public/library
+
+      - name: Impact map page matches the rows
+        # tools/impact-map.mjs (harness) writes docs/agents/impact-map.md from .harness.json
+        run: node tools/impact-map.mjs && git diff --exit-code -- docs/agents/impact-map.md
+
+      - name: Element map matches the code
+        # tools/build-element-map.mjs writes docs/agents/element-map.md from the templates and the tour (F-032)
+        run: node tools/build-element-map.mjs && git diff --exit-code -- docs/agents/element-map.md docs/guide/clip-sources.json
+
+      - name: Recordings and their sources (warnings only, never blocks)
+        # guide clips and Welcome films are recorded in a browser: say which show files that changed since (F-031)
+        run: node tools/check-media.mjs --github
+
+      - name: Guide pages match the tour
+        # tools/build-guide.mjs writes docs/guide from src/app/core/tour.ts; a tour change that is not regenerated shows up
+        # here (F-029). Clips are recorded in a browser and not checked here (F-031).
+        run: node tools/build-guide.mjs && git diff --exit-code -- docs/guide
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Formatter check, and that formatter and linter are enforced
+        run: npm run format:check && npm run check:tooling
+
+      - name: Test, with coverage
+        # every source file is included, so a file no test runs shows at 0 % instead of being left out
+        run: npx ng test --watch=false --coverage --coverage-reporters=json-summary --coverage-include='src/**/*.ts' --coverage-exclude='**/*.spec.ts'
+
+      - name: Code coverage table (enforced since 2026-11-26)
+        run: node tools/coverage-table.mjs --check --github
+
+      - name: Race relay integration
+        run: npm run test:race-relay
+
+      - name: Every UI text has its Italian
+        run: npm run check:i18n
+
+      - name: Backlog records and layout
+        run: npm run check:backlog
+
+      - name: Steps added or reworded are not near-copies of open steps (F-129)
+        run: npm run check:overlap
+
+      - name: The PR names itself in a record (skips pushes and bots)
+        run: npm run check:pr-record
+
+      - name: No merge conflict markers in tracked files
+        run: npm run check:conflict-markers
+
+      - name: Backlog dependency validation
+        run: npm run check:dependencies
+
+      - name: Backlog work-queue validation
+        run: npm run check:queue
+
+      - name: Harness template, for the release check below
+        # check-harness compares this project with the template's release tags; the template is public, so no token.
+        run: |
+          repo=$(node -p "require('./.harness.json').template?.repo ?? ''")
+          if [ -n "$repo" ]; then
+            git clone --quiet "$repo" "$RUNNER_TEMP/project-harness" ||
+              echo "::warning title=Harness template::Could not clone $repo: template release check skipped."
+          fi
+
+      - name: Freshness, template release and required review evidence
+        env:
+          HARNESS_HOME: ${{ runner.temp }}/project-harness
+        run: npm run check:freshness -- --github
+
+      - name: Shared surface text contrast
+        run: npm run check:contrast
+
+      - name: AGENTS conventions and unused exports
+        run: npm run check:conventions
+
+      - name: Type check
+        run: npx tsc -p tsconfig.app.json --noEmit --noUnusedLocals --noUnusedParameters && npx tsc -p tools/examples/tsconfig.json && npx tsc -p tools/i18n/tsconfig.json && npx tsc -p tools/racing/tsconfig.json && npx tsc -p tsconfig.spec.json --noEmit && npx tsc -p tsconfig.e2e.json
+
+      - name: Build
+        run: npm run build
+
+  e2e:
+    # in a real (headless) browser: every guide step plays on its own, and the main screens pass axe (WCAG 2.1 A / AA)
+    # Pull requests always run this job; reusable-workflow callers can explicitly disable it.
+    if: ${{ github.event_name == 'pull_request' || inputs.e2e == true }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Build the block catalogue
+        run: node tools/build-catalog.mjs
+
+      - name: Install the browser
+        run: npx playwright install --with-deps chromium
+
+      # WebGL uses software rendering on GitHub runners. Give each browser its own runner while distributing
+      # the complete suite across shards; the tests and their timeouts remain unchanged.
+      - name: Guide steps and accessibility
+        run: npx playwright test --shard=${{ matrix.shard }}/4 --workers=1
+
+      # Keep the warehouse angle captures on success too, so the terrain seam can be visually reviewed.
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: playwright-report-${{ matrix.shard }}
+          path: playwright-report/
+          retention-days: 7
+
+  race-browser:
+    # Focused racing/editor UI checks supplement the complete sharded browser suite on PRs.
+    if: ${{ github.event_name == 'pull_request' }}
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Racing, Welcome and accessibility
+        run: npx playwright test e2e/racing.e2e.ts e2e/editor-regressions.e2e.ts --workers=1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: failure()
+        with:
+          name: race-browser-report
+          path: playwright-report/
+          retention-days: 7

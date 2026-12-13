@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "F-039",
+  "kind": "feature",
+  "title": "Coverage of the browser tests in the coverage table",
+  "priority": "P3",
+  "opened": "2026-10-30",
+  "reviewed": "2026-11-26"
+}
