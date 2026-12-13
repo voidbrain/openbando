@@ -400,13 +400,13 @@ Current work ledger, reviewed 27 November 2026 against main `1c7ef9b` (#302; CI 
 
 **Feature steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | Who |
-|---|---|---|---|---|---|---|---|---|:---:|
-| 🟢 Small | <a id="f-057-t01"></a>F-057-T01 — Pin gauntlet-protocol, validate in CI, record the skip and the grader route | 1 h | 0 h | 1 h | Planned | — | [F-057-T02](#f-057-t02) | maintenance | 🤖 |
-| 🟡 Medium | <a id="f-057-t02"></a>F-057-T02 — Command and clarification cases, Italian and English | 1.5 h | 0 h | 1.5 h | Planned | [F-057-T01](#f-057-t01) | [F-057-T03](#f-057-t03) | maintenance | ⏳ 🤖 |
-| 🟢 Small | <a id="f-057-t03"></a>F-057-T03 — Owner approves the first model run | 0 h | 0 h | 0 h agent + 0.25 h owner | Planned | [F-057-T02](#f-057-t02) | [F-057-T04](#f-057-t04) | maintenance | ⏳ 🤔 |
-| 🟢 Small | <a id="f-057-t04"></a>F-057-T04 — First run and the recommended entry in AI&#95;MODELS | 0.5 h | 0 h | 0.5 h | Planned | [F-057-T03](#f-057-t03) | — | maintenance | ⏳ 🤖 |
-| 🟡 Medium | **Total** | 3 h | 0 h (0 of 4 steps recorded) | 3 h agent + 0.25 h owner | 0 of 4 completed | | | | |
+| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | Who | PRs |
+|---|---|---|---|---|---|---|---|---|:---:|---|
+| 🟢 Small | <a id="f-057-t01"></a>F-057-T01 — Pin gauntlet-protocol, validate in CI, record the skip and the grader route | 1 h | 0 h | 1 h | Planned | — | [F-057-T02](#f-057-t02) | maintenance | 🤖 | — |
+| 🟡 Medium | <a id="f-057-t02"></a>F-057-T02 — Command and clarification cases, Italian and English | 1.5 h | 0 h | 1.5 h | Planned | [F-057-T01](#f-057-t01) | [F-057-T03](#f-057-t03) | maintenance | ⏳ 🤖 | — |
+| 🟢 Small | <a id="f-057-t03"></a>F-057-T03 — Owner approves the first model run | 0 h | 0 h | 0 h agent + 0.25 h owner | Planned | [F-057-T02](#f-057-t02) | [F-057-T04](#f-057-t04) | maintenance | ⏳ 🤔 | PR #324 2026-12-13 gap review proposals 7, 16 |
+| 🟢 Small | <a id="f-057-t04"></a>F-057-T04 — First run and the recommended entry in AI&#95;MODELS | 0.5 h | 0 h | 0.5 h | Planned | [F-057-T03](#f-057-t03) | — | maintenance | ⏳ 🤖 | — |
+| 🟡 Medium | **Total** | 3 h | 0 h (0 of 4 steps recorded) | 3 h agent + 0.25 h owner | 0 of 4 completed | | | | | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -415,7 +415,7 @@ Current work ledger, reviewed 27 November 2026 against main `1c7ef9b` (#302; CI 
 
 | Field | Value |
 |---|---|
-| PR / evidence | — |
+| PR / evidence | Steps: F-057-T03: PR #324 2026-12-13 gap review proposals 7, 16. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-11-26 |
@@ -1059,6 +1059,49 @@ Current work ledger, reviewed 27 November 2026 against main `1c7ef9b` (#302; CI 
 | Opened | 2026-10-29 |
 | Verification | Pending |
 | Reviewed | 2026-10-31 |
+
+</details>
+
+---
+
+### <a id="f-061"></a>[✨ F-061](#top)
+
+**Rotation date for the AI key and the proxy token**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔹 P3 | 🟢 Small | 0.25 h agent + 0.5 h owner | — | — | ⏳ | 🧑‍🔧 | — |
+
+🧑 **→** Next: [🧑‍🔧](work/records/F-061.md) F-061-T01 — Owner reads the creation dates and rotates the AI key and the proxy token (Planned).
+
+| | |
+|---|---|
+| **Issue** | The AI proxy (tools/ai-proxy.php) holds the upstream AI key (OPENBANDO_AI_KEY) and the app's proxy token (OPENBANDO_AI_TOKEN) in the proxy host's environment; no file records when either was created or last rotated, and nothing reminds anyone to rotate them (coordinator CREDENTIALS: last rotation unknown; 2026-12-13 gap review proposal 16, repeats O4, accepted by the owner in chat, "accept all") |
+| **Reproduce** | git grep -n -i rotat -- docs README.md tools finds no rotation date for either value; tools/ai-proxy.php was added 2026-10-20 (c3ab1fb) and reads both from the environment since 2026-10-24 (e2ad901) |
+| **Check** | The last rotation date of the AI key and of the proxy token is recorded in this record, and the next rotation is an owner step with notBefore 90 days after it, so check:freshness names it when it is due |
+
+**Feature steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | Who | PRs |
+|---|---|---|---|---|---|---|---|---|:---:|---|
+| 🟢 Small | <a id="f-061-t01"></a>F-061-T01 — Owner reads the creation dates and rotates the AI key and the proxy token | — | 0 h | 0 h agent + 0.25 h owner | Planned | — | [F-061-T02](#f-061-t02) | maintenance | [🧑‍🔧](work/records/F-061.md) | PR #324 2026-12-13 gap review proposals 7, 16 |
+| 🟢 Small | <a id="f-061-t02"></a>F-061-T02 — Record the rotation dates and move the next reminder | — | 0 h | 0.25 h | Planned | [F-061-T01](#f-061-t01) | [F-061-T03](#f-061-t03) | maintenance | ⏳ 🤖 | PR #324 2026-12-13 gap review proposals 7, 16 |
+| 🟢 Small | <a id="f-061-t03"></a>F-061-T03 — Owner rotates the AI key and the proxy token again (90-day reminder) | — | 0 h | 0 h agent + 0.25 h owner | Planned | [F-061-T02](#f-061-t02), not before 2027-03-13 | — | maintenance | ⏳ 🧑‍🔧 | PR #324 2026-12-13 gap review proposals 7, 16 |
+| 🟢 Small | **Total** | — | 0 h (0 of 3 steps recorded) | 0.25 h agent + 0.5 h owner | 0 of 3 completed | | | | | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/F-061.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: F-061-T01: PR #324 2026-12-13 gap review proposals 7, 16 · F-061-T02: PR #324 2026-12-13 gap review proposals 7, 16 · F-061-T03: PR #324 2026-12-13 gap review proposals 7, 16. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-13 |
+| Verification | Pending |
+| Reviewed | 2026-12-13 |
 
 </details>
 
