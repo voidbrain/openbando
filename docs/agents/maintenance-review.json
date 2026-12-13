@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "reviewed": "2026-12-13T23:28:21.404Z",
+  "reviewed": "2026-12-13T23:40:02.083Z",
   "policy": "c2daa817f722a37f9cdbee4de239adb5fabce21daaeae844db8b14b460823b8d",
   "inputs": {
     "AGENTS.md": "0234d7be250684ee763e9df47bab0a45357142b5bb95b50d128f130e310bb95d",
@@ -95,6 +95,24 @@
     }
   },
   "outcomes": [
+    {
+      "kind": "rule",
+      "disposition": "implemented",
+      "target": "AGENTS.md",
+      "evidence": "2026-12-13 (F-058-T03, PR #320, owner \"ok harness all\"): reconcile v12.7.0 -> v13.1.1. Copied files byte for byte from the tag plus the 13.1.1 tools the stamp lacked; adapted files three-way merged from the v12.7.0 base, README and ci.yml conflicts resolved keeping project content; check-harness --strict matches v13.1.1."
+    },
+    {
+      "kind": "tool",
+      "disposition": "implemented",
+      "target": "tools/work-items.mjs",
+      "evidence": "Built backlog views adopted (docs/BACKLOG.md out of git, backlog-views workflow copied, README links the published view); 24 records converted with featurePlans on and order: queue; B-009 and B-028 stale Procedure cues set to No; required checks wired in package.json and CI (deps:audit, SBOM, check:overlap, check:pr-record, check:conflict-markers, check:dependencies, check:queue, check:freshness)."
+    },
+    {
+      "kind": "none",
+      "disposition": "backlog",
+      "target": "F-058",
+      "evidence": "The UI baseline waits on project-harness:F-139-T04 (planned, not in 13.1.1); the step stays open for it."
+    },
     {
       "kind": "tool",
       "disposition": "implemented",
