@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "F-042",
+  "kind": "feature",
+  "title": "Right-click in the editor's 3D view: the same context menu as on the plan",
+  "priority": "P3",
+  "opened": "2026-10-31",
+  "reviewed": "2026-10-31"
+}

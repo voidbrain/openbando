@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "F-040",
+  "kind": "feature",
+  "title": "Adjust the replay drone's position in 3D, height included",
+  "priority": "P2",
+  "opened": "2026-10-30",
+  "reviewed": "2026-10-31"
+}

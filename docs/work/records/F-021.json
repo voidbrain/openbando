@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "F-021",
+  "kind": "feature",
+  "title": "Move the take-off pad in the editor",
+  "priority": "P3",
+  "opened": "2026-10-29",
+  "reviewed": "2026-10-31"
+}

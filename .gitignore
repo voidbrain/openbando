@@ -25,3 +25,6 @@ public/demo/
 # Local harness measurements (tools/friction.mjs, tools/maintenance.mjs)
 .harness/friction-session.json
 .harness/review-outcomes.json
+
+# Built backlog view: npm run work:build writes it; CI publishes it to the backlog-views branch
+docs/BACKLOG.md

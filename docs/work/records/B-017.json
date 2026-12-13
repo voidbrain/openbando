@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "B-017",
+  "kind": "bug",
+  "title": "Villetta replay misalignment with video",
+  "priority": "P2",
+  "opened": "2026-10-27",
+  "reviewed": "2026-10-31"
+}
