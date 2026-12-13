@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "id": "F-059-T01",
+  "parent": "F-059",
+  "title": "Adopt bx-floating-panel for every floating panel and remove app-panel's own drag and collapse code",
+  "goal": "Adopt bx-floating-panel for every floating panel and remove app-panel's own drag and collapse code",
+  "status": "planned",
+  "acceptance": [
+    "Owner 2026-12-13 ~22:30 (via the coordinator): replace OpenBando's own floating panel with the Bricks one once released; adds @voidbrain/bricks if F-058-T02 has not yet",
+    "Every floating panel is a bricks:F-055-T01 bx-floating-panel (in the Bricks release that publishes it): drag, minimise, remembered position and stacking unchanged for the user, the transparent and tips buttons in its header actions; app-panel's own drag, collapse and position code removed with its tests moved to the new wiring; e2e and axe pass; ui-baseline counts do not rise"
+  ],
+  "dependsOn": [
+    "bricks:F-055-T01"
+  ],
+  "resources": [
+    "AGENTS.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "medium",
+    "estimate": "2 h agent",
+    "basis": "Estimated 2026-12-13 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-13",
+    "agentHours": 2
+  },
+  "category": "code"
+}
