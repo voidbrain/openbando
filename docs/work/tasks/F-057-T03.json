@@ -41,5 +41,11 @@
   "ownerLink": "docs/work/records/F-057.md",
   "areas": [
     "maintenance"
+  ],
+  "prs": [
+    {
+      "pr": 324,
+      "note": "2026-12-13 gap review proposals 7, 16"
+    }
   ]
 }

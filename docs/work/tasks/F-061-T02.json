@@ -33,7 +33,12 @@
     "reviewed": "2026-12-13",
     "agentHours": 0.25
   },
-  "prs": [],
+  "prs": [
+    {
+      "pr": 324,
+      "note": "2026-12-13 gap review proposals 7, 16"
+    }
+  ],
   "areas": [
     "maintenance"
   ]
