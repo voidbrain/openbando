@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "id": "F-060-T05",
+  "parent": "F-060",
+  "title": "Tabs and toasts move to Bricks",
+  "goal": "Tabs and toasts move to Bricks",
+  "status": "planned",
+  "acceptance": [
+    "The hand-built tabs and toast host are Bricks tabs and toast; their old code and tests removed with the tests moved to the new wiring",
+    "e2e and axe pass"
+  ],
+  "dependsOn": [
+    "F-060-T04"
+  ],
+  "resources": [
+    "AGENTS.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "medium",
+    "estimate": "1.5 h agent",
+    "basis": "Estimated 2026-12-13 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-13",
+    "agentHours": 1.5
+  },
+  "category": "code",
+  "prs": [],
+  "areas": [
+    "maintenance"
+  ]
+}
