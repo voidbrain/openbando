@@ -89,3 +89,7 @@ PR [#309](https://github.com/voidbrain/openbando/pull/309) reconciles `project-h
 ## 2026-12-03 — areas (🚦 Coordinator:F-035-T03)
 
 PR [#310](https://github.com/voidbrain/openbando/pull/310) adds `docs/areas.json` (this project's ordered area list) and tags every open step with its record's area. Owner decision 2026-12-03; the owner confirms the lists in 🚦 Coordinator:F-035-T04.
+
+## 2026-12-14 — step categories (🦺 Harness:F-127-T03)
+
+[#329](https://github.com/voidbrain/openbando/pull/329), records only: every step names its category, from `work-items.mjs categories` and the owner's answer of 2026-12-14 (only the rows without a proposal named); `workItems.categoryRequired: true` records the project as migrated. 49 open steps: 27 code, 13 owner-check, 9 docs. 7 verified and closed steps: 4 code, 2 docs, 1 owner-check.
