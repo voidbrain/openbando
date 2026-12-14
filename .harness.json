@@ -626,7 +626,8 @@
     "profiles": "docs/agents/model-profiles.json",
     "estimation": {
       "since": "2026-12-10"
-    }
+    },
+    "categoryRequired": true
   },
   "workUsage": {
     "enabled": true,

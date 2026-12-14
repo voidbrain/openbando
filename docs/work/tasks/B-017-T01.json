@@ -31,6 +31,7 @@
     "ownerHours": 0.5,
     "ownerKind": "procedure"
   },
+  "category": "owner-check",
   "ownerLink": "docs/owner-checks.md#b-017-villetta-replay-pinned-to-the-video",
   "areas": [
     "replay"
