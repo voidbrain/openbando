@@ -41,5 +41,11 @@
     "estimateAgentHours": 2,
     "ownerHours": 0
   },
-  "category": "code"
+  "category": "code",
+  "prs": [
+    {
+      "pr": 334,
+      "note": "closing sweep"
+    }
+  ]
 }
