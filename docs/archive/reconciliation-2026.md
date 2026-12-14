@@ -93,3 +93,7 @@ PR [#310](https://github.com/voidbrain/openbando/pull/310) adds `docs/areas.json
 ## 2026-12-14 — step categories (🦺 Harness:F-127-T03)
 
 [#329](https://github.com/voidbrain/openbando/pull/329), records only: every step names its category, from `work-items.mjs categories` and the owner's answer of 2026-12-14 (only the rows without a proposal named); `workItems.categoryRequired: true` records the project as migrated. 49 open steps: 27 code, 13 owner-check, 9 docs. 7 verified and closed steps: 4 code, 2 docs, 1 owner-check.
+
+## 2026-12-14 — main `8792119`
+
+Closing sweep, records only: PRs #304–#332 merged on green CI. Closed B-063, F-024, F-062, F-063, F-066, F-067 and steps F-065-T01, F-058-T03. Kept implemented: F-058-T01 (no PR named).
