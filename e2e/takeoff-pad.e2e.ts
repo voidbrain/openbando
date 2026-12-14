@@ -147,7 +147,12 @@ test('the take-off pad can stand on a flat roof', async ({ page }) => {
   await expect(inspector).toContainText('Take-off pad');
   const standsOn = inspector.getByLabel('stands on');
   await expect(standsOn.locator('option')).toHaveText(['ground', 'floor L1', 'roof']);
+  // roofs hidden (as while indoors): putting the pad on the roof turns them back on
+  const hideRoofs = page.getByRole('button', { name: 'Hide roofs', exact: true });
+  await hideRoofs.click();
+  await expect(hideRoofs).toHaveAttribute('aria-pressed', 'true');
   await standsOn.selectOption({ label: 'roof' });
+  await expect(hideRoofs).toHaveAttribute('aria-pressed', 'false');
   const bar = page.locator('app-bando-editor > .bar');
   await bar.getByRole('button', { name: 'Save', exact: true }).click();
   await bar.getByRole('button', { name: '← Bandos', exact: true }).click();
