@@ -21,6 +21,7 @@ The app is **OpenBando** (tagline "Build, Fly, Share."). The repository is `void
 ### Design system
 
 - Before any UI change (templates, styles, user-facing text) read [design-system/README.md](design-system/README.md) and the guide of the component you touch (`design-system/components/`): colours, type, spacing, radii, voice; `var(--…)` tokens from `src/styles.scss`, never a new literal colour. A new token, tool colour or shared component updates `design-system/` in the same change ("Keeping it in step" there). <!-- project -->
+- **A UI component or view**: first search the solution's shared UI library, 🧱 Bricks, and this project's own parts (the design system's Components and UI families). Reuse or extend what exists, in the library first; a project-local copy needs its reason recorded: in the work's record, and in the UI families table.
 
 ### Checks before you finish
 
