@@ -38,5 +38,12 @@
   ],
   "areas": [
     "maintenance"
+  ],
+  "relates": [
+    {
+      "step": "F-058-T02",
+      "kind": "overlaps",
+      "why": "F-058-T02 holds the UI baseline in the broader reconcile; this step is the part blocked on Bricks' role map"
+    }
   ]
 }
