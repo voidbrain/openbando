@@ -82,6 +82,20 @@ ToolPalette, OptionsBar, PickMenu, BlocksPanel, ContextMenu, Readout, Notice, To
 classes in `src/styles.scss`, `app-panel`, `app-float-box`) before inventing a new control. In the app the elements-list row
 is `.row` scoped to `ElementsBox`; the guideline calls it `.el-row` to keep it apart from the global `.row`.
 
+## UI families
+
+<!-- harness: a project with UI. One row per family of drawn things: a step or item, a group of them, a panel, a side panel or dialog, a table, a chart, a status mark. Name the one shared part that draws it (the shared library's part first, else this project's), its sizes or variants, and any project-local exception with its reason (also in the work's record). The audit's code area reads this list; a shared library keeps its own list, which consuming projects point at. A project without UI deletes this section. -->
+
+From the components above (`components/`); OpenBando does not use a shared library yet.
+
+| Family | Shared part | Sizes or variants | Local exceptions (reason) |
+|---|---|---|---|
+| Panel | Panel (`app-panel`), InspectorSection | — | — |
+| Floating panel or dialog | FloatBox (`app-float-box`), ContextMenu, PickMenu | — | — |
+| Item and group (elements list) | ElementsList (`.row` in `ElementsBox`) | — | — |
+| Controls | Button, SegmentedControl, FormControls, ToolPalette, OptionsBar | — | — |
+| Status mark | Notice, Toast, Spinner, Readout, VersionBadge | — | — |
+
 ## Keeping it in step
 
 - A new colour, radius or shadow: prefer an existing token. If one is really needed, add it to `:root` in
