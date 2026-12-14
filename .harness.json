@@ -3,7 +3,7 @@
     "path": "../project-harness",
     "repo": "https://github.com/voidbrain/project-harness"
   },
-  "version": "14.0.0",
+  "version": "14.1.0",
   "stacks": [
     "core",
     "angular"
@@ -74,7 +74,10 @@
     "tools/backlog-queue.mjs": "core/tools/backlog-queue.mjs",
     "tools/task-claims.mjs": "core/tools/task-claims.mjs",
     "tools/axe-routes.mjs": "angular/tools/axe-routes.mjs",
-    ".github/workflows/backlog-views.yml": "core/.github/workflows/backlog-views.yml"
+    ".github/workflows/backlog-views.yml": "core/.github/workflows/backlog-views.yml",
+    "docs/agents/parallel-work-landing.md": "core/docs/agents/parallel-work-landing.md",
+    "docs/agents/parallel-work-queues.md": "core/docs/agents/parallel-work-queues.md",
+    "docs/agents/audit-outputs.md": "core/docs/agents/audit-outputs.md"
   },
   "forked": {},
   "adapted": {
@@ -105,7 +108,8 @@
     "docs/agents/pull-requests.md": "core/docs/agents/pull-requests.md",
     "docs/agents/angular.md": "angular/docs/agents/angular.md",
     "docs/backlog/human-action.md": "core/docs/backlog/human-action.md",
-    "docs/backlog/ledger-header.md": "core/docs/backlog/ledger-header.md"
+    "docs/backlog/ledger-header.md": "core/docs/backlog/ledger-header.md",
+    "docs/backlog/step-fields.md": "core/docs/backlog/step-fields.md"
   },
   "ciStatus": {
     "workflow": "CI",
@@ -557,6 +561,7 @@
       "docs/agents/areas.md",
       "docs/agents/maintenance.md",
       "docs/agents/audit.md",
+      "docs/agents/audit-outputs.md",
       "design-system/README.md",
       "tools/check-harness.mjs",
       "tools/check-freshness.mjs",
