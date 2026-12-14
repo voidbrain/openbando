@@ -93,8 +93,14 @@ From the components above (`components/`); OpenBando does not use a shared libra
 | Panel | Panel (`app-panel`), InspectorSection | — | — |
 | Floating panel or dialog | FloatBox (`app-float-box`), ContextMenu, PickMenu | — | — |
 | Item and group (elements list) | ElementsList (`.row` in `ElementsBox`) | — | — |
-| Controls | Button, SegmentedControl, FormControls, ToolPalette, OptionsBar | — | — |
-| Status mark | Notice, Toast, Spinner, Readout, VersionBadge | — | — |
+| Button | Button | — | — |
+| Choice | SegmentedControl | — | — |
+| Form field | FormControls | — | — |
+| Tool bar | ToolPalette, OptionsBar | — | — |
+| Message | Notice, Toast | — | — |
+| Loading mark | Spinner | — | — |
+| Instrument value | Readout | — | — |
+| Version mark | VersionBadge | — | — |
 
 ## Keeping it in step
 
