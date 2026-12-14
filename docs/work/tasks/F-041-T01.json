@@ -39,6 +39,7 @@
     "baselineAgentHours": 4,
     "estimateAgentHours": 4
   },
+  "category": "code",
   "areas": [
     "replay"
   ]

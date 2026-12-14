@@ -31,6 +31,7 @@
     "ownerHours": 1,
     "ownerKind": "procedure"
   },
+  "category": "owner-check",
   "ownerLink": "docs/owner-checks.md#f-031-re-record-guide-clips-and-welcome-films",
   "areas": [
     "replay"

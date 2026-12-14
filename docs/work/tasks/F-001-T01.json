@@ -31,6 +31,7 @@
     "ownerHours": 0.5,
     "ownerKind": "procedure"
   },
+  "category": "owner-check",
   "ownerLink": "docs/owner-checks.md#f-001-cut-and-wing-on-diagonal-basements",
   "areas": [
     "editor"

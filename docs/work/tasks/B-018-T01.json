@@ -31,6 +31,7 @@
     "ownerHours": 1,
     "ownerKind": "procedure"
   },
+  "category": "owner-check",
   "ownerLink": "docs/owner-checks.md#b-018-hidden-bando-flight-paths-and-live-gps",
   "areas": [
     "replay"

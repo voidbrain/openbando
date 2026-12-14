@@ -31,5 +31,6 @@
     "ownerHours": 0,
     "ownerKind": "decision"
   },
+  "category": "owner-check",
   "ownerLink": "tools/prototypes/video-cloud/README.md#options-for-the-owner"
 }
