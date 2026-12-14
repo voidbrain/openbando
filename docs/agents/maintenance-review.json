@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "reviewed": "2026-12-14T02:33:26.353Z",
-  "policy": "c2daa817f722a37f9cdbee4de239adb5fabce21daaeae844db8b14b460823b8d",
+  "reviewed": "2026-12-14T08:34:51.973Z",
+  "policy": "3206fb731e720f56776669e15cb9d4982b33c4eab84c4d14a1fb05b5ecce542d",
   "inputs": {
     "AGENTS.md": "d428f2be9802c98a6fc84041825e583d11f9c3145e8abe485bf93ea8f68c4383",
     "design-system/README.md": "f020e9fb7f023cd5734c33e538d04c089c3c5ca773af3a749ad1f9c78962d367",
-    "docs/BACKLOG-RULES.md": "7f4f10a928541d950f9667ef4d3a452fe94b419dc2e7d01a86dbee939858e95b",
+    "docs/BACKLOG-RULES.md": "d9f9e8701390a3d29ff45beb8578200d06f944d8ecf8d9b6a95bfd9c2fa4f799",
     "docs/agents/adding-things.md": "36acde3c36530665aa9e113dea0ef4b1a6b190c0c7a65c630084f60c796fc06b",
-    "docs/agents/angular.md": "125b1c24759af527abf35a926f91d517ffc00629493de11abdbe3e515862b4c3",
+    "docs/agents/angular.md": "2aba8431a3810c850ad5278b41c5bdfe6620ca93034c68e55e53a2e5e06d29f8",
     "docs/agents/areas.md": "0daacda1e35deef9f4b01620b1cfc4ab4a5cb7175cfb72e9d825e9269fa7571c",
     "docs/agents/areas/buildings.md": "8564f89d44a9ca54d47678dafe3adc4772848936537a0359647c5bde60c2e856",
     "docs/agents/areas/editor-geometry.md": "239de69c8fa55c16e48b3733f3fd6754a2ab8d74671bad0a7b01c76f6923a3fc",
@@ -21,7 +21,8 @@
     "docs/agents/areas/terrain.md": "11c57030c0e1b015e36a2cd1f75abdd5548f7702996f6f5a304793b64f859bf8",
     "docs/agents/areas/ui-chrome.md": "cb901371da976d9f2a3678d233dd273c5c557be3481ee4ff37c503b665df3d5e",
     "docs/agents/areas/welcome.md": "776dccf506de28490a762f91ca583c64abf9a37441ab1115bdc16e5089ba6992",
-    "docs/agents/audit.md": "ac47fa8263c12ff7c741c13b50100ee54bff43696a432fc48c98d501428fdfeb",
+    "docs/agents/audit-outputs.md": "72ce9e97cd1942c876b2f0aec23f1b5bdc613b332e48e6f5fca82a1ada0b5d4d",
+    "docs/agents/audit.md": "b9f48b2ba0da30fbcc6d20acc4d253cc93274f155e95e05a8e122d6618f6f415",
     "docs/agents/e2e.md": "cf9d1e0f358d5efc09eb942178b7445bd04862ca038f628432cdf400b9dbb73d",
     "docs/agents/maintenance.md": "79aa7907fb54f3ef001b8a823dd9fadc560f32c6d6a686aa4b02c25a3b7928d4",
     "docs/agents/pull-requests.md": "90db32dc3ac2983a0db12ae93bf756595414f9ec05de10907f6ce2d0c88e1d83",
@@ -33,14 +34,14 @@
     "docs/backlog/records.md": "c73271874c599ee4b2b1cbd679a47037705e662ca495460e24233b1d4d5ba517",
     "docs/backlog/review.md": "9f492461b0b4162000926ccbefe01d8c43572bf9ad000bfbf7bbfbb5e7f61244",
     "tools/check-audits.mjs": "f3560c105e3f4ac81d4b194637a0505532df99cf7a49ab0732baf3cab2547e93",
-    "tools/check-freshness.mjs": "a0d0400157499743ff4d184ce1bdbddcaf4b2bd07c3aee41d0ce6adec27b70a3",
+    "tools/check-freshness.mjs": "e681850f6375a8a9f1ac271eca44dd4ccacccdf1f8e3f5d48d53891ad88df68b",
     "tools/check-harness.mjs": "f25b2b5d859a2fc2a5d67d68ccfee6f28d0d7b38e30feb942ff22e9fac652bc8",
     "tools/check-rules.mjs": "78bbe906bfe93a3d00bd7c5e9b078d660002ef9b5aa579f26eb2f6c3507f994e",
     "tools/check-tooling.mjs": "be37994f5775b5de3ef7914ccb056a296cb2c02907db337a164a41b8e0ce2792",
     "tools/coverage-table.mjs": "55f7f10f6cdde9cf3bc5445f2e5e011be62c4385ebfa93259d592dae55bc90f3",
     "tools/friction.mjs": "0b9956d4a2d1aa8a56d2def0f209faf1e8013f15c73a3dbd06b60ba25be0c3f9",
     "tools/maintenance.mjs": "d410e162da5acd79fa36c95a9a1d52dc28d533133dd25cd0223ecd12e8e0d878",
-    "tools/work-items.mjs": "9f7286104a272f40537e5cdd334d5f1dfe86c267318beb79978e897c6751198a"
+    "tools/work-items.mjs": "3a94233169fd7830bbfbe07d69045274de1e0bef8981e9d5dea44c086442eef1"
   },
   "measurements": {
     "samples": 3,
@@ -98,14 +99,20 @@
     {
       "kind": "tool",
       "disposition": "implemented",
-      "target": "tools/archive-recap.mjs",
-      "evidence": "2026-12-14 (F-063-T01): Harness reconcile v13.2.0 -> v14.0.0 (13.2.1 included): copied files byte-identical to the v14.0.0 tag (check-harness), template diffs carried into the adapted pages, CI runs check:archive-recap (F-135-T01); no interleaved archive block"
+      "target": "tools/work-items.mjs",
+      "evidence": "2026-12-14 (F-065-T01): Harness reconcile v14.0.0 -> v14.1.0: copied files byte-identical to the v14.1.0 tag (check-harness), the split procedure pages (parallel-work-landing, parallel-work-queues, audit-outputs) added to copied, step-fields.md adapted, template diffs carried into BACKLOG-RULES.md and steps.md and docs/agents/angular.md."
     },
     {
       "kind": "none",
       "disposition": "backlog",
       "target": "F-058",
       "evidence": "The UI baseline waits on project-harness:F-139-T04 (planned, not in 13.1.1); the step stays open for it."
+    },
+    {
+      "kind": "none",
+      "disposition": "backlog",
+      "target": "F-065",
+      "evidence": "conventions.uiRoles and docs/ui-baseline.json wait on Bricks' role map (Bricks:F-062-T01, Bricks#338; no ui-roles.json on npm on 2026-12-14); F-065-T02 holds the step."
     }
   ]
 }
