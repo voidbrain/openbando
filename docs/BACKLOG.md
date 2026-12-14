@@ -975,6 +975,47 @@ Current work ledger, reviewed 27 November 2026 against main `1c7ef9b` (#302; CI 
 
 ---
 
+### <a id="f-064"></a>[✨ F-064](#top)
+
+**Export a site model for simulators: mesh plus scale and origin**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔹 P3 | 🟡 Medium | 2 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: F-064-T01 — Export a site's 3D model as a mesh with scale, origin and axes in a sidecar JSON (Planned).
+
+| | |
+|---|---|
+| **Issue** | Owner 2026-12-14, on 🚦 Coordinator:F-027-T03 (👺 J. F. Sebastian Army): "ok sebastian, with openbando sites". The Army's real places come from OpenBando's 3D site models (the generated bando model, or a point cloud built from flight video, F-053), imported as simulator worlds (a MuJoCo mesh, a Gazebo model) instead of heightmaps from photos or elevation data. OpenBando has no export of a site model today: the model lives only in the browser scene. |
+| **Reproduce** | Open a bando in the editor: no action writes its 3D model to a file; grep src for GLTFExporter, STLExporter or OBJExporter finds none (2026-12-14). |
+| **Check** | One action exports a site's 3D model as a mesh file a simulator imports (glTF binary .glb, with STL or OBJ for MuJoCo's mesh loader), plus a small JSON beside it giving units (metres), scale, the origin (the site's take-off pad or its geographic anchor, latitude, longitude, height) and the axis convention (Z up for MuJoCo and Gazebo); a test exports an invented site and reads back the vertex extent in metres and the origin; nothing private (real coordinates of an owner site) is committed. Cites 🚦 Coordinator:F-027-T03. |
+
+**Feature steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟡 Medium | <a id="f-064-t01"></a>F-064-T01 — Export a site's 3D model as a mesh with scale, origin and axes in a sidecar JSON | — | 0 h | 2 h | Planned | editor | PR #327 record |
+| 🟡 Medium | **Total** | — | 0 h (0 of 1 steps recorded) | 2 h | 0 of 1 completed | | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/F-064.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: F-064-T01: PR #327 record. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-14 |
+| Verification | Pending |
+| Reviewed | 2026-12-14 |
+
+</details>
+
+---
+
 ### <a id="f-041"></a>[✨ F-041](#top)
 
 **Align a replay to the model automatically, with a confidence level**
