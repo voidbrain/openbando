@@ -96,4 +96,4 @@ PR [#310](https://github.com/voidbrain/openbando/pull/310) adds `docs/areas.json
 
 ## 2026-12-14 — main `8792119`
 
-Closing sweep, records only: PRs #304–#332 merged on green CI. Closed B-063, F-024, F-062, F-063, F-066, F-067 and steps F-065-T01, F-058-T03. Kept implemented: F-058-T01 (no PR named).
+Closing sweep, records only ([#333](https://github.com/voidbrain/openbando/pull/333)): PRs #304–#332 merged on green CI. Closed B-063, F-024, F-062, F-063, F-066, F-067 and steps F-065-T01, F-058-T03. Kept implemented: F-058-T01 (no PR named).
