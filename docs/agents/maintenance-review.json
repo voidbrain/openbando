@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "reviewed": "2026-12-14T08:34:51.973Z",
+  "reviewed": "2026-12-14T15:16:50.706Z",
   "policy": "3206fb731e720f56776669e15cb9d4982b33c4eab84c4d14a1fb05b5ecce542d",
   "inputs": {
     "AGENTS.md": "d428f2be9802c98a6fc84041825e583d11f9c3145e8abe485bf93ea8f68c4383",
@@ -25,7 +25,7 @@
     "docs/agents/audit.md": "b9f48b2ba0da30fbcc6d20acc4d253cc93274f155e95e05a8e122d6618f6f415",
     "docs/agents/e2e.md": "cf9d1e0f358d5efc09eb942178b7445bd04862ca038f628432cdf400b9dbb73d",
     "docs/agents/maintenance.md": "79aa7907fb54f3ef001b8a823dd9fadc560f32c6d6a686aa4b02c25a3b7928d4",
-    "docs/agents/pull-requests.md": "90db32dc3ac2983a0db12ae93bf756595414f9ec05de10907f6ce2d0c88e1d83",
+    "docs/agents/pull-requests.md": "563be81c38b00f48e283dc12b189dad09386a200473863a5f139c81b3ae85e6d",
     "docs/agents/session-start.md": "0c9c413f2dfadb36be56f5da892f9a065d37747a8a8e6697306d86e220f9f900",
     "docs/backlog/closure.md": "5f85956517207edde97d13ee3e6470876c775433b1f6fce578cf22be16c5d872",
     "docs/backlog/documentation.md": "ae2b1c03929cd19cd62c478567fc0371715ed713bac904dcc03a1df5b743db3c",
@@ -41,7 +41,7 @@
     "tools/coverage-table.mjs": "55f7f10f6cdde9cf3bc5445f2e5e011be62c4385ebfa93259d592dae55bc90f3",
     "tools/friction.mjs": "0b9956d4a2d1aa8a56d2def0f209faf1e8013f15c73a3dbd06b60ba25be0c3f9",
     "tools/maintenance.mjs": "d410e162da5acd79fa36c95a9a1d52dc28d533133dd25cd0223ecd12e8e0d878",
-    "tools/work-items.mjs": "3a94233169fd7830bbfbe07d69045274de1e0bef8981e9d5dea44c086442eef1"
+    "tools/work-items.mjs": "0fc8c2714f4b27e462eb3407ad88e6768cf6a95ca7d93e3be6034f44b0ba1d62"
   },
   "measurements": {
     "samples": 3,
@@ -113,6 +113,12 @@
       "disposition": "backlog",
       "target": "F-065",
       "evidence": "conventions.uiRoles and docs/ui-baseline.json wait on Bricks' role map (Bricks:F-062-T01, Bricks#338; no ui-roles.json on npm on 2026-12-14); F-065-T02 holds the step."
+    },
+    {
+      "kind": "none",
+      "disposition": "no-change",
+      "target": "tools/work-items.mjs",
+      "evidence": "F-067-T01: Harness 14.2.0 -> 14.2.1 copied tools/work-items.mjs (work:pr refuses a record ID unless --all-steps), tools/verification.mjs (JSDoc) and docs/agents/pull-requests.md byte for byte; no project rule changes."
     }
   ]
 }
