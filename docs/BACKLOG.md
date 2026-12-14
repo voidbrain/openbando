@@ -440,9 +440,9 @@ Current work ledger, reviewed 27 November 2026 against main `1c7ef9b` (#302; CI 
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔶 P2 | 🔴 Large | 5.5 h | `project-harness:F-139-T04`, `project-harness:F-140-T01` | — | 🤖 | — | — |
+| 🔴 Open | 🔶 P2 | 🟡 Medium | 3.5 h | `project-harness:F-139-T04`, `project-harness:F-140-T01` | — | 🤖 | — | — |
 
-💻 **→** Next: F-058-T01 — Reconcile to Harness 12.7.0 (Implemented; verification pending).
+💻 **→** Next: F-058-T04 — The axe pass per route in the browser suite (Planned).
 
 | | |
 |---|---|
@@ -454,15 +454,15 @@ Current work ledger, reviewed 27 November 2026 against main `1c7ef9b` (#302; CI 
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | PRs |
 |---|---|---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="f-058-t01"></a>F-058-T01 — Reconcile to Harness 12.7.0 | 2 h | 0 h | 2 h | Implemented; verification pending | — | [F-058-T02](#f-058-t02), [F-058-T04](#f-058-t04) | — |
-| 🟡 Medium | <a id="f-058-t02"></a>F-058-T02 — Built backlog views and the UI baseline | 1.5 h | 0 h | 1.5 h | Planned | [F-058-T01](#f-058-t01), `project-harness:F-139-T04`, `project-harness:F-140-T01` | — | PR #320 reconciled to 13.1.1: records as JSON, built views, required checks; UI baseline waits on project-harness:F-139-T04 |
-| 🟡 Medium | <a id="f-058-t04"></a>F-058-T04 — The axe pass per route in the browser suite | 2 h | 0 h | 2 h | Planned | [F-058-T01](#f-058-t01) | — | — |
-| 🔴 Large | **Total** | 8.5 h | 0 h (0 of 4 steps recorded) | 5.5 h | 1 of 4 completed | | | |
+| 🟡 Medium | <a id="f-058-t04"></a>F-058-T04 — The axe pass per route in the browser suite | 2 h | 0 h | 2 h | Planned | — | — | — |
+| 🟡 Medium | <a id="f-058-t02"></a>F-058-T02 — Built backlog views and the UI baseline | 1.5 h | 0 h | 1.5 h | Planned | `project-harness:F-139-T04`, `project-harness:F-140-T01` | — | PR #320 reconciled to 13.1.1: records as JSON, built views, required checks; UI baseline waits on project-harness:F-139-T04 |
+| 🟡 Medium | **Total** | 8.5 h | 0 h (0 of 4 steps recorded) | 3.5 h | 2 of 4 completed | | | |
 
-<details><summary>Done steps (1)</summary>
+<details><summary>Done steps (2)</summary>
 
 | Effort | Step | Estimate | Actual | Status | PRs |
 |---|---|---|---|---|---|
+| — | <a id="f-058-t01"></a>F-058-T01 — Reconcile to Harness 12.7.0 | 2 h | 0 h | Completed | PR #334 closing sweep |
 | — | <a id="f-058-t03"></a>F-058-T03 — Records as JSON and prose, with feature plans and the queue order | 3 h | 0 h | Completed | PR #320 featurePlans on, records migrated to JSON and prose, order: queue with backlog-queue adopted |
 
 </details>
@@ -474,7 +474,7 @@ Current work ledger, reviewed 27 November 2026 against main `1c7ef9b` (#302; CI 
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-058-T02: PR #320 reconciled to 13.1.1: records as JSON, built views, required checks; UI baseline waits on project-harness:F-139-T04 · F-058-T03: PR #320 featurePlans on, records migrated to JSON and prose, order: queue with backlog-queue adopted. — |
+| PR / evidence | Steps: F-058-T01: PR #334 closing sweep · F-058-T02: PR #320 reconciled to 13.1.1: records as JSON, built views, required checks; UI baseline waits on project-harness:F-139-T04 · F-058-T03: PR #320 featurePlans on, records migrated to JSON and prose, order: queue with backlog-queue adopted. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-10 |
