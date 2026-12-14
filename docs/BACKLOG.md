@@ -298,130 +298,7 @@ Current work ledger, reviewed 27 November 2026 against main `1c7ef9b` (#302; CI 
 
 ---
 
-### <a id="b-063"></a>[🐞 B-063](#top)
-
-**Maintenance of 2026-12-13: Dependabot alerts and PRs, first token and skills reviews**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0.75 h | — | — | 🤖 | — | — |
-
-💻 **→** Next: B-063-T01 — Bump the lockfile and the Pages workflow actions; write the first token and skills reviews (Implemented; verification pending).
-
-| | |
-|---|---|
-| **Issue** | The coordinator's health on 2026-12-13 reads for OpenBando: security-alerts due (Dependabot #12 minimatch < 11.0.10, #13-#15 cross-spawn < 7.1.1, #18 css-what < 8.1.0; dev, transitive), dependency-currency due (Dependabot PRs #313 setup-node, #314 checkout, #315 deploy-pages, #316 configure-pages, #317 upload-pages-artifact, #318 minimatch) and the token and skills reviews never run (reviews.token and reviews.skills set at 30 days). |
-| **Reproduce** | gh api repos/voidbrain/openbando/dependabot/alerts?state=open; gh pr list -R voidbrain/openbando --author app/dependabot; npm run check:freshness |
-| **Check** | After the PR merges: npm audit 0, the five Dependabot alerts read fixed, #313-#318 close, the Pages deploy on main passes with the new actions, docs/reviews/token and docs/reviews/skills hold a 2026-12-13 report. |
-
-**Steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas |
-|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="b-063-t01"></a>B-063-T01 — Bump the lockfile and the Pages workflow actions; write the first token and skills reviews | — | 0 h | 0.75 h | Implemented; verification pending | maintenance |
-| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0.75 h | 0 of 1 completed | |
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/B-063.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-12-13 |
-| Verification | Pending |
-| Reviewed | 2026-12-13 |
-
-</details>
-
----
-
 ## Features and limitations
-
-### <a id="f-062"></a>[✨ F-062](#top)
-
-**Reconcile to 🦺 Harness 13.2.0**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔶 P2 | 🟢 Small | 0.5 h | — | — | 🤖 | — | — |
-
-💻 **→** Next: F-062-T01 — Copy the changed files from v13.2.0, carry the adapted diffs, move the stamp (Implemented; verification pending).
-
-| | |
-|---|---|
-| **Issue** | Harness v13.2.0 (2026-12-14) changes copied tools (backlog-index tar from a file, merged-worktree warning, record-number clashes, work-items refusals) and three adapted backlog pages; this repository is on 13.1.1 |
-| **Reproduce** | node tools/check-harness.mjs lists the copied files to update and the adapted pages to reconcile |
-| **Check** | check-harness matches v13.2.0; CI's work-items check step has GH_TOKEN; checks and CI green |
-
-**Feature steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
-|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-062-t01"></a>F-062-T01 — Copy the changed files from v13.2.0, carry the adapted diffs, move the stamp | — | 0 h | 0.5 h | Implemented; verification pending | maintenance | PR #325 Harness v13.2.0 reconcile |
-| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0.5 h | 0 of 1 completed | | |
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/F-062.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: F-062-T01: PR #325 Harness v13.2.0 reconcile. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-12-13 |
-| Verification | Pending |
-| Reviewed | 2026-12-13 |
-
-</details>
-
----
-
-### <a id="f-063"></a>[✨ F-063](#top)
-
-**Reconcile Harness v14.0.0 (archive check in CI)**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔶 P2 | 🟢 Small | 0.5 h | — | — | 🤖 | — | — |
-
-💻 **→** Next: F-063-T01 — Copy the changed files from v14.0.0, carry the adapted diffs, add the archive check to CI, move the stamp (Implemented; verification pending).
-
-| | |
-|---|---|
-| **Issue** | Harness v14.0.0 (2026-12-14, with 13.2.1) is a major: check:tooling fails while a project carrying tools/archive-recap.mjs has no check:archive-recap CI step; the archive check refuses interleaved record blocks; copied tools changed and adapted pages gain the UI-library bullet and UI families. This repository is on 13.2.0 |
-| **Reproduce** | node tools/check-harness.mjs lists the copied files to update and the adapted pages to reconcile |
-| **Check** | check-harness matches v14.0.0; CI runs check:archive-recap; checks and CI green |
-
-**Feature steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
-|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-063-t01"></a>F-063-T01 — Copy the changed files from v14.0.0, carry the adapted diffs, add the archive check to CI, move the stamp | — | 0 h | 0.5 h | Implemented; verification pending | maintenance | PR #326 Harness v14.0.0 reconcile |
-| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0.5 h | 0 of 1 completed | | |
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/F-063.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: F-063-T01: PR #326 Harness v14.0.0 reconcile. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-12-14 |
-| Verification | Pending |
-| Reviewed | 2026-12-14 |
-
-</details>
-
----
 
 ### <a id="f-065"></a>[✨ F-065](#top)
 
@@ -429,9 +306,9 @@ Current work ledger, reviewed 27 November 2026 against main `1c7ef9b` (#302; CI 
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔶 P2 | 🟢 Small | 1 h | — | — | 🤖 | — | — |
+| 🔴 Open | 🔶 P2 | 🟢 Small | 0.5 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: F-065-T01 — Copy the changed files from v14.1.0, carry the adapted diffs, move the stamp (Implemented; verification pending).
+💻 **→** Next: F-065-T02 — Point conventions.uiRoles at Bricks' role map and write the first docs/ui-baseline.json (Planned).
 
 | | |
 |---|---|
@@ -443,9 +320,16 @@ Current work ledger, reviewed 27 November 2026 against main `1c7ef9b` (#302; CI 
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
 |---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-065-t01"></a>F-065-T01 — Copy the changed files from v14.1.0, carry the adapted diffs, move the stamp | — | 0 h | 0.5 h | Implemented; verification pending | maintenance | PR #328 Harness v14.1.0 reconcile |
 | 🟢 Small | <a id="f-065-t02"></a>F-065-T02 — Point conventions.uiRoles at Bricks' role map and write the first docs/ui-baseline.json | — | 0 h | 0.5 h | Planned | maintenance | PR #328 Harness v14.1.0 reconcile |
-| 🟢 Small | **Total** | — | 0 h (0 of 2 steps recorded) | 1 h | 0 of 2 completed | | |
+| 🟢 Small | **Total** | — | 0 h (0 of 2 steps recorded) | 0.5 h | 1 of 2 completed | | |
+
+<details><summary>Done steps (1)</summary>
+
+| Effort | Step | Estimate | Actual | Status | PRs |
+|---|---|---|---|---|---|
+| — | <a id="f-065-t01"></a>F-065-T01 — Copy the changed files from v14.1.0, carry the adapted diffs, move the stamp | — | 0 h | Completed | PR #328 Harness v14.1.0 reconcile |
+
+</details>
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -556,7 +440,7 @@ Current work ledger, reviewed 27 November 2026 against main `1c7ef9b` (#302; CI 
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔶 P2 | 🟣 Very large | 8.5 h | `project-harness:F-139-T04`, `project-harness:F-140-T01` | — | 🤖 | — | — |
+| 🔴 Open | 🔶 P2 | 🔴 Large | 5.5 h | `project-harness:F-139-T04`, `project-harness:F-140-T01` | — | 🤖 | — | — |
 
 💻 **→** Next: F-058-T01 — Reconcile to Harness 12.7.0 (Implemented; verification pending).
 
@@ -570,11 +454,18 @@ Current work ledger, reviewed 27 November 2026 against main `1c7ef9b` (#302; CI 
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | PRs |
 |---|---|---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="f-058-t01"></a>F-058-T01 — Reconcile to Harness 12.7.0 | 2 h | 0 h | 2 h | Implemented; verification pending | — | [F-058-T02](#f-058-t02), [F-058-T03](#f-058-t03), [F-058-T04](#f-058-t04) | — |
-| 🟡 Medium | <a id="f-058-t03"></a>F-058-T03 — Records as JSON and prose, with feature plans and the queue order | 3 h | 0 h | 3 h | Implemented; verification pending | [F-058-T01](#f-058-t01) | — | PR #320 featurePlans on, records migrated to JSON and prose, order: queue with backlog-queue adopted |
+| 🟡 Medium | <a id="f-058-t01"></a>F-058-T01 — Reconcile to Harness 12.7.0 | 2 h | 0 h | 2 h | Implemented; verification pending | — | [F-058-T02](#f-058-t02), [F-058-T04](#f-058-t04) | — |
 | 🟡 Medium | <a id="f-058-t02"></a>F-058-T02 — Built backlog views and the UI baseline | 1.5 h | 0 h | 1.5 h | Planned | [F-058-T01](#f-058-t01), `project-harness:F-139-T04`, `project-harness:F-140-T01` | — | PR #320 reconciled to 13.1.1: records as JSON, built views, required checks; UI baseline waits on project-harness:F-139-T04 |
 | 🟡 Medium | <a id="f-058-t04"></a>F-058-T04 — The axe pass per route in the browser suite | 2 h | 0 h | 2 h | Planned | [F-058-T01](#f-058-t01) | — | — |
-| 🟣 Very large | **Total** | 8.5 h | 0 h (0 of 4 steps recorded) | 8.5 h | 0 of 4 completed | | | |
+| 🔴 Large | **Total** | 8.5 h | 0 h (0 of 4 steps recorded) | 5.5 h | 1 of 4 completed | | | |
+
+<details><summary>Done steps (1)</summary>
+
+| Effort | Step | Estimate | Actual | Status | PRs |
+|---|---|---|---|---|---|
+| — | <a id="f-058-t03"></a>F-058-T03 — Records as JSON and prose, with feature plans and the queue order | 3 h | 0 h | Completed | PR #320 featurePlans on, records migrated to JSON and prose, order: queue with backlog-queue adopted |
+
+</details>
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -811,88 +702,6 @@ Current work ledger, reviewed 27 November 2026 against main `1c7ef9b` (#302; CI 
 
 ---
 
-### <a id="f-066"></a>[✨ F-066](#top)
-
-**Reconcile Harness 14.1.0 -> 14.2.0**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0 h | — | — | 🤖 | — | — |
-
-💻 **→** Next: F-066-T01 — Copy the changed files from v14.2.0 and move the stamp (Implemented; verification pending).
-
-| | |
-|---|---|
-| **Issue** | Harness v14.2.0 (2026-12-14) is a minor: the copied docs/agents/skills.md gains "Adopted external skills" (modern-web-guidance pinned to 1.0.4, telemetry off) and tools/behaviour.mjs a grader fix. This repository is on 14.1.0 |
-| **Reproduce** | node tools/check-harness.mjs lists the copied files to update |
-| **Check** | check-harness --strict matches v14.2.0; checks and CI green |
-
-**Feature steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
-|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-066-t01"></a>F-066-T01 — Copy the changed files from v14.2.0 and move the stamp | — | 0 h | 0 h | Implemented; verification pending | maintenance | PR #330 Harness v14.2.0 reconcile |
-| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0 h | 0 of 1 completed | | |
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/F-066.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: F-066-T01: PR #330 Harness v14.2.0 reconcile. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-12-14 |
-| Verification | Pending |
-| Reviewed | 2026-12-14 |
-
-</details>
-
----
-
-### <a id="f-067"></a>[✨ F-067](#top)
-
-**Reconcile Harness 14.2.0 -> 14.2.1**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0.25 h | — | — | 🤖 | — | — |
-
-💻 **→** Next: F-067-T01 — Copy the changed files from v14.2.1 and move the stamp (Implemented; verification pending).
-
-| | |
-|---|---|
-| **Issue** | Harness v14.2.1 (2026-12-14) is a patch: the copied tools/work-items.mjs makes work:pr refuse a record ID of a JSON record unless --all-steps (B-175; a wrong call named 56 steps in one PR), tools/verification.mjs gains a JSDoc block, docs/agents/pull-requests.md names the step form. This repository is on 14.2.0 |
-| **Reproduce** | node tools/check-harness.mjs lists the copied files to update |
-| **Check** | check-harness --strict matches v14.2.1; checks and CI green |
-
-**Feature steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
-|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-067-t01"></a>F-067-T01 — Copy the changed files from v14.2.1 and move the stamp | — | 0 h | 0.25 h | Implemented; verification pending | maintenance | PR #332 recorded |
-| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0.25 h | 0 of 1 completed | | |
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/F-067.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: F-067-T01: PR #332 recorded. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-12-14 |
-| Verification | Pending |
-| Reviewed | 2026-12-14 |
-
-</details>
-
----
-
 ### <a id="f-021"></a>[✨ F-021](#top)
 
 **Move the take-off pad in the editor**
@@ -924,47 +733,6 @@ Current work ledger, reviewed 27 November 2026 against main `1c7ef9b` (#302; CI 
 | Field | Value |
 |---|---|
 | PR / evidence | — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-10-29 |
-| Verification | Pending |
-| Reviewed | 2026-10-31 |
-
-</details>
-
----
-
-### <a id="f-024"></a>[✨ F-024](#top)
-
-**Take-off pad indoors, on an upper floor or on a flat roof**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔹 P3 | 🟡 Medium | 1.5 h | — | — | 🤖 | — | — |
-
-💻 **→** Next: F-024-T01 — A pad moved onto the roof shows the roof again (Implemented; verification pending).
-
-| | |
-|---|---|
-| **Issue** | Take-off pad indoors, on an upper floor or on a flat roof. |
-| **Reproduce** | Hide a building roof while indoors; move the take-off pad onto its flat roof. |
-| **Check** | The roof becomes visible again and the pad stands visibly at the correct height; older ground pads still work. |
-
-**Feature steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
-|---|---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="f-024-t01"></a>F-024-T01 — A pad moved onto the roof shows the roof again | 1.5 h | 0 h | 1.5 h | Implemented; verification pending | editor | PR #331 started by a NERV API job; e2e case and record finished after review |
-| 🟡 Medium | **Total** | 1.5 h | 0 h (0 of 1 steps recorded) | 1.5 h | 0 of 1 completed | | |
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/F-024.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: F-024-T01: PR #331 started by a NERV API job; e2e case and record finished after review. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-10-29 |
