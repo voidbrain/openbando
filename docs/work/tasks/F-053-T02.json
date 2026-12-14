@@ -33,6 +33,7 @@
     "ownerHours": 1,
     "ownerKind": "procedure"
   },
+  "category": "owner-check",
   "ownerLink": "tools/prototypes/video-cloud/README.md#survey-flight-the-owners-step",
   "areas": [
     "replay"

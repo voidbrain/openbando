@@ -31,6 +31,7 @@
     "ownerHours": 0.5,
     "ownerKind": "decision"
   },
+  "category": "owner-check",
   "ownerLink": "docs/owner-checks.md#f-025-fly-checklist-rework-decision",
   "areas": [
     "flying"
