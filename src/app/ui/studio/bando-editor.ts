@@ -2361,6 +2361,12 @@ export class BandoEditor {
       if (c) s.takeoffOn = { building: c.building, level: c.level };
       else delete s.takeoffOn;
     });
+    // A pad on the roof is only seen with the roof on: leave the indoor view and show the roofs again.
+    if (c?.label === 'Roof') {
+      if (this.indoor()) this.exitIndoor();
+      this.view.setRoofHidden(false);
+      this.roofs3d.set(true);
+    }
   }
 
   /** Move the take-off pad and the drone's start (one undo step). */

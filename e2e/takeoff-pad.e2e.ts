@@ -139,6 +139,12 @@ test('the take-off pad can stand on a flat roof', async ({ page }) => {
     .setInputFiles({ name: 'roof.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(fixture)) });
   const card = studio.locator('.card').filter({ hasText: fixture.name });
   await card.getByRole('button', { name: 'Edit', exact: true }).click();
+  const bar = page.locator('app-bando-editor > .bar');
+  const hideRoofs = page.getByRole('button', { name: 'Hide roofs', exact: true });
+  // indoors on the building: the roofs are hidden (F-024-T01)
+  await page.locator('[data-pk="building:h"]').first().click({ force: true });
+  await bar.getByRole('button', { name: 'Indoors', exact: true }).click();
+  await expect(bar.getByRole('button', { name: '✓ Indoors', exact: true })).toBeVisible();
   // select the pad through its own menu (it lies inside the building)
   const pad = page.locator('app-bando-editor [data-pk="pad"]');
   await pad.click({ button: 'right', force: true });
@@ -147,8 +153,13 @@ test('the take-off pad can stand on a flat roof', async ({ page }) => {
   await expect(inspector).toContainText('Take-off pad');
   const standsOn = inspector.getByLabel('stands on');
   await expect(standsOn.locator('option')).toHaveText(['ground', 'floor L1', 'roof']);
+  await standsOn.selectOption({ label: 'floor L1' });
+  // the pad moved onto the roof leaves the indoor view and shows the roofs again
   await standsOn.selectOption({ label: 'roof' });
-  const bar = page.locator('app-bando-editor > .bar');
+  await expect(bar.getByRole('button', { name: 'Indoors', exact: true })).toBeVisible();
+  await page.locator('details.options > summary').first().click(); // the Views panel's 3D options hold "Hide roofs"
+  await expect(hideRoofs).toHaveAttribute('aria-pressed', 'false');
+  await expect(pad).toBeVisible();
   await bar.getByRole('button', { name: 'Save', exact: true }).click();
   await bar.getByRole('button', { name: '← Bandos', exact: true }).click();
   const downloading = page.waitForEvent('download');

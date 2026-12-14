@@ -899,9 +899,9 @@ Current work ledger, reviewed 27 November 2026 against main `1c7ef9b` (#302; CI 
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟡 Medium | 1.5 h | — | — | 🤖 | — | — |
+| 🟡 Implemented | 🔹 P3 | 🟡 Medium | 1.5 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: F-024-T01 — A pad moved onto the roof shows the roof again (Planned).
+💻 **→** Next: F-024-T01 — A pad moved onto the roof shows the roof again (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -911,10 +911,10 @@ Current work ledger, reviewed 27 November 2026 against main `1c7ef9b` (#302; CI 
 
 **Feature steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas |
-|---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="f-024-t01"></a>F-024-T01 — A pad moved onto the roof shows the roof again | 1.5 h | 0 h | 1.5 h | Planned | editor |
-| 🟡 Medium | **Total** | 1.5 h | 0 h (0 of 1 steps recorded) | 1.5 h | 0 of 1 completed | |
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟡 Medium | <a id="f-024-t01"></a>F-024-T01 — A pad moved onto the roof shows the roof again | 1.5 h | 0 h | 1.5 h | Implemented; verification pending | editor | PR #331 started by a NERV API job; e2e case and record finished after review |
+| 🟡 Medium | **Total** | 1.5 h | 0 h (0 of 1 steps recorded) | 1.5 h | 0 of 1 completed | | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -923,7 +923,7 @@ Current work ledger, reviewed 27 November 2026 against main `1c7ef9b` (#302; CI 
 
 | Field | Value |
 |---|---|
-| PR / evidence | — |
+| PR / evidence | Steps: F-024-T01: PR #331 started by a NERV API job; e2e case and record finished after review. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-10-29 |
