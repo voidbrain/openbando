@@ -4,7 +4,7 @@
   "parent": "F-058",
   "title": "Records as JSON and prose, with feature plans and the queue order",
   "goal": "The live index and NERV read the records without parsing Markdown, and the steps rank in NERV",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "NERV owner 2026-12-10 \"yes\" to Records as JSON plus prose (Harness 12.4.0) and workItems.order: queue",
     "Found 2026-12-10 (F-058-T01): node tools/work-items.mjs migrate refuses while workItems.featurePlans is false (a JSON record takes its Next line from its steps); turning feature plans on rewrites the ledger (+265 lines) and needs an owner step (effort.ownerKind) for each record whose human action is not No, such as B-009",
@@ -41,5 +41,11 @@
     "baselineAgentHours": 3,
     "estimateAgentHours": 3,
     "ownerHours": 0
-  }
+  },
+  "prs": [
+    {
+      "pr": 320,
+      "note": "featurePlans on, records migrated to JSON and prose, order: queue with backlog-queue adopted"
+    }
+  ]
 }

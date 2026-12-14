@@ -187,7 +187,7 @@ of GitHub Actions.
 
 ## Project maintenance
 
-- [Backlog](docs/BACKLOG.md): current bugs, features and verification status. [Archived working plan](docs/archive/working-plan/working-plan-2026-10-27.md): history and Villetta measurements.
+- [Backlog](https://github.com/voidbrain/openbando/blob/backlog-views/docs/BACKLOG.md): current bugs, features and verification status. Published view; `npm run work:build` writes it locally. [Archived working plan](docs/archive/working-plan/working-plan-2026-10-27.md): history and Villetta measurements.
 - [Agent instructions](AGENTS.md): architecture, conventions and required checks; [area notes](docs/agents/areas.md): rules and lessons, one file per part of the app.
 - [User guide](docs/guide/README.md): generated feature walkthroughs.
 
@@ -199,7 +199,7 @@ For more information on using the Angular CLI, including detailed command refere
 
 ### Villetta survey model
 
-The place-hidden Villetta example now includes the measured façade widths and panel heights, 8 m store roof crowns, an approximately 11.2 m parabolic greenhouse crown above its floor with 4.61 m rib spacing, and the tall annex with a first-floor walkway around its central void. The blue ladder uses the reusable open-cage library block. Open a fresh example copy for release 13 (including the estimated 0.35 m raised greenhouse floor); edited copies remain yours. Measurements and photo interpretations are recorded in the [archived working plan](docs/archive/working-plan/working-plan-2026-10-27.md); open checks are in the [backlog](docs/BACKLOG.md).
+The place-hidden Villetta example now includes the measured façade widths and panel heights, 8 m store roof crowns, an approximately 11.2 m parabolic greenhouse crown above its floor with 4.61 m rib spacing, and the tall annex with a first-floor walkway around its central void. The blue ladder uses the reusable open-cage library block. Open a fresh example copy for release 13 (including the estimated 0.35 m raised greenhouse floor); edited copies remain yours. Measurements and photo interpretations are recorded in the [archived working plan](docs/archive/working-plan/working-plan-2026-10-27.md); open checks are in the [backlog](https://github.com/voidbrain/openbando/blob/backlog-views/docs/BACKLOG.md).
 
 ### Pixel mascot
 
@@ -239,7 +239,7 @@ On the −1 floor the **Courtyard** tool drags a courtyard into the basement: th
 
 The [28 October follow-up audit](docs/audits/2026-10-28.md) preserves its CI evidence and implementation limits. The [31 October full audit](docs/audits/2026-10-31-full-openbando.md) reviews all eight areas at main `3f7b844` plus its documented fixes. Guide clips and Welcome films have changed sources since their last recordings; re-recording and visual acceptance remain F-031.
 
-Backlog maintenance follows [Backlog rules](docs/BACKLOG-RULES.md): evidence-based status updates, PR/CI reconciliation, stale-item review and closure/archiving. Current work remains in [the backlog](docs/BACKLOG.md).
+Backlog maintenance follows [Backlog rules](docs/BACKLOG-RULES.md): evidence-based status updates, PR/CI reconciliation, stale-item review and closure/archiving. Current work remains in [the backlog](https://github.com/voidbrain/openbando/blob/backlog-views/docs/BACKLOG.md).
 
 The main compass appears with a nonblank model and stays hidden while Welcome is open, including after the showcase finishes.
 

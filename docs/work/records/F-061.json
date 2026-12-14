@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "F-061",
+  "kind": "feature",
+  "title": "Rotation date for the AI key and the proxy token",
+  "priority": "P3",
+  "opened": "2026-12-13",
+  "reviewed": "2026-12-13"
+}

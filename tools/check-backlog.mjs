@@ -6,7 +6,8 @@ import assert from 'node:assert/strict';
 // The cue kind from the generated Procedures and Decisions cells (8.0.0); undefined for any other content.
 // F-071 (8.8.0): 🧑‍🔧 in Procedures and 🤔 in Decisions read like 🧑, so ledgers on either release check.
 const kindOf = (pair) => {
-  const [p, d] = pair.map((c, i) => (c === ['🧑‍🔧', '🤔'][i] ? '🧑' : c));
+  // B-156: ⏳ before the face marks an owner step that still waits; it reads like the face.
+  const [p, d] = pair.map((c, i) => (c.replace(/^⏳ /, '') === ['🧑‍🔧', '🤔'][i] ? '🧑' : c));
   return ['🧑', '—'].includes(p) && ['🧑', '—'].includes(d)
     ? { '🧑🧑': 'Both', '🧑—': 'Procedure', '—🧑': 'Decision', '——': 'No' }[p + d]
     : undefined;
@@ -22,7 +23,7 @@ const items = (() => {
     return null;
   }
 })();
-const builtViews = items?.views === 'built';
+const builtViews = Boolean(items) && (items.views ?? 'built') === 'built'; // F-140-T01: unset means built
 const liveViews = items?.views === 'live';
 if (builtViews || liveViews)
   (await import('./work-items.mjs')).buildView(fileURLToPath(new URL('..', import.meta.url)));
@@ -359,6 +360,154 @@ for (let i = 0; i < headings.length; i++) {
       `${id}: about ${tokens.toLocaleString('en')} tokens, over the ${recordBudget.toLocaleString('en')}-token record budget (rules.budgets.record): move evidence older than the last reconciliation to docs/archive/evidence-<year>.md and link it (BACKLOG-RULES, "Record and evidence requirements")`,
     );
 }
+// F-137-T01 (nerv docs/decisions/workshop-v2.md §7): a fenced proposals block in a record source or a document a task
+// names is a JSON list; each proposal has an id unique in its file, a title and a status; accepted or declined names
+// the day it was decided (the owner's words optional), postponed the day it waits for. A task's proposals field is
+// <path>#<anchor> to a document with a block.
+const proposalProblems = [];
+// a real day: 2026-02-31 does not pass (review of #457)
+const day = (v) =>
+  typeof v === 'string' &&
+  /^\d{4}-\d{2}-\d{2}$/.test(v) &&
+  !Number.isNaN(Date.parse(v)) &&
+  new Date(`${v}T00:00:00Z`).toISOString().slice(0, 10) === v;
+const filled = (v) => typeof v === 'string' && v.trim() !== '';
+const proposalBlocks = (text) => [...text.matchAll(/^```proposals[ \t]*\n([\s\S]*?)^```[ \t]*$/gm)].map((m) => m[1]);
+const checkProposals = (file, text) => {
+  const seen = new Set();
+  const blocks = proposalBlocks(text);
+  if (blocks.length > 1) proposalProblems.push(`${file}: more than one proposals block`);
+  for (const body of blocks) {
+    let list;
+    try {
+      list = JSON.parse(body);
+    } catch {
+      list = null;
+    }
+    if (!Array.isArray(list) || list.some((p) => !p || typeof p !== 'object' || Array.isArray(p))) {
+      proposalProblems.push(`${file}: a proposals block is not a JSON list of proposals`);
+      continue;
+    }
+    for (const p of list) {
+      const id = filled(p.id) ? p.id : null,
+        at = `${file}: ${id ?? 'a proposal'}`;
+      if (!id) proposalProblems.push(`${file}: a proposal in a proposals block is missing id`);
+      else if (seen.has(id)) proposalProblems.push(`${at}: repeated id`);
+      if (id) seen.add(id);
+      const unknown = Object.keys(p).filter(
+        (k) => !['id', 'title', 'detail', 'doc', 'status', 'decided', 'evidence', 'until'].includes(k),
+      );
+      if (unknown.length) proposalProblems.push(`${at}: unknown field ${unknown.join(', ')}`);
+      if (!filled(p.title)) proposalProblems.push(`${at}: missing title`);
+      for (const k of ['detail', 'doc'])
+        if (p[k] !== undefined && !filled(p[k])) proposalProblems.push(`${at}: ${k} is text`);
+      if (!['open', 'accepted', 'declined', 'postponed'].includes(p.status))
+        proposalProblems.push(`${at}: unknown status ${p.status}`);
+      // the owner's words are optional: declining needs only the click (nerv workshop-v2.md §7; review of #457)
+      if (['accepted', 'declined'].includes(p.status) && !day(p.decided))
+        proposalProblems.push(`${at}: ${p.status} needs decided (the date)`);
+      if (p.evidence !== undefined && !filled(p.evidence)) proposalProblems.push(`${at}: evidence is text`);
+      if (p.status === 'postponed' && !day(p.until)) proposalProblems.push(`${at}: postponed needs until (a date)`);
+    }
+  }
+};
+const recordDir = resolve(root, 'docs/work/records'),
+  taskDir = resolve(root, 'docs/work/tasks');
+if (existsSync(recordDir))
+  for (const f of readdirSync(recordDir).filter((f) => f.endsWith('.md')))
+    checkProposals(`docs/work/records/${f}`, readFileSync(resolve(recordDir, f), 'utf8'));
+const named = new Set();
+// B-150: a project that plans by area (docs/areas.json) gives each open step one; new.mjs inherits its record's.
+let areaIds = [];
+try {
+  areaIds = JSON.parse(readFileSync(resolve(root, 'docs/areas.json'), 'utf8')).areas.map((a) => a.id);
+} catch {
+  // no areas: nothing to warn about
+}
+if (existsSync(taskDir))
+  for (const f of readdirSync(taskDir).filter((f) => f.endsWith('.json'))) {
+    let task;
+    try {
+      task = JSON.parse(readFileSync(resolve(taskDir, f), 'utf8'));
+    } catch {
+      continue; // check:work reports a task file that is not JSON
+    }
+    if (areaIds.length && ['planned', 'ready'].includes(task?.status) && !task.areas?.length)
+      warnings.push(
+        `${task.id ?? f}: an open step with no area; give it one of docs/areas.json's areas (areas, or new.mjs step --area).`,
+      );
+    if (task?.proposals === undefined) continue;
+    const m = typeof task.proposals === 'string' ? /^([\w./-]+\.md)#[\w-]+$/.exec(task.proposals) : null;
+    const path = m && !m[1].startsWith('/') && !m[1].split('/').includes('..') ? m[1] : null; // never outside
+    const text = path && existsSync(resolve(root, path)) ? readFileSync(resolve(root, path), 'utf8') : '';
+    if (!path) proposalProblems.push(`${task.id ?? f}: proposals is <path>.md#<anchor>, a document of this repository`);
+    else if (!proposalBlocks(text).length)
+      proposalProblems.push(`${task.id ?? f}: proposals names ${path}, which has no proposals block`);
+    else if (!path.startsWith('docs/work/records/') && !named.has(path)) {
+      named.add(path);
+      checkProposals(path, text);
+    }
+  }
+assert(!proposalProblems.length, proposalProblems.join('\n'));
+// F-145-T02: a UI step (capability ui) of a feature whose record names a mock, once implemented, verified or closed,
+// names in one evidence entry (an acceptance entry, a prs note or its review) the words side-by-side, an existing image
+// under the mock's docs/design/<feature>/ folder and the mock's picture (BACKLOG-RULES, "Approved mocks").
+const mockProblems = [];
+const mocks = new Map();
+if (existsSync(recordDir))
+  for (const f of readdirSync(recordDir).filter((f) => f.endsWith('.json'))) {
+    try {
+      const mock = JSON.parse(readFileSync(resolve(recordDir, f), 'utf8')).mock,
+        picture = mock?.picture;
+      const pictures = (Array.isArray(picture) ? picture : [picture]).filter(
+        (p) => typeof p === 'string' && /^docs\/design\/[^/]+\//.test(p),
+      );
+      if (pictures.length) mocks.set(f.slice(0, -5), { pictures, approved: String(mock.approved ?? '') });
+    } catch {
+      // check:work reports a record that is not JSON
+    }
+  }
+if (mocks.size && existsSync(taskDir))
+  for (const f of readdirSync(taskDir).filter((f) => f.endsWith('.json'))) {
+    let task;
+    try {
+      task = JSON.parse(readFileSync(resolve(taskDir, f), 'utf8'));
+    } catch {
+      continue;
+    }
+    const { pictures, approved } = mocks.get(task?.parent) ?? {};
+    if (!pictures || !task.capabilities?.includes?.('ui')) continue;
+    if (!['implemented', 'verified', 'closed'].includes(task.status)) continue;
+    const entries = [...(task.acceptance ?? []), ...(task.prs ?? []).map((p) => p?.note), task.review].filter(
+      (v) => typeof v === 'string',
+    );
+    // review of #478: the day the step reached its status (the latest day in an entry naming Implemented, Verified or
+    // Closed); a step that got there before the mock was approved, or names no such day, needs no side-by-side
+    const reached = entries
+      .filter((v) => /\b(?:implemented|verified|closed)\b/i.test(v))
+      .flatMap((v) => v.match(/\b\d{4}-\d{2}-\d{2}\b/g) ?? [])
+      .sort()
+      .at(-1);
+    if (!reached || reached < approved) continue;
+    const folder = pictures[0].slice(0, pictures[0].lastIndexOf('/') + 1);
+    const shot = new RegExp(
+      `${folder.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}[\\w./-]+\\.(?:png|jpe?g|webp|gif|avif|svg)`,
+      'g',
+    );
+    const shown = entries.some(
+      (v) =>
+        /side-by-side/i.test(v.replace(shot, '')) &&
+        pictures.some((p) => v.includes(p)) &&
+        [...v.matchAll(shot)].some(
+          ([p]) => !pictures.includes(p) && !p.split('/').includes('..') && existsSync(resolve(root, p)),
+        ),
+    );
+    if (!shown)
+      mockProblems.push(
+        `${task.id}: a UI step of ${task.parent} with a mock, ${task.status}, names no side-by-side screenshot beside ${pictures.join(' or ')} in its evidence: add an acceptance entry with the words side-by-side, the screenshot's path under ${folder} and the mock's path (BACKLOG-RULES, "Approved mocks")`,
+      );
+  }
+assert(!mockProblems.length, mockProblems.join('\n'));
 // a workflow command's message escapes %, CR and LF
 const annotate = (text) => text.replace(/%/g, '%25').replace(/\r/g, '%0D').replace(/\n/g, '%0A');
 for (const w of warnings)

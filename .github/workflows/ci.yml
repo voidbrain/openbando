@@ -24,7 +24,7 @@ jobs:
         with:
           fetch-depth: 0 # check:freshness compares the backlog's commit with main and lists merged branches
 
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
           cache: npm
@@ -50,12 +50,16 @@ jobs:
         run: npm run check:integrations
 
       - name: Ledger matches its record sources (docs/work/records; F-052)
+        # B-167: gh lists the open PRs, so a record or step ID another open PR adds is refused (public repositories; a
+        # private one needs pull-requests: read, else the comparison is skipped)
+        env:
+          GH_TOKEN: ${{ github.token }}
         # Before every step that reads docs/BACKLOG.md: with workItems.views "built" it writes the fresh ledger (F-096).
         run: npm run check:work
 
       - name: Which backlog views
         id: views
-        run: echo "built=$(node -p "const w = require('./.harness.json').workItems; Boolean(w?.enabled && w.views === 'built')")" >> "$GITHUB_OUTPUT"
+        run: echo "built=$(node -p "const w = require('./.harness.json').workItems; Boolean(w?.enabled && (w.views ?? 'built') === 'built')")" >> "$GITHUB_OUTPUT"
 
       - name: Built backlog views, attached to the run (F-096)
         if: steps.views.outputs.built == 'true'
@@ -133,6 +137,12 @@ jobs:
       - name: No merge conflict markers in tracked files
         run: npm run check:conflict-markers
 
+      - name: Backlog dependency validation
+        run: npm run check:dependencies
+
+      - name: Backlog work-queue validation
+        run: npm run check:queue
+
       - name: Harness template, for the release check below
         # check-harness compares this project with the template's release tags; the template is public, so no token.
         run: |
@@ -172,7 +182,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
           cache: npm
@@ -206,7 +216,7 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
           cache: npm

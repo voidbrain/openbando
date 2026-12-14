@@ -3,7 +3,7 @@
     "path": "../project-harness",
     "repo": "https://github.com/voidbrain/project-harness"
   },
-  "version": "12.7.0",
+  "version": "13.2.0",
   "stacks": [
     "core",
     "angular"
@@ -63,7 +63,18 @@
     "tools/test-timing-reporter.mjs": "core/tools/test-timing-reporter.mjs",
     "tools/dependency-audit.mjs": "core/tools/dependency-audit.mjs",
     "tools/new.mjs": "core/tools/new.mjs",
-    "tools/overlap.mjs": "core/tools/overlap.mjs"
+    "tools/overlap.mjs": "core/tools/overlap.mjs",
+    "tools/lcov-summary.mjs": "core/tools/lcov-summary.mjs",
+    "tools/quiet-reporter.mjs": "core/tools/quiet-reporter.mjs",
+    "tools/archive-recap.mjs": "core/tools/archive-recap.mjs",
+    "tools/guard.mjs": "core/tools/guard.mjs",
+    "tools/behaviour.mjs": "core/tools/behaviour.mjs",
+    "tools/browser-coverage.mjs": "core/tools/browser-coverage.mjs",
+    "tools/backlog-dependencies.mjs": "core/tools/backlog-dependencies.mjs",
+    "tools/backlog-queue.mjs": "core/tools/backlog-queue.mjs",
+    "tools/task-claims.mjs": "core/tools/task-claims.mjs",
+    "tools/axe-routes.mjs": "angular/tools/axe-routes.mjs",
+    ".github/workflows/backlog-views.yml": "core/.github/workflows/backlog-views.yml"
   },
   "forked": {},
   "adapted": {
@@ -602,7 +613,8 @@
   },
   "workItems": {
     "enabled": true,
-    "featurePlans": false,
+    "featurePlans": true,
+    "order": "queue",
     "layout": "docs/work/layout.json",
     "records": "docs/work/records",
     "tasks": "docs/work/tasks",

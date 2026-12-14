@@ -104,7 +104,8 @@ const repositorySetting = (config) => {
     throw Error('Invalid workItems.externalRepositories ({"<manifest id>": "owner/name"})');
 };
 // F-096-T02: with workItems.views "built" the ledger is a build output, ignored by git and never committed, so parallel
-// PRs that change different sources never conflict on it.
+// PRs that change different sources never conflict on it. F-140-T01 (13.0.0): an unset views means "built"; a project
+// that keeps committing its ledger sets "committed" and says why in workItems.viewsReason.
 const builtViews = (config) => config.views === 'built';
 // F-123-T02: with workItems.views "live" the live index is the status: no header and no published views. The checks
 // still read a fresh build of the sources, git-ignored and never committed, as with built views.
@@ -120,12 +121,15 @@ export function settings(root = process.cwd()) {
   if (config.featurePlans !== undefined && typeof config.featurePlans !== 'boolean')
     throw Error('Invalid featurePlans setting');
   if (config.views !== undefined && !['committed', 'built', 'live'].includes(config.views))
-    throw Error('Invalid workItems.views: use "committed" (the default), "built" or "live"');
+    throw Error('Invalid workItems.views: use "built" (the default), "committed" or "live"');
+  const views = config.views ?? 'built';
+  if (views === 'committed' && !(typeof config.viewsReason === 'string' && config.viewsReason.trim()))
+    throw Error('workItems.views "committed" needs workItems.viewsReason: why this project still commits its ledger');
   if (config.publishHooks !== undefined) {
     if (!Array.isArray(config.publishHooks) || !config.publishHooks.length || config.publishHooks.length > 10)
       throw Error('Invalid workItems.publishHooks: a list of 1 to 10 entries');
     config.publishHooks.forEach(hookArgv);
-    if (config.views !== 'built')
+    if (views !== 'built')
       throw Error('workItems.publishHooks needs workItems.views "built": hooks run only when the views are published');
   }
   repositorySetting(config);
@@ -133,9 +137,9 @@ export function settings(root = process.cwd()) {
   // Queue order reads the roadmap the work queue uses, so the ledger and the queue page agree.
   if (config.order === 'queue' && harness.workQueue?.roadmap !== undefined) {
     local(root, harness.workQueue.roadmap);
-    return { ...config, queueRoadmap: harness.workQueue.roadmap };
+    return { ...config, views, queueRoadmap: harness.workQueue.roadmap };
   }
-  return config;
+  return { ...config, views };
 }
 function readJSON(path) {
   if (lstatSync(path).size > 1024 * 1024) throw Error('Input exceeds 1 MiB');
@@ -202,7 +206,8 @@ const effortKeys = ['size', 'estimate', 'basis', 'reviewed'],
   // until then). The steps table shows it; calibration keeps comparing actual with baseline.
   hourKeys = ['agentHours', 'ownerHours', 'baselineAgentHours', 'estimateAgentHours', 'actualAgentHours'];
 // F-068: what an owner step asks of the owner (run or check something, decide, or both). A ready one (not started,
-// every prerequisite step verified or closed) marks its record's Procedures and Decisions cells.
+// every prerequisite step verified or closed) marks its record's Procedures and Decisions cells; B-156: one that still
+// waits marks them with ⏳ before the face.
 const ownerKinds = ['procedure', 'decision', 'both'];
 const actualDays = (v) => typeof v === 'number' && Number.isFinite(v) && v >= 0 && v <= 100;
 const quarterHours = (v) =>
@@ -822,7 +827,7 @@ function remainingCell(steps) {
 // The generated summary table (F-059): the authored Signal | Priority | Status | Effort table gains Remaining, Depends
 // on and Unlocks (when the dependency helper is adopted) and the human-action kind as Procedures and Decisions cells
 // (8.0.0: 🧑 where the cue is Procedure, Decision or Both, — otherwise; F-068: also where a ready owner step asks for
-// that kind, so a record an agent can advance still shows what waits on the owner), and the authored human-action
+// that kind, B-156: ⏳ before the face while it waits, so a record an agent can advance still shows what waits on the owner), and the authored human-action
 // line keeps only its icon and sentence. F-063: Signal merges into Status ("🔴 Open"), and Effort is read from the remaining
 // agent hours when every open step is in hours. Record sources keep the authored form.
 export const HUMAN_LINE = /^(🧑|💻) \*\*→ Human action required: (Procedure|Decision|Both|No)\*\*<br \/>(.+)$/m;
@@ -838,21 +843,19 @@ export const humanCells = (kind) => [
   ['Procedure', 'Both'].includes(kind) ? PROCEDURE : '—',
   ['Decision', 'Both'].includes(kind) ? DECISION : '—',
 ];
-// F-068: the kinds asked by a record's ready owner steps: not started (planned or ready; once implemented the owner
+// F-068: the kinds asked by a record's open owner steps (B-156: ⏳ before the face while they wait): not started (planned or ready; once implemented the owner
 // has acted), effort.ownerKind set, every prerequisite step verified or closed, as task-claims reads a prerequisite
 // (one the catalogue does not hold counts as open).
 function ownerAsks(steps, all) {
   const done = new Set(all.filter((t) => ['verified', 'closed'].includes(t.status)).map((t) => t.id));
-  const kinds = steps
-    .filter(
-      (t) =>
-        ['planned', 'ready'].includes(t.status) &&
-        t.effort?.ownerKind &&
-        !notBeforeOf(t) &&
-        waitsOn(t).every((d) => done.has(d)),
-    )
-    .map((t) => t.effort.ownerKind);
-  return [kinds.some((k) => k !== 'decision'), kinds.some((k) => k !== 'procedure')];
+  const open = steps.filter((t) => ['planned', 'ready'].includes(t.status) && t.effort?.ownerKind);
+  const ready = (t) => !notBeforeOf(t) && waitsOn(t).every((d) => done.has(d));
+  // B-156 (owner decision 2026-12-10): a waiting owner step marks its cell too, with ⏳ before the face; a ready one wins.
+  const cell = (icon, other) => {
+    const asking = open.filter((t) => t.effort.ownerKind !== other);
+    return asking.some(ready) ? icon : asking.length ? `${WAITING} ${icon}` : null;
+  };
+  return [cell(PROCEDURE, 'decision'), cell(DECISION, 'procedure')];
 }
 // F-073 (8.10.0): whether an agent can move the record now: 🤖 a planned or ready step with agent work (no ownerKind, or
 // agent hours on a step not yet split) has every prerequisite verified or closed, ⏳ such steps all wait, — none.
@@ -871,7 +874,9 @@ function agentNow(steps, all) {
   if (!open.length) return '—';
   return open.some((t) => waitsOn(t).every((d) => done.has(d)) && !notBeforeOf(t)) ? AGENT : WAITING;
 }
-function summaryTable(text, id, { remaining, size, links, asks = [false, false], agent = null }) {
+// B-156: a ready owner step's face, else the record's own cue (the owner acts now), else a waiting step's ⏳ mark.
+const ownerCell = (asked, hand) => (asked && !asked.startsWith(WAITING) ? asked : hand !== '—' ? hand : (asked ?? '—'));
+function summaryTable(text, id, { remaining, size, links, asks = [null, null], agent = null }) {
   const lines = text.split('\n');
   const at = lines.findIndex(
     (l, i) =>
@@ -891,6 +896,7 @@ function summaryTable(text, id, { remaining, size, links, asks = [false, false],
     return text;
   }
   const human = HUMAN_LINE.exec(text);
+  const hand = human ? humanCells(human[2]) : ['—', '—'];
   const extra = [
     ['Remaining', remaining],
     ...(links
@@ -900,8 +906,8 @@ function summaryTable(text, id, { remaining, size, links, asks = [false, false],
         ]
       : []),
     ...(agent ? [['Agent', agent]] : []),
-    ['Procedures', asks[0] ? PROCEDURE : human ? humanCells(human[2])[0] : '—'],
-    ['Decisions', asks[1] ? DECISION : human ? humanCells(human[2])[1] : '—'],
+    ['Procedures', ownerCell(asks[0], hand[0])],
+    ['Decisions', ownerCell(asks[1], hand[1])],
   ];
   const [signal, priority, status, effort] = lines[at + 2]
     .trim()
@@ -1001,9 +1007,11 @@ const RECORD_FIELDS = new Set([
   'hold',
   'components',
   'decisions',
+  'mock',
   'verification',
   'reviewed',
 ]);
+const MOCK_KEYS = ['picture', 'source', 'approved', 'by'];
 const DERIVED_FIELDS = [
   'status',
   'signal',
@@ -1047,6 +1055,44 @@ function jsonRecord(root, config, id, steps) {
   for (const key of ['components', 'decisions'])
     if (data[key] !== undefined && (!Array.isArray(data[key]) || data[key].some((v) => typeof v !== 'string' || !v)))
       bad(`${key} must be a list of paths or links`);
+  const mockPath = (p, image = false) => {
+    if (
+      typeof p !== 'string' ||
+      /[\s\\]/.test(p) ||
+      !/^docs\/design\/[^/]+\/.+$/.test(p) ||
+      p.split('/').some((seg) => !seg || seg === '.' || seg === '..') ||
+      (image && !/\.(?:png|jpe?g|webp|svg|gif|avif)$/i.test(p))
+    )
+      return false;
+    try {
+      const full = local(root, p);
+      return existsSync(full) && statSync(full).isFile();
+    } catch {
+      return false;
+    }
+  };
+  const m = data.mock ?? null;
+  // one picture, or a list of them (one per width), each an image in the source's folder
+  const pictures = Array.isArray(m?.picture) ? m.picture : [m?.picture];
+  if (
+    data.mock !== undefined &&
+    (!m ||
+      typeof m !== 'object' ||
+      Array.isArray(m) ||
+      !MOCK_KEYS.every((k) => k in m) ||
+      Object.keys(m).some((k) => !MOCK_KEYS.includes(k)) ||
+      !pictures.length ||
+      new Set(pictures).size !== pictures.length ||
+      !mockPath(m.source) ||
+      pictures.some((p) => !mockPath(p, true) || p.split('/')[2] !== m.source.split('/')[2]) ||
+      !isDay(m.approved) ||
+      typeof m.by !== 'string' ||
+      !m.by.trim() ||
+      /[\r\n]/.test(m.by))
+  )
+    bad(
+      'mock must be {picture, source, approved: "YYYY-MM-DD", by} with existing files under docs/design/<feature>/ (picture an image or a list of them)',
+    );
   const v = data.verification ?? null;
   if (v !== null && (!isDay(v.date) || ['method', 'result', 'evidence'].some((k) => typeof v[k] !== 'string' || !v[k])))
     bad('verification must be {date, method, result, evidence}');
@@ -1097,7 +1143,11 @@ function jsonRecord(root, config, id, steps) {
     `<details>\n<summary>Next action, estimates and evidence</summary>\n\n` +
     `**Next action / closure evidence:** ${notes.join(' ') || '—'}\n\n**Estimates:** from the steps.\n\n` +
     `| Field | Value |\n|---|---|\n| PR / evidence | — |\n| Components | ${list('components')} |\n` +
-    `| Decisions | ${list('decisions')} |\n| Opened | ${data.opened} |\n` +
+    `| Decisions | ${list('decisions')} |\n` +
+    (m
+      ? `| Mock | ${[pictures.join(', '), m.source, m.approved, m.by.trim()].join(' · ').replace(/\\/g, '\\\\').replace(/\|/g, '\\|')} |\n`
+      : '') +
+    `| Opened | ${data.opened} |\n` +
     `| Verification | ${v ? [v.date, v.method, v.result, v.evidence].join(' · ').replace(/\\/g, '\\\\').replace(/\|/g, '\\|') : 'Pending'} |\n` +
     `| Reviewed | ${data.reviewed} |\n\n</details>\n\n---\n\n`
   );
@@ -1216,6 +1266,16 @@ function markdownToJson(id, source, steps) {
     fields.delete(key);
     if (value && value !== '—') data[key.toLowerCase()] = splitList(value);
   }
+  const mock = fields.get('Mock');
+  fields.delete('Mock');
+  if (mock && mock !== '—') {
+    const [picture, source, approved, ...byRest] = mock.split(' · ');
+    const by = byRest.join(' · ').trim();
+    const list = picture?.split(', ') ?? [];
+    if (picture && source && isDay(approved) && by)
+      data.mock = { picture: list.length > 1 ? list : picture, source, approved, by };
+    else notes.push(`Mock: ${mock}`);
+  }
   const verification = fields.get('Verification') ?? 'Pending';
   fields.delete('Verification');
   const parts = verification.split(' · ');
@@ -1237,7 +1297,7 @@ function markdownToJson(id, source, steps) {
   const kept = wordsOf(JSON.stringify(data) + '\n' + md);
   const labels = wordsOf(
     'Signal Priority Status Effort Field Value Issue Reproduce Check Next action closure evidence ' +
-      'details Opened Reviewed Components Decisions Verification Pending PR',
+      'details Opened Reviewed Components Decisions Mock Verification Pending PR',
   );
   const lost = [...wordsOf(derived)].filter((w) => !kept.has(w) && !labels.has(w));
   if (lost.length) fail(`the conversion would lose: ${lost.slice(0, 10).join(', ')}`);
@@ -1531,6 +1591,7 @@ export function taskCatalog(root, config) {
       'category',
       'relates',
       'notBefore',
+      'proposals', // F-137-T01: <path>.md#<anchor>, validated by check:backlog
     ];
     if (
       Object.keys(t).some((k) => !allowed.includes(k)) ||
@@ -1720,6 +1781,106 @@ function assertViewUncommitted(root, views = 'built') {
   if (git('check-ignore', '-q', '--', 'docs/BACKLOG.md').status !== 0)
     throw Error(`workItems.views is "${views}" but docs/BACKLOG.md is not ignored by git: add it to .gitignore`);
 }
+// B-162: a record or step this branch adds that the default branch gained since the branch started takes an ID
+// another branch already landed: refused, with the way on. Nothing to compare without git or the remote branch.
+// It assumes branches land as merge commits (the lander merges with --merge): after a squash merge, a branch started
+// from another unlanded branch would find that branch's records on main under new commits and be refused.
+function assertNewIdsFree(root, config) {
+  const git = (...args) => spawnSync('git', ['-C', root, ...args], { encoding: 'utf8' });
+  const stamp = readJSON(join(root, '.harness.json'));
+  const branch =
+    stamp.defaultBranch ??
+    (git('symbolic-ref', '--short', 'refs/remotes/origin/HEAD')
+      .stdout?.trim()
+      .replace(/^origin\//, '') ||
+      'main');
+  const base = `origin/${branch}`;
+  const start = git('merge-base', 'HEAD', base);
+  if (start.status !== 0) return;
+  const dirs = [config.records, config.tasks].filter(Boolean);
+  const added = git('diff', '--name-only', '--diff-filter=A', start.stdout.trim(), 'HEAD', '--', ...dirs)
+    .stdout.split('\n')
+    .filter(Boolean);
+  const taken = added.filter((f) => git('cat-file', '-e', `${base}:${f}`).status === 0);
+  if (taken.length)
+    throw Error(
+      `${[
+        ...new Set(
+          taken.map((f) =>
+            f
+              .split('/')
+              .pop()
+              .replace(/\.(md|json)$/, ''),
+          ),
+        ),
+      ].join(
+        ', ',
+      )}: already on ${base}, added there since this branch started; renumber to the next free ID (node tools/new.mjs takes it)`,
+    );
+  // B-167: another open PR that adds the same record or step file takes the same ID; the PR of the CI event (else the
+  // checked-out branch) is this one. A merge train (train/…) holds its members' records, so a train and its members
+  // are no clash; a PR stacked on another's branch is (it carries that branch's records). gh lists modified files too.
+  // Nothing to compare when gh does not answer (a private repository's CI token without pull-requests: read).
+  if (!added.length) return;
+  let event;
+  try {
+    event = JSON.parse(readFileSync(process.env.GITHUB_EVENT_PATH, 'utf8')).pull_request;
+  } catch {
+    /* not a CI pull request run */
+  }
+  const current = event?.head?.ref ?? git('rev-parse', '--abbrev-ref', 'HEAD').stdout.trim();
+  if (current.startsWith('train/')) return;
+  const r = spawnSync('gh', ['pr', 'list', '--state', 'open', '--limit', '200', '--json', 'number,headRefName,files'], {
+    cwd: root,
+    encoding: 'utf8',
+    timeout: 20_000,
+    maxBuffer: 64 * 1024 * 1024,
+  });
+  let prs;
+  try {
+    prs = JSON.parse(r.stdout);
+  } catch {
+    /* no answer */
+  }
+  if (r.status !== 0 || !Array.isArray(prs)) {
+    if (process.env.GITHUB_ACTIONS)
+      process.stderr.write('! work-items check could not list open PRs: their IDs were not compared.\n');
+    return;
+  }
+  const mine = new Set(added.map((f) => f.split('/').pop()));
+  const clashes = prs
+    .filter((pr) => pr.number !== event?.number && pr.headRefName !== current && !pr.headRefName?.startsWith('train/'))
+    .map((pr) => ({
+      pr: pr.number,
+      ids: [
+        ...new Set(
+          (pr.files ?? [])
+            .map((f) =>
+              String(f.path ?? '')
+                .split('/')
+                .pop(),
+            )
+            .filter((name) => mine.has(name))
+            .map((name) => name.replace(/\.(md|json)$/, '')),
+        ),
+      ],
+    }))
+    .filter((c) => c.ids.length);
+  if (clashes.length)
+    throw Error(
+      clashes.map((c) => `${c.ids.join(', ')}: also added by open PR #${c.pr}`).join('; ') +
+        '; renumber to the next free ID (node tools/new.mjs takes it)',
+    );
+}
+// F-140-T01 (review): a coordinator below 13, or one reading a stamp below 13, takes an unset views as "committed" and
+// fails on a ledger the repository no longer commits; until the stamp names 13 the setting is written out.
+function assertViewsNamed(root) {
+  const stamp = readJSON(join(root, '.harness.json'));
+  if (stamp.workItems.views === undefined && Number(String(stamp.version).split('.')[0]) < 13)
+    throw Error(
+      `workItems.views is unset but .harness.json names ${stamp.version}: coordinators read that as committed views and fail on the ledger git ignores; set "views": "built" in workItems`,
+    );
+}
 // F-096-T04: the readers of docs/BACKLOG.md (check-backlog, check-freshness, the dependency, queue and maintenance
 // checks, reconcile-draft) call these first. With built views the ledger is a build output: they read a fresh build,
 // never what an earlier build left on disk. Committed views: nothing changes (null, false).
@@ -1737,16 +1898,28 @@ export function buildView(root = process.cwd()) {
 export function checkWorkItems(root = process.cwd()) {
   const config = settings(root);
   if (!config) return { enabled: false };
+  // B-164: once any record is JSON and prose, a Markdown record with no JSON file (from a branch cut before the
+  // migration) is refused: its status and effort would come from table rows the migration removed.
+  const sourceDir = local(root, config.records);
+  const sources = existsSync(sourceDir) ? readdirSync(sourceDir) : [];
+  if (sources.some((f) => /^[BF]-\d{3}\.json$/.test(f)))
+    for (const f of sources.filter((x) => /^[BF]-\d{3}\.md$/.test(x)))
+      if (!sources.includes(f.slice(0, -3) + '.json'))
+        throw Error(
+          `${f} has no ${f.slice(0, -3)}.json: the records are kept as JSON and prose; run work-items migrate (node tools/work-items.mjs migrate)`,
+        );
   const expected = renderLedger(root, config);
   let actual = expected;
   if (localViews(config)) {
     // Checks run on the sources and a fresh build: what is on disk is replaced, never read.
+    assertViewsNamed(root);
     assertViewUncommitted(root, config.views);
     writeFileSync(join(root, 'docs/BACKLOG.md'), expected);
   } else if (
     normalizeLedger(expected) !== normalizeLedger((actual = readFileSync(join(root, 'docs/BACKLOG.md'), 'utf8')))
   )
     throw Error('Backlog differs from record sources; run work-items build');
+  assertNewIdsFree(root, config);
   const catalog = taskCatalog(root, config);
   // B-043: a verified or closed step has no remaining work; hours left on it keep counting in the totals.
   const doneWithHours = catalog.tasks
@@ -1987,13 +2160,22 @@ export async function closeRecord(
   if (archive.includes('<!-- archive-recap:start -->') && existsSync(fileURLToPath(recapTool)))
     archive = (await import(recapTool.href)).archiveRecap(archive);
 
+  // B-165: a step's ownerLink to the record page follows the record into the archive, closed steps included
+  const recordRel = `${config.records}/${id}.md`;
+  const ownerLink = (link) =>
+    typeof link === 'string' && link.split('#')[0] === recordRel ? `${archiveRel}#${id.toLowerCase()}` : link;
   for (const { file, task } of steps) {
-    if (task.status === 'closed') continue;
+    if (task.status === 'closed') {
+      if (ownerLink(task.ownerLink) !== task.ownerLink)
+        writeFileSync(file, JSON.stringify({ ...task, ownerLink: ownerLink(task.ownerLink) }, null, 2) + '\n');
+      continue;
+    }
     const e = { ...task.effort };
     for (const key of ['agentHours', 'ownerHours', 'days']) if (key in e) e[key] = 0;
     e.estimate = '0 remaining';
     e.basis = `${e.basis.trim()} Closed ${day}.`.slice(0, 2000);
-    writeFileSync(file, JSON.stringify({ ...task, status: 'closed', effort: e }, null, 2) + '\n');
+    const link = ownerLink(task.ownerLink); // undefined stays out of the JSON
+    writeFileSync(file, JSON.stringify({ ...task, ownerLink: link, status: 'closed', effort: e }, null, 2) + '\n');
   }
   // Steps first (a rerun skips closed ones), then the archive, then the active record; the ledger is derived.
   writeFileSync(archiveFile, archive);
@@ -2023,6 +2205,21 @@ export function nameRecordPr(root, config, ids, number, repository, stale = []) 
     if (!/^[BF]-\d{3}$/.test(id)) throw Error(`Name records as B-049 or F-091, not ${id}`);
     const file = local(root, `${config.records}/${id}.md`);
     if (!existsSync(file)) throw Error(`No active record ${id} in ${config.records}`);
+    // B-159: a record kept as JSON and prose has no PR / evidence row; its open steps name the PR in their prs
+    if (existsSync(local(root, `${config.records}/${id}.json`))) {
+      const steps = taskCatalog(root, config).tasks.filter((t) => t.parent === id && t.status !== 'closed');
+      if (!steps.length) throw Error(`${id}: no open step to name the PR in`);
+      for (const step of steps) {
+        const prs = (step.prs ?? []).filter((p) => p.pr === number || !stale.includes(p.pr));
+        if (!prs.some((p) => p.pr === number)) prs.push({ pr: number, note: 'recorded' });
+        if (JSON.stringify(prs) === JSON.stringify(step.prs ?? [])) continue;
+        const path = `${config.tasks}/${step.id}.json`;
+        const task = readJSON(local(root, path));
+        writeFileSync(local(root, path), JSON.stringify({ ...task, prs }, null, 2) + '\n');
+        changed.push(path);
+      }
+      continue;
+    }
     const before = readFileSync(file, 'utf8');
     let text = before.replace(PR_PLACEHOLDER, () => link);
     for (const old of stale) if (old !== number) text = text.split(prLinkText(repository, old)).join(link);

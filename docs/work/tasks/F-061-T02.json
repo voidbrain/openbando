@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "id": "F-061-T02",
+  "parent": "F-061",
+  "title": "Record the rotation dates and move the next reminder",
+  "goal": "Record the rotation dates and move the next reminder",
+  "status": "planned",
+  "acceptance": [
+    "The dates the owner reports in F-061-T01 (rotation, or the creation dates if not rotated) are recorded in this record's notes; F-061-T03's notBefore is set to the older date plus 90 days; the coordinator's CREDENTIALS row is that repository's to update"
+  ],
+  "dependsOn": [
+    "F-061-T01"
+  ],
+  "resources": [
+    "docs/work/records/F-061.md",
+    "docs/work/tasks/F-061-T03.json",
+    "generated:backlog-views"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0.25 h agent",
+    "basis": "Estimated 2026-12-13: two record edits. Not a measurement.",
+    "reviewed": "2026-12-13",
+    "agentHours": 0.25
+  },
+  "prs": [
+    {
+      "pr": 324,
+      "note": "2026-12-13 gap review proposals 7, 16"
+    }
+  ],
+  "areas": [
+    "maintenance"
+  ]
+}
