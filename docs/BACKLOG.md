@@ -56,7 +56,7 @@ Current work ledger, reviewed 27 November 2026 against main `1c7ef9b` (#302; CI 
 |---|---|---|---|---|---|:---:|:---:|:---:|
 | 🔴 Open | 🔶 P2 | 🟢 Small | 0.75 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: B-009-T01 — Agent runs the simulator and selected-flight replay check (Planned).
+💻 **→** Next: B-009-T01 — Agent runs the simulator and selected-flight replay check (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -66,11 +66,11 @@ Current work ledger, reviewed 27 November 2026 against main `1c7ef9b` (#302; CI 
 
 **Steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas |
-|---|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="b-009-t01"></a>B-009-T01 — Agent runs the simulator and selected-flight replay check | 0.5 h | 0 h | 0.5 h | Planned | — | [B-009-T02](#b-009-t02) | replay |
-| 🟢 Small | <a id="b-009-t02"></a>B-009-T02 — Record the B-009 result and close or reopen | 0.25 h | 0 h | 0.25 h | Planned | [B-009-T01](#b-009-t01) | — | replay |
-| 🟢 Small | **Total** | 0.75 h | 0 h (0 of 2 steps recorded) | 0.75 h | 0 of 2 completed | | | |
+| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
+|---|---|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="b-009-t01"></a>B-009-T01 — Agent runs the simulator and selected-flight replay check | 0.5 h | 0 h | 0.5 h | Implemented; verification pending | — | [B-009-T02](#b-009-t02) | replay | PR #336 recorded |
+| 🟢 Small | <a id="b-009-t02"></a>B-009-T02 — Record the B-009 result and close or reopen | 0.25 h | 0 h | 0.25 h | Planned | [B-009-T01](#b-009-t01) | — | replay | — |
+| 🟢 Small | **Total** | 0.75 h | 0 h (0 of 2 steps recorded) | 0.75 h | 0 of 2 completed | | | | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -79,7 +79,7 @@ Current work ledger, reviewed 27 November 2026 against main `1c7ef9b` (#302; CI 
 
 | Field | Value |
 |---|---|
-| PR / evidence | — |
+| PR / evidence | Steps: B-009-T01: PR #336 recorded. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-10-27 |
@@ -98,7 +98,7 @@ Current work ledger, reviewed 27 November 2026 against main `1c7ef9b` (#302; CI 
 |---|---|---|---|---|---|:---:|:---:|:---:|
 | 🔴 Open | 🔶 P2 | 🟢 Small | 0.75 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: B-028-T01 — Agent checks New bando after a hidden bando and a full-address search (Planned).
+💻 **→** Next: B-028-T01 — Agent checks New bando after a hidden bando and a full-address search (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -108,11 +108,11 @@ Current work ledger, reviewed 27 November 2026 against main `1c7ef9b` (#302; CI 
 
 **Steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas |
-|---|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="b-028-t01"></a>B-028-T01 — Agent checks New bando after a hidden bando and a full-address search | 0.5 h | 0 h | 0.5 h | Planned | — | [B-028-T02](#b-028-t02) | editor |
-| 🟢 Small | <a id="b-028-t02"></a>B-028-T02 — Record the B-028 result and close or reopen | 0.25 h | 0 h | 0.25 h | Planned | [B-028-T01](#b-028-t01) | — | editor |
-| 🟢 Small | **Total** | 0.75 h | 0 h (0 of 2 steps recorded) | 0.75 h | 0 of 2 completed | | | |
+| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
+|---|---|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="b-028-t01"></a>B-028-T01 — Agent checks New bando after a hidden bando and a full-address search | 0.5 h | 0 h | 0.5 h | Implemented; verification pending | — | [B-028-T02](#b-028-t02) | editor | PR #336 recorded |
+| 🟢 Small | <a id="b-028-t02"></a>B-028-T02 — Record the B-028 result and close or reopen | 0.25 h | 0 h | 0.25 h | Planned | [B-028-T01](#b-028-t01) | — | editor | — |
+| 🟢 Small | **Total** | 0.75 h | 0 h (0 of 2 steps recorded) | 0.75 h | 0 of 2 completed | | | | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -121,7 +121,7 @@ Current work ledger, reviewed 27 November 2026 against main `1c7ef9b` (#302; CI 
 
 | Field | Value |
 |---|---|
-| PR / evidence | — |
+| PR / evidence | Steps: B-028-T01: PR #336 recorded. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-10-29 |
@@ -293,6 +293,47 @@ Current work ledger, reviewed 27 November 2026 against main `1c7ef9b` (#302; CI 
 | Opened | 2026-12-13 |
 | Verification | Pending |
 | Reviewed | 2026-12-13 |
+
+</details>
+
+---
+
+### <a id="b-064"></a>[🐞 B-064](#top)
+
+**A crash in the simulator never says so: the Disarmed toast replaces Crash at once**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔹 P3 | 🟢 Small | 0.5 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: B-064-T01 — Keep the crash message when a crash disarms and saves the log (Planned).
+
+| | |
+|---|---|
+| **Issue** | In the simulator a crash shows "Crash — motors off" and, in the same frame, setArmed(false) shows "Disarmed · log saved (N pts)", which replaces it: once more than 5 points are recorded the pilot never sees that the drone crashed (found in B-009-T01 on the live site, 2026-12-16). |
+| **Reproduce** | Live site v1.340: a bando with trees round the pad, Fly → Simulator → Arm + record, throttle up and pitch forward into a tree: the toast reads "Disarmed · log saved (19 pts)", never "Crash — motors off". |
+| **Check** | After a crash the toast names the crash (and that the log was saved); a unit test of SimulatorService fails before the fix. |
+
+**Steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="b-064-t01"></a>B-064-T01 — Keep the crash message when a crash disarms and saves the log | — | 0 h | 0.5 h | Planned | flying | PR #336 recorded |
+| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0.5 h | 0 of 1 completed | | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/B-064.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: B-064-T01: PR #336 recorded. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-16 |
+| Verification | Pending |
+| Reviewed | 2026-12-16 |
 
 </details>
 
@@ -697,6 +738,47 @@ Current work ledger, reviewed 27 November 2026 against main `1c7ef9b` (#302; CI 
 | Opened | 2026-11-26 |
 | Verification | Pending |
 | Reviewed | 2026-11-27 |
+
+</details>
+
+---
+
+### <a id="f-097"></a>[✨ F-097](#top)
+
+**Reconcile Harness 14.2.1 -> 14.2.2**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0.25 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: F-097-T01 — Copy the changed files from v14.2.2 and move the stamp (Implemented; verification pending).
+
+| | |
+|---|---|
+| **Issue** | Harness v14.2.2 (2026-12-14) is a patch, released at agent speed: the copied tools/merge-when-green.mjs regenerates the archive recap in a merge train (B-177, which broke Bricks train #384) and, in an Angular project, tools/check-conventions.mjs skips files git ignores (B-176). This repository is on 14.2.1 |
+| **Reproduce** | node tools/check-harness.mjs lists the copied files to update |
+| **Check** | check-harness --strict matches v14.2.2; checks and CI green |
+
+**Feature steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="f-097-t01"></a>F-097-T01 — Copy the changed files from v14.2.2 and move the stamp | — | 0 h | 0.25 h | Implemented; verification pending | maintenance | PR #335 recorded |
+| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0.25 h | 0 of 1 completed | | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/F-097.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: F-097-T01: PR #335 recorded. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-14 |
+| Verification | Pending |
+| Reviewed | 2026-12-14 |
 
 </details>
 
