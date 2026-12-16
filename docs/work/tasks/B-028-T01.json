@@ -36,5 +36,11 @@
   "category": "docs",
   "areas": [
     "editor"
+  ],
+  "prs": [
+    {
+      "pr": 336,
+      "note": "recorded"
+    }
   ]
 }
