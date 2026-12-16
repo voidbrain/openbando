@@ -4,10 +4,11 @@
   "parent": "B-009",
   "title": "Agent runs the simulator and selected-flight replay check",
   "goal": "Run the B-009 check on the live site and reply pass or the failing step",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "The owner replies pass, or names the failing step and what was seen",
-    "Owner 2026-12-04 in a 𖣂 nerv session (\"revaluate human steps, convert to agent where possible\"): the agent runs this check itself (browser automation with screenshots, the CLI, logs or CI on this Mac, the dev stack or the base) and records the evidence; a part only a person or a physical device can show goes back to the owner as a new step"
+    "Owner 2026-12-04 in a 𖣂 nerv session (\"revaluate human steps, convert to agent where possible\"): the agent runs this check itself (browser automation with screenshots, the CLI, logs or CI on this Mac, the dev stack or the base) and records the evidence; a part only a person or a physical device can show goes back to the owner as a new step",
+    "2026-12-16, implemented on branch queue/x2o-1216 (queue X2O): the agent ran the check on the live site (v1.340, https://voidbrain.github.io/openbando/) with Playwright in headless Chrome, scripts and screenshots outside Git. Pass. (1) A bando with trees round the pad, Fly → Simulator: HUD \"0 km/h 0.1 m Disarmed\", the drone on the pad. (2) Arm + record, throttle up and pitch forward: at about 37 km/h and 17 m the drone hit a tree, the simulator disarmed itself (\"Disarmed\", motors off, the drone fell to 0.1 m) and saved the log (19 points). Finding: the \"Crash — motors off\" toast is replaced in the same frame by \"Disarmed · log saved (19 pts)\", so the pilot never reads that it crashed: B-064. (3) The demo flight (guide-demo/flight.csv) with its video (flight.mp4) loaded and played: the replay ran from 0:00 to 0:08.1 in 8 s and video time minus replay time stayed within 0.05 s of the start offset (samples 0, 0.01, 0.03, 0.03, 0.04, 0.05, -0.04, -0.02). Not checked: a real radio controller (keyboard input was used) and a flight recorded by the owner."
   ],
   "dependsOn": [],
   "resources": [

@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "B-064",
+  "kind": "bug",
+  "title": "A crash in the simulator never says so: the Disarmed toast replaces Crash at once",
+  "priority": "P3",
+  "opened": "2026-12-16",
+  "reviewed": "2026-12-16"
+}
