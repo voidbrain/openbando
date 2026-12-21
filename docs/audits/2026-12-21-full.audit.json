@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "kind": "full",
+  "reviewed": "2026-12-21T11:04:00.000Z",
+  "baseline": "e695a492109b63f345e0f9ec72bc1dab9f2b4a8e",
+  "report": "docs/audits/2026-12-21-full.md",
+  "areas": {
+    "code": {
+      "result": "checked",
+      "evidence": "check:conventions (189 files, no unused exports, entity registry held), lint, format:check, build pass; the one app change 50a3c70 read in full",
+      "limits": "Pt and Vec still declared twice or more (B-061-T01); roof check compares the label text (finding 6)"
+    },
+    "logic": {
+      "result": "checked",
+      "evidence": "Unit suite (605/605) incl. takeoff-place.spec.ts; 50a3c70 traced from takeoffChoices to the editor roof and indoor view, covered by e2e/takeoff-pad.e2e.ts in CI",
+      "limits": "WebGL browser suite and race relay not run locally; green in CI on #336 and train #337"
+    },
+    "tests": {
+      "result": "checked",
+      "evidence": "npm test: 89 files, 605/605; CI of #304 to #338 all green, no retries",
+      "limits": "Browser shards and race-browser not run locally; coverage not re-measured"
+    },
+    "documentation": {
+      "result": "checked",
+      "evidence": "check:i18n (853 texts), check:media, check:contrast (53 pairs AA)",
+      "limits": "Clips and Welcome films possibly stale (F-031-T01); guide pages not re-read"
+    },
+    "harness": {
+      "result": "checked",
+      "evidence": "check:rules, check:tooling, check:integrations, check:maintenance pass; freshness lists 25 template files changed since v14.2.2",
+      "limits": "On v14.2.2 vs template v14.9.0 (F-098-T01); rule-load over budget (F-098-T02); no behaviour run"
+    },
+    "security": {
+      "result": "checked",
+      "evidence": "deps:audit no high or critical; 0 open code-scanning and Dependabot alerts; CodeQL green; secret grep finds only an invented test fixture",
+      "limits": "Static inspection; no live test of the site or relay"
+    },
+    "delivery": {
+      "result": "checked",
+      "evidence": "PRs #304 to #338 merged green; Pages deploy last success 2026-12-16 (49782257650)",
+      "limits": "Maintenance freshness failed 2026-12-17..20 and Pages deploy 50783733724 failed on the overdue audit (finding 1); live site not opened"
+    },
+    "backlog": {
+      "result": "checked",
+      "evidence": "check:work, check:backlog, check:dependencies, check:queue, check:overlap pass; closing sweep B-009-T01, B-028-T01; four open steps given an area",
+      "limits": "F-041 over the record budget; other records checked by tools only"
+    }
+  },
+  "findings": [
+    {
+      "id": "audit-2026-12-21-1",
+      "text": "Audit overdue since 2026-12-17 failed the scheduled maintenance run four days and the Pages deploy of #338; cleared by this report",
+      "evidence": "https://github.com/voidbrain/openbando/actions/runs/50783733724"
+    },
+    {
+      "id": "audit-2026-12-21-2",
+      "text": "On Harness 14.2.2 while the template is at 14.9.0 (F-098-T01)",
+      "evidence": "docs/work/records/F-098.md"
+    },
+    {
+      "id": "audit-2026-12-21-3",
+      "text": "check:rule-load over budget: always-loaded rules, records.md, areas/editor.md, areas/flights.md (F-098-T02)",
+      "evidence": "docs/work/records/F-098.md"
+    },
+    {
+      "id": "audit-2026-12-21-4",
+      "text": "Guide clips and Welcome films possibly stale (owned by F-031-T01)",
+      "evidence": "docs/work/records/F-031.md"
+    },
+    {
+      "id": "audit-2026-12-21-5",
+      "text": "Previous finding Pt/Vec still open as B-061-T01",
+      "evidence": "docs/work/records/B-061.md"
+    },
+    {
+      "id": "audit-2026-12-21-6",
+      "text": "Improvement proposal: setPadOn detects the roof by the label text Roof",
+      "evidence": "src/app/ui/studio/bando-editor.ts"
+    }
+  ]
+}
