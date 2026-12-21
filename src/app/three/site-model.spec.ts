@@ -511,6 +511,11 @@ it('builds a raised greenhouse floor as a solid platform', () => {
   const model = buildSiteFromSpec(s);
   expect(model.collider.hit(new Vec3(0, 0.2, 0))).toBe(true);
   expect(model.collider.hit(new Vec3(0, 1, 0))).toBe(false);
+  // a drone above the platform stands on it, clear of the solid (F-021)
+  const rest = model.collider.groundAt(0, 0, 1);
+  expect(rest).toBeGreaterThan(0.35);
+  expect(model.collider.hit(new Vec3(0, rest, 0))).toBe(false);
+  expect(model.collider.groundAt(12, 0, 1)).toBe(0);
 });
 
 describe('site model underground', () => {
