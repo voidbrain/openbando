@@ -34,5 +34,11 @@
   "category": "code",
   "areas": [
     "editor"
+  ],
+  "prs": [
+    {
+      "pr": 344,
+      "note": "opened by NERV"
+    }
   ]
 }
