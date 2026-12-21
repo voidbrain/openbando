@@ -4,9 +4,10 @@
   "parent": "B-064",
   "title": "Keep the crash message when a crash disarms and saves the log",
   "goal": "Keep the crash message when a crash disarms and saves the log",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
-    "After a crash the toast names the crash (and that the log was saved); a unit test of SimulatorService fails before the fix."
+    "After a crash the toast names the crash (and that the log was saved); a unit test of SimulatorService fails before the fix.",
+    "2026-12-21, implemented on the NERV job branch for B-064-T01: setArmed(false, cause) puts the cause before the saved log ('Crash — motors off · log saved (N pts)', or the cause alone when no log is kept); services.spec.ts 'after a crash the toast names the crash and the saved log (B-064)' was committed first, before the fix. Not run locally: ng test could not read the home Angular config in the job sandbox, so CI runs it. Italian: new part key 'log saved ({0} pts)'."
   ],
   "dependsOn": [],
   "resources": [
