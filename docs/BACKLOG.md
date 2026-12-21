@@ -2,7 +2,7 @@
 
 Full review: 31 October 2026 against main `3f7b844` (#275); its CI 41245176140 and CodeQL passed. [Full audit](audits/2026-10-31-full-openbando.md) records current findings and limits.
 
-Current work ledger, reviewed 27 November 2026 against main `1c7ef9b` (#302; CI 45894764840 green). [Rules](BACKLOG-RULES.md) · [Archive](archive/backlog-2026.md) · [Reading the records](#how-to-use-this-file).
+Current work ledger, reviewed 21 December 2026 against main `e695a49` (#338; PRs #304–#338 merged on green CI, [audit 2026-12-21](audits/2026-12-21-full.md)). [Rules](BACKLOG-RULES.md) · [Archive](archive/backlog-2026.md) · [Reading the records](#how-to-use-this-file).
 
 ## Bugs and reliability
 
@@ -54,9 +54,9 @@ Current work ledger, reviewed 27 November 2026 against main `1c7ef9b` (#302; CI 
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔶 P2 | 🟢 Small | 0.75 h | — | — | 🤖 | — | — |
+| 🔴 Open | 🔶 P2 | 🟢 Small | 0.25 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: B-009-T01 — Agent runs the simulator and selected-flight replay check (Implemented; verification pending).
+💻 **→** Next: B-009-T02 — Record the B-009 result and close or reopen (Planned).
 
 | | |
 |---|---|
@@ -66,11 +66,18 @@ Current work ledger, reviewed 27 November 2026 against main `1c7ef9b` (#302; CI 
 
 **Steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
-|---|---|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="b-009-t01"></a>B-009-T01 — Agent runs the simulator and selected-flight replay check | 0.5 h | 0 h | 0.5 h | Implemented; verification pending | — | [B-009-T02](#b-009-t02) | replay | PR #336 recorded |
-| 🟢 Small | <a id="b-009-t02"></a>B-009-T02 — Record the B-009 result and close or reopen | 0.25 h | 0 h | 0.25 h | Planned | [B-009-T01](#b-009-t01) | — | replay | — |
-| 🟢 Small | **Total** | 0.75 h | 0 h (0 of 2 steps recorded) | 0.75 h | 0 of 2 completed | | | | |
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="b-009-t02"></a>B-009-T02 — Record the B-009 result and close or reopen | 0.25 h | 0 h | 0.25 h | Planned | replay | — |
+| 🟢 Small | **Total** | 0.75 h | 0 h (0 of 2 steps recorded) | 0.25 h | 1 of 2 completed | | |
+
+<details><summary>Done steps (1)</summary>
+
+| Effort | Step | Estimate | Actual | Status | PRs |
+|---|---|---|---|---|---|
+| — | <a id="b-009-t01"></a>B-009-T01 — Agent runs the simulator and selected-flight replay check | 0.5 h | 0 h | Completed | PR #336 recorded; PR #343 closing sweep 2026-12-21 |
+
+</details>
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -79,7 +86,7 @@ Current work ledger, reviewed 27 November 2026 against main `1c7ef9b` (#302; CI 
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: B-009-T01: PR #336 recorded. — |
+| PR / evidence | Steps: B-009-T01: PR #336 recorded; PR #343 closing sweep 2026-12-21. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-10-27 |
@@ -96,9 +103,9 @@ Current work ledger, reviewed 27 November 2026 against main `1c7ef9b` (#302; CI 
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔶 P2 | 🟢 Small | 0.75 h | — | — | 🤖 | — | — |
+| 🔴 Open | 🔶 P2 | 🟢 Small | 0.25 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: B-028-T01 — Agent checks New bando after a hidden bando and a full-address search (Implemented; verification pending).
+💻 **→** Next: B-028-T02 — Record the B-028 result and close or reopen (Planned).
 
 | | |
 |---|---|
@@ -108,11 +115,18 @@ Current work ledger, reviewed 27 November 2026 against main `1c7ef9b` (#302; CI 
 
 **Steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
-|---|---|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="b-028-t01"></a>B-028-T01 — Agent checks New bando after a hidden bando and a full-address search | 0.5 h | 0 h | 0.5 h | Implemented; verification pending | — | [B-028-T02](#b-028-t02) | editor | PR #336 recorded |
-| 🟢 Small | <a id="b-028-t02"></a>B-028-T02 — Record the B-028 result and close or reopen | 0.25 h | 0 h | 0.25 h | Planned | [B-028-T01](#b-028-t01) | — | editor | — |
-| 🟢 Small | **Total** | 0.75 h | 0 h (0 of 2 steps recorded) | 0.75 h | 0 of 2 completed | | | | |
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="b-028-t02"></a>B-028-T02 — Record the B-028 result and close or reopen | 0.25 h | 0 h | 0.25 h | Planned | editor | — |
+| 🟢 Small | **Total** | 0.75 h | 0 h (0 of 2 steps recorded) | 0.25 h | 1 of 2 completed | | |
+
+<details><summary>Done steps (1)</summary>
+
+| Effort | Step | Estimate | Actual | Status | PRs |
+|---|---|---|---|---|---|
+| — | <a id="b-028-t01"></a>B-028-T01 — Agent checks New bando after a hidden bando and a full-address search | 0.5 h | 0 h | Completed | PR #336 recorded; PR #343 closing sweep 2026-12-21 |
+
+</details>
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -121,7 +135,7 @@ Current work ledger, reviewed 27 November 2026 against main `1c7ef9b` (#302; CI 
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: B-028-T01: PR #336 recorded. — |
+| PR / evidence | Steps: B-028-T01: PR #336 recorded; PR #343 closing sweep 2026-12-21. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-10-29 |
@@ -234,10 +248,10 @@ Current work ledger, reviewed 27 November 2026 against main `1c7ef9b` (#302; CI 
 
 **Steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status |
-|---|---|---|---|---|---|
-| 🟢 Small | <a id="b-061-t01"></a>B-061-T01 — Compare the Pt and Vec declarations and merge or rename them | — | 0 h | 1 h | Planned |
-| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 1 h | 0 of 1 completed |
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas |
+|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="b-061-t01"></a>B-061-T01 — Compare the Pt and Vec declarations and merge or rename them | — | 0 h | 1 h | Planned | editor |
+| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 1 h | 0 of 1 completed | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -263,7 +277,7 @@ Current work ledger, reviewed 27 November 2026 against main `1c7ef9b` (#302; CI 
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟢 Small | 0.5 h | `project-harness:B-142-T01` | — | ⏳ | — | — |
+| 🔴 Open | 🔹 P3 | 🟢 Small | 0.5 h | — | — | 🤖 | — | — |
 
 💻 **→** Next: B-062-T01 — Copy the work-usage tools and pages from the release that fixes project-harness:B-142 (Planned).
 
@@ -275,10 +289,10 @@ Current work ledger, reviewed 27 November 2026 against main `1c7ef9b` (#302; CI 
 
 **Steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
-|---|---|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="b-062-t01"></a>B-062-T01 — Copy the work-usage tools and pages from the release that fixes project-harness:B-142 | — | 0 h | 0.5 h | Planned | `project-harness:B-142-T01` | — | maintenance | PR #320 opened at the 13.1.1 reconcile |
-| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0.5 h | 0 of 1 completed | | | | |
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="b-062-t01"></a>B-062-T01 — Copy the work-usage tools and pages from the release that fixes project-harness:B-142 | — | 0 h | 0.5 h | Planned | maintenance | PR #320 opened at the 13.1.1 reconcile; PR #343 closing sweep 2026-12-21 |
+| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0.5 h | 0 of 1 completed | | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -287,7 +301,7 @@ Current work ledger, reviewed 27 November 2026 against main `1c7ef9b` (#302; CI 
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: B-062-T01: PR #320 opened at the 13.1.1 reconcile. — |
+| PR / evidence | Steps: B-062-T01: PR #320 opened at the 13.1.1 reconcile; PR #343 closing sweep 2026-12-21. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-13 |
@@ -481,7 +495,7 @@ Current work ledger, reviewed 27 November 2026 against main `1c7ef9b` (#302; CI 
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔶 P2 | 🟡 Medium | 3.5 h | `project-harness:F-139-T04`, `project-harness:F-140-T01` | — | 🤖 | — | — |
+| 🔴 Open | 🔶 P2 | 🟡 Medium | 3.5 h | `bricks:F-062-T01` | — | 🤖 | — | — |
 
 💻 **→** Next: F-058-T04 — The axe pass per route in the browser suite (Planned).
 
@@ -493,11 +507,11 @@ Current work ledger, reviewed 27 November 2026 against main `1c7ef9b` (#302; CI 
 
 **Feature steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | PRs |
-|---|---|---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="f-058-t04"></a>F-058-T04 — The axe pass per route in the browser suite | 2 h | 0 h | 2 h | Planned | — | — | — |
-| 🟡 Medium | <a id="f-058-t02"></a>F-058-T02 — Built backlog views and the UI baseline | 1.5 h | 0 h | 1.5 h | Planned | `project-harness:F-139-T04`, `project-harness:F-140-T01` | — | PR #320 reconciled to 13.1.1: records as JSON, built views, required checks; UI baseline waits on project-harness:F-139-T04 |
-| 🟡 Medium | **Total** | 8.5 h | 0 h (0 of 4 steps recorded) | 3.5 h | 2 of 4 completed | | | |
+| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
+|---|---|---|---|---|---|---|---|---|---|
+| 🟡 Medium | <a id="f-058-t04"></a>F-058-T04 — The axe pass per route in the browser suite | 2 h | 0 h | 2 h | Planned | — | — | maintenance | — |
+| 🟡 Medium | <a id="f-058-t02"></a>F-058-T02 — Built backlog views and the UI baseline | 1.5 h | 0 h | 1.5 h | Planned | `bricks:F-062-T01` | — | maintenance | PR #320 reconciled to 13.1.1: records as JSON, built views, required checks; UI baseline waits on project-harness:F-139-T04; PR #343 closing sweep 2026-12-21 |
+| 🟡 Medium | **Total** | 8.5 h | 0 h (0 of 4 steps recorded) | 3.5 h | 2 of 4 completed | | | | |
 
 <details><summary>Done steps (2)</summary>
 
@@ -515,12 +529,54 @@ Current work ledger, reviewed 27 November 2026 against main `1c7ef9b` (#302; CI 
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-058-T01: PR #334 closing sweep · F-058-T02: PR #320 reconciled to 13.1.1: records as JSON, built views, required checks; UI baseline waits on project-harness:F-139-T04 · F-058-T03: PR #320 featurePlans on, records migrated to JSON and prose, order: queue with backlog-queue adopted. — |
+| PR / evidence | Steps: F-058-T01: PR #334 closing sweep · F-058-T02: PR #320 reconciled to 13.1.1: records as JSON, built views, required checks; UI baseline waits on project-harness:F-139-T04; PR #343 closing sweep 2026-12-21 · F-058-T03: PR #320 featurePlans on, records migrated to JSON and prose, order: queue with backlog-queue adopted. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-10 |
 | Verification | Pending |
 | Reviewed | 2026-12-10 |
+
+</details>
+
+---
+
+### <a id="f-098"></a>[✨ F-098](#top)
+
+**Reconcile to Harness 14.9.0 and bring the rule files under their load budgets**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔶 P2 | 🟡 Medium | 2.5 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: F-098-T01 — Copy the changed files from v14.9.0, reconcile the adapted ones and move the stamp (Planned).
+
+| | |
+|---|---|
+| **Issue** | Audit 2026-12-21: openbando is on Harness 14.2.2 while the template is at 14.9.0 (seven releases, 25 copied tools and pages changed); Grover and Hobo reconciled to 14.9.0 in the owner's full sweep of 2026-12-20, openbando did not. check:rule-load warns: always-loaded rules 3,914 tokens (budget 3,500), docs/backlog/records.md 2,017, docs/agents/areas/editor.md 3,102 and docs/agents/areas/flights.md 2,599 (budget 2,000 each). |
+| **Reproduce** | npm run check:freshness lists the template files changed since v14.2.2; npm run check:rule-load prints the four budget warnings. |
+| **Check** | check-harness --strict matches v14.9.0 (or the newest release then), every copied file byte-identical with the tag, adapted files carry the template diff with every project line kept; check:rule-load passes with no budget warning; checks and CI green. |
+
+**Feature steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
+|---|---|---|---|---|---|---|---|---|---|
+| 🟡 Medium | <a id="f-098-t01"></a>F-098-T01 — Copy the changed files from v14.9.0, reconcile the adapted ones and move the stamp | — | 0 h | 1.5 h | Planned | — | [F-098-T02](#f-098-t02) | maintenance | PR #343 recorded (audit 2026-12-21) |
+| 🟢 Small | <a id="f-098-t02"></a>F-098-T02 — Bring the always-loaded rules and the procedure files under their rule-load budgets | — | 0 h | 1 h | Planned | [F-098-T01](#f-098-t01) | — | maintenance | PR #343 recorded (audit 2026-12-21) |
+| 🟡 Medium | **Total** | — | 0 h (0 of 2 steps recorded) | 2.5 h | 0 of 2 completed | | | | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/F-098.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: F-098-T01: PR #343 recorded (audit 2026-12-21) · F-098-T02: PR #343 recorded (audit 2026-12-21). — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-21 |
+| Verification | Pending |
+| Reviewed | 2026-12-21 |
 
 </details>
 
@@ -670,10 +726,10 @@ Current work ledger, reviewed 27 November 2026 against main `1c7ef9b` (#302; CI 
 
 **Feature steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks |
-|---|---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="f-059-t01"></a>F-059-T01 — Adopt bx-floating-panel for every floating panel and remove app-panel's own drag and collapse code | — | 0 h | 2 h | Planned | `bricks:F-056-T01` | [F-060-T03](#f-060-t03) |
-| 🟡 Medium | **Total** | — | 0 h (0 of 1 steps recorded) | 2 h | 0 of 1 completed | | |
+| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas |
+|---|---|---|---|---|---|---|---|---|
+| 🟡 Medium | <a id="f-059-t01"></a>F-059-T01 — Adopt bx-floating-panel for every floating panel and remove app-panel's own drag and collapse code | — | 0 h | 2 h | Planned | `bricks:F-056-T01` | [F-060-T03](#f-060-t03) | editor |
+| 🟡 Medium | **Total** | — | 0 h (0 of 1 steps recorded) | 2 h | 0 of 1 completed | | | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -688,56 +744,6 @@ Current work ledger, reviewed 27 November 2026 against main `1c7ef9b` (#302; CI 
 | Opened | 2026-12-13 |
 | Verification | Pending |
 | Reviewed | 2026-12-13 |
-
-</details>
-
----
-
-### <a id="f-055"></a>[✨ F-055](#top)
-
-**Turn on the dormant procedure settings: reviews, coverage enforcement, work usage, behaviour runner**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟢 Small | 1 h | — | — | 🤖 | — | — |
-
-💻 **→** Next: F-055-T03 — First token and skills reviews (Planned).
-
-| | |
-|---|---|
-| **Issue** | The 2026-11-26 dormant-checks sweep (coordinator `docs/audits/2026-11-26-dormant-checks.md`, rows S1, S2, S3, S5) found no periodic reviews (`reviews` unset), coverage regressions that only warn (`coverage.enforce: false`), work-usage measurement off and no `behaviour.runner`. |
-| **Reproduce** | `.harness.json` on `main` `87e96f2`: no `reviews`, `coverage.enforce: false`, no `workUsage`, no `behaviour`. |
-| **Check** | `.harness.json` sets `reviews` (token, architecture, skills at 30 days), `coverage.enforce: true`, `workUsage.enabled: true` and `behaviour.runner`; the first architecture review with its outside-landscape comparison is in `docs/reviews/architecture/2026-11-26.md`; CI passes with enforcement on (or a real coverage drop is fixed or recorded). First token and skills reviews: F-055-T03. |
-
-**Feature steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas |
-|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-055-t03"></a>F-055-T03 — First token and skills reviews | 1 h | 0 h | 1 h | Planned | maintenance |
-| 🟢 Small | **Total** | 1.75 h | 0 h (0 of 3 steps recorded) | 1 h | 2 of 3 completed | |
-
-<details><summary>Done steps (2)</summary>
-
-| Effort | Step | Estimate | Actual | Status |
-|---|---|---|---|---|
-| — | <a id="f-055-t01"></a>F-055-T01 — Reviews, coverage enforcement, work usage and behaviour runner settings | 0.25 h | 0 h | Completed |
-| — | <a id="f-055-t02"></a>F-055-T02 — First architecture review with outside-landscape comparison | 0.5 h | 0 h | Completed |
-
-</details>
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/F-055.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-11-26 |
-| Verification | Pending |
-| Reviewed | 2026-11-27 |
 
 </details>
 

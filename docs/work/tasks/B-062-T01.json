@@ -6,7 +6,8 @@
   "goal": "Copy the work-usage tools and pages from the release that fixes project-harness:B-142",
   "status": "planned",
   "acceptance": [
-    "tools/work-usage.mjs, usage-launch.mjs and the four work-usage pages copied from a template release that has project-harness:B-142 fixed, listed in .harness.json copied with the work:usage and work:launch scripts; CodeQL passes on the PR."
+    "tools/work-usage.mjs, usage-launch.mjs and the four work-usage pages copied from a template release that has project-harness:B-142 fixed, listed in .harness.json copied with the work:usage and work:launch scripts; CodeQL passes on the PR.",
+    "2026-12-21: project-harness:B-142-T01 met (externalMet): closed, fixed in project-harness#483, first released in Harness v13.2.0; openbando runs v14.2.2 (2026-12-21 Coordinator gap review, checked in the closing sweep). The copy itself is not done: tools/work-usage.mjs is not in .harness.json's copied list; it can go with F-098-T01"
   ],
   "dependsOn": [
     "project-harness:B-142-T01"
@@ -36,9 +37,16 @@
     {
       "pr": 320,
       "note": "opened at the 13.1.1 reconcile"
+    },
+    {
+      "pr": 343,
+      "note": "closing sweep 2026-12-21"
     }
   ],
   "areas": [
     "maintenance"
+  ],
+  "externalMet": [
+    "project-harness:B-142-T01"
   ]
 }
