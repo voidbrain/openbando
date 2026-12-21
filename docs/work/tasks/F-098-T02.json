@@ -32,7 +32,12 @@
     "agentHours": 1
   },
   "category": "docs",
-  "prs": [],
+  "prs": [
+    {
+      "pr": 343,
+      "note": "recorded (audit 2026-12-21)"
+    }
+  ],
   "areas": [
     "maintenance"
   ]
