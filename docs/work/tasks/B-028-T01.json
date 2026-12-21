@@ -4,11 +4,12 @@
   "parent": "B-028",
   "title": "Agent checks New bando after a hidden bando and a full-address search",
   "goal": "Run the B-028 check on the live site and reply pass or the failing step",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "The owner replies pass, or names the failing step, with no address",
     "Owner 2026-12-04 in a 𖣂 nerv session (\"revaluate human steps, convert to agent where possible\"): the agent runs this check itself (browser automation with screenshots, the CLI, logs or CI on this Mac, the dev stack or the base) and records the evidence; a part only a person or a physical device can show goes back to the owner as a new step",
-    "2026-12-16, implemented on branch queue/x2o-1216 (queue X2O): the agent ran the check on the live site (v1.340) with Playwright in headless Chrome, scripts and screenshots outside Git. Pass. (1) A hidden bando imported and opened, then Bandos → New: no \"no map · place hidden\", the map tiles load (15 tiles), \"1 · Area\" enabled. (3) Before a place, Generate 3D is disabled. (2) A full street address with its house number, through the real geocoder: the matches list fills (6 matches), the first is marked (aria-pressed) and the map moves there, Generate 3D enables; another row moves the map and takes the mark. The exact address was found, so the coarser-query fallback was not exercised. Not checked: pointer use on a touch device."
+    "2026-12-16, implemented on branch queue/x2o-1216 (queue X2O): the agent ran the check on the live site (v1.340) with Playwright in headless Chrome, scripts and screenshots outside Git. Pass. (1) A hidden bando imported and opened, then Bandos → New: no \"no map · place hidden\", the map tiles load (15 tiles), \"1 · Area\" enabled. (3) Before a place, Generate 3D is disabled. (2) A full street address with its house number, through the real geocoder: the matches list fills (6 matches), the first is marked (aria-pressed) and the map moves there, Generate 3D enables; another row moves the map and takes the mark. The exact address was found, so the coarser-query fallback was not exercised. Not checked: pointer use on a touch device.",
+    "2026-12-21, closed (closing sweep): the agent's live-site check (evidence above) passed every part of B-028's Check (the map shows after a hidden bando, the matches list fills with the first chosen, Generate waits for a place); #336 merged 2026-12-16 on green CI (PR run 49776531164, merge-train run 49779222204, no retries). Not part of the Check: pointer use on a touch device. B-028-T02 records the result and closes the record"
   ],
   "dependsOn": [],
   "resources": [
@@ -27,9 +28,9 @@
   "effort": {
     "size": "small",
     "estimate": "0.5 h agent",
-    "basis": "Re-estimated 2026-12-04 at agent speed: owner check became agent work. Not a measurement.",
-    "reviewed": "2026-12-04",
-    "agentHours": 0.5,
+    "basis": "Re-estimated 2026-12-04 at agent speed: owner check became agent work. Not a measurement. No actual: closed by the 2026-12-21 sweep, which cannot tell when the step started.",
+    "reviewed": "2026-12-21",
+    "agentHours": 0,
     "baselineAgentHours": 0.5,
     "estimateAgentHours": 0.5
   },
