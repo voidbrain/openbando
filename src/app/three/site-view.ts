@@ -69,7 +69,10 @@ export class SiteViewRenderer {
   handlesEnabled = false;
   onTransform: (phase: 'down' | 'move' | 'up', handle: BuildingHandle, x: number, z: number) => void = () => undefined;
   onMeasurePick: (index: number, label: boolean) => void = () => undefined;
-  private press: { x: number; y: number; moved: boolean; ground: boolean } | null = null;
+  /** `pad`: the press is on the take-off pad; it drags the pad once the pointer moves, a plain click selects it. */
+  private press: { x: number; y: number; moved: boolean; ground: boolean; pad?: BuildingHandle } | null = null;
+  /** The meshes of the take-off pad and the start marker. */
+  private pads: THREE.Object3D[] = [];
 
   constructor(private readonly canvas: HTMLCanvasElement) {
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
@@ -118,6 +121,12 @@ export class SiteViewRenderer {
           this.onTransform('down', handle, point.x, point.z);
           return;
         }
+        const pad = this.padAt(e);
+        if (pad) {
+          this.press = { x: e.clientX, y: e.clientY, moved: false, ground: false, pad };
+          canvas.setPointerCapture(e.pointerId);
+          return;
+        }
       }
       const ground = this.mode === 'draw' && e.button === 0 && !e.shiftKey;
       this.press = { x: e.clientX, y: e.clientY, moved: false, ground };
@@ -128,6 +137,15 @@ export class SiteViewRenderer {
       } else this.drag = { x: e.clientX, y: e.clientY, pan: e.button === 2 || e.shiftKey };
     });
     on('pointermove', (e) => {
+      const pad = this.press?.pad;
+      if (this.press && pad) {
+        if (Math.hypot(e.clientX - this.press.x, e.clientY - this.press.y) <= 4) return;
+        this.press = null;
+        this.transform = pad;
+        canvas.style.cursor = 'grabbing';
+        if (this.selection?.kind !== 'pad') this.onPick({ kind: 'pad' });
+        this.onTransform('down', pad, pad.x, pad.z);
+      }
       if (this.transform) {
         const point = this.pointAtHeight(e, this.transform.y);
         if (point) this.onTransform('move', this.transform, point.x, point.z);
@@ -135,7 +153,7 @@ export class SiteViewRenderer {
       }
       // hover feedback: a handle under the pointer can be dragged (move, or grab a corner, edge or vertex)
       if (!this.press && !this.drag) {
-        const handle = handleAt(e);
+        const handle = handleAt(e) ?? this.padAt(e);
         canvas.style.cursor = handle ? (handle.kind === 'move' ? 'move' : 'grab') : '';
       }
       if (this.press && Math.hypot(e.clientX - this.press.x, e.clientY - this.press.y) > 4) this.press.moved = true;
@@ -325,6 +343,10 @@ export class SiteViewRenderer {
     this.model.setGroundStyle(this.groundStyle);
     if (focus && !indoorFloor) this.focusFloor(spec, focus);
     this.scene.add(this.model.group);
+    this.pads = [];
+    this.model.group.traverse((o) => {
+      if ((o.userData['pick'] as SitePick | undefined)?.kind === 'pad') this.pads.push(o);
+    });
     this.renderer.shadowMap.needsUpdate = true;
     this.refreshSelection();
     if (frameKey !== this.framed) {
@@ -382,6 +404,20 @@ export class SiteViewRenderer {
     return indoorSourcePick(pickModel(this.ray, this.model, this.spec), this.indoorFloor);
   }
 
+  /** The take-off pad under the pointer as a move handle at the point held: the pad itself is what drags (F-021). */
+  private padAt(e: { clientX: number; clientY: number }): BuildingHandle | undefined {
+    if (this.mode !== 'select' || !this.handlesEnabled || this.indoorFloor) return undefined;
+    const r = this.canvas.getBoundingClientRect();
+    this.ray.setFromCamera(
+      new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1),
+      this.camera,
+    );
+    // the pad's few meshes first: the whole model is searched (is anything in front?) only when the ray meets them
+    const hit = this.ray.intersectObjects(this.pads)[0];
+    if (!hit || this.pickAt(e)?.kind !== 'pad') return undefined;
+    return { kind: 'move', sx: 0, sz: 0, x: hit.point.x, y: hit.point.y, z: hit.point.z };
+  }
+
   setSelection(sel: SitePick | null): void {
     this.selection = sel;
     this.refreshSelection();
@@ -433,11 +469,7 @@ export class SiteViewRenderer {
       const basementId = this.indoorFloor?.li === -1 ? this.indoorFloor.id : null;
       const id = basementId ?? (sel.kind === 'building' && !this.indoorFloor ? sel.id : null);
       const building = id ? this.spec.buildings.find((item) => item.id === id) : undefined;
-      if (sel.kind === 'pad' && !this.indoorFloor) {
-        // one move handle over the take-off pad: dragged like a building's, it moves the pad on the ground
-        const c = b.getCenter(new THREE.Vector3());
-        this.addHandles([{ kind: 'move', sx: 0, sz: 0, x: c.x, y: b.max.y + 0.5, z: c.z }], 0.8);
-      } else if (building) {
+      if (building) {
         const size = Math.max(0.6, Math.min(2, Math.max(building.length, building.width) * 0.035));
         const items = basementId
           ? basementHandles(building, siteGround(this.spec).building.get(building.id) ?? 0)

@@ -4,7 +4,7 @@
   "parent": "F-021",
   "title": "Three take-off pad drag fixes: live 3D preview, drag the pad itself, pad on a raised building",
   "goal": "Fix the three defects from the owner's 2026-10-31 check, each with a browser case",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "A browser case per defect fails before and passes after its fix",
     "Every drag previews its result live"
