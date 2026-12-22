@@ -42,7 +42,7 @@ const CASES: Case[] = [
     capability: 'editor-commands',
     ask: {
       en: 'Add a door at the west end of the south wall',
-      it: 'Metti una porta sulla parete sud, in fondo a ovest',
+      it: 'Metti una porta sulla parete sud, all’estremità ovest',
     },
     expected: [
       {
@@ -75,7 +75,7 @@ const CASES: Case[] = [
     id: 'split-four',
     split: 'holdout',
     capability: 'editor-commands',
-    ask: { en: 'Divide the inside into four rooms', it: 'Dividi l’interno in quattro stanze' },
+    ask: { en: 'Divide the inside into four rooms in a row', it: 'Dividi l’interno in quattro stanze in fila' },
     expected: [{ command: { op: 'split_rooms', count: 4 }, open: ['axis', 'doors'] }],
   },
   {
@@ -138,13 +138,14 @@ const CASES: Case[] = [
   },
 ];
 
-/** An invented yard: B1, with one floor, is selected. B2, if there, has two, with a window on each. */
+/** An invented yard: B1, with one floor, is selected. B2, if there, has two: a window on each, a door on the upper. */
 const site = (two = false): SiteSpec => {
   const s = emptySpec({ lat: 45, lon: 12 }, 'Test yard');
   s.buildings = [building('B1', 0, 1)];
   if (two) {
     s.buildings.push(building('B2', 60, 2));
     for (const level of [0, 1]) addOpening(s.buildings[1]!, level, { x: 0, z: -6 }, 'window', 1);
+    addOpening(s.buildings[1]!, 1, { x: 8, z: -6 }, 'door', 1); // so that "windows" cannot be left out
   }
   return s;
 };
@@ -184,10 +185,14 @@ const samples = (field: Field): unknown[] => {
   return f.type === 'boolean' ? [true, false] : f.type === 'string' ? ['Depot 7'] : [0, 1, 2, 5];
 };
 
-/** Fields that change nothing whatever they hold, as the app itself shows: a model may add them. */
+/** Fields that changed nothing with any of the samples: a model may add them. */
 const idle = (command: AiCommand, two?: boolean): Field[] => {
   const want = built(command, two);
   if (!want) throw new Error(`the app refuses ${JSON.stringify(command)}`);
+  // the grader cannot accept a missing field, so an answer that leaves one out must build something else
+  for (const f of (Object.keys(command) as (Field | 'op')[]).filter((k) => k !== 'op'))
+    if (built({ ...command, [f]: undefined }, two) === want)
+      throw new Error(`${JSON.stringify(command)} builds the same without ${f}`);
   return (Object.keys(FIELDS) as (Field | 'op')[]).filter(
     (f): f is Field =>
       f !== 'op' &&
