@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "id": "B-076-T01",
+  "parent": "B-076",
+  "title": "Declare the six tokens and check that every used token is declared",
+  "goal": "Declare the six tokens and check that every used token is declared",
+  "status": "planned",
+  "acceptance": [
+    "Every var() in src names a declared token or has a fallback, a check fails on a new one, and a before and after picture of the five places is in the PR"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "src/styles.scss",
+    "design-system/tokens.json"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0.5 h agent",
+    "basis": "Estimated 2026-12-22 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-22",
+    "agentHours": 0.5
+  },
+  "category": "code",
+  "prs": [
+    {
+      "pr": 362,
+      "note": "recorded"
+    }
+  ],
+  "areas": [
+    "maintenance"
+  ]
+}

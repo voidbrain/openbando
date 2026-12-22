@@ -121,6 +121,7 @@ OpenBando keeps one file per area under `docs/agents/areas/`, linked in the tabl
 | [Panels and Views](docs/agents/areas/panels.md) | Views hierarchy, Hide all / Reset UI |
 | [Languages](docs/agents/areas/languages.md) | the Italian dictionary, `check:i18n` |
 | [UI chrome and contrast](docs/agents/areas/ui-chrome.md) | tokens, control states, contrast |
+| [Moving to Bricks](docs/agents/areas/bricks.md) | hand-built parts and tokens, their counts and Bricks parts |
 | [Future](docs/agents/areas/future.md) | proposals that are not implemented |
 
 ## Privacy

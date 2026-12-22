@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "reviewed": "2026-12-22T18:59:30.118Z",
+  "reviewed": "2026-12-22T21:18:56.533Z",
   "policy": "bbcee169337c26dac3af0542af1082135546a3a8f9e43505203a9da3b38d64b5",
   "inputs": {
-    "AGENTS.md": "60e4dedea4a4f0721222196528ad7d80a53621977127056fb30fe183322d37cc",
+    "AGENTS.md": "93a103a35ca8a1986cca5777d5fabb8db6acc6d67eb3153d20b786ac89e362ec",
     "design-system/README.md": "f020e9fb7f023cd5734c33e538d04c089c3c5ca773af3a749ad1f9c78962d367",
     "docs/BACKLOG-RULES.md": "39fec5caaa975617116abc02641c4e655bd4f7cce8ff13e32a6b10bdf938fb1b",
     "docs/agents/adding-things.md": "36acde3c36530665aa9e113dea0ef4b1a6b190c0c7a65c630084f60c796fc06b",
     "docs/agents/angular.md": "915e7f90734cdea344c8a8ab98f8cd7527cd25480ecde5fb77b357388cc9de82",
-    "docs/agents/areas.md": "0daacda1e35deef9f4b01620b1cfc4ab4a5cb7175cfb72e9d825e9269fa7571c",
+    "docs/agents/areas.md": "c501cb638a47c8cacf35feb18bd18dc56ede08fe773a51b81850c83a6b878ec2",
     "docs/agents/areas/buildings.md": "8564f89d44a9ca54d47678dafe3adc4772848936537a0359647c5bde60c2e856",
     "docs/agents/areas/editor-geometry.md": "239de69c8fa55c16e48b3733f3fd6754a2ab8d74671bad0a7b01c76f6923a3fc",
     "docs/agents/areas/editor-library.md": "de05bf2a3eb355c35dee6d23e722ab96b0dfc228281baa23b21d8e716dc090bd",
@@ -156,6 +156,12 @@
       "disposition": "implemented",
       "target": "docs/agents/areas/editor.md",
       "evidence": "F-042-T01: the editor note says how a right click in the 3D view that did not move the view opens the plan's menu; no safeguard removed. Tests: e2e/context-menu-3d.e2e.ts, failing first. The other inputs are as reviewed in B-070-T01 and F-100-T01"
+    },
+    {
+      "kind": "rule",
+      "disposition": "implemented",
+      "target": "AGENTS.md",
+      "evidence": "2026-12-22 (F-060-T01, #362): one row in the area-notes table and one line in docs/agents/areas.md link the new page docs/agents/areas/bricks.md (hand-built parts and tokens, their counts, their Bricks parts, eight requests). No rule added, changed or removed; the row says when to read it, so it loads only for work on Bricks. Checked: every count in the page against node tools/bricks-counts.mjs, every named part against Bricks' source at 0.40.0; check:rules passes. The other inputs are as reviewed in F-042-T01."
     }
   ]
 }
