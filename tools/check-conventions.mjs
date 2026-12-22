@@ -373,9 +373,21 @@ if (existsSync(registry)) {
       };
       // file\0name (name * : the module as a whole, by a default or namespace import) -> the pages importing it
       const importers = new Map();
-      // comments blanked (line breaks kept): an apostrophe in one inside the braces is not a quote
+      // comments blanked (line breaks kept): an apostrophe in one inside the braces is not a quote; a string is
+      // matched first and kept, so a comment opener inside it opens none (B-215-T02)
       const blankComments = (code) =>
-        code.replace(/\/\/[^\n]*|\/\*[\s\S]*?\*\//g, (m) => m.replace(/[^\n]/g, ' '));
+        code.replace(
+          /'(?:\\.|[^'\\\n])*'|"(?:\\.|[^"\\\n])*"|`(?:\\[\s\S]|[^`\\])*`|\/\/[^\n]*|\/\*[\s\S]*?\*\//g,
+          (m) => (m[0] === '/' ? m.replace(/[^\n]/g, ' ') : m),
+        );
+      // whether a module declares a shared thing: an exported type, interface or class, its default export included,
+      // declared there or by name below (`export default Name;`)
+      const KIND = '(?:declare\\s+)?(?:abstract\\s+)?(?:type|interface|class)';
+      const declaresType = (code) => {
+        if (new RegExp(`^\\s*export\\s+(?:default\\s+)?${KIND}[\\s{]`, 'm').test(code)) return true;
+        const name = code.match(/^\s*export\s+default\s+(\w+)\s*;?\s*$/m)?.[1];
+        return !!name && new RegExp(`^\\s*${KIND}\\s+${name}\\b`, 'm').test(code);
+      };
       for (const page of tsApp)
         for (const m of blankComments(text[page]).matchAll(
           /import\s+(?:type\s+)?([^;'"]*?)\s*from\s*['"](\.[^'"]*)['"]/g,
@@ -436,9 +448,7 @@ if (existsSync(registry)) {
         // a module imported whole counts only when it declares a type, interface or class; a function-only one never
         const found =
           imported === '*'
-            ? /^\s*export\s+(?:declare\s+)?(?:abstract\s+)?(?:type|interface|class)\s/m.test(
-                blankComments(text[at]),
-              )
+            ? declaresType(blankComments(text[at]))
               ? { file: at, name: '*', index: 0 }
               : null
             : declared(at, imported);
