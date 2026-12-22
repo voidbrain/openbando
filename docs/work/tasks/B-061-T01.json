@@ -4,9 +4,10 @@
   "parent": "B-061",
   "title": "Compare the Pt and Vec declarations and merge or rename them",
   "goal": "Compare the Pt and Vec declarations and merge or rename them",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
-    "Each Pt and Vec is either one shared type registered in docs/entities.json or a distinct name for a distinct shape; check:conventions passes."
+    "Each Pt and Vec is either one shared type registered in docs/entities.json or a distinct name for a distinct shape; check:conventions passes.",
+    "2026-12-22, closed (derived closing, F-034-T02): #344 merged 2026-12-22, on green CI; validation automated"
   ],
   "dependsOn": [],
   "resources": [
@@ -27,7 +28,7 @@
     "estimate": "0.25 h agent remaining",
     "basis": "Estimated 2026-12-10 at agent speed. Not a measurement. Implemented 2026-12-21; the PR's CI and merge remain.",
     "reviewed": "2026-12-21",
-    "agentHours": 0.25,
+    "agentHours": 0,
     "baselineAgentHours": 1,
     "estimateAgentHours": 1
   },
