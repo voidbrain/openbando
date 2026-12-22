@@ -11,7 +11,7 @@ Closed records in this archive, grouped by closing date (Monday–Sunday). Links
 
 | Closing week | Features closed | Bugs closed |
 |---|---:|---:|
-| [2026-12-21 – 2026-12-27](#archive-week-2026-12-21) | 2 | 3 |
+| [2026-12-21 – 2026-12-27](#archive-week-2026-12-21) | 2 | 4 |
 | [2026-12-14 – 2026-12-20](#archive-week-2026-12-14) | 5 | 1 |
 | [2026-11-23 – 2026-11-29](#archive-week-2026-11-23) | 6 | 5 |
 | [2026-11-02 – 2026-11-08](#archive-week-2026-11-02) | 1 | 5 |
@@ -2321,6 +2321,42 @@ Earlier: Add a deferred-scan service/browser test to confirm or refute stale pai
 | Opened | 2026-12-14 |
 | Verification | Unit + Simulator import · 2026-12-22 |
 | Reviewed | 2026-12-14 |
+
+</details>
+
+---
+
+### B-067
+
+**Any web page can read the drone's live position from the telemetry bridge**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P2 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-22: [#358](https://github.com/voidbrain/openbando/pull/358), landed in [#359](https://github.com/voidbrain/openbando/pull/359).
+
+| | |
+|---|---|
+| **Issue** | tools/elrs_bridge.py accepts a WebSocket from any page: ws_handler never reads the Origin header. While the bridge runs, a page open in the pilot's browser can connect to it on localhost and receive the GPS position, unless the browser itself stops or asks about local network access (not tested in a browser) (B-038 closed the network side only). A compiled copy, tools/__pycache__/elrs_bridge.cpython-314.pyc, is tracked too and .gitignore does not cover it |
+| **Reproduce** | Run the bridge with --simulate and open a WebSocket with Origin https://untrusted.invalid: it answers 101 and sends lat and lon (run 2026-12-22 on 573e68d with simulated data) |
+| **Check** | A connection whose Origin is not the site, localhost or an address named by option is refused with 403 and gets no data; a client with no Origin is refused too; a test fails before the fix; the .pyc is untracked and __pycache__ ignored |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-22: [#358](https://github.com/voidbrain/openbando/pull/358), landed in [#359](https://github.com/voidbrain/openbando/pull/359). 2026-12-22: opened; first step B-067-T01. 2026-12-22: the step is ready. Decided by the coordinator: a client that sends no Origin is refused too, since the only client is the page, which always sends one. 2026-12-22: B-067-T01 implemented. The bridge answers only the published site and `http://localhost` or `http://127.0.0.1` on any port; `--origin` names any other address the app is opened from. Any other Origin, or none, gets 403 and no data, and the bridge prints the refused address. Any local port is accepted because a program on this computer can send any Origin anyway: the check is for web pages. `tools/elrs-bridge.test.mjs` runs the bridge on its simulated flight and is in CI; it was committed failing first. The compiled copy is untracked and `__pycache__/` ignored. Not tried: a real receiver, and a browser's own prompt for local network access.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-22 |
+| Verification | Unit + Security review · 2026-12-22 · tools/elrs-bridge.test.mjs (failing first) and the reviewer's own probe: a foreign, missing or lookalike Origin gets 403 and no position. A real receiver not tried; follow-ups in B-070 |
+| Reviewed | 2026-12-22 |
 
 </details>
 

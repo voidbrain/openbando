@@ -90,47 +90,6 @@ Current work ledger, reviewed 22 December 2026 against main `573e68d` (#343, mer
 
 ---
 
-### <a id="b-067"></a>[🐞 B-067](#top)
-
-**Any web page can read the drone's live position from the telemetry bridge**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔶 P2 | 🟢 Small | 0.25 h | — | — | 🤖 | — | — |
-
-💻 **→** Next: B-067-T01 — Refuse a WebSocket from an unknown Origin, and untrack the compiled copy (Implemented; verification pending).
-
-| | |
-|---|---|
-| **Issue** | tools/elrs_bridge.py accepts a WebSocket from any page: ws_handler never reads the Origin header. While the bridge runs, a page open in the pilot's browser can connect to it on localhost and receive the GPS position, unless the browser itself stops or asks about local network access (not tested in a browser) (B-038 closed the network side only). A compiled copy, tools/__pycache__/elrs_bridge.cpython-314.pyc, is tracked too and .gitignore does not cover it |
-| **Reproduce** | Run the bridge with --simulate and open a WebSocket with Origin https://untrusted.invalid: it answers 101 and sends lat and lon (run 2026-12-22 on 573e68d with simulated data) |
-| **Check** | A connection whose Origin is not the site, localhost or an address named by option is refused with 403 and gets no data; a client with no Origin is refused too; a test fails before the fix; the .pyc is untracked and __pycache__ ignored |
-
-**Steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
-|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="b-067-t01"></a>B-067-T01 — Refuse a WebSocket from an unknown Origin, and untrack the compiled copy | 1 h | 0 h | 0.25 h | Implemented; verification pending | flying | PR #350 recorded; PR #352 set to ready; PR #358 fix |
-| 🟢 Small | **Total** | 1 h | 0 h (0 of 1 steps recorded) | 0.25 h | 0 of 1 completed | | |
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/B-067.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: B-067-T01: PR #350 recorded; PR #352 set to ready; PR #358 fix. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-12-22 |
-| Verification | Pending |
-| Reviewed | 2026-12-22 |
-
-</details>
-
----
-
 ### <a id="b-017"></a>[🐞 B-017](#top)
 
 **Villetta replay misalignment with video**
@@ -417,6 +376,88 @@ Current work ledger, reviewed 22 December 2026 against main `573e68d` (#343, mer
 | Field | Value |
 |---|---|
 | PR / evidence | Steps: B-069-T01: PR #353 fix. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-22 |
+| Verification | Pending |
+| Reviewed | 2026-12-22 |
+
+</details>
+
+---
+
+### <a id="b-070"></a>[🐞 B-070](#top)
+
+**The simulated telemetry stops after about 9.5 seconds**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0.25 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: B-070-T01 — Wrap the simulated yaw, warn about an --origin that can never match (Implemented; verification pending).
+
+| | |
+|---|---|
+| **Issue** | tools/elrs_bridge.py --simulate sends the heading (0 to 360 degrees) as the yaw of a CRSF attitude frame, a signed 16-bit number of radians x 10000. Above about 188 degrees it does not fit, struct.pack fails and the simulation thread ends. The page stays connected with no new data |
+| **Reproduce** | Run python tools/elrs_bridge.py --simulate, connect the page and wait 10 seconds: the drone stops and the terminal shows a struct.error |
+| **Check** | The simulated flight keeps sending through full turns and for hours; a real heading above 188 degrees reads right; --origin with a trailing slash says what to write; sharing.md names the Origin check |
+
+**Steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="b-070-t01"></a>B-070-T01 — Wrap the simulated yaw, warn about an --origin that can never match | 0.5 h | 0 h | 0.25 h | Implemented; verification pending | maintenance | PR #360 fix |
+| 🟢 Small | **Total** | 0.5 h | 0 h (0 of 1 steps recorded) | 0.25 h | 0 of 1 completed | | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/B-070.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: B-070-T01: PR #360 fix. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-22 |
+| Verification | Pending |
+| Reviewed | 2026-12-22 |
+
+</details>
+
+---
+
+### <a id="b-071"></a>[🐞 B-071](#top)
+
+**The push guard is not installed in the owner's clone**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔹 P3 | 🟢 Small | 0.25 h owner | — | — | — | — | 🤔 |
+
+🧑 **→** Next: [🤔](owner-checks.md#b-071-push-guard-in-this-clone-decision) B-071-T01 — Owner decides whether the push guard is installed in this clone (Planned).
+
+| | |
+|---|---|
+| **Issue** | OpenBando's clone on the owner's Mac has no pre-push hook, so git there does not refuse a push to main, a forced push or an archive rewrite; 11 of the 13 project clones have it (2026-12-22). The tool, tools/guard.mjs, is in the repository, and check:freshness reports the missing hook. Hooks belong to a clone, so no PR can bring it. Related: project-harness:F-166 (the guard's Claude Code adapter, also the owner's decision) |
+| **Reproduce** | node tools/guard.mjs status in the clone says: Guard not installed |
+| **Check** | The owner's answer and its date are recorded; after a yes, node tools/guard.mjs status in the clone says it is installed (undo: delete .git/hooks/pre-push) |
+
+**Steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | Who | PRs |
+|---|---|---|---|---|---|---|:---:|---|
+| 🟢 Small | <a id="b-071-t01"></a>B-071-T01 — Owner decides whether the push guard is installed in this clone | — | 0 h | 0 h agent + 0.25 h owner | Planned | maintenance | [🤔](owner-checks.md#b-071-push-guard-in-this-clone-decision) | PR #360 recorded |
+| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0.25 h owner | 0 of 1 completed | | | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/B-071.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: B-071-T01: PR #360 recorded. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-22 |
@@ -832,47 +873,6 @@ Current work ledger, reviewed 22 December 2026 against main `573e68d` (#343, mer
 
 ---
 
-### <a id="f-021"></a>[✨ F-021](#top)
-
-**Move the take-off pad in the editor**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0.25 h | — | — | 🤖 | — | — |
-
-💻 **→** Next: F-021-T01 — Three take-off pad drag fixes: live 3D preview, drag the pad itself, pad on a raised building (Implemented; verification pending).
-
-| | |
-|---|---|
-| **Issue** | Move the take-off pad in the editor. |
-| **Reproduce** | Select and drag the take-off pad slab in editor 3D, including onto the raised greenhouse. |
-| **Check** | The slab itself drags with live preview, remains visible on drop, and moves in one undo step. |
-
-**Feature steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
-|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-021-t01"></a>F-021-T01 — Three take-off pad drag fixes: live 3D preview, drag the pad itself, pad on a raised building | 4 h | 0 h | 0.25 h | Implemented; verification pending | editor | PR #356 three drag fixes |
-| 🟢 Small | **Total** | 4 h | 0 h (0 of 1 steps recorded) | 0.25 h | 0 of 1 completed | | |
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/F-021.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: F-021-T01: PR #356 three drag fixes. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-10-29 |
-| Verification | Pending |
-| Reviewed | 2026-10-31 |
-
-</details>
-
----
-
 ### <a id="f-097"></a>[✨ F-097](#top)
 
 **Reconcile Harness 14.2.1 -> 14.2.2**
@@ -1009,9 +1009,9 @@ Current work ledger, reviewed 22 December 2026 against main `573e68d` (#343, mer
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟡 Medium | 1.75 h | — | — | 🤖 | — | — |
+| 🔴 Open | 🔹 P3 | 🟡 Medium | 1.5 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: F-056-T01 — Threat-map checker with the closed-gap rule (Implemented; verification pending).
+💻 **→** Next: F-056-T02 — Write the threat map (Planned).
 
 | | |
 |---|---|
@@ -1021,11 +1021,18 @@ Current work ledger, reviewed 22 December 2026 against main `573e68d` (#343, mer
 
 **Feature steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
-|---|---|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-056-t01"></a>F-056-T01 — Threat-map checker with the closed-gap rule | 1 h | 0 h | 0.25 h | Implemented; verification pending | — | [F-056-T02](#f-056-t02) | maintenance | PR #357 checker |
-| 🟡 Medium | <a id="f-056-t02"></a>F-056-T02 — Write the threat map | 1.5 h | 0 h | 1.5 h | Planned | [F-056-T01](#f-056-t01) | — | maintenance | — |
-| 🟡 Medium | **Total** | 2.5 h | 0 h (0 of 2 steps recorded) | 1.75 h | 0 of 2 completed | | | | |
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟡 Medium | <a id="f-056-t02"></a>F-056-T02 — Write the threat map | 1.5 h | 0 h | 1.5 h | Planned | maintenance | — |
+| 🟡 Medium | **Total** | 2.5 h | 0 h (0 of 2 steps recorded) | 1.5 h | 1 of 2 completed | | |
+
+<details><summary>Done steps (1)</summary>
+
+| Effort | Step | Estimate | Actual | Status | PRs |
+|---|---|---|---|---|---|
+| — | <a id="f-056-t01"></a>F-056-T01 — Threat-map checker with the closed-gap rule | 1 h | 0 h | Completed | PR #357 checker; PR #360 closed |
+
+</details>
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -1034,7 +1041,7 @@ Current work ledger, reviewed 22 December 2026 against main `573e68d` (#343, mer
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-056-T01: PR #357 checker. — |
+| PR / evidence | Steps: F-056-T01: PR #357 checker; PR #360 closed. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-11-26 |
@@ -1210,6 +1217,55 @@ Current work ledger, reviewed 22 December 2026 against main `573e68d` (#343, mer
 | Opened | 2026-12-13 |
 | Verification | Pending |
 | Reviewed | 2026-12-13 |
+
+</details>
+
+---
+
+### <a id="f-021"></a>[✨ F-021](#top)
+
+**Move the take-off pad in the editor**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔹 P3 | 🟢 Small | 0.25 h owner | — | — | — | 🧑‍🔧 | — |
+
+🧑 **→** Next: [🧑‍🔧](owner-checks.md#f-021-take-off-pad-dragged-in-3d) F-021-T02 — Owner checks the three take-off pad fixes on the live site (Planned).
+
+| | |
+|---|---|
+| **Issue** | Move the take-off pad in the editor. |
+| **Reproduce** | Select and drag the take-off pad slab in editor 3D, including onto the raised greenhouse. |
+| **Check** | The slab itself drags with live preview, remains visible on drop, and moves in one undo step. |
+
+**Feature steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | Who | PRs |
+|---|---|---|---|---|---|---|:---:|---|
+| 🟢 Small | <a id="f-021-t02"></a>F-021-T02 — Owner checks the three take-off pad fixes on the live site | — | 0 h | 0 h agent + 0.25 h owner | Planned | editor | [🧑‍🔧](owner-checks.md#f-021-take-off-pad-dragged-in-3d) | PR #360 recorded |
+| 🟢 Small | **Total** | 4 h (1 of 2 steps) | 0 h (0 of 2 steps recorded) | 0.25 h owner | 1 of 2 completed | | | |
+
+<details><summary>Done steps (1)</summary>
+
+| Effort | Step | Estimate | Actual | Status | PRs |
+|---|---|---|---|---|---|
+| — | <a id="f-021-t01"></a>F-021-T01 — Three take-off pad drag fixes: live 3D preview, drag the pad itself, pad on a raised building | 4 h | 0 h | Completed | PR #356 three drag fixes; PR #360 closed |
+
+</details>
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/F-021.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: F-021-T01: PR #356 three drag fixes; PR #360 closed · F-021-T02: PR #360 recorded. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-10-29 |
+| Verification | Pending |
+| Reviewed | 2026-10-31 |
 
 </details>
 
