@@ -30,6 +30,26 @@ function bando(name: string): SiteSpec {
   return s;
 }
 
+const house = (): SiteSpec['buildings'][number] => ({
+  id: 'h',
+  name: 'h',
+  pos: { x: 20, z: 20 },
+  rotDeg: 0,
+  length: 10,
+  width: 8,
+  levels: [
+    {
+      baseY: 0,
+      height: 3,
+      sides: { n: true, s: true, e: true, w: true },
+      doors: {},
+      partitions: [],
+      roof: 'flat',
+      roofRise: 0.4,
+    },
+  ],
+});
+
 describe('a hidden export never tells the place (B-065)', () => {
   beforeEach(() => localStorage.clear());
   afterEach(() => {
@@ -55,6 +75,66 @@ describe('a hidden export never tells the place (B-065)', () => {
         expect(f.name).not.toMatch(/1-23|2-34/); // the digits of a name made of coordinates, as a file name
         expect(f.text).not.toMatch(PLACE);
       });
+
+  /** Every value that could tie two files together: ids, names, terrain keys and times, anywhere in the file. */
+  function links(o: unknown, key = ''): string[] {
+    if (Array.isArray(o)) return o.flatMap((v) => links(v, key));
+    if (o && typeof o === 'object') return Object.entries(o).flatMap(([k, v]) => links(v, k));
+    const tie = /^(id|inst|name|key|building|example)$|At$/.test(key);
+    return tie && (typeof o === 'string' || typeof o === 'number') ? [`${o}`] : [];
+  }
+
+  it('shares no id, time or name with an exact export of the same bando, and imports beside it', async () => {
+    const s = bando(names[0]!);
+    const block = { id: 'local/via-inventata', v: 1, inst: 'i-1', params: {}, at: { x: 0, z: 0 }, rot: 0 };
+    const shop = { ...house(), id: 'b-borgo-1', name: 'Bottega Borgo' }; // from the map, saved before names were marked
+    s.buildings = [
+      shop,
+      {
+        ...shop,
+        id: 'b-borgo-2',
+        name: 'Molino Finto',
+        block,
+        fixtures: [{ ...s.structures![1]!, id: 'fix-1', name: 'Camino Inventata', block }],
+      },
+    ];
+    s.structures!.push({ ...s.structures![1]!, id: 'c', name: 'Torre Borgo', nameFromMap: undefined, block });
+    s.walls = [{ a: { x: 0, z: 0 }, b: { x: 5, z: 0 }, height: 2, thick: 0.2, block }];
+    s.trees = [{ x: 9, z: 9, h: 4, r: 1, kind: 'd', block }];
+    const outline = [
+      { x: 0, z: 0 },
+      { x: 5, z: 0 },
+      { x: 5, z: 5 },
+    ];
+    s.underground = [
+      { id: 'ug-borgo', name: 'Rifugio Finto', outline, floor: -5, ceiling: -2, shape: 'box', wall: 0.3 },
+    ];
+    s.takeoffOn = { building: 'b-borgo-2', level: 1 };
+    TestBed.inject(SiteLibraryService).save(s);
+    const site = TestBed.inject(SiteService);
+    const exact = links(JSON.parse((await site.exportShared(s.id, 'exact'))!.text));
+    const file = (await site.exportShared(s.id, 'hidden'))!;
+    const hidden = links(JSON.parse(file.text));
+    expect(exact).toContain('Molino Finto'); // the walk sees them
+    expect(exact).toContain('i-1');
+    expect(hidden.filter((v) => exact.includes(v))).toEqual([]);
+    expect(file.text).not.toMatch(/inventata|borgo|finto/i);
+
+    expect(site.importJson(file.text)).toBe(true);
+    const got = site.active();
+    expect(got.buildings.map((b) => b.name)).toEqual(['Building 1', 'Building 2']);
+    expect(got.structures!.map((x) => x.name)).toEqual(['Bridge', 'Silo', 'Silo']);
+    expect(got.underground!.map((u) => u.name)).toEqual(['Underground 1']);
+    const ids = [
+      ...got.buildings,
+      ...got.buildings.flatMap((b) => b.fixtures ?? []),
+      ...got.structures!,
+      ...got.underground!,
+    ];
+    expect(new Set(ids.map((x) => x.id)).size).toBe(7);
+    expect(got.takeoffOn).toEqual({ building: got.buildings[1]!.id, level: 1 }); // still on the same roof
+    expect(TestBed.inject(SiteLibraryService).load(s.id)!.name).toBe(names[0]); // the original stays
+  });
 
   it('an exact export keeps the name and the example it came from', async () => {
     const s = bando(names[0]!);
