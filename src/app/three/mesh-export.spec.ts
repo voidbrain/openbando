@@ -53,4 +53,21 @@ describe('exportSiteMesh', () => {
     expect(out.sidecar.geo).toBeUndefined();
     expect(JSON.stringify(out.sidecar)).not.toContain('45.4642');
   });
+
+  it.each(['Via Inventata 12, Borgo Finto', '1.23456, 2.34567'])(
+    'never tells the name "%s" of a bando whose place is hidden, in the files or their names (B-065)',
+    async (name) => {
+      const spec = { ...site(), name, privacy: 'hidden' as const };
+      const out = await exportSiteMesh(spec);
+      const text = new TextDecoder('latin1');
+      const all = [
+        text.decode(out.glb),
+        text.decode(out.stl),
+        JSON.stringify(out.sidecar),
+        ...Object.values(out.names),
+      ];
+      expect(all.join('\n')).not.toMatch(/inventata|borgo|finto|1.23456|2.34567|45\.4642/i);
+      expect(out.sidecar.site).toBe('Hidden bando');
+    },
+  );
 });
