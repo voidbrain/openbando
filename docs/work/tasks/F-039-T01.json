@@ -4,7 +4,7 @@
   "parent": "F-039",
   "title": "Browser and combined coverage in the coverage table",
   "goal": "Adopt the harness browser coverage collector (released in 3.3.0): Playwright fixture, per-shard artifacts merged in CI, Browser and Combined tables",
-  "status": "planned",
+  "status": "ready",
   "acceptance": [
     "The coverage page shows Browser and Combined tables built in CI from all e2e shards",
     "Unit coverage figures are unchanged"

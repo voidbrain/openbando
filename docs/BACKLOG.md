@@ -98,19 +98,19 @@ Current work ledger, reviewed 22 December 2026 against main `573e68d` (#343, mer
 |---|---|---|---|---|---|:---:|:---:|:---:|
 | 🔴 Open | 🔶 P2 | 🟢 Small | 1 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: B-067-T01 — Refuse a WebSocket from an unknown Origin, and untrack the compiled copy (Planned).
+💻 **→** Next: B-067-T01 — Refuse a WebSocket from an unknown Origin, and untrack the compiled copy (Ready).
 
 | | |
 |---|---|
 | **Issue** | tools/elrs_bridge.py accepts a WebSocket from any page: ws_handler never reads the Origin header. While the bridge runs, a page open in the pilot's browser can connect to it on localhost and receive the GPS position, unless the browser itself stops or asks about local network access (not tested in a browser) (B-038 closed the network side only). A compiled copy, tools/__pycache__/elrs_bridge.cpython-314.pyc, is tracked too and .gitignore does not cover it |
 | **Reproduce** | Run the bridge with --simulate and open a WebSocket with Origin https://untrusted.invalid: it answers 101 and sends lat and lon (run 2026-12-22 on 573e68d with simulated data) |
-| **Check** | A connection whose Origin is not the site, localhost or an address named by option is refused with 403 and gets no data; a client with no Origin is handled as the step decides and records; a test fails before the fix; the .pyc is untracked and __pycache__ ignored |
+| **Check** | A connection whose Origin is not the site, localhost or an address named by option is refused with 403 and gets no data; a client with no Origin is refused too; a test fails before the fix; the .pyc is untracked and __pycache__ ignored |
 
 **Steps**
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
 |---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="b-067-t01"></a>B-067-T01 — Refuse a WebSocket from an unknown Origin, and untrack the compiled copy | — | 0 h | 1 h | Planned | flying | PR #350 recorded |
+| 🟢 Small | <a id="b-067-t01"></a>B-067-T01 — Refuse a WebSocket from an unknown Origin, and untrack the compiled copy | — | 0 h | 1 h | Ready | flying | PR #350 recorded; PR #352 set to ready |
 | 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 1 h | 0 of 1 completed | | |
 
 <details>
@@ -120,7 +120,7 @@ Current work ledger, reviewed 22 December 2026 against main `573e68d` (#343, mer
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: B-067-T01: PR #350 recorded. — |
+| PR / evidence | Steps: B-067-T01: PR #350 recorded; PR #352 set to ready. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-22 |
@@ -387,7 +387,7 @@ Current work ledger, reviewed 22 December 2026 against main `573e68d` (#343, mer
 |---|---|---|---|---|---|:---:|:---:|:---:|
 | 🔴 Open | 🔹 P3 | 🟢 Small | 1 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: B-068-T01 — Expire the cache, cap it and limit requests in the map-data proxy (Planned).
+💻 **→** Next: B-068-T01 — Expire the cache, cap it and limit requests in the map-data proxy (Ready).
 
 | | |
 |---|---|
@@ -399,7 +399,7 @@ Current work ledger, reviewed 22 December 2026 against main `573e68d` (#343, mer
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
 |---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="b-068-t01"></a>B-068-T01 — Expire the cache, cap it and limit requests in the map-data proxy | — | 0 h | 1 h | Planned | maintenance | PR #350 recorded |
+| 🟢 Small | <a id="b-068-t01"></a>B-068-T01 — Expire the cache, cap it and limit requests in the map-data proxy | — | 0 h | 1 h | Ready | maintenance | PR #350 recorded |
 | 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 1 h | 0 of 1 completed | | |
 
 <details>
@@ -564,7 +564,7 @@ Current work ledger, reviewed 22 December 2026 against main `573e68d` (#343, mer
 |---|---|---|---|---|---|:---:|:---:|:---:|
 | 🔴 Open | 🔶 P2 | 🟡 Medium | 3.5 h | `bricks:F-062-T01` | — | 🤖 | — | — |
 
-💻 **→** Next: F-058-T04 — The axe pass per route in the browser suite (Planned).
+💻 **→** Next: F-058-T04 — The axe pass per route in the browser suite (Ready).
 
 | | |
 |---|---|
@@ -576,7 +576,7 @@ Current work ledger, reviewed 22 December 2026 against main `573e68d` (#343, mer
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
 |---|---|---|---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="f-058-t04"></a>F-058-T04 — The axe pass per route in the browser suite | 2 h | 0 h | 2 h | Planned | — | — | maintenance | — |
+| 🟡 Medium | <a id="f-058-t04"></a>F-058-T04 — The axe pass per route in the browser suite | 2 h | 0 h | 2 h | Ready | — | — | maintenance | — |
 | 🟡 Medium | <a id="f-058-t02"></a>F-058-T02 — Built backlog views and the UI baseline | 1.5 h | 0 h | 1.5 h | Planned | `bricks:F-062-T01` | — | maintenance | PR #320 reconciled to 13.1.1: records as JSON, built views, required checks; UI baseline waits on project-harness:F-139-T04; PR #343 closing sweep 2026-12-21 |
 | 🟡 Medium | **Total** | 8.5 h | 0 h (0 of 4 steps recorded) | 3.5 h | 2 of 4 completed | | | | |
 
@@ -913,7 +913,7 @@ Current work ledger, reviewed 22 December 2026 against main `573e68d` (#343, mer
 |---|---|---|---|---|---|:---:|:---:|:---:|
 | 🔴 Open | 🔹 P3 | 🟡 Medium | 4 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: F-039-T01 — Browser and combined coverage in the coverage table (Planned).
+💻 **→** Next: F-039-T01 — Browser and combined coverage in the coverage table (Ready).
 
 | | |
 |---|---|
@@ -925,7 +925,7 @@ Current work ledger, reviewed 22 December 2026 against main `573e68d` (#343, mer
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas |
 |---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="f-039-t01"></a>F-039-T01 — Browser and combined coverage in the coverage table | 4 h | 0 h | 4 h | Planned | maintenance |
+| 🟡 Medium | <a id="f-039-t01"></a>F-039-T01 — Browser and combined coverage in the coverage table | 4 h | 0 h | 4 h | Ready | maintenance |
 | 🟡 Medium | **Total** | 4 h | 0 h (0 of 1 steps recorded) | 4 h | 0 of 1 completed | |
 
 <details>
@@ -954,7 +954,7 @@ Current work ledger, reviewed 22 December 2026 against main `573e68d` (#343, mer
 |---|---|---|---|---|---|:---:|:---:|:---:|
 | 🔴 Open | 🔹 P3 | 🟡 Medium | 3 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: F-042-T01 — Right-click in the editor 3D view opens the plan's context menu (Planned).
+💻 **→** Next: F-042-T01 — Right-click in the editor 3D view opens the plan's context menu (Ready).
 
 | | |
 |---|---|
@@ -966,7 +966,7 @@ Current work ledger, reviewed 22 December 2026 against main `573e68d` (#343, mer
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas |
 |---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="f-042-t01"></a>F-042-T01 — Right-click in the editor 3D view opens the plan's context menu | 3 h | 0 h | 3 h | Planned | editor |
+| 🟡 Medium | <a id="f-042-t01"></a>F-042-T01 — Right-click in the editor 3D view opens the plan's context menu | 3 h | 0 h | 3 h | Ready | editor |
 | 🟡 Medium | **Total** | 3 h | 0 h (0 of 1 steps recorded) | 3 h | 0 of 1 completed | |
 
 <details>
@@ -1119,7 +1119,7 @@ Current work ledger, reviewed 22 December 2026 against main `573e68d` (#343, mer
 |---|---|---|---|---|---|:---:|:---:|:---:|
 | 🔴 Open | 🔹 P3 | 🔴 Large | 8 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: F-041-T01 — Collision detector for a replay: moments inside a solid, one click to fix (Planned).
+💻 **→** Next: F-041-T01 — Collision detector for a replay: moments inside a solid, one click to fix (Ready).
 
 | | |
 |---|---|
@@ -1131,7 +1131,7 @@ Current work ledger, reviewed 22 December 2026 against main `573e68d` (#343, mer
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas |
 |---|---|---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="f-041-t01"></a>F-041-T01 — Collision detector for a replay: moments inside a solid, one click to fix | 4 h | 0 h | 4 h | Planned | — | [F-041-T02](#f-041-t02) | replay |
+| 🟡 Medium | <a id="f-041-t01"></a>F-041-T01 — Collision detector for a replay: moments inside a solid, one click to fix | 4 h | 0 h | 4 h | Ready | — | [F-041-T02](#f-041-t02) | replay |
 | 🟡 Medium | <a id="f-041-t02"></a>F-041-T02 — Measure learned image features in place of edges on the three moments | 4 h | 0 h | 4 h | Planned | [F-041-T01](#f-041-t01) | — | replay |
 | 🔴 Large | **Total** | 8 h | 0 h (0 of 2 steps recorded) | 8 h | 0 of 2 completed | | | |
 
@@ -1161,7 +1161,7 @@ Current work ledger, reviewed 22 December 2026 against main `573e68d` (#343, mer
 |---|---|---|---|---|---|:---:|:---:|:---:|
 | 🔴 Open | 🔹 P3 | 🔴 Large | 6 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: F-043-T01 — Line tools draw by click A, live preview, click B, keeping the drag (Planned).
+💻 **→** Next: F-043-T01 — Line tools draw by click A, live preview, click B, keeping the drag (Ready).
 
 | | |
 |---|---|
@@ -1173,7 +1173,7 @@ Current work ledger, reviewed 22 December 2026 against main `573e68d` (#343, mer
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas |
 |---|---|---|---|---|---|---|
-| 🔴 Large | <a id="f-043-t01"></a>F-043-T01 — Line tools draw by click A, live preview, click B, keeping the drag | 6 h | 0 h | 6 h | Planned | editor |
+| 🔴 Large | <a id="f-043-t01"></a>F-043-T01 — Line tools draw by click A, live preview, click B, keeping the drag | 6 h | 0 h | 6 h | Ready | editor |
 | 🔴 Large | **Total** | 6 h | 0 h (0 of 1 steps recorded) | 6 h | 0 of 1 completed | |
 
 <details>
@@ -1202,7 +1202,7 @@ Current work ledger, reviewed 22 December 2026 against main `573e68d` (#343, mer
 |---|---|---|---|---|---|:---:|:---:|:---:|
 | 🔴 Open | 🔹 P3 | 🟣 Very large | 11.5 h agent + 0.5 h owner | [F-059-T01](#f-059-t01) | — | 🤖 | ⏳ 🧑‍🔧 | — |
 
-💻 **→** Next: F-060-T01 — Map OpenBando's hand-built parts and tokens to Bricks (Planned).
+💻 **→** Next: F-060-T01 — Map OpenBando's hand-built parts and tokens to Bricks (Ready).
 
 | | |
 |---|---|
@@ -1214,7 +1214,7 @@ Current work ledger, reviewed 22 December 2026 against main `573e68d` (#343, mer
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | Who |
 |---|---|---|---|---|---|---|---|---|:---:|
-| 🟢 Small | <a id="f-060-t01"></a>F-060-T01 — Map OpenBando's hand-built parts and tokens to Bricks | — | 0 h | 1 h | Planned | — | [F-060-T02](#f-060-t02) | maintenance | 🤖 |
+| 🟢 Small | <a id="f-060-t01"></a>F-060-T01 — Map OpenBando's hand-built parts and tokens to Bricks | — | 0 h | 1 h | Ready | — | [F-060-T02](#f-060-t02) | maintenance | 🤖 |
 | 🟡 Medium | <a id="f-060-t02"></a>F-060-T02 — OpenBando's look on Bricks tokens | — | 0 h | 3 h | Planned | [F-060-T01](#f-060-t01) | [F-060-T03](#f-060-t03) | maintenance | ⏳ 🤖 |
 | 🟡 Medium | <a id="f-060-t03"></a>F-060-T03 — Buttons and icon buttons move to Bricks | — | 0 h | 3 h | Planned | [F-060-T02](#f-060-t02), [F-059-T01](#f-059-t01) | [F-060-T04](#f-060-t04) | maintenance | ⏳ 🤖 |
 | 🟡 Medium | <a id="f-060-t04"></a>F-060-T04 — Inputs, selects, toggles and checkboxes move to Bricks | — | 0 h | 3 h | Planned | [F-060-T03](#f-060-t03) | [F-060-T05](#f-060-t05) | maintenance | ⏳ 🤖 |

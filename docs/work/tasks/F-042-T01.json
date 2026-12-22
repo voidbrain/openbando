@@ -4,7 +4,7 @@
   "parent": "F-042",
   "title": "Right-click in the editor 3D view opens the plan's context menu",
   "goal": "Reuse the plan's context menu with the 3D pick (element or ground point), with a browser case for a building and the ground",
-  "status": "planned",
+  "status": "ready",
   "acceptance": [
     "A browser case right-clicks a building and the ground in 3D and sees the plan's menu"
   ],
