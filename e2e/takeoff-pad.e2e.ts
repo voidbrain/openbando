@@ -168,7 +168,9 @@ test('the take-off pad can stand on a flat roof', async ({ page }) => {
   const downloading = page.waitForEvent('download');
   await card.getByRole('button', { name: 'Export', exact: true }).click();
   const spec = JSON.parse((await readFile((await (await downloading).path())!)).toString()) as SiteSpec;
-  expect(spec.takeoffOn).toEqual({ building: 'h', level: 2 });
+  // a hidden bando leaves with new ids (B-065): the pad still stands on the same building's roof
+  expect(spec.buildings[0]!.id).not.toBe('h');
+  expect(spec.takeoffOn).toEqual({ building: spec.buildings[0]!.id, level: 2 });
 });
 
 /** In the 3D view the selected take-off pad has a move handle; dragging it moves pad and start together (F-035). */

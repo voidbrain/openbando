@@ -4,7 +4,7 @@
   "parent": "F-041",
   "title": "Collision detector for a replay: moments inside a solid, one click to fix",
   "goal": "Detect the moments where the replay passes through a solid and offer a one-click fix by hand",
-  "status": "planned",
+  "status": "ready",
   "acceptance": [
     "Unit tests on the detector; a browser case lists a known collision and fixes it"
   ],
