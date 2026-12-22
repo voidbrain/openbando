@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { GLTFExporter } from 'three/examples/jsm/exporters/GLTFExporter.js';
 import { STLExporter } from 'three/examples/jsm/exporters/STLExporter.js';
+import { toGeoAt } from '../core/geo';
 import type { SiteSpec } from '../core/site-spec';
 import { buildSiteFromSpec } from './site-model';
 
@@ -11,9 +12,15 @@ export interface MeshSidecar {
   site: string;
   units: 'metres';
   scale: number;
-  /** The mesh origin: the ground point under the take-off pad, in the site's own metres (x east, z south). */
-  origin: { kind: 'take-off pad'; siteX: number; siteZ: number; heightM: 0 };
-  /** Where the site lies on Earth (absent for a bando whose place is hidden). +X points `bearingDeg` clockwise from true north. */
+  /**
+   * The mesh origin: the ground under the take-off pad, also when the pad stands on a floor or a roof. `site*` = where
+   * that point lies in the site's own metres; `heightM` = its height in the mesh files.
+   */
+  origin: { kind: 'take-off pad'; siteX: number; siteY: number; siteZ: number; heightM: 0 };
+  /**
+   * Where the mesh origin (not the site's centre) lies on Earth, absent for a bando whose place is hidden. `bearingDeg` as
+   * the app uses it: 0 = +X to the east, clockwise from there. `heightM` is above the ground there, not above the sea.
+   */
   geo?: { lat: number; lon: number; heightM: 0; bearingDeg: number };
   files: { name: string; axes: string }[];
 }
@@ -49,8 +56,10 @@ function flatten(root: THREE.Object3D): THREE.Group {
 /** The site's 3D model as a glTF binary (Y up, as glTF requires) and a binary STL (Z up, for MuJoCo), plus the sidecar. */
 export async function exportSiteMesh(spec: SiteSpec): Promise<MeshExport> {
   const model = buildSiteFromSpec(spec);
+  const start = spec.droneStart;
+  const groundY = model.ground.start;
   const flat = flatten(model.group);
-  const shift = new THREE.Matrix4().makeTranslation(-spec.droneStart.x, 0, -spec.droneStart.z);
+  const shift = new THREE.Matrix4().makeTranslation(-start.x, -groundY, -start.z);
   flat.children.forEach((c) => (c as THREE.Mesh).geometry.applyMatrix4(shift));
   const glb = (await new GLTFExporter().parseAsync(flat, { binary: true })) as ArrayBuffer;
   // Y up, x east, z south → Z up, x east, y north: (x, y, z) → (x, −z, y).
@@ -64,19 +73,21 @@ export async function exportSiteMesh(spec: SiteSpec): Promise<MeshExport> {
   const site = spec.privacy === 'hidden' ? 'Hidden bando' : spec.name;
   const base = site.replace(/[^\w-]+/g, '-').replace(/^-+|-+$/g, '') || 'bando';
   const names = { glb: `${base}.glb`, stl: `${base}.stl`, json: `${base}.mesh.json` };
+  const bearing = spec.bearingDeg;
+  const [lat, lon] = toGeoAt(spec.origin, start.x, start.z, { rot: -bearing, dx: 0, dz: 0 });
+  const compass = (deg: number): string => `to compass ${Math.round((((deg + bearing) % 360) + 360) % 360)}°`;
+  const [east, south, north] = bearing ? [compass(90), compass(180), compass(0)] : ['east', 'south', 'north'];
   const sidecar: MeshSidecar = {
     format: 'openbando-mesh',
     version: 1,
     site,
     units: 'metres',
     scale: 1,
-    origin: { kind: 'take-off pad', siteX: spec.droneStart.x, siteZ: spec.droneStart.z, heightM: 0 },
-    ...(spec.privacy === 'hidden'
-      ? {}
-      : { geo: { lat: spec.origin.lat, lon: spec.origin.lon, heightM: 0 as const, bearingDeg: spec.bearingDeg } }),
+    origin: { kind: 'take-off pad', siteX: start.x, siteY: groundY, siteZ: start.z, heightM: 0 },
+    ...(spec.privacy === 'hidden' ? {} : { geo: { lat, lon, heightM: 0 as const, bearingDeg: bearing } }),
     files: [
-      { name: names.glb, axes: 'Y up, +X east, +Z south (glTF)' },
-      { name: names.stl, axes: 'Z up, +X east, +Y north (MuJoCo, Gazebo)' },
+      { name: names.glb, axes: `Y up, +X ${east}, +Z ${south} (glTF)` },
+      { name: names.stl, axes: `Z up, +X ${east}, +Y ${north} (MuJoCo, Gazebo)` },
     ],
   };
   return { glb, stl, sidecar, names };
