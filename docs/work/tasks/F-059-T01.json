@@ -32,5 +32,8 @@
     "reviewed": "2026-12-13",
     "agentHours": 2
   },
-  "category": "code"
+  "category": "code",
+  "areas": [
+    "editor"
+  ]
 }
