@@ -4,15 +4,22 @@
   "parent": "B-067",
   "title": "Refuse a WebSocket from an unknown Origin, and untrack the compiled copy",
   "goal": "Refuse a WebSocket from an unknown Origin, and untrack the compiled copy",
-  "status": "planned",
+  "status": "ready",
   "acceptance": [
-    "A connection whose Origin is not the site, localhost or an address named by option is refused with 403 and gets no data; a client with no Origin is handled as the step decides and records; a test fails before the fix; the .pyc is untracked and __pycache__ ignored"
+    "A connection whose Origin is not the site, localhost or an address named by option is refused with 403 and gets no data; a client with no Origin is refused too (decided 2026-12-22); a test fails before the fix; the .pyc is untracked and __pycache__ ignored"
   ],
   "dependsOn": [],
   "resources": [
     "tools/elrs_bridge.py",
     ".gitignore",
-    "tools/__pycache__/elrs_bridge.cpython-314.pyc"
+    "tools/__pycache__/elrs_bridge.cpython-314.pyc",
+    "tools/elrs-bridge.test.mjs",
+    ".github/workflows/ci.yml",
+    "docs/racing/README.md",
+    "docs/agents/areas/sharing.md",
+    "docs/agents/maintenance-review.json",
+    "docs/work/records/B-067.md",
+    "docs/work/tasks/B-067-T01.json"
   ],
   "capabilities": [
     "bounded-edit"
@@ -36,6 +43,10 @@
     {
       "pr": 350,
       "note": "recorded"
+    },
+    {
+      "pr": 352,
+      "note": "set to ready"
     }
   ],
   "areas": [
