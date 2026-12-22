@@ -4,7 +4,7 @@
 
 The element-level part of the impact map ([impact-map.md](impact-map.md), from the harness, lists what must follow a change). Every control the templates show, with its label, its `data-tour` mark, the guide steps that show it as a tip on hover and the guide steps whose clips use it (F-032). Generated; CI fails when this page differs from the code.
 
-**411 controls** · 9 with a tip on hover · 121 with a title · 18 shown in a clip · 31 whose name the script cannot read (a bound expression; axe checks the real names)
+**412 controls** · 9 with a tip on hover · 122 with a title · 18 shown in a clip · 31 whose name the script cannot read (a bound expression; axe checks the real names)
 
 ## Tips per file
 
@@ -35,11 +35,11 @@ What the panels' "?" (tips on hover) covers: a guide step's tip, the browser's o
 | src/app/ui/version-badge.ts | 3 | 0 | 2 | 1 |
 | src/app/ui/float-box.ts | 2 | 0 | 2 | 0 |
 | src/app/ui/panel/panel.ts | 4 | 0 | 4 | 0 |
-| src/app/ui/panels/path-panel.ts | 10 | 0 | 10 | 0 |
+| src/app/ui/panels/path-panel.ts | 11 | 0 | 11 | 0 |
 | src/app/ui/studio/element-preview.ts | 4 | 0 | 4 | 0 |
 | src/app/ui/studio/pick-menu.ts | 1 | 0 | 1 | 0 |
 | src/app/ui/widgets/camera-compass.ts | 1 | 0 | 1 | 0 |
-| **all** | 411 | 9 | 121 | 285 |
+| **all** | 412 | 9 | 122 | 285 |
 
 ### src/app/ui/float-box.ts
 
@@ -112,6 +112,7 @@ What the panels' "?" (tips on hover) covers: a guide step's tip, the browser's o
 | Remove the pins at moments | button |  | yes |  |  |
 | start | input |  | yes |  |  |
 | start x m | input |  | yes |  |  |
+| The path goes through a solid here: go to this moment and move the drone to where it was | button |  | yes |  |  |
 | z m | input |  | yes |  |  |
 
 ### src/app/ui/panels/racing-controls.ts

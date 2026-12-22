@@ -4,7 +4,7 @@
   "parent": "F-041",
   "title": "Collision detector for a replay: moments inside a solid, one click to fix",
   "goal": "Detect the moments where the replay passes through a solid and offer a one-click fix by hand",
-  "status": "ready",
+  "status": "implemented",
   "acceptance": [
     "Unit tests on the detector; a browser case lists a known collision and fixes it"
   ],
@@ -31,10 +31,10 @@
   ],
   "effort": {
     "size": "medium",
-    "estimate": "4 h agent",
-    "basis": "Step 1 of the owner's 2026-10-30 plan; geometry queries exist. Guess. Estimated 2026-11-26 from the record's scope at the harness 10.21.3 reconcile; no calibration samples exist yet (first hour estimates here). Estimate, not a measurement.",
-    "reviewed": "2026-11-26",
-    "agentHours": 4,
+    "estimate": "0.25 h agent remaining",
+    "basis": "Step 1 of the owner's 2026-10-30 plan; geometry queries exist. Guess. Estimated 2026-11-26 from the record's scope at the harness 10.21.3 reconcile; no calibration samples exist yet (first hour estimates here). Estimate, not a measurement. Implemented 2026-12-22; review and CI remain.",
+    "reviewed": "2026-12-22",
+    "agentHours": 0.25,
     "ownerHours": 0,
     "baselineAgentHours": 4,
     "estimateAgentHours": 4
@@ -42,5 +42,11 @@
   "category": "code",
   "areas": [
     "replay"
+  ],
+  "prs": [
+    {
+      "pr": 361,
+      "note": "detector and list"
+    }
   ]
 }
