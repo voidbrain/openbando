@@ -44,5 +44,11 @@
   "category": "code",
   "areas": [
     "maintenance"
+  ],
+  "prs": [
+    {
+      "pr": 366,
+      "note": "implemented"
+    }
   ]
 }

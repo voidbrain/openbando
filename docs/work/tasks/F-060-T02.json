@@ -7,7 +7,8 @@
   "status": "planned",
   "acceptance": [
     "@voidbrain/bricks is a dependency; OpenBando's design-system tokens are mapped onto Bricks' token names in one theme file, so a bx part takes the OpenBando look; design-system/README.md says which tokens are Bricks' and which stay OpenBando's",
-    "check:fast, unit, e2e and axe pass; contrast tests unchanged"
+    "check:fast, unit, e2e and axe pass; contrast tests unchanged",
+    "docs/agents/areas/bricks.md names the Bricks step behind each request R1 to R8, once those steps are on Bricks' main (follow-up of F-060-T01, 2026-12-22)"
   ],
   "dependsOn": [
     "F-060-T01"
