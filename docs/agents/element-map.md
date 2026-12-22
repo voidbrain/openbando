@@ -555,7 +555,7 @@ What the panels' "?" (tips on hover) covers: a guide step's tip, the browser's o
 | Open a fresh copy | button |  |  |  |  |
 | Rename | button |  |  |  |  |
 | Restore… | input |  |  |  |  |
-| Save a copy to share without its place: no map, no map names, no GPS landmarks | button |  | yes |  |  |
+| Save a copy to share without its place: no bando name, no map, no map names, no GPS landmarks | button |  | yes |  |  |
 | Save every bando and your own blocks in one file (keep it somewhere safe: the browser can lose what it stores) | button |  | yes |  |  |
 | Save it as a file to share, with its place | button |  | yes |  |  |
 | Save it as a file to share; its place stays hidden | button |  | yes |  |  |

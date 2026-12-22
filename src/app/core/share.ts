@@ -1,9 +1,10 @@
 /**
  * Sharing a bando. A shared copy keeps its exact place or hides it; a bando whose place is already hidden is always
  * shared hidden (its origin is 0, 0: an "exact" copy would claim a place that is not its own). Hidden, the things that
- * give the place away go (the map area, the GPS landmarks, the pilot's alignment, the height above sea
- * level), and the real ground, which could otherwise be downloaded again only from the coordinates, travels inside the
- * file. A flight loaded into such a bando starts on its take-off pad. Pure.
+ * give the place away go (the bando's own name, often the address searched for; the example it was copied from; the map
+ * area, the GPS landmarks, the pilot's alignment, the height above sea level), and the real ground, which could
+ * otherwise be downloaded again only from the coordinates, travels inside the file. A flight loaded into such a bando
+ * starts on its take-off pad. Pure.
  */
 import { cloneSpec, uid, type SiteSpec, type StructureKind, type Vec2 } from './site-spec';
 
@@ -60,6 +61,11 @@ export function shareCopy(spec: SiteSpec, privacy: Privacy, heights: Float32Arra
     return s;
   }
   s.privacy = 'hidden';
+  // the name is often the address searched for or the coordinates clicked, and older bandos do not say which: it always
+  // goes. An example's copy names the example in its id and in `derivedFrom`.
+  s.name = 'Hidden bando';
+  s.id = uid();
+  delete s.derivedFrom;
   s.origin = { lat: 0, lon: 0 };
   delete s.zone;
   delete s.areas;

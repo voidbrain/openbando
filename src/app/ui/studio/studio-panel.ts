@@ -73,7 +73,7 @@ import { BandoEditor } from './bando-editor';
                 } @else {
                   <span class="grp">
                     <button class="btn" (click)="exportOne(b.id, 'exact')" title="Save it as a file to share, with its place">Export</button>
-                    <button class="btn" (click)="exportOne(b.id, 'hidden')" title="Save a copy to share without its place: no map, no map names, no GPS landmarks">Export hidden</button>
+                    <button class="btn" (click)="exportOne(b.id, 'hidden')" title="Save a copy to share without its place: no bando name, no map, no map names, no GPS landmarks">Export hidden</button>
                   </span>
                 }
                 <button class="btn danger" (click)="remove(b.id, b.name)">Delete</button>

@@ -90,4 +90,16 @@ describe('a hidden export never tells the place (B-065)', () => {
     // the flight added to the replay still sits where the bando's own alignment puts it
     expect(rec.toGeoSamples()[0]!.lat).toBeGreaterThan(1);
   });
+
+  it('the same for a bando aligned before references were kept, whose shift alone holds the place', () => {
+    setHiddenSite(true);
+    const rec = new SimRecorder();
+    const [x, z] = toLocalAt({ lat: 0, lon: 0 }, LAT, LON, { rot: 0, dx: 0, dz: 0 });
+    rec.start();
+    rec.tick(0.3, createDroneState(), 0.5, { rot: 0, dx: -x, dz: -z });
+    for (const p of JSON.parse(rec.toJson()) as { lat: number; lon: number }[]) {
+      expect(p.lat).toBeCloseTo(0, 5);
+      expect(p.lon).toBeCloseTo(0, 5);
+    }
+  });
 });

@@ -473,8 +473,8 @@ export const IT: Readonly<Record<string, string>> = {
   'place hidden': 'luogo nascosto',
   'Save it as a file to share; its place stays hidden': 'Salvalo come file da condividere; il luogo resta nascosto',
   'Save it as a file to share, with its place': 'Salvalo come file da condividere, con il luogo',
-  'Save a copy to share without its place: no map, no map names, no GPS landmarks':
-    'Salva una copia da condividere senza il luogo: niente mappa, niente nomi dalla mappa, niente riferimenti GPS',
+  'Save a copy to share without its place: no bando name, no map, no map names, no GPS landmarks':
+    'Salva una copia da condividere senza il luogo: niente nome del bando, niente mappa, niente nomi dalla mappa, niente riferimenti GPS',
   'Export hidden': 'Esporta nascosto',
   '{0} buildings · place hidden': '{0} edifici · luogo nascosto',
   '{0} buildings · {1}': '{0} edifici · {1}',
