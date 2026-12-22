@@ -410,9 +410,9 @@ Current work ledger, reviewed 21 December 2026 against main `e695a49` (#338; PRs
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔶 P2 | 🟡 Medium | 3 h | — | — | 🤖 | — | — |
+| 🟡 Implemented | 🔶 P2 | 🟡 Medium | 3 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: F-040-T01 — Find and fix the height pin that resets about a metre later (Planned).
+💻 **→** Next: F-040-T01 — Find and fix the height pin that resets about a metre later (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -422,10 +422,10 @@ Current work ledger, reviewed 21 December 2026 against main `e695a49` (#338; PRs
 
 **Feature steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas |
-|---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="f-040-t01"></a>F-040-T01 — Find and fix the height pin that resets about a metre later | 3 h | 0 h | 3 h | Planned | replay |
-| 🟡 Medium | **Total** | 3 h | 0 h (0 of 1 steps recorded) | 3 h | 0 of 1 completed | |
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟡 Medium | <a id="f-040-t01"></a>F-040-T01 — Find and fix the height pin that resets about a metre later | 3 h | 0 h | 3 h | Implemented; verification pending | replay | PR #341 opened by NERV |
+| 🟡 Medium | **Total** | 3 h | 0 h (0 of 1 steps recorded) | 3 h | 0 of 1 completed | | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -434,7 +434,7 @@ Current work ledger, reviewed 21 December 2026 against main `e695a49` (#338; PRs
 
 | Field | Value |
 |---|---|
-| PR / evidence | — |
+| PR / evidence | Steps: F-040-T01: PR #341 opened by NERV. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-10-30 |
@@ -968,9 +968,9 @@ Current work ledger, reviewed 21 December 2026 against main `e695a49` (#338; PRs
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟡 Medium | 2 h | — | — | 🤖 | — | — |
+| 🟡 Implemented | 🔹 P3 | 🟡 Medium | 2 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: F-064-T01 — Export a site's 3D model as a mesh with scale, origin and axes in a sidecar JSON (Planned).
+💻 **→** Next: F-064-T01 — Export a site's 3D model as a mesh with scale, origin and axes in a sidecar JSON (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -982,7 +982,7 @@ Current work ledger, reviewed 21 December 2026 against main `e695a49` (#338; PRs
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
 |---|---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="f-064-t01"></a>F-064-T01 — Export a site's 3D model as a mesh with scale, origin and axes in a sidecar JSON | — | 0 h | 2 h | Planned | editor | PR #327 record |
+| 🟡 Medium | <a id="f-064-t01"></a>F-064-T01 — Export a site's 3D model as a mesh with scale, origin and axes in a sidecar JSON | — | 0 h | 2 h | Implemented; verification pending | editor | PR #327 record; PR #342 opened by NERV |
 | 🟡 Medium | **Total** | — | 0 h (0 of 1 steps recorded) | 2 h | 0 of 1 completed | | |
 
 <details>
@@ -992,7 +992,7 @@ Current work ledger, reviewed 21 December 2026 against main `e695a49` (#338; PRs
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-064-T01: PR #327 record. — |
+| PR / evidence | Steps: F-064-T01: PR #327 record; PR #342 opened by NERV. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-14 |
