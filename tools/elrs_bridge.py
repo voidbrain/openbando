@@ -16,7 +16,7 @@ It looks for valid CRSF frames (CRC-checked) anywhere in the incoming bytes, so 
 a transport wraps them. It decodes GPS, battery, attitude, flight mode and link statistics.
 Open the page over http (for example:  python -m http.server 8000  and  the app (npm start, http://localhost:4200) ).
 """
-import argparse, asyncio, base64, hashlib, json, math, socket, struct, sys, threading, time
+import argparse, asyncio, base64, hashlib, json, math, re, socket, struct, sys, threading, time
 
 # ------------------------------------------------------------------ CRSF
 def crc8(data, poly=0xD5):
@@ -150,7 +150,15 @@ def ws_frame(text, op=0x1):
     d = text.encode() if isinstance(text, str) else text; n = len(d)
     return bytes([0x80 | op]) + (bytes([n]) if n < 126 else bytes([126]) + struct.pack('>H', n)) + d
 
-async def ws_handler(reader, writer, clients):
+PUBLISHED = 'https://voidbrain.github.io'                       # an Origin has no path
+LOCAL = re.compile(r'http://(localhost|127\.0\.0\.1)(:\d+)?')
+
+def origin_allowed(origin, extra=()):
+    """Any page the browser has open can reach this port, and the stream carries the drone's position: only OpenBando's own
+    pages get it. A client that sends no Origin is refused too: the page always sends one."""
+    return bool(origin) and (origin == PUBLISHED or origin in extra or bool(LOCAL.fullmatch(origin)))
+
+async def ws_handler(reader, writer, clients, origins=()):
     try:
         req = await reader.readuntil(b'\r\n\r\n')
         h = {}
@@ -161,6 +169,11 @@ async def ws_handler(reader, writer, clients):
             body = b'OpenBando bridge is running. Connect a WebSocket to this port.\n'
             writer.write(b'HTTP/1.1 200 OK\r\nContent-Type: text/plain\r\nConnection: close\r\nContent-Length: %d\r\n\r\n' % len(body) + body)
             await writer.drain(); writer.close(); return
+        origin = h.get('origin', '')
+        if not origin_allowed(origin, origins):
+            print('refused a page from %a (if it is your OpenBando, start the bridge with --origin and its address)' % origin[:200])
+            writer.write(b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nContent-Length: 0\r\n\r\n')
+            await writer.drain(); return
         acc = base64.b64encode(hashlib.sha1((h['sec-websocket-key'] + GUID).encode()).digest()).decode()
         writer.write(('HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Accept: %s\r\n\r\n' % acc).encode())
         await writer.drain(); clients.add(writer); print('page connected (%d client)' % len(clients))
@@ -179,10 +192,10 @@ async def ws_handler(reader, writer, clients):
         try: writer.close()
         except Exception: pass
 
-async def serve(parser, host, port, hz):
+async def serve(parser, host, port, hz, origins=()):
     clients = set()
     # this computer only by default: the stream carries the drone's GPS position, which is the pilot's secret
-    srv = await asyncio.start_server(lambda r, w: ws_handler(r, w, clients), host, port)
+    srv = await asyncio.start_server(lambda r, w: ws_handler(r, w, clients, origins), host, port)
     print('WebSocket on ws://%s:%d  (enter this in the Live link card)' % ('localhost' if host == '127.0.0.1' else host, port))
     last = -1
     async with srv:
@@ -205,6 +218,7 @@ def main():
     ap.add_argument('--ws-port', type=int, default=8765); ap.add_argument('--rate', type=float, default=10, help='messages per second to the page')
     ap.add_argument('--ws-host', default='127.0.0.1', help='address the WebSocket listens on (default: this computer only; it carries the GPS position)')
     ap.add_argument('--udp-host', default='', help='address the UDP listener binds to (default: every interface, so the ELRS backpack can reach it over Wi-Fi)')
+    ap.add_argument('--origin', action='append', default=[], metavar='URL', help='another address OpenBando is opened from, such as http://192.0.2.10:4200 (repeatable); the published site and this computer are always accepted')
     a = ap.parse_args()
     if not (a.udp or a.tcp or a.serial or a.simulate):
         ap.print_help(); return
@@ -214,7 +228,7 @@ def main():
     if a.tcp: threading.Thread(target=tcp_source, args=(a.tcp, p, a.dump), daemon=True).start()
     if a.serial: threading.Thread(target=serial_source, args=(a.serial, a.baud, p, a.dump), daemon=True).start()
     try:
-        asyncio.run(serve(p, a.ws_host, a.ws_port, a.rate))
+        asyncio.run(serve(p, a.ws_host, a.ws_port, a.rate, a.origin))
     except KeyboardInterrupt:
         pass
 
