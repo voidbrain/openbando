@@ -102,6 +102,10 @@ Closing sweep, records only ([#333](https://github.com/voidbrain/openbando/pull/
 
 Merge train #337: #336, #335, merged together from main and tested by one CI run; each PR keeps its own merge commit and its own record names.
 
+## 2026-12-22 — B-065-T01 (fix)
+
+[#348](https://github.com/voidbrain/openbando/pull/348): a hidden export carries plain names only (the pilot's own go too), new ids, no library block links and no example it came from, and a hidden bando's simulator log is written around 0, 0. Test: `src/app/services/hidden-export.spec.ts`. The record B-065 is opened by [#350](https://github.com/voidbrain/openbando/pull/350).
+
 ## 2026-12-21 — main `e695a49`
 
 Closing sweep and full audit, records only ([#343](https://github.com/voidbrain/openbando/pull/343)): PRs #304–#338 merged on green CI (ci:status 2026-12-21; #304–#332 already reconciled by #333, #334 closed F-058-T01, #335/#336 by train #337, #338 closed F-097-T01). B-009-T01 and B-028-T01 closed on the agent's live-site evidence (#336); B-009-T02 and B-028-T02 (record the result, close) stay planned. Full audit [2026-12-21](../audits/2026-12-21-full.md): F-098 opened (Harness 14.9.0 reconcile, rule-load budgets); clips and films stay with F-031-T01; B-061-T01, F-058-T02, F-058-T04 and F-059-T01 given an area. The overdue audit had failed the scheduled maintenance run since 2026-12-17 and the Pages deploy of #338.

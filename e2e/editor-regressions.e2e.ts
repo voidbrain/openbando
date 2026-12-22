@@ -582,13 +582,19 @@ for (const rotation of [0, 37]) {
     expect(exported.buildings[0]!.basement!.outline).toEqual(expectedOutline);
     expect(exported.buildings[0]!.basement!.partitions).toEqual([partition]);
     expect(exported.buildings[0]!.levels[0]!.partitions).toEqual([partition]);
+    // a hidden bando leaves under a plain name and new ids (B-065): the import is found by those
+    expect(download.suggestedFilename()).toBe('hidden-bando.bando.json');
+    expect(bytes.toString()).not.toContain(fixture.name);
+    const building = exported.buildings[0]!.id;
+    expect(building).not.toBe('b');
     // Remove only this test fixture so re-import cannot accidentally reopen the original saved copy.
     page.once('dialog', (dialog) => dialog.accept());
     await card.getByRole('button', { name: 'Delete', exact: true }).click();
     await expect(card).toHaveCount(0);
     await upload(bytes);
-    await card.getByRole('button', { name: 'Edit', exact: true }).click();
-    await page.locator('[data-pk="building:b"]').first().click({ force: true });
+    const imported = studio.locator('.card').filter({ hasText: 'Hidden bando' });
+    await imported.getByRole('button', { name: 'Edit', exact: true }).click();
+    await page.locator(`[data-pk="building:${building}"]`).first().click({ force: true });
     await inspector.getByRole('button', { name: '−1', exact: true }).click();
     await bar.getByRole('button', { name: 'Indoors', exact: true }).click();
     await expect(vertex).toHaveAttribute('cy', changedZ!);
