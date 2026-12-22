@@ -7,7 +7,8 @@
   "status": "closed",
   "acceptance": [
     "After a crash the toast names the crash (and that the log was saved); a unit test of SimulatorService fails before the fix.",
-    "2026-12-21, implemented on the NERV job branch for B-064-T01: setArmed(false, cause) puts the cause before the saved log ('Crash — motors off · log saved (N pts)', or the cause alone when no log is kept); services.spec.ts 'after a crash the toast names the crash and the saved log (B-064)' was committed first, before the fix. Not run locally: ng test could not read the home Angular config in the job sandbox, so CI runs it. Italian: new part key 'log saved ({0} pts)'."
+    "2026-12-21, implemented on the NERV job branch for B-064-T01: setArmed(false, cause) puts the cause before the saved log ('Crash — motors off · log saved (N pts)', or the cause alone when no log is kept); services.spec.ts 'after a crash the toast names the crash and the saved log (B-064)' was committed first, before the fix. Not run locally: ng test could not read the home Angular config in the job sandbox, so CI runs it. Italian: new part key 'log saved ({0} pts)'.",
+    "2026-12-22, closed (derived closing, F-034-T02): #336 merged 2026-12-16 and #340 merged 2026-12-22, on green CI; validation automated"
   ],
   "dependsOn": [],
   "resources": [
@@ -25,12 +26,10 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "0 remaining",
-    "basis": "Estimated 2026-12-16 at agent speed. Not a measurement. Closed 2026-12-22: #340 merged on green CI (run 51065446495); the step's test passes on main and fails with its fix taken out.",
-    "reviewed": "2026-12-22",
-    "agentHours": 0,
-    "baselineAgentHours": 0.5,
-    "estimateAgentHours": 0.5
+    "estimate": "0.5 h agent",
+    "basis": "Estimated 2026-12-16 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-16",
+    "agentHours": 0
   },
   "category": "code",
   "prs": [
@@ -41,6 +40,10 @@
     {
       "pr": 340,
       "note": "opened by NERV"
+    },
+    {
+      "pr": 354,
+      "note": "derived closing 2026-12-22"
     }
   ],
   "areas": [

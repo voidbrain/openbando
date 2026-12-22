@@ -7,7 +7,8 @@
   "status": "closed",
   "acceptance": [
     "A unit test reproduces the reset and passes after the fix",
-    "The cause is named in the record"
+    "The cause is named in the record",
+    "2026-12-22, closed (derived closing, F-034-T02): #341 merged 2026-12-22, on green CI; validation automated"
   ],
   "dependsOn": [],
   "resources": [
@@ -32,9 +33,9 @@
   ],
   "effort": {
     "size": "medium",
-    "estimate": "0 remaining",
-    "basis": "Investigation with three candidate causes; the editor height control is part of this step. Guess. Estimated 2026-11-26 from the record's scope at the harness 10.21.3 reconcile; no calibration samples exist yet (first hour estimates here). Estimate, not a measurement. Closed 2026-12-22: #341 merged in train #351 on green CI (run 51060813059); the step's test passes on main and fails with its fix taken out.",
-    "reviewed": "2026-12-22",
+    "estimate": "3 h agent",
+    "basis": "Investigation with three candidate causes; the editor height control is part of this step. Guess. Estimated 2026-11-26 from the record's scope at the harness 10.21.3 reconcile; no calibration samples exist yet (first hour estimates here). Estimate, not a measurement.",
+    "reviewed": "2026-11-26",
     "agentHours": 0,
     "ownerHours": 0,
     "baselineAgentHours": 3,
@@ -48,6 +49,10 @@
     {
       "pr": 341,
       "note": "opened by NERV"
+    },
+    {
+      "pr": 354,
+      "note": "derived closing 2026-12-22"
     }
   ]
 }

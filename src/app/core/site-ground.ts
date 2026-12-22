@@ -96,6 +96,7 @@ export function siteGround(spec: SiteSpec): SiteGround {
     waters,
     spec.underground ?? [],
     basements,
+    spec.buildings.map((b) => b.id), // `building` is keyed by them
     t.base ? hasTerrainBase(t.base.key) : false,
   ]);
   if (memo?.key === key) return memo.out;
