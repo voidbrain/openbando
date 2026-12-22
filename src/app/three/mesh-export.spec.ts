@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { STLLoader } from 'three/examples/jsm/loaders/STLLoader.js';
-import { emptySpec } from '../core/site-spec';
+import { emptySpec, type SiteSpec } from '../core/site-spec';
+import { siteGround } from '../core/site-ground';
 import { exportSiteMesh } from './mesh-export';
 import { buildSiteFromSpec } from './site-model';
 
@@ -41,8 +42,15 @@ describe('exportSiteMesh', () => {
 
     expect(out.sidecar.units).toBe('metres');
     expect(out.sidecar.scale).toBe(1);
-    expect(out.sidecar.origin).toEqual({ kind: 'take-off pad', siteX: 3, siteZ: -2, heightM: 0 });
-    expect(out.sidecar.geo).toEqual({ lat: 45.4642, lon: 9.19, heightM: 0, bearingDeg: spec.bearingDeg });
+    expect(out.sidecar.origin).toEqual({ kind: 'take-off pad', siteX: 3, siteY: 0, siteZ: -2, heightM: 0 });
+    // the mesh origin itself, not the site's centre: 2 m north and 3 m east of it
+    expect(out.sidecar.geo!.lat).toBeCloseTo(45.4642 + 2 / 111132, 8);
+    expect(out.sidecar.geo!.lon).toBeCloseTo(9.19 + 3 / (111320 * Math.cos((45.4642 * Math.PI) / 180)), 7);
+    expect(out.sidecar.geo!.bearingDeg).toBe(0);
+    expect(out.sidecar.files.map((f) => f.axes)).toEqual([
+      'Y up, +X east, +Z south (glTF)',
+      'Z up, +X east, +Y north (MuJoCo, Gazebo)',
+    ]);
     expect(out.sidecar.files.map((f) => f.name)).toEqual(['Test-site.glb', 'Test-site.stl']);
     expect(out.names.json).toBe('Test-site.mesh.json');
   });
@@ -70,4 +78,75 @@ describe('exportSiteMesh', () => {
       expect(out.sidecar.site).toBe('Hidden bando');
     },
   );
+
+  /** An invented hill under the take-off pad, about 6 m high. */
+  function hill(): SiteSpec {
+    const s = site();
+    s.terrain = {
+      cell: 1,
+      half: { e: 40, n: 40 },
+      strokes: [{ op: 'hill', pts: [{ x: 3, z: -2 }], radius: 25, strength: 6 }],
+    };
+    return s;
+  }
+
+  /** The lowest surface of the STL straight above or below its origin: the ground there. */
+  function groundAtOrigin(stl: DataView<ArrayBuffer>): number {
+    const mesh = new THREE.Mesh(
+      new STLLoader().parse(stl.buffer),
+      new THREE.MeshBasicMaterial({ side: THREE.DoubleSide }),
+    );
+    const hits = new THREE.Raycaster(new THREE.Vector3(0.01, 0.02, 500), new THREE.Vector3(0, 0, -1)).intersectObject(
+      mesh,
+    );
+    return Math.min(...hits.map((h) => h.point.z));
+  }
+
+  it('puts the ground under the pad at 0 on a hill, also when the pad stands on a roof', async () => {
+    const spec = hill();
+    const top = siteGround(spec).start;
+    expect(top).toBeGreaterThan(4);
+    const out = await exportSiteMesh(spec);
+    expect(Math.abs(groundAtOrigin(out.stl))).toBeLessThan(0.15);
+    expect(out.sidecar.origin).toEqual({ kind: 'take-off pad', siteX: 3, siteY: top, siteZ: -2, heightM: 0 });
+
+    const roof = hill();
+    roof.buildings = [
+      {
+        id: 'b1',
+        name: 'Test shed',
+        pos: { x: 3, z: -2 },
+        rotDeg: 0,
+        length: 10,
+        width: 8,
+        levels: [
+          {
+            baseY: 0,
+            height: 3,
+            sides: { n: true, s: true, e: true, w: true },
+            doors: {},
+            partitions: [],
+            roof: 'flat',
+            roofRise: 0.4,
+          },
+        ],
+      },
+    ];
+    roof.takeoffOn = { building: 'b1', level: 1 };
+    const onRoof = await exportSiteMesh(roof);
+    expect(Math.abs(groundAtOrigin(onRoof.stl))).toBeLessThan(0.15); // the ground, not the roof the pad stands on
+    expect(onRoof.sidecar.origin.siteY).toBeCloseTo(siteGround(roof).start, 6);
+  });
+
+  it('turns the axes and the anchor with the bearing: 0 is +X to the east, clockwise from there', async () => {
+    const spec = { ...site(), bearingDeg: 90 }; // +X south, +Z west
+    const out = await exportSiteMesh(spec);
+    expect(out.sidecar.files.map((f) => f.axes)).toEqual([
+      'Y up, +X to compass 180°, +Z to compass 270° (glTF)',
+      'Z up, +X to compass 180°, +Y to compass 90° (MuJoCo, Gazebo)',
+    ]);
+    // the pad is at x 3, z -2: 3 m south and 2 m east of the centre
+    expect(out.sidecar.geo!.lat).toBeCloseTo(45.4642 - 3 / 111132, 8);
+    expect(out.sidecar.geo!.lon).toBeCloseTo(9.19 + 2 / (111320 * Math.cos((45.4642 * Math.PI) / 180)), 7);
+  });
 });
