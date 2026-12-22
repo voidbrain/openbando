@@ -434,6 +434,47 @@ Current work ledger, reviewed 22 December 2026 against main `573e68d` (#343, mer
 
 ---
 
+### <a id="b-069"></a>[🐞 B-069](#top)
+
+**Two browser tests read the plan before it has redrawn**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0.25 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: B-069-T01 — Wait for the redrawn plan in two browser tests (Implemented; verification pending).
+
+| | |
+|---|---|
+| **Issue** | Two browser tests read the plan once, right after a click, and sometimes before Angular has redrawn it. `e2e/takeoff-pad.e2e.ts` ("the take-off pad can be selected, dragged and moved from the ground menu") then finds the pad at its old spot, 20.09 px away where 6 are allowed. `e2e/basement-vertices-3d.e2e.ts` reads no knobs at all after the switch back to 2D, and its check that the outline changed passes on that empty text. The product is right: the pad stands exactly under the click on the next redraw, about 28 ms later. Either failure can stop any PR |
+| **Reproduce** | On main's code, one browser, 2026-12-22: the first test with `--repeat-each=3` failed 1 of 3, the second with `--repeat-each=5` failed 3 of 5 |
+| **Check** | Each test waits for what it reads (the pad under the click, the four knobs), with every tolerance unchanged, and passes 10 times in a row in one browser |
+
+**Steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="b-069-t01"></a>B-069-T01 — Wait for the redrawn plan in two browser tests | — | 0 h | 0.25 h | Implemented; verification pending | editor | PR #353 fix |
+| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0.25 h | 0 of 1 completed | | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/B-069.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: B-069-T01: PR #353 fix. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-22 |
+| Verification | Pending |
+| Reviewed | 2026-12-22 |
+
+</details>
+
+---
+
 ## Features and limitations
 
 ### <a id="f-040"></a>[✨ F-040](#top)
