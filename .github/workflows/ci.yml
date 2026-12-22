@@ -25,6 +25,8 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
+    outputs:
+      records_only: ${{ steps.plan.outputs.records_only }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -34,6 +36,16 @@ jobs:
         with:
           node-version: 22
           cache: npm
+
+      # F-099 (project-harness:F-164-T01): before any step that writes a file. An empty output (main, a train, a plan that
+      # fails) runs every step. main's copy decides, so a change to the planner cannot skip its own tests.
+      - name: Records only, or everything?
+        id: plan
+        if: github.event_name == 'pull_request' && !startsWith(github.head_ref, 'train/')
+        continue-on-error: true
+        run: |
+          git show origin/main:tools/verification.mjs > "$RUNNER_TEMP/verification.mjs"
+          node "$RUNNER_TEMP/verification.mjs" --github-output
 
       - run: npm ci
 
@@ -119,13 +131,16 @@ jobs:
         run: npm run format:check && npm run check:tooling
 
       - name: Test, with coverage
+        if: steps.plan.outputs.records_only != 'true'
         # every source file is included, so a file no test runs shows at 0 % instead of being left out
         run: npx ng test --watch=false --coverage --coverage-reporters=json-summary --coverage-include='src/**/*.ts' --coverage-exclude='**/*.spec.ts'
 
       - name: Code coverage table (enforced since 2026-11-26)
+        if: steps.plan.outputs.records_only != 'true'
         run: node tools/coverage-table.mjs --check --github
 
       - name: Race relay integration
+        if: steps.plan.outputs.records_only != 'true'
         run: npm run test:race-relay
 
       - name: Telemetry bridge answers only OpenBando's pages (B-067)
@@ -179,9 +194,11 @@ jobs:
         run: npm run check:conventions
 
       - name: Type check
+        if: steps.plan.outputs.records_only != 'true'
         run: npx tsc -p tsconfig.app.json --noEmit --noUnusedLocals --noUnusedParameters && npx tsc -p tools/examples/tsconfig.json && npx tsc -p tools/i18n/tsconfig.json && npx tsc -p tools/racing/tsconfig.json && npx tsc -p tsconfig.spec.json --noEmit && npx tsc -p tsconfig.e2e.json
 
       - name: Build
+        if: steps.plan.outputs.records_only != 'true'
         run: npm run build
 
   e2e:
@@ -196,23 +213,39 @@ jobs:
         shard: [1, 2, 3, 4]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # the plan step compares with main; this job does not wait for check, so it has its own
 
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
           cache: npm
 
+      # F-099 (project-harness:F-164-T01): as in check. An empty output (main, a train, a plan that
+      # fails) runs every step. main's copy decides, so a change to the planner cannot skip its own tests.
+      - name: Records only, or everything?
+        id: plan
+        if: github.event_name == 'pull_request' && !startsWith(github.head_ref, 'train/')
+        continue-on-error: true
+        run: |
+          git show origin/main:tools/verification.mjs > "$RUNNER_TEMP/verification.mjs"
+          node "$RUNNER_TEMP/verification.mjs" --github-output
+
       - run: npm ci
+        if: steps.plan.outputs.records_only != 'true'
 
       - name: Build the block catalogue
+        if: steps.plan.outputs.records_only != 'true'
         run: node tools/build-catalog.mjs
 
       - name: Install the browser
+        if: steps.plan.outputs.records_only != 'true'
         run: npx playwright install --with-deps chromium
 
       # WebGL uses software rendering on GitHub runners. Give each browser its own runner while distributing
       # the complete suite across shards; the tests and their timeouts remain unchanged.
       - name: Guide steps and accessibility
+        if: steps.plan.outputs.records_only != 'true'
         run: npx playwright test --shard=${{ matrix.shard }}/4 --workers=1
 
       # Keep the warehouse angle captures on success too, so the terrain seam can be visually reviewed.
@@ -236,8 +269,11 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+        if: needs.check.outputs.records_only != 'true'
       - run: npx playwright install --with-deps chromium
+        if: needs.check.outputs.records_only != 'true'
       - name: Racing, Welcome and accessibility
+        if: needs.check.outputs.records_only != 'true'
         run: npx playwright test e2e/racing.e2e.ts e2e/editor-regressions.e2e.ts --workers=1
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: failure()

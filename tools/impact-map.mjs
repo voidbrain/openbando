@@ -8,8 +8,8 @@
 //   "couplings": [{ value, places: [{ file, what }], kept }]   a value that lives in two places and what keeps them equal
 //   "outside":   [{ what, affects, noticed }]                   what can change an output with no commit here
 //   "pages":     [{ title, path, about? }]                      the project's own detailed maps, linked at the top of the page
-// A row fires when a changed file matches one of its globs (`*` within a path segment, `**` across segments), or when a
-// row it names in `after` fires: re-running that one makes this one stale too (a catalogue rebuilt → the examples that
+// A row fires when a changed file matches one of its globs (`*` within a path segment, `**` across segments, `**/` any
+// number of folders, none included), or when a row it names in `after` fires: re-running that one makes this one stale too (a catalogue rebuilt → the examples that
 // use it). `plan()` returns the fired rows in the order to run them. Run directly, it writes the map as a page
 // (`.harness.json` "impactPage", default docs/agents/impact-map.md) so people read the same rows the checks use.
 import { existsSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs';
@@ -26,7 +26,8 @@ export const glob = (g) =>
           .map((q) => q.replace(/[.+?^${}()|[\]\\]/g, '\\$&'))
           .join('[^/]*'),
       )
-      .join('.*')}$`,
+      .join('.*')
+      .replace(/(?<=^|\/)\.\*\//g, '(?:.*/)?')}$`, // B-213: **/ is any number of folders, none included
   );
 
 /** The rows `changed` files set off, directly or through `after`, in run order: [{ row, files, after }]. */
