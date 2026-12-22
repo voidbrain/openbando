@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "name": "@voidbrain/gauntlet-protocol",
+  "version": "0.12.0",
+  "repository": "https://github.com/voidbrain/gauntlet-protocol",
+  "sourceCommit": "757b91a6c25c120b132b3aa1482048367e1039d9",
+  "implementationPR": "https://github.com/voidbrain/gauntlet-protocol/pull/206",
+  "ciRun": "49417828752",
+  "artifact": "voidbrain-gauntlet-protocol-0.12.0.tgz",
+  "sha256": "a03d3d6bcc9e76086bf8561c068974b60a73a044a8e0b2eaf99da1c8ed928077",
+  "reason": "Not on the npm registry: `npm pack` of tag v0.12.0 (no release asset), byte for byte the artifact FPVBuddy and NERV pin; installed without registry access. 0.12.0 is the first release with the json-match grader. Not a copied mutable implementation.",
+  "releaseTag": "v0.12.0"
+}

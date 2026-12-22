@@ -14,6 +14,7 @@
     "F-057-T01"
   ],
   "resources": [
+    "tools/gauntlet/build-pack.ts",
     "evals/gauntlet/openbando-v1.json",
     "test/**",
     "docs/work/records/F-057.md",

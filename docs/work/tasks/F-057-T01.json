@@ -4,7 +4,7 @@
   "parent": "F-057",
   "title": "Pin gauntlet-protocol, validate in CI, record the skip and the grader route",
   "goal": "The pack's frame exists",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "Owner decision 2026-11-26 in chat: \"ok to all\" (accepts proposal 1 of the shared-asset review, coordinator:F-016-T07); same message: \"nerv and all modules will need to work with Italian\".",
     "@voidbrain/gauntlet-protocol is a pinned devDependency and `gauntlet validate` runs in CI",
@@ -14,10 +14,14 @@
   "dependsOn": [],
   "resources": [
     "package.json",
-    "tools/**",
-    "docs/**",
-    ".github/workflows/**",
+    "package-lock.json",
+    "vendor/**",
+    "tools/gauntlet/**",
     "evals/gauntlet/**",
+    ".github/workflows/ci.yml",
+    ".harness.json",
+    "docs/agents/adding-things.md",
+    "docs/agents/impact-map.md",
     "docs/work/records/F-057.md",
     "generated:backlog-views"
   ],
@@ -44,5 +48,11 @@
   "category": "code",
   "areas": [
     "maintenance"
+  ],
+  "prs": [
+    {
+      "pr": 364,
+      "note": "implemented"
+    }
   ]
 }
