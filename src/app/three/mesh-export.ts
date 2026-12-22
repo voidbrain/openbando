@@ -20,7 +20,7 @@ export interface MeshSidecar {
 
 export interface MeshExport {
   glb: ArrayBuffer;
-  stl: DataView;
+  stl: DataView<ArrayBuffer>;
   sidecar: MeshSidecar;
   names: { glb: string; stl: string; json: string };
 }
@@ -57,15 +57,17 @@ export async function exportSiteMesh(spec: SiteSpec): Promise<MeshExport> {
   const zUp = new THREE.Matrix4().makeRotationX(Math.PI / 2);
   flat.children.forEach((c) => (c as THREE.Mesh).geometry.applyMatrix4(zUp));
   flat.updateMatrixWorld(true);
-  const stl = new STLExporter().parse(flat, { binary: true });
+  const stl = new STLExporter().parse(flat, { binary: true }) as DataView<ArrayBuffer>;
   flat.children.forEach((c) => (c as THREE.Mesh).geometry.dispose());
 
-  const base = spec.name.replace(/[^\w-]+/g, '-').replace(/^-+|-+$/g, '') || 'bando';
+  // a hidden bando's name is often its address: the same neutral name as its shared copy (core/share.ts, B-065)
+  const site = spec.privacy === 'hidden' ? 'Hidden bando' : spec.name;
+  const base = site.replace(/[^\w-]+/g, '-').replace(/^-+|-+$/g, '') || 'bando';
   const names = { glb: `${base}.glb`, stl: `${base}.stl`, json: `${base}.mesh.json` };
   const sidecar: MeshSidecar = {
     format: 'openbando-mesh',
     version: 1,
-    site: spec.name,
+    site,
     units: 'metres',
     scale: 1,
     origin: { kind: 'take-off pad', siteX: spec.droneStart.x, siteZ: spec.droneStart.z, heightM: 0 },
