@@ -1,8 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { spawn } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { request } from 'node:http';
 import { createServer } from 'node:net';
+import { dirname } from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { fileURLToPath } from 'node:url';
 
@@ -148,4 +149,56 @@ test('no command is offered for an outside site or for text that is not an addre
   await sleep(200);
   assert.match(printed(), /refused a page/);
   assert.doesNotMatch(printed(), /elrs_bridge\.py/);
+});
+
+/** Runs Python with the bridge loaded as `b`, and returns the JSON it prints last. */
+function python(code) {
+  const run = spawnSync('python3', ['-B', '-c', `import sys; sys.path.insert(0, sys.argv[1])\nimport json, elrs_bridge as b\n${code}`, dirname(BRIDGE)], {
+    encoding: 'utf8',
+  });
+  assert.equal(run.status, 0, run.stderr);
+  return JSON.parse(run.stdout.trim().split('\n').at(-1));
+}
+
+test('the simulated flight keeps sending through full turns, for three hours', () => {
+  const { seconds, turned, worst } = python(`
+class Clock:
+    now = 0.0
+    def time(self): return self.now
+    def sleep(self, s):
+        self.now += s
+        s = parser.state
+        if 'heading' in s and parser.gps:
+            turned.add(int(s['heading'] // 90)); worst[0] = max(worst[0], abs((s['yaw'] - s['heading'] + 180) % 360 - 180))
+            parser.gps = False
+        if self.now > 3 * 3600: raise SystemExit
+class Parser(b.Crsf):
+    gps = False
+    def decode(self, t, p):
+        super().decode(t, p); self.gps = self.gps or t == 0x02
+turned, worst, parser, b.time = set(), [0], Parser(), Clock()
+try: b.simulate(parser)
+except SystemExit: pass
+print(json.dumps(dict(seconds=b.time.now, turned=sorted(turned), worst=worst[0])))`);
+  assert.ok(seconds > 3 * 3600);
+  assert.deepEqual(turned, [0, 1, 2, 3]);
+  assert.ok(worst < 0.1, `yaw and heading differ by ${worst} degrees`);
+});
+
+test('a real heading above 188 degrees reads right', () => {
+  // as a flight controller sends it: course 0 to 360 in the GPS frame, yaw -180 to 180 in the attitude frame
+  const state = python(`
+import struct
+p = b.Crsf()
+p.feed(b.frame(0x02, struct.pack('>iiHHHB', 0, 0, 100, 27000, 1010, 9)) + b.frame(0x1E, struct.pack('>hhh', 0, 0, -15708)))
+print(json.dumps(p.state))`);
+  assert.equal(state.heading, 270);
+  assert.ok(Math.abs(state.yaw + 90) < 0.01, String(state.yaw));
+});
+
+test('an --origin that no page can match says what to write', async (t) => {
+  const { port, printed } = await printingBridge(t, '--origin', 'http://192.0.2.10:4200/');
+  assert.equal((await connect(port, 'http://192.0.2.10:4200')).status, 403);
+  await sleep(200);
+  assert.match(printed(), /--origin http:\/\/192\.0\.2\.10:4200\/ .*never match.* write --origin http:\/\/192\.0\.2\.10:4200$/m);
 });
