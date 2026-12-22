@@ -104,7 +104,7 @@ Merge train #337: #336, #335, merged together from main and tested by one CI run
 
 ## 2026-12-22 — B-065-T01 (fix)
 
-[#348](https://github.com/voidbrain/openbando/pull/348): a hidden export carries plain names only (the pilot's own go too), new ids, no library block links and no example it came from, and a hidden bando's simulator log is written around 0, 0. Test: `src/app/services/hidden-export.spec.ts`. The record B-065 is opened by [#346](https://github.com/voidbrain/openbando/pull/346).
+[#348](https://github.com/voidbrain/openbando/pull/348): a hidden export carries plain names only (the pilot's own go too), new ids, no library block links and no example it came from, and a hidden bando's simulator log is written around 0, 0. Test: `src/app/services/hidden-export.spec.ts`. The record B-065 is opened by [#350](https://github.com/voidbrain/openbando/pull/350).
 
 ## 2026-12-21 — main `e695a49`
 

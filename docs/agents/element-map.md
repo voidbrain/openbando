@@ -4,7 +4,7 @@
 
 The element-level part of the impact map ([impact-map.md](impact-map.md), from the harness, lists what must follow a change). Every control the templates show, with its label, its `data-tour` mark, the guide steps that show it as a tip on hover and the guide steps whose clips use it (F-032). Generated; CI fails when this page differs from the code.
 
-**410 controls** · 9 with a tip on hover · 120 with a title · 18 shown in a clip · 31 whose name the script cannot read (a bound expression; axe checks the real names)
+**411 controls** · 9 with a tip on hover · 121 with a title · 18 shown in a clip · 31 whose name the script cannot read (a bound expression; axe checks the real names)
 
 ## Tips per file
 
@@ -18,7 +18,7 @@ What the panels' "?" (tips on hover) covers: a guide step's tip, the browser's o
 | src/app/ui/studio/assistant-box.ts | 17 | 0 | 4 | 13 |
 | src/app/ui/studio/blocks-box.ts | 20 | 0 | 7 | 13 |
 | src/app/ui/panels/video-panel.ts | 17 | 1 | 4 | 12 |
-| src/app/ui/studio/studio-panel.ts | 20 | 1 | 8 | 11 |
+| src/app/ui/studio/studio-panel.ts | 21 | 1 | 9 | 11 |
 | src/app/ui/panels/render-panel.ts | 8 | 0 | 0 | 8 |
 | src/app/ui/panels/radio-panel.ts | 7 | 0 | 0 | 7 |
 | src/app/ui/panels/timeline-panel.ts | 10 | 0 | 3 | 7 |
@@ -39,7 +39,7 @@ What the panels' "?" (tips on hover) covers: a guide step's tip, the browser's o
 | src/app/ui/studio/element-preview.ts | 4 | 0 | 4 | 0 |
 | src/app/ui/studio/pick-menu.ts | 1 | 0 | 1 | 0 |
 | src/app/ui/widgets/camera-compass.ts | 1 | 0 | 1 | 0 |
-| **all** | 410 | 9 | 120 | 285 |
+| **all** | 411 | 9 | 121 | 285 |
 
 ### src/app/ui/float-box.ts
 
@@ -559,6 +559,7 @@ What the panels' "?" (tips on hover) covers: a guide step's tip, the browser's o
 | Save every bando and your own blocks in one file (keep it somewhere safe: the browser can lose what it stores) | button |  | yes |  |  |
 | Save it as a file to share, with its place | button |  | yes |  |  |
 | Save it as a file to share; its place stays hidden, and the bando and its parts get plain names | button |  | yes |  |  |
+| Save the open bando's 3D model for a simulator: a .glb, an .stl and a JSON with its units, origin (the take-off pad) and axes. A bando with a place writes its exact coordinates in the JSON | button |  | yes |  |  |
 | Show  | button |  | yes |  |  |
 | Try again | button |  |  |  |  |
 

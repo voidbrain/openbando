@@ -6,6 +6,10 @@
  */
 export const IT: Readonly<Record<string, string>> = {
   'About this bando': 'Informazioni sul bando',
+  'Export 3D': 'Esporta 3D',
+  "Save the open bando's 3D model for a simulator: a .glb, an .stl and a JSON with its units, origin (the take-off pad) and axes. A bando with a place writes its exact coordinates in the JSON":
+    'Salva il modello 3D del bando aperto per un simulatore: un .glb, un .stl e un JSON con unità, origine (la piazzola di decollo) e assi. Un bando con il luogo scrive le sue coordinate esatte nel JSON',
+  'Exported {0}, {1} and {2}.': 'Esportati {0}, {1} e {2}.',
   'Perimeter edge {0}': 'Lato perimetrale {0}',
   'Cannot reshape basement: check its outline, wall openings and floor items.':
     'Impossibile modificare il seminterrato: controlla perimetro, aperture e oggetti del piano.',
