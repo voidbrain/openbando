@@ -6,13 +6,15 @@
   "goal": "Bring the always-loaded rules and the procedure files under their rule-load budgets",
   "status": "planned",
   "acceptance": [
-    "npm run check:rule-load prints no budget warning: always-loaded rules at or under 3,500 tokens; docs/backlog/records.md (if still over after F-098-T01), docs/agents/areas/editor.md and docs/agents/areas/flights.md split by trigger at or under 2,000 each; every rule kept (rule review, \"Periodic rule consolidation\"), never removed"
+    "npm run check:rule-load prints no budget warning: always-loaded rules at or under 3,500 tokens; docs/backlog/records.md (if still over after F-098-T01), docs/agents/areas/editor.md and docs/agents/areas/flights.md split by trigger at or under 2,000 each; every rule kept (rule review, \"Periodic rule consolidation\"), never removed",
+    "2026-12-22: on 14.11.0 docs/agents/angular.md (2,187, template text) and the areas sharing.md, terrain.md and welcome.md are over 2,000 too, and most triggers over 5,000: the no-warning goal covers them"
   ],
   "dependsOn": [
     "F-098-T01"
   ],
   "resources": [
-    "AGENTS.md"
+    "AGENTS.md",
+    "contract:agents-md"
   ],
   "capabilities": [
     "bounded-edit"

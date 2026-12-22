@@ -4,10 +4,11 @@
   "parent": "F-098",
   "title": "Copy the changed files from v14.9.0, reconcile the adapted ones and move the stamp",
   "goal": "Copy the changed files from v14.9.0, reconcile the adapted ones and move the stamp",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "check-harness --strict matches v14.9.0 (or the newest release then); every copied file byte-identical with the tag; adapted files carry the template diff with every project line kept; .harness.json version moved; checks and CI green",
-    "Runs under the owner's full maintenance sweep of 2026-12-20 (\"full sweep, all repos, distributed\"), as Grover F-113 and Hobo F-034 did, although the template backlog is not empty; without that order it waits for the empty template backlog (session start, \"Harness release\")"
+    "Runs under the owner's full maintenance sweep of 2026-12-20 (\"full sweep, all repos, distributed\"), as Grover F-113 and Hobo F-034 did, although the template backlog is not empty; without that order it waits for the empty template backlog (session start, \"Harness release\")",
+    "2026-12-22: reconciled to v14.11.0, the newest release that day, in place of 14.9.0; the area notes editor.md and flights.md are left to F-098-T02"
   ],
   "dependsOn": [],
   "resources": [
@@ -30,11 +31,13 @@
     "Material scope growth or effort increase goes to the owner before adoption"
   ],
   "effort": {
-    "size": "medium",
-    "estimate": "1.5 h agent",
-    "basis": "Estimated 2026-12-21 at agent speed. Not a measurement.",
-    "reviewed": "2026-12-21",
-    "agentHours": 1.5
+    "size": "small",
+    "estimate": "0.25 h agent remaining",
+    "basis": "Estimated 2026-12-21 at agent speed. Not a measurement. Implemented 2026-12-22; the independent review, CI and merge remain.",
+    "reviewed": "2026-12-22",
+    "agentHours": 0.25,
+    "baselineAgentHours": 1.5,
+    "estimateAgentHours": 1.5
   },
   "category": "code",
   "prs": [
