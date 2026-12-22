@@ -1,8 +1,7 @@
-import { contains } from './footprint';
+import { contains, type Pt } from './footprint';
 import { insideBuilding } from './openings';
 import type { BuildingSpec, TreeSpec } from './site-spec';
 
-export type Pt = { x: number; z: number };
 export type ScatterMode = 'pen' | 'rect' | 'circle' | 'lasso';
 
 /** Small seedable random numbers, so a brush stroke gives the same trees in tests (and Math.random in the app). */

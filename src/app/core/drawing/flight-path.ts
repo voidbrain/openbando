@@ -39,7 +39,7 @@ export const zoomPathView = (v: PathView, wheelDeltaY: number): void => {
 };
 
 /** Projected u, v, speed, and the index of the flight point it was taken from. */
-type Pt = [number, number, number, number];
+type PathSample = [number, number, number, number];
 
 const GRID = 'rgba(150,170,160,.26)';
 const AXIS = 'rgba(225,238,230,.85)';
@@ -94,9 +94,9 @@ export function drawFlightPath(
     u1 = -1e9,
     v0 = 1e9,
     v1 = -1e9;
-  const lines: Pt[][] = flights.map((f) => {
+  const lines: PathSample[][] = flights.map((f) => {
     const st = Math.max(1, Math.ceil(f.loc.length / 1200));
-    const pts: Pt[] = [];
+    const pts: PathSample[] = [];
     for (let i = 0; i < f.loc.length; i += st) pts.push([...project(f.loc[i]!), f.spd[i] ?? 0, i]);
     const last = f.loc.length - 1;
     if (last % st !== 0) pts.push([...project(f.loc[last]!), f.spd[last] ?? 0, last]);
@@ -232,7 +232,7 @@ export function drawFlightPath(
         g.lineTo(X(pts[i]![0]), Y(pts[i]![1]));
         g.stroke();
       }
-      const ends: readonly (readonly [Pt, string])[] = [
+      const ends: readonly (readonly [PathSample, string])[] = [
         [pts[0]!, '#2ecc40'],
         [pts[pts.length - 1]!, '#ff3b30'],
       ];

@@ -236,9 +236,9 @@ Current work ledger, reviewed 21 December 2026 against main `e695a49` (#338; PRs
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟢 Small | 1 h | — | — | 🤖 | — | — |
+| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0.25 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: B-061-T01 — Compare the Pt and Vec declarations and merge or rename them (Planned).
+💻 **→** Next: B-061-T01 — Compare the Pt and Vec declarations and merge or rename them (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -248,10 +248,10 @@ Current work ledger, reviewed 21 December 2026 against main `e695a49` (#338; PRs
 
 **Steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas |
-|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="b-061-t01"></a>B-061-T01 — Compare the Pt and Vec declarations and merge or rename them | — | 0 h | 1 h | Planned | editor |
-| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 1 h | 0 of 1 completed | |
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="b-061-t01"></a>B-061-T01 — Compare the Pt and Vec declarations and merge or rename them | 1 h | 0 h | 0.25 h | Implemented; verification pending | editor | PR #344 opened by NERV |
+| 🟢 Small | **Total** | 1 h | 0 h (0 of 1 steps recorded) | 0.25 h | 0 of 1 completed | | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -260,12 +260,12 @@ Current work ledger, reviewed 21 December 2026 against main `e695a49` (#338; PRs
 
 | Field | Value |
 |---|---|
-| PR / evidence | — |
+| PR / evidence | Steps: B-061-T01: PR #344 opened by NERV. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-10 |
 | Verification | Pending |
-| Reviewed | 2026-12-10 |
+| Reviewed | 2026-12-21 |
 
 </details>
 

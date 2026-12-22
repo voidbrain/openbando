@@ -1,7 +1,7 @@
+import type { Pt } from './footprint';
 import { outlineOf } from './openings';
 import type { SiteSpec } from './site-spec';
 
-export type Pt = { x: number; z: number };
 export interface Seg {
   a: Pt;
   b: Pt;

@@ -1,10 +1,7 @@
 import * as THREE from 'three';
+import type { Pt } from '../core/footprint';
 import { meshHeightAt, type HeightGrid } from '../core/terrain';
 
-interface Pt {
-  x: number;
-  z: number;
-}
 const cross = (a: Pt, b: Pt, p: Pt): number => (b.x - a.x) * (p.z - a.z) - (b.z - a.z) * (p.x - a.x);
 
 /** Clip a convex polygon to a triangle in the horizontal plane. */
