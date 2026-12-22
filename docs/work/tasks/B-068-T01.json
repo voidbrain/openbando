@@ -4,7 +4,7 @@
   "parent": "B-068",
   "title": "Expire the cache, cap it and limit requests in the map-data proxy",
   "goal": "Expire the cache, cap it and limit requests in the map-data proxy",
-  "status": "planned",
+  "status": "ready",
   "acceptance": [
     "Expired cache files are deleted, the cache has a size limit, requests are limited per address like ai-proxy.php, the cache folder is not served by the web server, and the header comment says what the host stores"
   ],
