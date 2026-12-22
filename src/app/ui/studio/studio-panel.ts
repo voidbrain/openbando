@@ -35,6 +35,7 @@ import { BandoEditor } from './bando-editor';
           <button class="btn primary" (click)="newBando($event)" data-tour="new-bando">＋ New bando</button>
           <label class="btn">Import<input type="file" accept=".json,application/json" hidden (change)="importFile($event)" /></label>
           <span class="grow"></span>
+          <button class="btn" (click)="exportMesh()" [disabled]="site.blank()" title="Save the open bando's 3D model for a simulator: a .glb, an .stl and a JSON with its units, origin (the take-off pad) and axes. A bando with a place writes its exact coordinates in the JSON">Export 3D</button>
           <button class="btn" (click)="backupAll()" [disabled]="!site.bandos().length" title="Save every bando and your own blocks in one file (keep it somewhere safe: the browser can lose what it stores)">Back up all</button>
           <label class="btn" title="Bring back a backup file: bandos it has that are missing here are added, an older copy here is replaced, a newer one is kept">Restore…<input type="file" accept=".json,application/json" hidden (change)="restoreFile($event)" /></label>
         </div>
@@ -333,6 +334,16 @@ export class StudioPanel {
     this.downloads.save(f.name, f.text, 'application/json');
     const where = f.hidden ? ' without its place' : '';
     this.toast.show(`Exported ${f.name}${where}${f.ground ? '; its real ground travels inside' : ''}.`);
+  }
+
+  /** Export the open bando's 3D model as mesh files a simulator imports, with the sidecar JSON (F-064). */
+  protected async exportMesh(): Promise<void> {
+    const { exportSiteMesh } = await import('../../three/mesh-export');
+    const out = await exportSiteMesh(this.site.active());
+    this.downloads.save(out.names.glb, out.glb, 'model/gltf-binary');
+    this.downloads.save(out.names.stl, out.stl, 'model/stl');
+    this.downloads.save(out.names.json, JSON.stringify(out.sidecar, null, 2), 'application/json');
+    this.toast.show(`Exported ${out.names.glb}, ${out.names.stl} and ${out.names.json}.`);
   }
 
   protected rename(id: string, current: string): void {
