@@ -2,9 +2,51 @@
 
 Full review: 31 October 2026 against main `3f7b844` (#275); its CI 41245176140 and CodeQL passed. [Full audit](audits/2026-10-31-full-openbando.md) records current findings and limits.
 
-Current work ledger, reviewed 21 December 2026 against main `e695a49` (#338; PRs #304–#338 merged on green CI, [audit 2026-12-21](audits/2026-12-21-full.md)). [Rules](BACKLOG-RULES.md) · [Archive](archive/backlog-2026.md) · [Reading the records](#how-to-use-this-file).
+Current work ledger, reviewed 22 December 2026 against main `573e68d` (#343, merged on green CI; [full audit 2026-12-21](audits/2026-12-21-full.md), [security, delivery and backlog audit 2026-12-22](audits/2026-12-22-security-delivery-backlog.md)). [Rules](BACKLOG-RULES.md) · [Archive](archive/backlog-2026.md) · [Reading the records](#how-to-use-this-file).
 
 ## Bugs and reliability
+
+### <a id="b-065"></a>[🐞 B-065](#top)
+
+**A hidden export keeps the bando's name, which can be the street address or the clicked coordinates**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔺 P1 | 🟡 Medium | 1.5 h agent + 0.25 h owner | — | — | 🤖 | — | 🤔 |
+
+💻 **→** Next: B-065-T01 — Drop the bando's name from every hidden export and its file name (Planned).
+
+| | |
+|---|---|
+| **Issue** | Export hidden (and any export of a hidden bando) keeps the bando's own name in the JSON and in the file name. The name often comes from the map: the search fills it with the first part of the geocoder's label (a street, a building), and Alt+click on the 3D scene names the bando with the reverse-geocoded address or, when that lookup fails, with the clicked latitude and longitude. The button promises a copy without its place: no map, no map names, no GPS landmarks |
+| **Reproduce** | shareCopy (src/app/core/share.ts) on a spec whose name is a geocoder label, privacy hidden: the copy's name is unchanged (run 2026-12-22 on 573e68d); SiteService.exportShared builds the file name from spec.name; the names come from bando-editor.ts pick2 and SiteService.generateFromPoint |
+| **Check** | No hidden export carries the bando's name or a pair of coordinates, in the file or the file name, also for bandos saved before the fix; each test fails before its fix. The owner's answer on Alt+click (B-065-T02) is recorded |
+
+**Steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | Who | PRs |
+|---|---|---|---|---|---|---|:---:|---|
+| 🟡 Medium | <a id="b-065-t01"></a>B-065-T01 — Drop the bando's name from every hidden export and its file name | — | 0 h | 1.5 h | Planned | editor | 🤖 | PR #350 recorded; PR #348 fix: shared copy and simulator log; PR #342 fix: 3D export |
+| 🟢 Small | <a id="b-065-t02"></a>B-065-T02 — Owner decides whether Alt+click may send the clicked coordinates to the geocoder | — | 0 h | 0 h agent + 0.25 h owner | Planned | editor | [🤔](work/records/B-065.md) | PR #350 recorded |
+| 🟡 Medium | **Total** | — | 0 h (0 of 2 steps recorded) | 1.5 h agent + 0.25 h owner | 0 of 2 completed | | | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/B-065.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: B-065-T01: PR #350 recorded; PR #348 fix: shared copy and simulator log; PR #342 fix: 3D export · B-065-T02: PR #350 recorded. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-22 |
+| Verification | Pending |
+| Reviewed | 2026-12-22 |
+
+</details>
+
+---
 
 ### <a id="b-018"></a>[🐞 B-018](#top)
 
@@ -48,99 +90,42 @@ Current work ledger, reviewed 21 December 2026 against main `e695a49` (#338; PRs
 
 ---
 
-### <a id="b-009"></a>[🐞 B-009](#top)
+### <a id="b-067"></a>[🐞 B-067](#top)
 
-**Simulator and selected-flight/video regression**
+**Any web page can read the drone's live position from the telemetry bridge**
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔶 P2 | 🟢 Small | 0.25 h | — | — | 🤖 | — | — |
+| 🔴 Open | 🔶 P2 | 🟢 Small | 1 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: B-009-T02 — Record the B-009 result and close or reopen (Planned).
+💻 **→** Next: B-067-T01 — Refuse a WebSocket from an unknown Origin, and untrack the compiled copy (Planned).
 
 | | |
 |---|---|
-| **Issue** | Simulator entry, collisions and a selected flight with its video might regress after editor and racing changes. |
-| **Reproduce** | Live site: open a bando, Fly the simulator, hit a wall; then select a recorded flight with its video and play it. [Owner checks](owner-checks.md#b-009-simulator-and-selected-flight-replay). |
-| **Check** | The simulator starts on the pad, a crash stops it, the flight replays in step with its video. |
+| **Issue** | tools/elrs_bridge.py accepts a WebSocket from any page: ws_handler never reads the Origin header. While the bridge runs, a page open in the pilot's browser can connect to it on localhost and receive the GPS position, unless the browser itself stops or asks about local network access (not tested in a browser) (B-038 closed the network side only). A compiled copy, tools/__pycache__/elrs_bridge.cpython-314.pyc, is tracked too and .gitignore does not cover it |
+| **Reproduce** | Run the bridge with --simulate and open a WebSocket with Origin https://untrusted.invalid: it answers 101 and sends lat and lon (run 2026-12-22 on 573e68d with simulated data) |
+| **Check** | A connection whose Origin is not the site, localhost or an address named by option is refused with 403 and gets no data; a client with no Origin is handled as the step decides and records; a test fails before the fix; the .pyc is untracked and __pycache__ ignored |
 
 **Steps**
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
 |---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="b-009-t02"></a>B-009-T02 — Record the B-009 result and close or reopen | 0.25 h | 0 h | 0.25 h | Planned | replay | — |
-| 🟢 Small | **Total** | 0.75 h | 0 h (0 of 2 steps recorded) | 0.25 h | 1 of 2 completed | | |
-
-<details><summary>Done steps (1)</summary>
-
-| Effort | Step | Estimate | Actual | Status | PRs |
-|---|---|---|---|---|---|
-| — | <a id="b-009-t01"></a>B-009-T01 — Agent runs the simulator and selected-flight replay check | 0.5 h | 0 h | Completed | PR #336 recorded; PR #343 closing sweep 2026-12-21 |
-
-</details>
+| 🟢 Small | <a id="b-067-t01"></a>B-067-T01 — Refuse a WebSocket from an unknown Origin, and untrack the compiled copy | — | 0 h | 1 h | Planned | flying | PR #350 recorded |
+| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 1 h | 0 of 1 completed | | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
 
-[Full notes & evidence](work/records/B-009.md)
+[Full notes & evidence](work/records/B-067.md)
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: B-009-T01: PR #336 recorded; PR #343 closing sweep 2026-12-21. — |
+| PR / evidence | Steps: B-067-T01: PR #350 recorded. — |
 | Components | — |
 | Decisions | — |
-| Opened | 2026-10-27 |
+| Opened | 2026-12-22 |
 | Verification | Pending |
-| Reviewed | 2026-10-31 |
-
-</details>
-
----
-
-### <a id="b-028"></a>[🐞 B-028](#top)
-
-**New bando: grey map after a hidden bando, full addresses not found, Generate before a place**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔶 P2 | 🟢 Small | 0.25 h | — | — | 🤖 | — | — |
-
-💻 **→** Next: B-028-T02 — Record the B-028 result and close or reopen (Planned).
-
-| | |
-|---|---|
-| **Issue** | New bando: grey map after a hidden bando, full street addresses not found, Generate before a place. |
-| **Reproduce** | Live site: open a hidden bando, then New; search a full street address. [Owner checks](owner-checks.md#b-028-new-bando-after-a-hidden-one). |
-| **Check** | The map shows, the matches list fills (first match chosen), Generate waits for a place. |
-
-**Steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
-|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="b-028-t02"></a>B-028-T02 — Record the B-028 result and close or reopen | 0.25 h | 0 h | 0.25 h | Planned | editor | — |
-| 🟢 Small | **Total** | 0.75 h | 0 h (0 of 2 steps recorded) | 0.25 h | 1 of 2 completed | | |
-
-<details><summary>Done steps (1)</summary>
-
-| Effort | Step | Estimate | Actual | Status | PRs |
-|---|---|---|---|---|---|
-| — | <a id="b-028-t01"></a>B-028-T01 — Agent checks New bando after a hidden bando and a full-address search | 0.5 h | 0 h | Completed | PR #336 recorded; PR #343 closing sweep 2026-12-21 |
-
-</details>
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/B-028.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: B-028-T01: PR #336 recorded; PR #343 closing sweep 2026-12-21. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-10-29 |
-| Verification | Pending |
-| Reviewed | 2026-10-31 |
+| Reviewed | 2026-12-22 |
 
 </details>
 
@@ -183,6 +168,47 @@ Current work ledger, reviewed 21 December 2026 against main `e695a49` (#338; PRs
 | Opened | 2026-10-27 |
 | Verification | Pending |
 | Reviewed | 2026-10-31 |
+
+</details>
+
+---
+
+### <a id="b-066"></a>[🐞 B-066](#top)
+
+**A repository maintenance choice waits for the owner**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔶 P2 | 🟢 Small | 0.25 h owner | — | — | — | — | 🤔 |
+
+🧑 **→** Next: [🤔](work/records/B-066.md) B-066-T01 — Owner makes the maintenance choice described in the owner's own note (Planned).
+
+| | |
+|---|---|
+| **Issue** | One choice about how this repository is maintained belongs to the owner. The owner has the options, their costs and a recommendation outside the repository |
+| **Reproduce** | Nothing to run: this is a decision, not a defect in the app |
+| **Check** | The owner has chosen, and the choice and its date are recorded here in one line, without the reasons |
+
+**Steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | Who | PRs |
+|---|---|---|---|---|---|---|:---:|---|
+| 🟢 Small | <a id="b-066-t01"></a>B-066-T01 — Owner makes the maintenance choice described in the owner's own note | — | 0 h | 0 h agent + 0.25 h owner | Planned | maintenance | [🤔](work/records/B-066.md) | PR #350 recorded |
+| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0.25 h owner | 0 of 1 completed | | | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/B-066.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: B-066-T01: PR #350 recorded. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-22 |
+| Verification | Pending |
+| Reviewed | 2026-12-22 |
 
 </details>
 
@@ -348,6 +374,47 @@ Current work ledger, reviewed 21 December 2026 against main `e695a49` (#338; PRs
 | Opened | 2026-12-16 |
 | Verification | Pending |
 | Reviewed | 2026-12-16 |
+
+</details>
+
+---
+
+### <a id="b-068"></a>[🐞 B-068](#top)
+
+**The map-data proxy keeps every area asked for on disk and lets anyone without an Origin use it**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔹 P3 | 🟢 Small | 1 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: B-068-T01 — Expire the cache, cap it and limit requests in the map-data proxy (Planned).
+
+| | |
+|---|---|
+| **Issue** | tools/overpass-proxy.php caches each answer under overpass-cache and never deletes one (an old file is only not served as fresh). Each file covers an area a pilot framed, so the host gathers the places. A request with no Origin header passes the site check and nothing limits its rate, so anyone can fill the disk or spend the host's allowance at Overpass. tools/ai-proxy.php has a token and a limit; this one has neither. Whether a copy is deployed is not known |
+| **Reproduce** | Read tools/overpass-proxy.php: the Origin test applies only when the header is set; no unlink and no counter in the file (static reading 2026-12-22, not run) |
+| **Check** | Expired cache files are deleted, the cache has a size limit, requests are limited per address like ai-proxy.php, the cache folder is not served by the web server, and the header comment says what the host stores |
+
+**Steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="b-068-t01"></a>B-068-T01 — Expire the cache, cap it and limit requests in the map-data proxy | — | 0 h | 1 h | Planned | maintenance | PR #350 recorded |
+| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 1 h | 0 of 1 completed | | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/B-068.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: B-068-T01: PR #350 recorded. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-22 |
+| Verification | Pending |
+| Reviewed | 2026-12-22 |
 
 </details>
 
@@ -1346,7 +1413,7 @@ Current work ledger, reviewed 21 December 2026 against main `e695a49` (#338; PRs
 | Decisions | — |
 | Opened | 2026-11-24 |
 | Verification | Pending |
-| Reviewed | 2026-11-24 |
+| Reviewed | 2026-12-22 |
 
 </details>
 
