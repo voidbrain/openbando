@@ -13,6 +13,9 @@ public/demo/
 
 # macOS folder metadata
 .DS_Store
+
+# compiled Python
+__pycache__/
 /coverage
 
 # Harness: shared agents/commands are versioned; only client-local state is ignored.

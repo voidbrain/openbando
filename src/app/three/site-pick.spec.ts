@@ -87,4 +87,40 @@ describe('main-page and editor picking', () => {
     expect(pickModel(down(-20), model, s)).toEqual({ kind: 'pad' });
     expect(pickModel(down(20), model, s)).toBeNull();
   });
+  it.each([false, true])('keeps the take-off pad on top of a raised greenhouse (F-021), terrain: %s', (terrain) => {
+    const s = emptySpec();
+    if (terrain) s.terrain = { cell: 1, half: { e: 60, n: 60 }, strokes: [] };
+    s.buildings = [
+      {
+        id: 'g',
+        name: 'Raised greenhouse',
+        pos: { x: 0, z: 0 },
+        rotDeg: 0,
+        length: 40,
+        width: 20,
+        frame: 'greenhouse',
+        glass: false,
+        ribSpacing: 20,
+        levels: [
+          {
+            baseY: 0.35,
+            height: 3,
+            sides: { n: true, s: true, e: true, w: true },
+            doors: {},
+            partitions: [],
+            roof: 'vault',
+            roofRise: 3,
+            vaultK: 1,
+          },
+        ],
+      } satisfies BuildingSpec,
+    ];
+    s.pads = [{ x: 8, z: 0, w: 8, d: 8 }];
+    s.droneStart = { x: 8, z: 0 };
+    const model = buildSiteFromSpec(s, { merge: true });
+    const down = (x: number) => new THREE.Raycaster(new THREE.Vector3(x, 30, 0.5), new THREE.Vector3(0, -1, 0));
+    expect(pickModel(down(8), model, s)).toEqual({ kind: 'pad' }); // the start marker
+    expect(pickModel(down(11), model, s)).toEqual({ kind: 'pad' }); // the slab around it
+    expect(pickModel(down(-8), model, s)).toEqual({ kind: 'building', id: 'g' });
+  });
 });

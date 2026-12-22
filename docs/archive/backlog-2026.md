@@ -11,7 +11,7 @@ Closed records in this archive, grouped by closing date (Monday–Sunday). Links
 
 | Closing week | Features closed | Bugs closed |
 |---|---:|---:|
-| [2026-12-21 – 2026-12-27](#archive-week-2026-12-21) | 1 | 2 |
+| [2026-12-21 – 2026-12-27](#archive-week-2026-12-21) | 2 | 3 |
 | [2026-12-14 – 2026-12-20](#archive-week-2026-12-14) | 5 | 1 |
 | [2026-11-23 – 2026-11-29](#archive-week-2026-11-23) | 6 | 5 |
 | [2026-11-02 – 2026-11-08](#archive-week-2026-11-02) | 1 | 5 |
@@ -2249,6 +2249,78 @@ Earlier: Add a deferred-scan service/browser test to confirm or refute stale pai
 | Opened | 2026-10-29 |
 | Verification | Pending |
 | Reviewed | 2026-10-31 |
+
+</details>
+
+---
+
+### B-064
+
+**A crash in the simulator never says so: the Disarmed toast replaces Crash at once**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-22: [#340](https://github.com/voidbrain/openbando/pull/340) merged on green CI (run 51065446495); the unit test fails without the fix; the crash message read on screen in local Chrome 2026-12-22 (B-064-T02).
+
+| | |
+|---|---|
+| **Issue** | In the simulator a crash shows "Crash — motors off" and, in the same frame, setArmed(false) shows "Disarmed · log saved (N pts)", which replaces it: once more than 5 points are recorded the pilot never sees that the drone crashed (found in B-009-T01 on the live site, 2026-12-16). |
+| **Reproduce** | Live site v1.340: a bando with trees round the pad, Fly → Simulator → Arm + record, throttle up and pitch forward into a tree: the toast reads "Disarmed · log saved (19 pts)", never "Crash — motors off". |
+| **Check** | After a crash the toast names the crash (and that the log was saved); a unit test of SimulatorService fails before the fix. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-22: [#340](https://github.com/voidbrain/openbando/pull/340) merged on green CI (run 51065446495); the unit test fails without the fix; the crash message read on screen in local Chrome 2026-12-22 (B-064-T02). 2026-12-16: opened; first step B-064-T01. 2026-12-21: B-064-T01 implemented (NERV job): the crash names itself in the disarm toast; failing unit test committed first. Human check still pending: crash into a tree on the live site and read the toast. 2026-12-22: B-064-T01 closed: #340 is on main on green CI, and the test passes there and fails with the fix taken out. Next: B-064-T02, an agent crashes the simulator drone in a browser and reads the toast (this replaces the human check above); then the record closes. 2026-12-22: B-064-T02 closed. In local Chrome on main's code, an invented yard with walls: a drone flown into a wall while recording shows "Crash — motors off · log saved (56 pts)". It stays about 2.4 s, and no other message takes its place.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-16 |
+| Verification | Unit + Browser · 2026-12-22 |
+| Reviewed | 2026-12-16 |
+
+</details>
+
+---
+
+### F-064
+
+**Export a site model for simulators: mesh plus scale and origin**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-22: [#342](https://github.com/voidbrain/openbando/pull/342) merged in train [#351](https://github.com/voidbrain/openbando/pull/351) on green CI (run 51060813059); unit tests read back extent and origin; a real export imported in MuJoCo 4.2.0 on 2026-12-22.
+
+| | |
+|---|---|
+| **Issue** | Owner 2026-12-14, on 🚦 Coordinator:F-027-T03 (👺 J. F. Sebastian Army): "ok sebastian, with openbando sites". The Army's real places come from OpenBando's 3D site models (the generated bando model, or a point cloud built from flight video, F-053), imported as simulator worlds (a MuJoCo mesh, a Gazebo model) instead of heightmaps from photos or elevation data. OpenBando has no export of a site model today: the model lives only in the browser scene. |
+| **Reproduce** | Open a bando in the editor: no action writes its 3D model to a file; grep src for GLTFExporter, STLExporter or OBJExporter finds none (2026-12-14). |
+| **Check** | One action exports a site's 3D model as a mesh file a simulator imports (glTF binary .glb, with STL or OBJ for MuJoCo's mesh loader), plus a small JSON beside it giving units (metres), scale, the origin (the site's take-off pad or its geographic anchor, latitude, longitude, height) and the axis convention (Z up for MuJoCo and Gazebo); a test exports an invented site and reads back the vertex extent in metres and the origin; nothing private (real coordinates of an owner site) is committed. Cites 🚦 Coordinator:F-027-T03. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-22: [#342](https://github.com/voidbrain/openbando/pull/342) merged in train [#351](https://github.com/voidbrain/openbando/pull/351) on green CI (run 51060813059); unit tests read back extent and origin; a real export imported in MuJoCo 4.2.0 on 2026-12-22. 2026-12-14: opened; first step F-064-T01. 2026-12-21: F-064-T01 implemented. Bandos panel, "Export 3D": the open bando's model (`buildSiteFromSpec`, visible meshes, instances expanded, plain colours, no textures) as `<name>.glb` (Y up, as glTF requires), `<name>.stl` (binary, Z up, +X east, +Y north, for MuJoCo and Gazebo) and `<name>.mesh.json` (units metres, scale 1, origin = the ground point under the take-off pad, `geo` lat/lon/bearing left out for a hidden bando, axes per file). `src/app/three/mesh-export.spec.ts` exports an invented site at Milan centre and reads back the STL extent and the origin. Unit tests did not run in the job sandbox (`ng test` cannot read `~/.angular-config.json`); CI runs them. Open: the origin height is the site ground (0), not a terrain elevation above sea level; a pad on a roof or floor is still at height 0 in the sidecar; a simulator import (MuJoCo, Gazebo) is not tried. 2026-12-22: after the review of #342 the mesh is shifted in height too, so the ground under the pad is 0 (on a hill, and under a pad on a roof); `origin.siteY` gives that ground in site metres. `geo` is the mesh origin, not the site's centre, with the bearing as the app uses it (0 = +X east, clockwise); a turned site gives its axes as compass headings. `origin.padHeightM` is the pad's height above that ground (a floor or a roof): a drone starts there. A hidden bando has a neutral name and no bearing (B-065). The tooltip warns that a placed bando's exact coordinates are written. Still open: the height above the sea is not in the sidecar, and no simulator import was tried. 2026-12-22: F-064-T01 closed. "Export 3D" in the app (local Chrome, main's code, an invented hidden yard with two sheds) gave the `.glb`, `.stl` and `.mesh.json` under a neutral name. MuJoCo 4.2.0 loaded the STL: 1,980 triangles, the same extent in metres as the file (149.6 × 135.6 × 13.3), Z up. A ray straight down at the origin met the take-off slab 0.22 m above the ground, and one at each shed its roof at 12.3 m. Gazebo and the `.glb` were not tried in a simulator, and the height above the sea is still not in the sidecar. PR / evidence: [#327](https://github.com/voidbrain/openbando/pull/327) (record)
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-14 |
+| Verification | Unit + Simulator import · 2026-12-22 |
+| Reviewed | 2026-12-14 |
 
 </details>
 
