@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "id": "F-098-T02",
+  "parent": "F-098",
+  "title": "Bring the always-loaded rules and the procedure files under their rule-load budgets",
+  "goal": "Bring the always-loaded rules and the procedure files under their rule-load budgets",
+  "status": "planned",
+  "acceptance": [
+    "npm run check:rule-load prints no budget warning: always-loaded rules at or under 3,500 tokens; docs/backlog/records.md (if still over after F-098-T01), docs/agents/areas/editor.md and docs/agents/areas/flights.md split by trigger at or under 2,000 each; every rule kept (rule review, \"Periodic rule consolidation\"), never removed",
+    "2026-12-22: on 14.11.0 docs/agents/angular.md (2,187, template text) and the areas sharing.md, terrain.md and welcome.md are over 2,000 too, and most triggers over 5,000: the no-warning goal covers them"
+  ],
+  "dependsOn": [
+    "F-098-T01"
+  ],
+  "resources": [
+    "AGENTS.md",
+    "contract:agents-md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "1 h agent",
+    "basis": "Estimated 2026-12-21 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-21",
+    "agentHours": 1
+  },
+  "category": "docs",
+  "prs": [
+    {
+      "pr": 343,
+      "note": "recorded (audit 2026-12-21)"
+    }
+  ],
+  "areas": [
+    "maintenance"
+  ]
+}
