@@ -4,7 +4,7 @@
   "parent": "F-043",
   "title": "Line tools draw by click A, live preview, click B, keeping the drag",
   "goal": "Shared two-click handling for Fence, Wall, Road, Water line, Tunnel and Bridge, with a case per tool and the guide reviewed",
-  "status": "planned",
+  "status": "ready",
   "acceptance": [
     "A browser case per line tool draws by two clicks and by drag",
     "The guide steps that show these tools are reviewed"
