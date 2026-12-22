@@ -17,7 +17,7 @@ import { CalibrationStore } from '../../state/calibration.store';
 import { basementOutline } from '../../core/basement';
 import type { Flight } from '../../core/models';
 import type { SiteSpec } from '../../core/site-spec';
-import { SiteViewRenderer, type DrawLine, type SitePick } from '../../three/site-view';
+import { SiteViewRenderer, type DrawLine, type SiteContext, type SitePick } from '../../three/site-view';
 import type { GroundStyle } from '../../three/site-model';
 import type { MeasureViewItem } from '../../three/measure-view';
 import type { BuildingHandle } from '../../three/building-handles';
@@ -121,6 +121,7 @@ export class SiteView {
   readonly flights = input<Flight[]>([]);
   readonly speedMax = input(10);
   readonly picked = output<SitePick | null>();
+  readonly contexted = output<SiteContext>();
   readonly ground = output<{ phase: 'down' | 'move' | 'up' | 'hover'; x: number; z: number }>();
   /** How the terrain is drawn. */
   readonly groundStyle = input<GroundStyle>('natural');
@@ -157,6 +158,7 @@ export class SiteView {
       this.r.onTransform = (phase, handle, x, z) => this.transformed.emit({ phase, handle, x, z });
       this.r.groundStyle = untracked(() => this.groundStyle());
       this.r.onPick = (p) => this.picked.emit(p);
+      this.r.onContext = (c) => this.contexted.emit(c);
       this.r.onGround = (phase, x, z) => this.ground.emit({ phase, x, z });
       this.r.onMeasurePick = (index, label) => this.measurePicked.emit({ index, label });
       this.schedule(0);

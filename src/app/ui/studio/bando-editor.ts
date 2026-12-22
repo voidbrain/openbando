@@ -110,7 +110,8 @@ import { AssistantBox } from './assistant-box';
 import { ElementsBox, type ElementGo } from './elements-box';
 import { ElementPreview } from './element-preview';
 import { ToolIcon } from './tool-icon';
-import type { SitePick } from '../../three/site-view';
+import type { SiteContext, SitePick } from '../../three/site-view';
+import { pickKey } from '../../three/site-pick';
 import { SiteView } from './site-view';
 import { CameraCompass } from '../widgets/camera-compass';
 import { TourService } from '../../services/tour.service';
@@ -3599,16 +3600,42 @@ export class BandoEditor {
 
   protected onContext(e: MouseEvent): void {
     e.preventDefault();
-    if (this.mode() !== 'model' || this.view3d()) return;
-    if (this.tool() === 'terrain' && this.terrain.op() === 'sculpt') return; // the right button sculpts: no menu
+    if (this.mode() !== 'model' || this.view3d()) return; // the 3D view reports its own (onContext3d)
     const t = e.target as Element;
     if (t.closest('.palette, .ctx, .opts, app-float-box')) return;
+    this.openCtx(e, () => [t.closest('[data-pk]')?.getAttribute('data-pk') ?? '', this.toWorld(e)]);
+  }
+
+  /** A right click in the 3D view: the plan's menu for the element or ground point under it (F-042). */
+  protected onContext3d(c: SiteContext): void {
+    this.openCtx(c, () => {
+      const p = c.pick;
+      if (c.measure !== null) return [`meas:${c.measure}`, { x: 0, z: 0 }];
+      if (!p) return c.point && ['', c.point];
+      const key = pickKey(p, this.ed.draft());
+      if (!key) return null;
+      // one of the selected columns keeps them all selected, as in the plan
+      const kept =
+        p.kind === 'column' &&
+        this.colI() >= 0 &&
+        this.b()?.id === p.id &&
+        this.level() === p.li &&
+        this.colIdxs().includes(p.i);
+      if (!kept) this.onPick3d(p);
+      return [key, { x: 0, z: 0 }];
+    });
+  }
+
+  /** Open the menu at the pointer for what `under` finds there: its `data-pk` ('' = the ground) and the point. */
+  private openCtx(e: { clientX: number; clientY: number }, under: () => [string, Pt] | null): void {
+    if (this.tool() === 'terrain' && this.terrain.op() === 'sculpt') return; // the right button sculpts: no menu
     if (this.tool() === 'measure' && this.measure.chain().a) {
       // a right click while measuring just ends the chain
       this.measure.endChain();
       return;
     }
-    const items = this.ctxItems(t.closest('[data-pk]')?.getAttribute('data-pk') ?? '', this.toWorld(e));
+    const at = under();
+    const items = at ? this.ctxItems(...at) : [];
     if (!items.length) return;
     const r = this.workEl().nativeElement.getBoundingClientRect();
     this.ctx.set({
