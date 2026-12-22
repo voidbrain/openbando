@@ -108,6 +108,21 @@ async function onSlab(canvas: Locator): Promise<{ x: number; y: number }> {
   return { x: box.x + box.width / 2, y: box.y + box.height * 0.57 };
 }
 
+/** A point where the view says the pad can be dragged (no building is selected, so nothing else shows that cursor). */
+async function onPad(canvas: Locator): Promise<{ x: number; y: number }> {
+  const at = await canvas.evaluate((el: HTMLCanvasElement) => {
+    const r = el.getBoundingClientRect();
+    for (let y = 8; y < r.height; y += 8)
+      for (let x = 8; x < r.width; x += 8) {
+        el.dispatchEvent(new PointerEvent('pointermove', { clientX: r.left + x, clientY: r.top + y }));
+        if (el.style.cursor === 'move') return { x: r.left + x, y: r.top + y };
+      }
+    return null;
+  });
+  expect(at).not.toBeNull();
+  return at!;
+}
+
 test('a press on the take-off pad itself drags it in 3D, in one undo step', async ({ page }) => {
   test.setTimeout(180_000);
   const { bar, pad, exported } = await openEditor(page);
@@ -139,18 +154,8 @@ test('the 3D view follows the take-off pad while it is dragged, before the relea
   const { pad } = await openEditor(page);
   await pad.click();
   const canvas = await open3d(page);
-  // wherever the view says the pad can be dragged
-  const from = await canvas.evaluate((el: HTMLCanvasElement) => {
-    const r = el.getBoundingClientRect();
-    for (let y = 8; y < r.height; y += 8)
-      for (let x = 8; x < r.width; x += 8) {
-        el.dispatchEvent(new PointerEvent('pointermove', { clientX: r.left + x, clientY: r.top + y }));
-        if (el.style.cursor === 'move') return { x: r.left + x, y: r.top + y };
-      }
-    return null;
-  });
-  expect(from).not.toBeNull();
-  await page.mouse.move(from!.x, from!.y);
+  const from = await onPad(canvas);
+  await page.mouse.move(from.x, from.y);
   await page.mouse.down();
   try {
     // moves 20 ms apart, sent inside the page: the hand never rests, so a preview that waits for a pause never comes
@@ -186,7 +191,7 @@ test('the 3D view follows the take-off pad while it is dragged, before the relea
       moving = false;
       await hand;
       return changed;
-    }, from!);
+    }, from);
     expect(followed).toBeGreaterThanOrEqual(50);
   } finally {
     await page.mouse.up();
@@ -211,4 +216,58 @@ test('the take-off pad dropped on a raised greenhouse stays visible', async ({ p
   await page.mouse.click(at.x, at.y);
   await expect(canvas).toHaveCSS('cursor', 'move');
   await expect(inspector).toContainText('Take-off pad');
+});
+
+test('a pad that was not selected first is selected and dragged by one press in 3D', async ({ page }) => {
+  test.setTimeout(180_000);
+  const { bar, pad } = await openEditor(page);
+  const inspector = page.locator('[data-tour="inspector"]');
+  await expect(inspector).not.toContainText('Take-off pad');
+  const canvas = await open3d(page);
+  const from = await onPad(canvas);
+  await page.mouse.move(from.x, from.y);
+  await page.mouse.down();
+  try {
+    await page.mouse.move(from.x + 60, from.y, { steps: 8 });
+  } finally {
+    await page.mouse.up();
+  }
+  await expect(inspector).toContainText('Take-off pad');
+  await page.locator('[data-tour="view-2d"]').click();
+  const at = async () => `${await pad.getAttribute('x')} ${await pad.getAttribute('y')}`;
+  await expect.poll(at).not.toBe('-24 -4');
+  await bar.getByTitle('Undo (Ctrl+Z)', { exact: true }).click();
+  await expect.poll(at).toBe('-24 -4');
+});
+
+test('a touch the system cancels ends the drag where the pad was, in one undo step', async ({ page }) => {
+  test.setTimeout(180_000);
+  const { bar, pad } = await openEditor(page);
+  await pad.click();
+  const at = async () => `${await pad.getAttribute('x')} ${await pad.getAttribute('y')}`;
+  // the same drag twice from the same view: released, then cancelled with the pointer going on to the other side
+  const drag = async (cancelled: boolean): Promise<string> => {
+    const canvas = await open3d(page);
+    const from = await onSlab(canvas);
+    await page.mouse.move(from.x, from.y);
+    await page.mouse.down();
+    try {
+      await page.mouse.move(from.x + 60, from.y, { steps: 8 });
+      if (cancelled) {
+        // a cancel may carry no position: it must not move the pad there
+        await canvas.evaluate((el) => el.dispatchEvent(new PointerEvent('pointercancel', { clientX: 0, clientY: 0 })));
+        await page.mouse.move(from.x - 120, from.y, { steps: 8 });
+      }
+    } finally {
+      await page.mouse.up();
+    }
+    await page.locator('[data-tour="view-2d"]').click();
+    await expect.poll(at).not.toBe('-24 -4');
+    const end = await at();
+    await bar.getByTitle('Undo (Ctrl+Z)', { exact: true }).click();
+    await expect.poll(at).toBe('-24 -4');
+    return end;
+  };
+  const released = await drag(false);
+  expect(await drag(true)).toBe(released);
 });
