@@ -782,7 +782,7 @@ Current work ledger, reviewed 22 December 2026 against main `573e68d` (#343, mer
 |---|---|---|---|---|---|:---:|:---:|:---:|
 | 🔴 Open | 🔶 P2 | 🟡 Medium | 3 h agent + 0.25 h owner | — | — | 🤖 | — | ⏳ 🤔 |
 
-💻 **→** Next: F-057-T01 — Pin gauntlet-protocol, validate in CI, record the skip and the grader route (Planned).
+💻 **→** Next: F-057-T01 — Pin gauntlet-protocol, validate in CI, record the skip and the grader route (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -794,7 +794,7 @@ Current work ledger, reviewed 22 December 2026 against main `573e68d` (#343, mer
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | Who | PRs |
 |---|---|---|---|---|---|---|---|---|:---:|---|
-| 🟢 Small | <a id="f-057-t01"></a>F-057-T01 — Pin gauntlet-protocol, validate in CI, record the skip and the grader route | 1 h | 0 h | 1 h | Planned | — | [F-057-T02](#f-057-t02) | maintenance | 🤖 | — |
+| 🟢 Small | <a id="f-057-t01"></a>F-057-T01 — Pin gauntlet-protocol, validate in CI, record the skip and the grader route | 1 h | 0 h | 1 h | Implemented; verification pending | — | [F-057-T02](#f-057-t02) | maintenance | 🤖 | PR #364 implemented |
 | 🟡 Medium | <a id="f-057-t02"></a>F-057-T02 — Command and clarification cases, Italian and English | 1.5 h | 0 h | 1.5 h | Planned | [F-057-T01](#f-057-t01) | [F-057-T03](#f-057-t03) | maintenance | ⏳ 🤖 | — |
 | 🟢 Small | <a id="f-057-t03"></a>F-057-T03 — Owner approves the first model run | 0 h | 0 h | 0 h agent + 0.25 h owner | Planned | [F-057-T02](#f-057-t02) | [F-057-T04](#f-057-t04) | maintenance | ⏳ 🤔 | PR #324 2026-12-13 gap review proposals 7, 16 |
 | 🟢 Small | <a id="f-057-t04"></a>F-057-T04 — First run and the recommended entry in AI&#95;MODELS | 0.5 h | 0 h | 0.5 h | Planned | [F-057-T03](#f-057-t03) | — | maintenance | ⏳ 🤖 | — |
@@ -807,7 +807,7 @@ Current work ledger, reviewed 22 December 2026 against main `573e68d` (#343, mer
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-057-T03: PR #324 2026-12-13 gap review proposals 7, 16. — |
+| PR / evidence | Steps: F-057-T01: PR #364 implemented · F-057-T03: PR #324 2026-12-13 gap review proposals 7, 16. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-11-26 |

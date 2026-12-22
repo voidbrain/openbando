@@ -316,6 +316,18 @@
       ]
     },
     {
+      "id": "gauntlet-pack",
+      "when": [
+        "tools/gauntlet/**",
+        "src/app/core/ai-prompt.ts",
+        "src/app/core/ai-commands.ts",
+        "src/app/core/i18n.ts"
+      ],
+      "then": "rebuild the Gauntlet pack (each case carries the assistant's prompt)",
+      "run": "npm run check:gauntlet",
+      "checked": "CI (the generated pack must match)"
+    },
+    {
       "id": "panels",
       "when": [
         "src/app/ui/panel-defs.ts",
