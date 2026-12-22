@@ -1,8 +1,6 @@
 import type { BuildingSpec, ColumnSpec, SiteSpec, StructureSpec, TreeSpec } from './site-spec';
-import { contains } from './footprint';
+import { contains, type Pt } from './footprint';
 import { outlineOf } from './openings';
-
-export type Pt = { x: number; z: number };
 
 /** Convex hull (Andrew's monotone chain), counter-clockwise in x / z. */
 export function convexHull(pts: readonly Pt[]): Pt[] {
