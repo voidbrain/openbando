@@ -376,6 +376,20 @@ describe('services', () => {
       expect(sim.armed()).toBe(false);
     });
 
+    it('after a crash the toast names the crash and the saved log (B-064)', () => {
+      const sim = TestBed.inject(SimulatorService);
+      const toast = TestBed.inject(ToastService);
+      sim.toggleHold();
+      sim.state.p.y = 40;
+      sim.setArmed(true);
+      dispatchEvent(new KeyboardEvent('keydown', { code: 'ArrowDown' }));
+      frames(300);
+      dispatchEvent(new KeyboardEvent('keyup', { code: 'ArrowDown' }));
+      expect(sim.armed()).toBe(false);
+      expect(sim.hasRecording()).toBe(true);
+      expect(toast.message()).toMatch(/^Crash — motors off · log saved \(\d+ pts\)$/);
+    });
+
     it('reset parks the drone again, and a bigger model moves the take-off spot', () => {
       const sim = TestBed.inject(SimulatorService);
       sim.state.p.set(10, 0.05, 10);

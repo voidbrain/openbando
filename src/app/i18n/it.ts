@@ -339,6 +339,7 @@ export const IT: Readonly<Record<string, string>> = {
   'Altitude hold off': 'Mantenimento quota disattivo',
   'Arm switch ignored: lower the throttle first': 'Interruttore di armo ignorato: abbassa prima il gas',
   'Crash — motors off': 'Schianto: motori spenti',
+  'log saved ({0} pts)': 'log salvato ({0} punti)',
   'Gamepad preset': 'Preset gamepad',
   'Zorro preset': 'Preset Zorro',
   'Axis mapping': 'Mappatura assi',
