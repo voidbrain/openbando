@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import * as THREE from 'three';
 import { emptySpec, type BuildingSpec } from '../core/site-spec';
 import { buildSiteFromSpec } from './site-model';
-import { pickModel } from './site-pick';
+import { pickKey, pickModel } from './site-pick';
 describe('main-page and editor picking', () => {
   it('resolves the building id through merged scene meshes and excludes a hidden roof', () => {
     const s = emptySpec();
@@ -122,5 +122,25 @@ describe('main-page and editor picking', () => {
     expect(pickModel(down(8), model, s)).toEqual({ kind: 'pad' }); // the start marker
     expect(pickModel(down(11), model, s)).toEqual({ kind: 'pad' }); // the slab around it
     expect(pickModel(down(-8), model, s)).toEqual({ kind: 'building', id: 'g' });
+  });
+});
+
+describe('the plan key of a 3D pick (F-042)', () => {
+  const spec = emptySpec();
+  spec.structures = [{ id: 's1' }, { id: 's2' }] as typeof spec.structures;
+  spec.underground = [{ id: 'u1' }] as typeof spec.underground;
+  it('names what is under the pointer as the plan does', () => {
+    expect(pickKey({ kind: 'building', id: 'shed' }, spec)).toBe('building:shed');
+    expect(pickKey({ kind: 'basement', id: 'shed' }, spec)).toBe('building:shed');
+    expect(pickKey({ kind: 'structure', id: 's2' }, spec)).toBe('structure:1');
+    expect(pickKey({ kind: 'underground', id: 'u1' }, spec)).toBe('under:0');
+    expect(pickKey({ kind: 'column', id: 'shed', li: 0, i: 2 }, spec)).toBe('col:2');
+    expect(pickKey({ kind: 'wall', id: 'shed', li: 0, i: 1 }, spec)).toBe('wall:1');
+    expect(pickKey({ kind: 'tree', i: 4 }, spec)).toBe('tree:4');
+    expect(pickKey({ kind: 'pad' }, spec)).toBe('pad');
+  });
+  it('has no key for an element deleted while its mesh is still drawn', () => {
+    expect(pickKey({ kind: 'structure', id: 'gone' }, spec)).toBeNull();
+    expect(pickKey({ kind: 'underground', id: 'gone' }, spec)).toBeNull();
   });
 });
