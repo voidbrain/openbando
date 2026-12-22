@@ -1484,23 +1484,23 @@ Current work ledger, reviewed 22 December 2026 against main `573e68d` (#343, mer
 | | |
 |---|---|
 | **Issue** | Measured bandos are modelled by hand from photos and top views; a flight's video already holds the geometry, and its blackbox and GPS hold the camera's attitude, scale and place. |
-| **Reproduce** | Take one flight with video, blackbox log and GPS (the demo flight); make a point cloud from the video in each approach of the trial and lay it over the bando in the editor. |
-| **Check** | A trial note names, per approach, whether it runs on a Mac without CUDA, its time per minute of video, and whether walls and roof lines can be traced within about 0.5 m; the owner then decides whether to build it. |
+| **Reproduce** | Fly the [survey flight](../tools/prototypes/video-cloud/README.md#survey-flight-the-owners-step) over a bando, then run `colmap.sh` on its video and log (auto-sync, COLMAP, placement by the log, score). |
+| **Check** | The survey flight gives one connected model placed by the log, walls spreading under about 0.5 m and parallel walls at the bando's measured sizes; only then an editor reference layer is built. |
 
 **Feature steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | Who |
-|---|---|---|---|---|---|---|---|---|:---:|
-| 🟢 Small | <a id="f-053-t02"></a>F-053-T02 — Owner flies one survey pass with video, blackbox and GPS | — | 0 h | 0 h agent + 1 h owner | Planned | — | [F-053-T03](#f-053-t03) | replay | [🧑‍🔧](../tools/prototypes/video-cloud/README.md#survey-flight-the-owners-step) |
-| 🟡 Medium | <a id="f-053-t03"></a>F-053-T03 — Run COLMAP on the survey flight and score it | 1.5 h | 0 h | 1.5 h | Planned | [F-053-T02](#f-053-t02) | [F-053-T04](#f-053-t04) | replay | ⏳ 🤖 |
-| 🔴 Large | <a id="f-053-t04"></a>F-053-T04 — Import tool and editor reference layer for a scored point cloud | 6 h | 0 h | 6 h | Planned | [F-053-T03](#f-053-t03) | — | replay | ⏳ 🤖 |
-| 🔴 Large | **Total** | 7.5 h (2 of 4 steps) | 0 h (0 of 4 steps recorded) | 7.5 h agent + 1 h owner | 1 of 4 completed | | | | |
+| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | Who | PRs |
+|---|---|---|---|---|---|---|---|---|:---:|---|
+| 🟢 Small | <a id="f-053-t02"></a>F-053-T02 — Owner flies one survey pass with video, blackbox and GPS | — | 0 h | 0 h agent + 1 h owner | Planned | — | [F-053-T03](#f-053-t03) | replay | [🧑‍🔧](../tools/prototypes/video-cloud/README.md#survey-flight-the-owners-step) | — |
+| 🟡 Medium | <a id="f-053-t03"></a>F-053-T03 — Run COLMAP on the survey flight and score it | 1.5 h | 0 h | 1.5 h | Planned | [F-053-T02](#f-053-t02) | [F-053-T04](#f-053-t04) | replay | ⏳ 🤖 | PR #290 the script takes any flight |
+| 🔴 Large | <a id="f-053-t04"></a>F-053-T04 — Import tool and editor reference layer for a scored point cloud | 6 h | 0 h | 6 h | Planned | [F-053-T03](#f-053-t03) | — | replay | ⏳ 🤖 | — |
+| 🔴 Large | **Total** | 7.5 h (2 of 4 steps) | 0 h (0 of 4 steps recorded) | 7.5 h agent + 1 h owner | 1 of 4 completed | | | | | |
 
 <details><summary>Done steps (1)</summary>
 
-| Effort | Step | Estimate | Actual | Status |
-|---|---|---|---|---|
-| — | <a id="f-053-t01"></a>F-053-T01 — Owner chooses survey pass and import tool, in-app reconstruction, or stop | — | 0 h | Completed |
+| Effort | Step | Estimate | Actual | Status | PRs |
+|---|---|---|---|---|---|
+| — | <a id="f-053-t01"></a>F-053-T01 — Owner chooses survey pass and import tool, in-app reconstruction, or stop | — | 0 h | Completed | — |
 
 </details>
 
@@ -1511,7 +1511,7 @@ Current work ledger, reviewed 22 December 2026 against main `573e68d` (#343, mer
 
 | Field | Value |
 |---|---|
-| PR / evidence | — |
+| PR / evidence | Steps: F-053-T03: PR #290 the script takes any flight. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-11-24 |
