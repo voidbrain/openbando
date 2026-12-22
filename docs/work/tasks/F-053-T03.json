@@ -41,5 +41,11 @@
   "category": "code",
   "areas": [
     "replay"
+  ],
+  "prs": [
+    {
+      "pr": 290,
+      "note": "the script takes any flight"
+    }
   ]
 }
