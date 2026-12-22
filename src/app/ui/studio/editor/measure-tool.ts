@@ -9,9 +9,9 @@ import {
   shiftEnds,
   snapTargets,
   type MeasureChain,
-  type Pt,
   type Seg,
 } from '../../../core/measure';
+import type { Pt } from '../../../core/footprint';
 import type { Drag, EditorHost } from './editor-host';
 
 /**
