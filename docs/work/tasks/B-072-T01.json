@@ -4,9 +4,10 @@
   "parent": "B-072",
   "title": "Enter on a focused button only presses it",
   "goal": "Enter on a focused button only presses it",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
-    "Enter on a focused button only presses it; Enter elsewhere still arms the simulator"
+    "Enter on a focused button only presses it; Enter elsewhere still arms the simulator",
+    "2026-12-23, closed (derived closing, F-034-T02): #361 merged 2026-12-22, on green CI; validation automated"
   ],
   "dependsOn": [],
   "resources": [
@@ -29,7 +30,7 @@
     "estimate": "0.25 h agent remaining",
     "basis": "Estimated 2026-12-22 at agent speed. Not a measurement. Implemented 2026-12-22; review and CI remain.",
     "reviewed": "2026-12-22",
-    "agentHours": 0.25,
+    "agentHours": 0,
     "baselineAgentHours": 0.5,
     "estimateAgentHours": 0.5
   },
