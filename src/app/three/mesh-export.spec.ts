@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { STLLoader } from 'three/examples/jsm/loaders/STLLoader.js';
 import { emptySpec, type SiteSpec } from '../core/site-spec';
 import { siteGround } from '../core/site-ground';
+import { takeoffHeight } from '../core/takeoff-place';
 import { exportSiteMesh } from './mesh-export';
 import { buildSiteFromSpec } from './site-model';
 
@@ -42,7 +43,14 @@ describe('exportSiteMesh', () => {
 
     expect(out.sidecar.units).toBe('metres');
     expect(out.sidecar.scale).toBe(1);
-    expect(out.sidecar.origin).toEqual({ kind: 'take-off pad', siteX: 3, siteY: 0, siteZ: -2, heightM: 0 });
+    expect(out.sidecar.origin).toEqual({
+      kind: 'take-off pad',
+      siteX: 3,
+      siteY: 0,
+      siteZ: -2,
+      heightM: 0,
+      padHeightM: 0,
+    });
     // the mesh origin itself, not the site's centre: 2 m north and 3 m east of it
     expect(out.sidecar.geo!.lat).toBeCloseTo(45.4642 + 2 / 111132, 8);
     expect(out.sidecar.geo!.lon).toBeCloseTo(9.19 + 3 / (111320 * Math.cos((45.4642 * Math.PI) / 180)), 7);
@@ -108,7 +116,14 @@ describe('exportSiteMesh', () => {
     expect(top).toBeGreaterThan(4);
     const out = await exportSiteMesh(spec);
     expect(Math.abs(groundAtOrigin(out.stl))).toBeLessThan(0.15);
-    expect(out.sidecar.origin).toEqual({ kind: 'take-off pad', siteX: 3, siteY: top, siteZ: -2, heightM: 0 });
+    expect(out.sidecar.origin).toEqual({
+      kind: 'take-off pad',
+      siteX: 3,
+      siteY: top,
+      siteZ: -2,
+      heightM: 0,
+      padHeightM: 0,
+    });
 
     const roof = hill();
     roof.buildings = [
@@ -136,6 +151,8 @@ describe('exportSiteMesh', () => {
     const onRoof = await exportSiteMesh(roof);
     expect(Math.abs(groundAtOrigin(onRoof.stl))).toBeLessThan(0.15); // the ground, not the roof the pad stands on
     expect(onRoof.sidecar.origin.siteY).toBeCloseTo(siteGround(roof).start, 6);
+    expect(onRoof.sidecar.origin.padHeightM).toBeCloseTo(takeoffHeight(roof), 6); // where a drone starts
+    expect(onRoof.sidecar.origin.padHeightM).toBeGreaterThan(3);
   });
 
   it('turns the axes and the anchor with the bearing: 0 is +X to the east, clockwise from there', async () => {
@@ -148,5 +165,12 @@ describe('exportSiteMesh', () => {
     // the pad is at x 3, z -2: 3 m south and 2 m east of the centre
     expect(out.sidecar.geo!.lat).toBeCloseTo(45.4642 - 3 / 111132, 8);
     expect(out.sidecar.geo!.lon).toBeCloseTo(9.19 + 2 / (111320 * Math.cos((45.4642 * Math.PI) / 180)), 7);
+  });
+
+  it('a bando whose place is hidden does not tell its bearing', async () => {
+    const axes = async (bearingDeg: number) =>
+      (await exportSiteMesh({ ...site(), privacy: 'hidden', bearingDeg })).sidecar.files.map((f) => f.axes);
+    expect(await axes(37)).toEqual(await axes(0));
+    expect((await axes(37)).join()).not.toMatch(/compass|east|north|south/);
   });
 });
