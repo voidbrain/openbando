@@ -546,9 +546,9 @@ Current work ledger, reviewed 21 December 2026 against main `e695a49` (#338; PRs
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔶 P2 | 🟡 Medium | 2.5 h | — | — | 🤖 | — | — |
+| 🔴 Open | 🔶 P2 | 🟡 Medium | 1.25 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: F-098-T01 — Copy the changed files from v14.9.0, reconcile the adapted ones and move the stamp (Planned).
+💻 **→** Next: F-098-T01 — Copy the changed files from v14.9.0, reconcile the adapted ones and move the stamp (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -560,23 +560,23 @@ Current work ledger, reviewed 21 December 2026 against main `e695a49` (#338; PRs
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
 |---|---|---|---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="f-098-t01"></a>F-098-T01 — Copy the changed files from v14.9.0, reconcile the adapted ones and move the stamp | — | 0 h | 1.5 h | Planned | — | [F-098-T02](#f-098-t02) | maintenance | PR #343 recorded (audit 2026-12-21) |
+| 🟢 Small | <a id="f-098-t01"></a>F-098-T01 — Copy the changed files from v14.9.0, reconcile the adapted ones and move the stamp | 1.5 h | 0 h | 0.25 h | Implemented; verification pending | — | [F-098-T02](#f-098-t02) | maintenance | PR #343 recorded (audit 2026-12-21); PR #347 recorded |
 | 🟢 Small | <a id="f-098-t02"></a>F-098-T02 — Bring the always-loaded rules and the procedure files under their rule-load budgets | — | 0 h | 1 h | Planned | [F-098-T01](#f-098-t01) | — | maintenance | PR #343 recorded (audit 2026-12-21) |
-| 🟡 Medium | **Total** | — | 0 h (0 of 2 steps recorded) | 2.5 h | 0 of 2 completed | | | | |
+| 🟡 Medium | **Total** | 1.5 h (1 of 2 steps) | 0 h (0 of 2 steps recorded) | 1.25 h | 0 of 2 completed | | | | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
 
-[Full notes & evidence](work/records/F-098.md)
+[Full notes & evidence](work/records/F-098.md) · [Notes](work/notes/F-098/)
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-098-T01: PR #343 recorded (audit 2026-12-21) · F-098-T02: PR #343 recorded (audit 2026-12-21). — |
+| PR / evidence | Steps: F-098-T01: PR #343 recorded (audit 2026-12-21); PR #347 recorded · F-098-T02: PR #343 recorded (audit 2026-12-21). — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-21 |
 | Verification | Pending |
-| Reviewed | 2026-12-21 |
+| Reviewed | 2026-12-22 |
 
 </details>
 
