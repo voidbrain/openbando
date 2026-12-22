@@ -4,9 +4,10 @@
   "parent": "B-028",
   "title": "Record the B-028 result and close or reopen",
   "goal": "Record the owner's B-028 result as dated evidence; close on pass, or reopen with a failing case",
-  "status": "planned",
+  "status": "closed",
   "acceptance": [
-    "The record names the dated owner result and its next state"
+    "The record names the dated owner result and its next state",
+    "2026-12-22 (audit of 2026-12-22): the dated result is the agent's live-site pass of 2026-12-16 in B-028-T01 (the owner moved this check to the agent on 2026-12-04): the map shows after a hidden bando, the matches list fills with the first chosen and Generate waits for a place. Every part of the record's Check passed, so the record closes"
   ],
   "dependsOn": [
     "B-028-T01"
@@ -28,10 +29,10 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "0.25 h agent",
-    "basis": "A record update and its PR. Estimated 2026-11-26 from the record's scope at the harness 10.21.3 reconcile; no calibration samples exist yet (first hour estimates here). Estimate, not a measurement.",
-    "reviewed": "2026-11-26",
-    "agentHours": 0.25,
+    "estimate": "0 remaining",
+    "basis": "A record update and its PR. Estimated 2026-11-26 from the record's scope at the harness 10.21.3 reconcile; no calibration samples exist yet (first hour estimates here). Estimate, not a measurement. Done 2026-12-22. Closed 2026-12-22.",
+    "reviewed": "2026-12-22",
+    "agentHours": 0,
     "ownerHours": 0,
     "baselineAgentHours": 0.25,
     "estimateAgentHours": 0.25
