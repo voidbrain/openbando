@@ -81,7 +81,7 @@ def enc_gps(lat, lon, speed_ms, hdg, alt, sats):
 def enc_batt(v, a, mah, pct):
     return frame(0x08, struct.pack('>HH', round(v * 10), round(a * 10)) + int(mah).to_bytes(3, 'big') + bytes([pct]))
 def enc_att(pitch_deg, roll_deg, yaw_deg):
-    k = math.pi / 180 * 10000
+    k = math.pi / 180 * 10000; yaw_deg = (yaw_deg + 180) % 360 - 180     # signed 16 bit: past 188 degrees a 0 to 360 yaw does not fit
     return frame(0x1E, struct.pack('>hhh', round(pitch_deg * k), round(roll_deg * k), round(yaw_deg * k)))
 def enc_mode(s):
     return frame(0x21, s.encode() + b'\0')
@@ -138,7 +138,7 @@ def simulate(parser):
         parser.feed(enc_att(-12 + 4 * math.sin(t), 25 * math.sin(t * .7), hdg))
         if k % 2 == 0: parser.feed(enc_gps(lat, lon, speed, hdg, alt, 14))
         if k % 10 == 0:
-            parser.feed(enc_batt(24.2 - t * .004, 18 + 6 * math.sin(t), 120 + t * 2, max(5, int(100 - t * .2))))
+            parser.feed(enc_batt(max(19.8, 24.2 - t * .004), 18 + 6 * math.sin(t), 120 + t * 2, max(5, int(100 - t * .2))))
             parser.feed(enc_mode('ANGL' if int(t) % 20 < 10 else 'ACRO'))
             parser.feed(enc_link(-70 - 5 * math.sin(t), 100, 9, 3))
         k += 1; time.sleep(0.1)
@@ -234,6 +234,9 @@ def main():
     a = ap.parse_args()
     if not (a.udp or a.tcp or a.serial or a.simulate):
         ap.print_help(); return
+    for o in a.origin:
+        page = re.match(r'(https?://[^/]+)/', o)
+        if page: print("--origin %s can never match (a page's Origin has no path): write --origin %s" % (o, page[1]))
     p = Crsf()
     if a.simulate: threading.Thread(target=simulate, args=(p,), daemon=True).start()
     if a.udp: threading.Thread(target=udp_source, args=(a.udp_host, a.udp, p, a.dump), daemon=True).start()

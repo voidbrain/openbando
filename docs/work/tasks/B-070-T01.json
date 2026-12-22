@@ -4,13 +4,16 @@
   "parent": "B-070",
   "title": "Wrap the simulated yaw, warn about an --origin that can never match",
   "goal": "Wrap the simulated yaw, warn about an --origin that can never match",
-  "status": "planned",
+  "status": "ready",
   "acceptance": [
-    "The simulated flight keeps sending through full turns and for hours; a real heading above 188 degrees reads right; --origin with a trailing slash says what to write; sharing.md names the Origin check"
+    "The simulated flight keeps sending through full turns and for hours; a real heading above 188 degrees reads right; --origin with a trailing slash says what to write; sharing.md names the Origin check; a refused page on the local network gets the exact command that accepts it, and the racing guide shows it"
   ],
   "dependsOn": [],
   "resources": [
-    "AGENTS.md"
+    "tools/elrs_bridge.py",
+    "tools/elrs-bridge.test.mjs",
+    "docs/racing/README.md",
+    "docs/agents/areas/sharing.md"
   ],
   "capabilities": [
     "bounded-edit"
