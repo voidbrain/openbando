@@ -7,11 +7,13 @@
   "status": "implemented",
   "acceptance": [
     "None of these sentences is left; every link in the changed lines answers.",
-    "2026-12-23, implemented: each sentence checked in the file or record it speaks of; the angular-schule address answers and the old one is 404."
+    "2026-12-23, implemented: each sentence checked in the file or record it speaks of; the angular-schule address answers and the old one is 404.",
+    "2026-12-23: the same outdated sentence (\"Browser visual review remains pending\") is also gone from docs/mascot/README.md; the owner accepted the mascot on 2026-10-28 and its timing on 2026-10-30 (docs/archive/backlog-2026.md, B-011 and F-008)."
   ],
   "dependsOn": [],
   "resources": [
     "README.md",
+    "docs/mascot/README.md",
     "docs/work/records/B-079.json",
     "docs/work/records/B-079.md",
     "docs/work/tasks/B-079-T01.json"
