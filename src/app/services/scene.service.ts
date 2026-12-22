@@ -1,7 +1,7 @@
 import { xraySubject } from '../core/xray-policy';
 import { RaceService } from './race.service';
 import { RaceRenderer } from '../three/race-renderer';
-import { Injectable, effect, inject, signal, untracked, type WritableSignal } from '@angular/core';
+import { Injectable, computed, effect, inject, signal, untracked, type WritableSignal } from '@angular/core';
 import * as THREE from 'three';
 import type { CameraView } from '../core/models';
 import { rotateCalibrationAbout, turnTowards } from '../core/geo';
@@ -186,15 +186,21 @@ export class SceneService {
     });
   }
 
-  /** Keep {@link inSolids} in step with the path, its pins and the model; while the drone is being adjusted it stays put. */
+  private readonly pathShown = computed(() => {
+    const { visible, minimized } = this.layout.panels().path;
+    return visible && !minimized;
+  });
+  /** Keep {@link inSolids} in step with the path, its pins and the model; only while the Path panel shows it. */
   private readonly watchSolids = effect((onCleanup) => {
     this.flightStore.revision();
     this.flightStore.activeId();
     this.siteRevision();
     this.calibration.modelScale();
     this.view.roofHidden();
-    if (!this.ready() || this.adjusting()) return;
+    this.adjusting();
+    if (!this.ready() || !this.pathShown()) return;
     const timer = setTimeout(() => {
+      if (this.adjust && this.adjust.pins !== this.adjust.before) return; // it stays put while the drone is moved
       const f = this.flights.active;
       this.inSolids.set(f && !f.live && this.host ? solidStretches(f, this.host.site.collider) : []);
     }, SOLIDS_IDLE_MS);
@@ -433,9 +439,9 @@ export class SceneService {
     );
   }
 
-  /** Go to a moment of the replay with Adjust position on (F-041). */
+  /** Go to a moment of the replay with Adjust position on (F-041); a move already made at another moment is kept. */
   adjustAt(t: number): void {
-    this.endAdjust(false);
+    this.endAdjust(true);
     this.playback.seekTo(t);
     this.startAdjust();
   }

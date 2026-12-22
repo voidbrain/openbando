@@ -35,6 +35,7 @@ export class ShortcutsService {
           }
           break;
         case 'Enter':
+          if ((e.target as Element | null)?.closest?.('button')) break; // it presses that button (B-072)
           this.sim.toggleArmed();
           break;
         case 'KeyV': {

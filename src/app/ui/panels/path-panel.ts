@@ -52,7 +52,7 @@ import { Panel } from '../panel/panel';
             </div>
             @if (scene.inSolids().length) {
               <div class="solids small" role="group" aria-label="Moments inside a solid">
-                <span class="dim">Inside a solid</span>
+                <span class="dim">Inside a solid ({{ scene.inSolids().length }})</span>
                 @for (s of scene.inSolids(); track s.from) {
                   <button class="btn" (click)="scene.adjustAt(s.at)" title="The path goes through a solid here: go to this moment and move the drone to where it was" [attr.aria-label]="adjustLabel(s.at)">{{ clock(s.at) }}</button>
                 }
@@ -132,6 +132,19 @@ import { Panel } from '../panel/panel';
       gap: 4px;
       overflow-x: auto;
       white-space: nowrap;
+    }
+    /* a scrollbar that stays visible: the cue that there are more moments than fit */
+    .solids::-webkit-scrollbar {
+      height: 6px;
+    }
+    .solids::-webkit-scrollbar-thumb {
+      background: var(--dim);
+      border-radius: 3px;
+    }
+    @supports not selector(::-webkit-scrollbar) {
+      .solids {
+        scrollbar-width: thin;
+      }
     }
     .canvas {
       flex: 1;
