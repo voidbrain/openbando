@@ -38,7 +38,8 @@
           },
           "ignore": [
             "reply",
-            "commands.*.building"
+            "commands.*.building",
+            "commands.*.level"
           ],
           "numbers": {
             "commands.*.position": {
@@ -311,7 +312,8 @@
           },
           "ignore": [
             "reply",
-            "commands.*.building"
+            "commands.*.building",
+            "commands.*.level"
           ],
           "numbers": {
             "commands.*.position": {
@@ -577,7 +579,8 @@
           },
           "ignore": [
             "reply",
-            "commands.*.building"
+            "commands.*.building",
+            "commands.*.level"
           ],
           "numbers": {
             "commands.*.position": {
@@ -844,7 +847,8 @@
           },
           "ignore": [
             "reply",
-            "commands.*.building"
+            "commands.*.building",
+            "commands.*.level"
           ],
           "numbers": {
             "commands.*.position": {

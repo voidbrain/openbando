@@ -87,8 +87,8 @@ const entry = (c: Case, lang: Lang) => {
       kind: 'json-match',
       value: {
         expected: { reply: '', commands: c.commands },
-        // the reply is free text; the building may be named or left out, as only one is there and it is selected
-        ignore: ['reply', 'commands.*.building'],
+        // the reply is free text; the site has one building, selected, with one floor: naming either changes nothing
+        ignore: ['reply', 'commands.*.building', 'commands.*.level'],
         numbers: { 'commands.*.position': { tolerance: POSITION_TOLERANCE } },
       },
     },

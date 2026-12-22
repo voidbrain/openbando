@@ -8,7 +8,8 @@
   "acceptance": [
     "Owner decision 2026-11-26 in chat: \"ok to all\" (accepts proposal 1 of the shared-asset review, coordinator:F-016-T07); same message: \"nerv and all modules will need to work with Italian\".",
     "Cases over invented sites cover commands (add_door, add_window, split_rooms, add_floor, set_roof, add_structure and others), building names and sides, and clarification (an unclear or impossible request returns no commands and one question, ai-prompt.ts:84)",
-    "Each in Italian and English, e.g. \"aggiungi due finestre sul lato nord\", \"metti una porta sulla parete sud\", \"dividi la stanza in due\", \"alza il tetto\" and the English prompt example (\"two windows on the north wall\"); regression and holdout splits"
+    "Each in Italian and English, e.g. \"aggiungi due finestre sul lato nord\", \"metti una porta sulla parete sud\", \"dividi la stanza in due\", \"alza il tetto\" and the English prompt example (\"two windows on the north wall\"); regression and holdout splits",
+    "Each case lists what the app treats as equal on its site (an optional field, the only building or floor), so a right answer in another form passes; requests are not the prompt's own examples; a clarification case also checks that the reply asks something (F-057-T01's review, 2026-12-22)"
   ],
   "dependsOn": [
     "F-057-T01"
