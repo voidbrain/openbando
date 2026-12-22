@@ -4,7 +4,7 @@
   "parent": "F-040",
   "title": "Find and fix the height pin that resets about a metre later",
   "goal": "Reproduce on the demo flight with one height pin at 0:28, name the cause (blend, missing height on a later pin, or ground clamp) and fix it with a test",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "A unit test reproduces the reset and passes after the fix",
     "The cause is named in the record"
@@ -32,10 +32,10 @@
   ],
   "effort": {
     "size": "medium",
-    "estimate": "3 h agent",
-    "basis": "Investigation with three candidate causes; the editor height control is part of this step. Guess. Estimated 2026-11-26 from the record's scope at the harness 10.21.3 reconcile; no calibration samples exist yet (first hour estimates here). Estimate, not a measurement.",
-    "reviewed": "2026-11-26",
-    "agentHours": 3,
+    "estimate": "0 remaining",
+    "basis": "Investigation with three candidate causes; the editor height control is part of this step. Guess. Estimated 2026-11-26 from the record's scope at the harness 10.21.3 reconcile; no calibration samples exist yet (first hour estimates here). Estimate, not a measurement. Closed 2026-12-22: #341 merged in train #351 on green CI (run 51060813059); the step's test passes on main and fails with its fix taken out.",
+    "reviewed": "2026-12-22",
+    "agentHours": 0,
     "ownerHours": 0,
     "baselineAgentHours": 3,
     "estimateAgentHours": 3

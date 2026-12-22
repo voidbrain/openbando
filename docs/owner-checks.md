@@ -116,3 +116,12 @@ The browser runs in CI did not reproduce it (Chromium and WebKit, 2026-11-26), s
    ```
 
 Message to send: `B-045: not reproduced in <browser version>` or `B-045: stuck in <browser version> after <quick/slow> clicks, <paused/playing>, console: <the printed line>`.
+
+## F-040 a corrected height holds
+
+On the live site, open Villetta with the demo flight and its video:
+
+1. Pause at 0:28, **Path** panel → **Adjust position**, drag the drone up or down to the height the video shows, then press Enter. Expected: the drone stays at the new height.
+2. Play on for about five seconds. Expected: the height does not jump back a moment later.
+
+Message to send: `F-040: the corrected height holds after 0:28` (or the moment where it jumps back).
