@@ -16,7 +16,7 @@ It looks for valid CRSF frames (CRC-checked) anywhere in the incoming bytes, so 
 a transport wraps them. It decodes GPS, battery, attitude, flight mode and link statistics.
 Open the page over http (for example:  python -m http.server 8000  and  the app (npm start, http://localhost:4200) ).
 """
-import argparse, asyncio, base64, hashlib, json, math, re, socket, struct, sys, threading, time
+import argparse, asyncio, base64, hashlib, ipaddress, json, math, re, shlex, socket, struct, subprocess, sys, threading, time
 
 # ------------------------------------------------------------------ CRSF
 def crc8(data, poly=0xD5):
@@ -81,7 +81,7 @@ def enc_gps(lat, lon, speed_ms, hdg, alt, sats):
 def enc_batt(v, a, mah, pct):
     return frame(0x08, struct.pack('>HH', round(v * 10), round(a * 10)) + int(mah).to_bytes(3, 'big') + bytes([pct]))
 def enc_att(pitch_deg, roll_deg, yaw_deg):
-    k = math.pi / 180 * 10000
+    k = math.pi / 180 * 10000; yaw_deg = (yaw_deg + 180) % 360 - 180     # signed 16 bit: past 188 degrees a 0 to 360 yaw does not fit
     return frame(0x1E, struct.pack('>hhh', round(pitch_deg * k), round(roll_deg * k), round(yaw_deg * k)))
 def enc_mode(s):
     return frame(0x21, s.encode() + b'\0')
@@ -138,7 +138,7 @@ def simulate(parser):
         parser.feed(enc_att(-12 + 4 * math.sin(t), 25 * math.sin(t * .7), hdg))
         if k % 2 == 0: parser.feed(enc_gps(lat, lon, speed, hdg, alt, 14))
         if k % 10 == 0:
-            parser.feed(enc_batt(24.2 - t * .004, 18 + 6 * math.sin(t), 120 + t * 2, max(5, int(100 - t * .2))))
+            parser.feed(enc_batt(max(19.8, 24.2 - t * .004), 18 + 6 * math.sin(t), 120 + t * 2, max(5, int(100 - t * .2))))
             parser.feed(enc_mode('ANGL' if int(t) % 20 < 10 else 'ACRO'))
             parser.feed(enc_link(-70 - 5 * math.sin(t), 100, 9, 3))
         k += 1; time.sleep(0.1)
@@ -158,6 +158,16 @@ def origin_allowed(origin, extra=()):
     pages get it. A client that sends no Origin is refused too: the page always sends one."""
     return bool(origin) and (origin == PUBLISHED or origin in extra or bool(LOCAL.fullmatch(origin)))
 
+def accept_command(origin):
+    """This bridge's own command line plus --origin, for a page on the local network; None for anything else, so that an
+    outside site never gets a ready command printed for it."""
+    m = re.fullmatch(r'https?://(\d{1,3}(?:\.\d{1,3}){3})(?::\d{1,5})?', origin, re.ASCII)
+    try:
+        if not m or not ipaddress.ip_address(m[1]).is_private: return None
+    except ValueError: return None
+    args = ['python' if sys.platform == 'win32' else 'python3', *sys.argv, '--origin', origin]
+    return subprocess.list2cmdline(args) if sys.platform == 'win32' else shlex.join(args)
+
 async def ws_handler(reader, writer, clients, origins=()):
     try:
         req = await reader.readuntil(b'\r\n\r\n')
@@ -171,7 +181,9 @@ async def ws_handler(reader, writer, clients, origins=()):
             await writer.drain(); writer.close(); return
         origin = h.get('origin', '')
         if not origin_allowed(origin, origins):
-            print('refused a page from %a (if it is your OpenBando, start the bridge with --origin and its address)' % origin[:200])
+            command = accept_command(origin)
+            print('refused a page from %a; if it is your OpenBando, ' % origin[:200] + ('stop the bridge and start it with:\n  ' + command
+                  if command else 'start the bridge with --origin and its address'))
             writer.write(b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nContent-Length: 0\r\n\r\n')
             await writer.drain(); return
         acc = base64.b64encode(hashlib.sha1((h['sec-websocket-key'] + GUID).encode()).digest()).decode()
@@ -222,6 +234,9 @@ def main():
     a = ap.parse_args()
     if not (a.udp or a.tcp or a.serial or a.simulate):
         ap.print_help(); return
+    for o in a.origin:
+        page = re.match(r'(https?://[^/]+)/', o)
+        if page: print("--origin %s can never match (a page's Origin has no path): write --origin %s" % (o, page[1]))
     p = Crsf()
     if a.simulate: threading.Thread(target=simulate, args=(p,), daemon=True).start()
     if a.udp: threading.Thread(target=udp_source, args=(a.udp_host, a.udp, p, a.dump), daemon=True).start()

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "reviewed": "2026-12-22T17:28:46.276Z",
+  "reviewed": "2026-12-22T18:20:20.804Z",
   "policy": "bbcee169337c26dac3af0542af1082135546a3a8f9e43505203a9da3b38d64b5",
   "inputs": {
     "AGENTS.md": "60e4dedea4a4f0721222196528ad7d80a53621977127056fb30fe183322d37cc",
@@ -17,7 +17,7 @@
     "docs/agents/areas/harness.md": "cc6efc514a070df75e7f7f7d52c2c578dfaff78ec331deddb54d5866fc6c04d4",
     "docs/agents/areas/languages.md": "3a98ef9574cc79aed940e4eec6e5b04bcefb73732e69d8eb6a8e54645ed83fa9",
     "docs/agents/areas/panels.md": "04b0749646a7d05c5a011b11152c735fc9c3837d8aacb4499ffa85729a54b8bb",
-    "docs/agents/areas/sharing.md": "28b42970e3f96eb6307d9c2006f13b8bee7758617ddf34c3c36f6d570943f303",
+    "docs/agents/areas/sharing.md": "2e19d35cced2b64267593c93e2d06d0d2097828f1401e9688ac996dabb168e93",
     "docs/agents/areas/terrain.md": "11c57030c0e1b015e36a2cd1f75abdd5548f7702996f6f5a304793b64f859bf8",
     "docs/agents/areas/ui-chrome.md": "cb901371da976d9f2a3678d233dd273c5c557be3481ee4ff37c503b665df3d5e",
     "docs/agents/areas/welcome.md": "776dccf506de28490a762f91ca583c64abf9a37441ab1115bdc16e5089ba6992",
@@ -101,7 +101,7 @@
       "kind": "rule",
       "disposition": "implemented",
       "target": "AGENTS.md",
-      "evidence": "F-100-T01 and F-099-T01: Harness 14.11.0 to 14.13.0; copied tools and pages byte for byte, five adapted files with the template diff, every project line kept; the records level of the verification planner is on and CI runs its step. One AGENTS.md line changed (the sweep may remove a finished coding job’s detached worktree); no other requirement added or removed. 14.13.0 adds to AGENTS.md that the optional guard's adapter refuses an install in a shared primary checkout (B-218), and to the backlog pages a landing history on a step (F-155-T06) and when its fields may be written"
+      "evidence": "F-100-T01 and F-099-T01: Harness 14.11.0 to 14.13.0; copied tools and pages byte for byte, seven adapted files with the template diff, every project line kept; the records level of the verification planner is on and CI runs its step. One AGENTS.md line changed (the sweep may remove a finished coding job’s detached worktree); no other requirement added or removed. 14.13.0 adds to AGENTS.md that the optional guard's adapter refuses an install in a shared primary checkout (B-218), and to the backlog pages a landing history on a step (F-155-T06) and when its fields may be written"
     },
     {
       "kind": "tool",
@@ -144,6 +144,12 @@
       "disposition": "implemented",
       "target": "docs/agents/areas/sharing.md",
       "evidence": "2026-12-22 (F-021-T01): the sharing note says how the take-off pad is dragged now (the pad itself, no blue box) and that it stands on a raised greenhouse's platform; no safeguard removed. Tests: e2e/takeoff-pad-3d.e2e.ts, failing on main's code. The other inputs are as reviewed in F-098-T01 and B-065-T01."
+    },
+    {
+      "kind": "rule",
+      "disposition": "implemented",
+      "target": "docs/agents/areas/sharing.md",
+      "evidence": "2026-12-22 (B-070-T01): the sharing note names the bridge's Origin check (B-067) and asks the same of a new position listener; no safeguard removed. Tests: tools/elrs-bridge.test.mjs. The other inputs are as reviewed in F-098-T01, B-065-T01 and F-021-T01."
     }
   ]
 }
