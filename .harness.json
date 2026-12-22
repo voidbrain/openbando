@@ -3,7 +3,7 @@
     "path": "../project-harness",
     "repo": "https://github.com/voidbrain/project-harness"
   },
-  "version": "14.11.0",
+  "version": "14.13.0",
   "stacks": [
     "core",
     "angular"
@@ -79,7 +79,10 @@
     "docs/agents/parallel-work-queues.md": "core/docs/agents/parallel-work-queues.md",
     "docs/agents/audit-outputs.md": "core/docs/agents/audit-outputs.md",
     "tools/worktree-sweep.mjs": "core/tools/worktree-sweep.mjs",
-    "docs/agents/parallel-work-tasks.md": "core/docs/agents/parallel-work-tasks.md"
+    "docs/agents/parallel-work-tasks.md": "core/docs/agents/parallel-work-tasks.md",
+    "tools/passed-tree.mjs": "core/tools/passed-tree.mjs",
+    "docs/agents/verification-groups.md": "core/docs/agents/verification-groups.md",
+    "docs/agents/verification-main.md": "core/docs/agents/verification-main.md"
   },
   "forked": {},
   "adapted": {
@@ -651,5 +654,16 @@
     "skills": {
       "days": 30
     }
+  },
+  "verification": {
+    "enabled": true,
+    "level": "records",
+    "records": [
+      "docs/work/**",
+      "docs/archive/**",
+      "docs/audits/**",
+      "docs/BACKLOG.md"
+    ],
+    "notRecords": []
   }
 }
