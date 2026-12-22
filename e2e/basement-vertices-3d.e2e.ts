@@ -60,8 +60,10 @@ test('3D basement vertex handles on a rotated building: drag, undo, redo and sav
     page
       .locator('.basement-vertex')
       .evaluateAll((els) => els.map((e) => `${e.getAttribute('cx')},${e.getAttribute('cy')}`).join(' '));
+  // the plan draws its knobs a moment after the click: wait for the four before reading them
+  const drawn = () => expect(page.locator('.basement-vertex')).toHaveCount(4);
+  await drawn();
   const start = await vertices();
-  expect(start.split(' ')).toHaveLength(4);
 
   await page.locator('[data-tour="view-3d"]').click();
   const canvas = page.locator('app-site-view canvas');
@@ -94,6 +96,7 @@ test('3D basement vertex handles on a rotated building: drag, undo, redo and sav
   }
 
   await page.locator('[data-tour="view-2d"]').click();
+  await drawn();
   const moved = await vertices();
   expect(moved).not.toBe(start);
   await bar.getByTitle('Undo (Ctrl+Z)', { exact: true }).click();
