@@ -111,6 +111,7 @@ import { ElementsBox, type ElementGo } from './elements-box';
 import { ElementPreview } from './element-preview';
 import { ToolIcon } from './tool-icon';
 import type { SiteContext, SitePick } from '../../three/site-view';
+import { pickKey } from '../../three/site-pick';
 import { SiteView } from './site-view';
 import { CameraCompass } from '../widgets/camera-compass';
 import { TourService } from '../../services/tour.service';
@@ -3611,15 +3612,17 @@ export class BandoEditor {
       const p = c.pick;
       if (c.measure !== null) return [`meas:${c.measure}`, { x: 0, z: 0 }];
       if (!p) return c.point && ['', c.point];
+      const key = pickKey(p, this.ed.draft());
+      if (!key) return null;
       // one of the selected columns keeps them all selected, as in the plan
       const kept =
-        p.kind === 'column' && this.b()?.id === p.id && this.level() === p.li && this.colIdxs().includes(p.i);
+        p.kind === 'column' &&
+        this.colI() >= 0 &&
+        this.b()?.id === p.id &&
+        this.level() === p.li &&
+        this.colIdxs().includes(p.i);
       if (!kept) this.onPick3d(p);
-      const sel = this.pick();
-      if (!sel) return null;
-      const kind = sel.t === 'column' ? 'col' : sel.t;
-      const id = sel.t === 'building' ? this.ed.selectedId() : 'i' in sel ? sel.i : '';
-      return [`${kind}:${id}`, { x: 0, z: 0 }];
+      return [key, { x: 0, z: 0 }];
     });
   }
 

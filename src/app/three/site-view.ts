@@ -218,16 +218,17 @@ export class SiteViewRenderer {
       this.drag = null;
       if (!p) return;
       this.moved = p.moved;
-      if (p.menu && !p.moved && e.type === 'pointerup') return this.openContext(e);
+      const menu = p.menu && !p.moved && e.type === 'pointerup';
       if (p.ground) {
         const g = this.groundPoint(e);
         if (g) this.onGround('up', g.x, g.z);
         else this.onGround('up', Number.NaN, Number.NaN);
-      } else if (!p.moved && e.type === 'pointerup' && this.mode === 'select' && e.button === 0) {
+      } else if (!menu && !p.moved && e.type === 'pointerup' && this.mode === 'select' && e.button === 0) {
         const measure = this.measureAt(e);
         if (measure) this.onMeasurePick(measure.index, measure.label);
         else this.onPick(this.pickAt(e));
       }
+      if (menu) this.openContext(e); // after the gesture a Ctrl + click on a Mac started has ended
     };
     on('pointerup', release);
     on('pointercancel', release);
