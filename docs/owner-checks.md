@@ -125,3 +125,15 @@ On the live site, open Villetta with the demo flight and its video:
 2. Play on for about five seconds. Expected: the height does not jump back a moment later.
 
 Message to send: `F-040: the corrected height holds after 0:28` (or the moment where it jumps back).
+
+## B-071 push guard in this clone (decision)
+
+The guard makes git on this Mac refuse a push to `main`, a forced push and an archive rewrite in OpenBando's clone. Eleven of the thirteen project clones have it. If you want it here too, run in the OpenBando folder:
+
+```bash
+node tools/guard.mjs install && node tools/guard.mjs status
+```
+
+Expected: the status says the guard is installed. To undo it, delete `.git/hooks/pre-push`.
+
+Message to send: `B-071: guard installed` or `B-071: no guard here`.

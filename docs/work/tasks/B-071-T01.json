@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "id": "B-071-T01",
+  "parent": "B-071",
+  "title": "Owner decides whether the push guard is installed in this clone",
+  "goal": "Owner decides whether the push guard is installed in this clone",
+  "status": "planned",
+  "acceptance": [
+    "The owner's answer and its date are recorded; after a yes, node tools/guard.mjs status in the clone says it is installed (undo: delete .git/hooks/pre-push)"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "docs/work/records/B-071.md"
+  ],
+  "capabilities": [
+    "owner-check"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The owner's dated reply in the record"
+  ],
+  "escalation": [
+    "No agent installs the hook before the owner's yes"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0.25 h owner",
+    "basis": "One yes or no. Estimated 2026-12-22. Not a measurement.",
+    "reviewed": "2026-12-22",
+    "agentHours": 0,
+    "ownerHours": 0.25,
+    "ownerKind": "decision"
+  },
+  "category": "owner-check",
+  "prs": [],
+  "areas": [
+    "maintenance"
+  ],
+  "ownerLink": "docs/owner-checks.md"
+}
