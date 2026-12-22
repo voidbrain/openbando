@@ -4,14 +4,18 @@
   "parent": "F-060",
   "title": "Map OpenBando's hand-built parts and tokens to Bricks",
   "goal": "Map OpenBando's hand-built parts and tokens to Bricks",
-  "status": "ready",
+  "status": "implemented",
   "acceptance": [
     "A table in docs/agents/areas/bricks.md, linked from AGENTS.md area notes: each hand-built part (buttons, icon buttons, inputs, selects, toggles, checkboxes, tabs, toasts, panels) and each design-system token group, with where it lives, its count, and the Bricks part or token that replaces it, or the Bricks request to open where none fits (the racing look and the mascot stay OpenBando's)",
     "The counts read by one command written in the page, so later steps show them going down"
   ],
   "dependsOn": [],
   "resources": [
-    "AGENTS.md"
+    "AGENTS.md",
+    "docs/agents/areas.md",
+    "docs/agents/areas/bricks.md",
+    "tools/bricks-counts.mjs",
+    "docs/work/records/F-060.md"
   ],
   "capabilities": [
     "bounded-edit"
@@ -31,7 +35,12 @@
     "agentHours": 1
   },
   "category": "research",
-  "prs": [],
+  "prs": [
+    {
+      "pr": 362,
+      "note": "opened by NERV"
+    }
+  ],
   "areas": [
     "maintenance"
   ]
