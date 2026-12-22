@@ -86,5 +86,8 @@ test('going to the next moment, by keyboard too, keeps the move just made and le
   for (let i = 0; i < 6; i++) await page.keyboard.press('ArrowLeft');
   await page.keyboard.press('Enter');
   await expect(list).toHaveCount(0);
+  // Enter on this button and on the moment above only pressed them: arming and disarming would add a simulator flight
+  await page.getByRole('button', { name: 'Adjust position', exact: true }).press('Enter');
+  await expect(page.getByRole('button', { name: 'Done adjusting', exact: true })).toBeVisible();
   await expect(page.locator('app-panel[data-id="flights"]')).not.toContainText('Sim flight');
 });
