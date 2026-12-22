@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "B-065",
+  "kind": "bug",
+  "title": "A hidden export keeps the bando's name, which can be the street address or the clicked coordinates",
+  "priority": "P1",
+  "opened": "2026-12-22",
+  "reviewed": "2026-12-22"
+}

@@ -5,6 +5,10 @@
 //
 //   node tools/merge-when-green.mjs 12 13 [--every 60]            lands them in trains (below)
 //   node tools/merge-when-green.mjs --one 12 13 [--every 60]      lands them one at a time, for exceptions
+//   node tools/merge-when-green.mjs --no-join 12 13 [--every 60]  trains of the listed PRs only: no other PR joins (B-199)
+//
+// With .harness.json `landing.waitService` set (F-160-T01, below), the lander waits between rounds on a local service's
+// PR events instead of sleeping --every seconds, and polls when the service does not answer.
 //
 // Trains are built in a worktree of the checkout the lander runs in: run it from a checkout of the repository. Outside
 // one (or in a checkout of another GitHub repository) it says so and lands the ready PRs one at a time (B-154).
@@ -12,7 +16,7 @@
 // B-152: trains are the default (parallel-work.md, Landing queue). The paragraphs up to --train N describe the path of
 // one PR: --one, and the watch of each train and each train of one. Exit codes there:
 // 0: every PR merged (before or during the run). 1: GitHub did not answer ten times in a row. 2: one conflicts with
-// the default branch. 3: a check failed. 4: a PR left the merge queue without merging. 5: GitHub refused to update a
+// the default branch (still, when read three times: B-180). 3: a check failed. 4: a PR left the merge queue without merging. 5: GitHub refused to update a
 // PR that is behind its base (a fork that does not allow edits by maintainers, say). 6: a PR was closed without
 // merging (F-120-T01).
 // With a merge queue on the base branch (8.7.0) a green PR is queued, without a merge strategy, and counts as merged
@@ -27,8 +31,11 @@
 // Every check counts, not only the required ones: a failing optional check (code scanning, say) still stops it.
 // One exception (B-134): when every failing check is a job GitHub cancelled before any runner took it (no step ran, no
 // runner named; hosted macOS capacity, say), nothing of the PR ran: its run is rerun once (`gh run rerun --failed`) and
-// the wait goes on. The same job cancelled again, a job that ran, a rerun GitHub refuses, or any other failing check
-// still stops it (exit 3).
+// the wait goes on. A gate job of the same run named in .harness.json `lander.gateJobs` (it needs the others and runs
+// with always()) that started only after every other job of its run ended, with one failed step, counts with it
+// (B-191); a job that needs that gate in the workflow file (`needs:`, read at the run's head; unreadable: none) is left
+// out of "every other job", and when it failed too it is rerun with it (B-192). The same job cancelled again, a run already rerun (attempt 2 or later), a job that ran, a rerun GitHub
+// refuses, or any other failing check still stops it (exit 3).
 // Without a merge queue, a green PR whose head lacks commits of its base branch (GitHub's compare) is not merged: its
 // checks ran against an older base, whatever the branch protection says (B-125). The tool updates the branch from the
 // base (GitHub's "update branch": a merge commit, never a force-push) and merges only once the new head's checks pass.
@@ -84,7 +91,8 @@
 //
 // F-141-T02: a train of one lands alone only when no other PR of the repository is ready or running its checks: before
 // it lands, the lander lists the open PRs, and each ready or running one (not a draft, a train, conflicting, failing,
-// on another base or with no checks) joins the run, named, pinned to the head it joined with. Review of #471: a joined
+// on another base or with no checks) joins the run, named, pinned to the head it joined with. B-199: a PR from a fork
+// (cross-repository) never joins, and --no-join turns joining off. Review of #471: a joined
 // PR is left to its owner once pending for ten rounds, or once the listed PRs are settled (then the lander exits); one
 // whose own watch ends with exit 4, 5 or 6 (F-141-T04, F-141-T05), one closed, made a draft or given a new head while
 // its train runs in a checkout (the train is then built again without it, F-141-T05), or one
@@ -92,6 +100,11 @@
 // before any wait for checks; only a watch whose MERGE_WHEN_GREEN_PARENT names its parent process, which holds the
 // lock, skips the lock; when ps fails the lock is held; a lock folder that cannot be made, or a filesystem without hard
 // links, is said plainly (exit 10).
+//
+// F-159-T01: in a checkout, each round's ready PRs are split by kind before trains are built: records-only PRs (every
+// changed path matches RECORDS_ONLY below; a rename counts its old and new path) land as their own train first, then
+// the code PRs as theirs, so a records PR, whose CI can skip the tests, never waits for or fails with a code train.
+// The two kinds are never mixed; a PR whose changed files cannot be read counts as code. --one is unchanged.
 import { execFileSync, spawn } from 'node:child_process';
 import { existsSync, linkSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { homedir, tmpdir } from 'node:os';
@@ -102,6 +115,7 @@ const args = process.argv.slice(2);
 const at = args.indexOf('--every'),
   every = at >= 0 && Number.isFinite(Number(args[at + 1])) ? Number(args[at + 1]) : 60;
 const one = args.includes('--one'),
+  noJoin = args.includes('--no-join'), // B-199
   trainAt = args.indexOf('--train'),
   trainSize = one ? 0 : trainAt >= 0 ? Number(args[trainAt + 1]) : 5;
 let prs = args.filter((a, i) => /^\d+$/.test(a) && !['--every', '--train'].includes(args[i - 1]));
@@ -114,7 +128,7 @@ if (
   expectArgs.some((e) => !/^\d+=[0-9a-f]{40}$/.test(e) || !prs.includes(e.split('=')[0]))
 ) {
   console.error(
-    'usage: node tools/merge-when-green.mjs [--train N | --one] <PR number>... [--expect <PR>=<sha>]... [--every seconds]',
+    'usage: node tools/merge-when-green.mjs [--train N | --one] [--no-join] <PR number>... [--expect <PR>=<sha>]... [--every seconds]',
   );
   process.exit(64);
 }
@@ -328,6 +342,16 @@ const failures = { view: 0, compare: 0, update: 0 };
 const STATUS_URL =
   process.env.MERGE_WHEN_GREEN_STATUS_URL || 'https://www.githubstatus.com/api/v2/incidents/unresolved.json';
 const PENDING_ROUNDS = 10;
+// review of #648: a round counts toward PENDING_ROUNDS (and the other ten-round limits) only once about --every seconds
+// have passed since the last counted one, so rounds that landing.waitService wakes early keep the limits about ten
+// --every intervals long; polling, every round counts, as before (a sleep never ends early; 10% slack for the clock)
+let lastCounted = -Infinity;
+const countedRound = () => {
+  const now = Date.now();
+  if (now - lastCounted < every * 900) return 0;
+  lastCounted = now;
+  return 1;
+};
 const pendingRounds = new Map(),
   reported = new Set();
 let roundIncident; // one status read per round, shared by every pending PR (review of #371)
@@ -342,18 +366,209 @@ const readIncident = async () => {
     return undefined; // the status page is advice, never a reason to stop
   }
 };
-// B-134: the workflow run of a check GitHub cancelled before any runner took it, or null; the job is read from the
-// check's details URL (…/actions/runs/<run>/job/<job>).
-const unstartedRun = (c) => {
+// B-134: the job behind a check, read from its details URL (…/actions/runs/<run>/job/<job>), with its run; null when
+// unreadable (a failure like any other).
+const jobOf = (c) => {
   const m = /\/actions\/runs\/(\d+)\/job\/(\d+)/.exec(c.detailsUrl ?? '');
-  if (String(c.conclusion).toUpperCase() !== 'CANCELLED' || !m) return null;
+  if (!m) return null;
   try {
-    const job = JSON.parse(gh('api', `repos/${repoOwner}/${repoName}/actions/jobs/${m[2]}`));
-    return !job.runner_name && !(job.steps ?? []).length ? m[1] : null;
+    return { ...JSON.parse(gh('api', `repos/${repoOwner}/${repoName}/actions/jobs/${m[2]}`)), run: m[1] };
   } catch {
-    return null; // unreadable: a failure like any other
+    return null;
   }
 };
+// B-134: the workflow run of each failing check when every one is a job GitHub cancelled before any runner took it, or
+// (B-191) a gate job of such a job's run: named in lander.gateJobs, it started at or after every other job of its run
+// ended (so it ran after all it can need, with always()) and only one of its steps failed; the jobs that need the gate
+// in the run's workflow file (`needs:`, read at the run's head) are left out of that, and when they failed they are
+// rerun with it (B-192). Null otherwise: a job that ran and failed is never
+// rerun, nor a run GitHub already reran (its attempt above 1: a restarted lander forgets its own reruns).
+// B-191: the gate jobs the project names in .harness.json (`lander.gateJobs`); none named, none is rerun
+const gateJobs = (() => {
+  let names;
+  try {
+    names = JSON.parse(readFileSync('.harness.json', 'utf8')).lander?.gateJobs ?? [];
+  } catch {
+    return [];
+  }
+  if (Array.isArray(names) && names.every((n) => typeof n === 'string' && n)) return names;
+  console.log(`.harness.json lander.gateJobs must be a list of job names (["validate"]), not ${JSON.stringify(names)}`);
+  process.exit(1);
+})();
+// F-160-T01: .harness.json `landing.waitService`, a local endpoint that watches PR threads (NERV:F-173-T07). Between
+// rounds the lander POSTs { repo, prs, timeoutSeconds } to it (repo is owner/name, or null when the lander cannot tell);
+// the service answers (any 2xx) once one of those PRs gets an event, or at the timeout, and the lander reads GitHub
+// again, at most once every MIN_ROUND seconds (review of #648: a service answering at once cannot drain the API limit).
+// When it does not answer, the lander says so and polls GitHub every --every seconds until it answers again. Unset,
+// the lander polls as before. Rounds woken early do not count toward PENDING_ROUNDS: see countedRound.
+const waitService = (() => {
+  let url;
+  try {
+    url = JSON.parse(readFileSync('.harness.json', 'utf8')).landing?.waitService;
+  } catch {
+    return undefined;
+  }
+  if (url === undefined) return undefined;
+  let host;
+  try {
+    host = new URL(url).protocol === 'http:' && new URL(url).hostname;
+  } catch {
+    /* refused below */
+  }
+  if (typeof url === 'string' && ['127.0.0.1', 'localhost', '[::1]'].includes(host)) return url;
+  console.log(
+    `.harness.json landing.waitService must be a local http URL (http://127.0.0.1:<port>/…), not ${JSON.stringify(url)}`,
+  );
+  process.exit(1);
+})();
+let serviceDown = false;
+const MIN_ROUND = Math.min(every, 5);
+/** Waits until the next round: on the service's events when it answers, else a poll interval (F-160-T01). */
+const nextRound = async (waiting) => {
+  if (waitService)
+    try {
+      const asked = Date.now();
+      const res = await fetch(waitService, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ repo: repoSlug, prs: waiting.map(Number), timeoutSeconds: every }),
+        signal: AbortSignal.timeout((every + 30) * 1000),
+      });
+      if (!res.ok) throw Error(`HTTP ${res.status}`);
+      const left = MIN_ROUND * 1000 - (Date.now() - asked);
+      if (left > 0) await new Promise((r) => setTimeout(r, left));
+      if (serviceDown) console.log(`landing.waitService ${waitService} answers again: waiting on its PR events`);
+      serviceDown = false;
+      return;
+    } catch (e) {
+      if (!serviceDown)
+        console.log(
+          `landing.waitService ${waitService} did not answer (${e.message}): polling GitHub every ${every} s`,
+        );
+      serviceDown = true;
+    }
+  await new Promise((r) => setTimeout(r, every * 1000));
+};
+/** Every job of a workflow run, page by page. */
+const runJobs = (run) => {
+  const all = [];
+  for (let page = 1; ; page++) {
+    const { jobs = [], total_count: total } = JSON.parse(
+      gh('api', `repos/${repoOwner}/${repoName}/actions/runs/${run}/jobs?per_page=100&page=${page}`),
+    );
+    all.push(...jobs);
+    if (!jobs.length || all.length >= total) return all;
+  }
+};
+// B-192: the names of the jobs that need a gate job, directly or through other jobs, read from the `needs:` of the
+// run's workflow file at the run's head; an empty set when the file cannot be read or parsed, or when two of its jobs
+// share a display name (no job is a dependant).
+const workflowNeeds = (text) => {
+  const lines = text.split('\n');
+  const at = lines.findIndex((l) => /^jobs:\s*$/.test(l));
+  if (at < 0) return null;
+  const jobs = new Map(); // job id → { name, needs }
+  let job, indent, list;
+  for (const line of lines.slice(at + 1)) {
+    if (/^\S/.test(line)) break;
+    if (!line.trim() || /^\s*#/.test(line)) continue;
+    const pad = /^ */.exec(line)[0].length;
+    indent ??= pad;
+    if (pad === indent) {
+      const m = /^ *([\w-]+):\s*$/.exec(line);
+      if (!m) return null;
+      jobs.set(m[1], (job = { name: m[1], needs: [] }));
+      list = false;
+      continue;
+    }
+    if (!job) return null;
+    const item = /^ *- *['"]?([\w-]+)['"]? *$/.exec(line);
+    if (list && item) {
+      job.needs.push(item[1]);
+      continue;
+    }
+    list = false;
+    const key = /^ *(name|needs):\s*(.*?)\s*$/.exec(line);
+    if (!key || pad !== indent * 2) continue;
+    const value = key[2].replace(/^(['"])(.*)\1$/, '$2');
+    if (key[1] === 'name') job.name = value;
+    else if (!value) list = true;
+    else
+      job.needs = value
+        .replace(/^\[|\]$/g, '')
+        .split(',')
+        .map((n) => n.trim().replace(/^(['"])(.*)\1$/, '$2'));
+  }
+  return jobs;
+};
+const dependantsOf = (run, gateName) => {
+  try {
+    const { path, head_sha: sha } = JSON.parse(gh('api', `repos/${repoOwner}/${repoName}/actions/runs/${run}`));
+    if (!path || !sha) return new Set();
+    const { content } = JSON.parse(gh('api', `repos/${repoOwner}/${repoName}/contents/${path}?ref=${sha}`));
+    const jobs = workflowNeeds(Buffer.from(content, 'base64').toString('utf8'));
+    // two jobs with one display name: a check's name cannot tell them apart, so none is a dependant
+    if (!jobs || new Set([...jobs.values()].map((j) => j.name)).size !== jobs.size) return new Set();
+    const gate = [...jobs].find(([, j]) => j.name === gateName)?.[0];
+    if (!gate) return new Set();
+    const ids = new Set([gate]);
+    for (let grew = true; grew;) {
+      grew = false;
+      for (const [id, j] of jobs) if (!ids.has(id) && j.needs.some((n) => ids.has(n))) grew = ids.add(id);
+    }
+    ids.delete(gate);
+    return new Set([...ids].map((id) => jobs.get(id).name));
+  } catch {
+    return new Set(); // unreadable: no job is a dependant
+  }
+};
+const unstartedRuns = (failing) => {
+  if (!failing.some((c) => String(c.conclusion).toUpperCase() === 'CANCELLED')) return null;
+  const jobs = failing.map(jobOf);
+  if (jobs.some((j) => !j || (j.run_attempt ?? 1) > 1)) return null;
+  const cut = jobs.map(
+    (j, k) => String(failing[k].conclusion).toUpperCase() === 'CANCELLED' && !j.runner_name && !(j.steps ?? []).length,
+  );
+  const gate = (j, name) => {
+    if (!gateJobs.includes(name) || !jobs.some((u, k) => cut[k] && u.run === j.run)) return false;
+    if ((j.steps ?? []).filter((s) => String(s.conclusion).toLowerCase() === 'failure').length > 1) return false;
+    const start = Date.parse(j.started_at);
+    // B-192: the jobs that need the gate in the workflow file (full-suite, always()) run after it: they do not count
+    const after = dependantsOf(j.run, name);
+    let others;
+    try {
+      others = runJobs(j.run).filter((o) => o.id !== j.id && !after.has(o.name));
+    } catch {
+      return false; // unreadable: a failure like any other
+    }
+    if (!others.every((o) => start >= Date.parse(o.completed_at))) return false;
+    return after;
+  };
+  const gates = jobs.map((j, k) => !cut[k] && gate(j, failing[k].name || failing[k].context));
+  // B-192: a failing job that needs such a gate in the workflow file is rerun with it
+  const dependant = (j, name) => jobs.some((g, k) => gates[k] && g.run === j.run && gates[k].has(name));
+  return jobs.every((j, k) => cut[k] || gates[k] || dependant(j, failing[k].name || failing[k].context))
+    ? jobs.map((j) => j.run)
+    : null;
+};
+// F-149-T02: a CI workflow cancels a PR's run when a newer push supersedes it (its concurrency group): when every
+// failing check is a job cancelled on another head than the PR's, that run was superseded, not failed; the lander waits
+// for the new head's run and never reruns the old one. Unreadable jobs count as failures.
+const superseded = (failing, head) =>
+  failing.length > 0 &&
+  failing.every((c) => String(c.conclusion).toUpperCase() === 'CANCELLED') &&
+  failing.every((c) => {
+    const j = jobOf(c);
+    return Boolean(j?.head_sha) && j.head_sha !== head;
+  });
+const sayingSuperseded = (pr, failing) =>
+  failing.forEach((c) =>
+    console.log(`#${pr}: ${c.name || c.context} was cancelled by a newer push; waiting for the new run`),
+  );
+const rerunWhy = (c) =>
+  String(c.conclusion).toUpperCase() === 'CANCELLED'
+    ? 'was cancelled before any runner took it'
+    : 'failed only because a job it needs never started';
 const rerun = new Map(); // `${pr}\0${check name}` rerun once already → the cancelled job's details URL
 const failedAt = new Map(),
   updatedFrom = new Map(),
@@ -438,7 +653,12 @@ const watch = (pr, heads) =>
     });
   });
 const run = (cwd, cmd, ...a) =>
-  execFileSync(cmd, a, { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
+  execFileSync(cmd, a, {
+    cwd,
+    encoding: 'utf8',
+    stdio: ['ignore', 'pipe', 'pipe'],
+    maxBuffer: 256 * 1024 * 1024,
+  }).trim(); // B-188
 /** B-163: in a checkout, removes the worktree (never the primary one, nor the one it runs in) and the local branch
  *  whose head is the head that merged, when it has nothing uncommitted; one with uncommitted work is kept and named. */
 const tidy = (pr, head) => {
@@ -462,7 +682,39 @@ const tidy = (pr, head) => {
     console.log(`#${pr}: its worktree was not removed: ${String(e.stderr || e.message).trim()}`);
   }
 };
+// F-159-T01: the one definition of a records-only path (records, tasks, notes, views, guides and archives under docs/,
+// a Markdown file at the repository root, LICENSE). A project whose CI skips its tests for docs-only PRs uses the same
+// paths there; the template's own CI has no such rule, so this is the template's only copy.
+const RECORDS_ONLY = /^(docs\/.+|[^/]+\.md|LICENSE)$/;
+/** The ready PRs as trains: the records-only ones first, then the code ones; each keeps the queue order. */
+const byKind = async (ready) => {
+  const base = ready[0].baseRefName;
+  await patient('git fetch', () =>
+    run('.', 'git', 'fetch', '-q', 'origin', base, ...ready.map((m) => `pull/${m.n}/head`)),
+  );
+  const recordsOnly = (m) => {
+    try {
+      const files = run('.', 'git', 'diff', '--no-renames', '--name-only', `origin/${base}...${m.headRefOid}`)
+        .split('\n')
+        .filter(Boolean);
+      return files.length > 0 && files.every((f) => RECORDS_ONLY.test(f));
+    } catch {
+      return false; // files that cannot be read: code
+    }
+  };
+  const records = ready.filter(recordsOnly);
+  return [records, ready.filter((m) => !records.includes(m))].filter((t) => t.length);
+};
 const sleep = () => new Promise((r) => setTimeout(r, every * 1000));
+/** B-180: just after a push GitHub can still report the previous head's conflict for a short while, so a CONFLICTING
+ *  answer is read again, twice at most and up to 20 s apart, before it counts. `view` reads the PR again. */
+const settleConflict = async (p, view) => {
+  for (let k = 0; k < 2 && p.state === 'OPEN' && p.mergeable === 'CONFLICTING'; k++) {
+    await new Promise((r) => setTimeout(r, Math.min(every, 20) * 1000));
+    p = JSON.parse(await view());
+  }
+  return p;
+};
 /** A train's call to GitHub or the remote, as patient as the single-PR path: a failure waits a round, the tenth in a
  *  row gives up (exit 1; the train is closed). */
 const patient = async (what, call) => {
@@ -705,6 +957,8 @@ if (trainSize) {
     // review of #471: PRs of the repository that joined this run (F-141-T02), and those left to their owners since
     const joined = new Set(),
       dropped = new Set();
+    // B-184: rounds the ready PRs have waited for running checks, whatever heads those PRs get meanwhile
+    let held = 0;
     /** Keeps the exit of the first PR that went back; a 3 beats an 8, as in landTrain (review of #455). */
     const back = (c) => {
       if (!code || (code === 8 && c === 3)) code = c;
@@ -712,14 +966,15 @@ if (trainSize) {
     for (;;) {
       const ready = [],
         later = [],
-        running = [];
-      let overdue = false; // a PR pending for PENDING_ROUNDS on one head: the ready ones land without it
+        running = [],
+        counts = countedRound();
+      let overdue = false; // a PR pending for PENDING_ROUNDS on one head, or ready PRs held as long (B-184): they land
       for (const n of prs) {
-        const p = JSON.parse(
-          await patient(`#${n}: gh pr view`, () =>
+        const view = () =>
+          patient(`#${n}: gh pr view`, () =>
             gh('pr', 'view', n, '--json', 'state,isDraft,mergeable,headRefOid,baseRefName,title,statusCheckRollup'),
-          ),
-        );
+          );
+        const p = await settleConflict(JSON.parse(await view()), view);
         if (p.state === 'MERGED') {
           say(`#${n}: merged`);
           tidy(n, p.headRefOid);
@@ -740,25 +995,29 @@ if (trainSize) {
                 : '';
         // F-141-T03: a head --expect did not name stops at once, before any wait for its checks
         if (!why && !expectedHead(n, p.headRefOid)) why = 'its head is not the one --expect named';
-        if (!why && failing.length && !replaced) {
+        // a superseded run waits as a pending one does, its rounds counted below (review of #583)
+        const stale = !why && failing.length > 0 && !replaced && superseded(failing, p.headRefOid);
+        if (stale) {
+          sayingSuperseded(n, failing);
+          failedAt.delete(n);
+        }
+        if (!why && failing.length && !replaced && !stale) {
           // a failure counts when seen twice on the same head, as on the path of one PR (review of #455)
           if (failedAt.get(n) !== p.headRefOid) {
             failedAt.set(n, p.headRefOid);
             running.push(n);
             continue;
           }
-          // B-134: jobs cancelled before any runner took them are rerun once and waited for
-          const runs = failing.map((c) => (rerun.has(key(c)) ? null : unstartedRun(c)));
-          if (runs.every(Boolean)) {
+          // B-134: jobs cancelled before any runner took them (and gates that failed on them, B-191) are rerun once
+          const runs = failing.some((c) => rerun.has(key(c))) ? null : unstartedRuns(failing);
+          if (runs) {
             try {
               for (const r of new Set(runs)) {
                 gh('run', 'rerun', r, '--failed', ...(repoSlug ? ['--repo', repoSlug] : []));
                 failing.forEach((c, k) => {
                   if (runs[k] !== r) return;
                   rerun.set(key(c), c.detailsUrl);
-                  console.log(
-                    `#${n}: ${c.name || c.context} was cancelled before any runner took it; rerunning it once`,
-                  );
+                  console.log(`#${n}: ${c.name || c.context} ${rerunWhy(c)}; rerunning it once`);
                 });
               }
               failedAt.delete(n);
@@ -777,7 +1036,7 @@ if (trainSize) {
         if (!why && (!checks.length || checks.some((c) => outcome(c) !== 'pass') || p.mergeable !== 'MERGEABLE')) {
           // B-152: a PR whose checks run is waited for, so the train takes it once they pass; counted per head
           const last = pendingRounds.get(n);
-          const rounds = (last?.head === p.headRefOid ? last.rounds : 0) + 1;
+          const rounds = last?.head === p.headRefOid ? last.rounds + counts : 1;
           pendingRounds.set(n, { head: p.headRefOid, rounds });
           if (joined.has(n) && rounds >= PENDING_ROUNDS) {
             // review of #471: a joined PR never holds the lander: left to its owner once overdue
@@ -815,7 +1074,7 @@ if (trainSize) {
       }
       // F-141-T02: a train of one lands alone only when no other PR of the repository is ready or running its checks:
       // those join this run (drafts, conflicting or failing PRs, trains and other bases stay their owners')
-      if (ready.length === 1 && !running.length && !later.length) {
+      if (!noJoin && ready.length === 1 && !running.length && !later.length) {
         const open = JSON.parse(
           await patient('gh pr list', () =>
             gh(
@@ -826,7 +1085,7 @@ if (trainSize) {
               '--limit',
               '100',
               '--json',
-              'number,isDraft,mergeable,headRefName,headRefOid,baseRefName,statusCheckRollup',
+              'number,isDraft,isCrossRepository,mergeable,headRefName,headRefOid,baseRefName,statusCheckRollup',
             ),
           ),
         );
@@ -835,6 +1094,7 @@ if (trainSize) {
             !prs.includes(String(p.number)) &&
             !dropped.has(String(p.number)) &&
             !p.isDraft &&
+            p.isCrossRepository === false && // B-199: a fork's PR, or one whose field is missing, is never taken unattended
             (p.statusCheckRollup ?? []).length && // review of #471: a PR with no checks would be waited for forever
             p.mergeable !== 'CONFLICTING' &&
             !p.headRefName.startsWith('train/') &&
@@ -852,12 +1112,20 @@ if (trainSize) {
           joined.add(String(p.number));
           expected.set(String(p.number), p.headRefOid); // review of #471: it lands only on the head it joined with
         }
-        if (joining.length) continue;
+        if (joining.length) {
+          held = 0; // review of #559: a joined PR gets the full wait, not what the ready ones already waited
+          continue;
+        }
       }
       const rest = prs.filter((n) => running.includes(n) || later.includes(n));
+      held = running.length && ready.length ? (held ? held + counts : 1) : 0;
+      if (held >= PENDING_ROUNDS && !overdue) {
+        overdue = true;
+        say(`#${ready[0].n}: ready for ${PENDING_ROUNDS} rounds; the train lands without the PRs still running`);
+      }
       if (running.length && !(overdue && ready.length)) {
         prs = [...rest, ...ready.map((p) => p.n)].sort((a, b) => prs.indexOf(a) - prs.indexOf(b));
-        await sleep();
+        await nextRound(prs);
         continue;
       }
       if (!ready.length) {
@@ -868,7 +1136,7 @@ if (trainSize) {
       // is safer than closing it: it may be another lander's live train, and the run deletes only what it created.
       // B-154: outside a checkout of the repository the ready PRs land one at a time (a train of one each)
       if (!inCheckout) say(`not in a checkout of ${repoSlug ?? 'the repository'}: landing the ready PRs one at a time`);
-      const trains = inCheckout ? [ready] : ready.map((p) => [p]);
+      const trains = inCheckout ? await byKind(ready) : ready.map((p) => [p]);
       for (const [k, members] of trains.entries()) {
         // review of #458: in a checkout every train, one PR included, stops on a leftover train branch that shares a
         // member (it may be another lander's live train); outside one there is no checkout to look from, as with --one
@@ -925,6 +1193,7 @@ if (trainSize) {
       }
       if (!rest.length) process.exit(code);
       prs = rest;
+      held = 0;
     }
   } catch (e) {
     console.log(e.message); // a call that kept failing, or a train that could not be dropped: a message, not a stack
@@ -932,7 +1201,8 @@ if (trainSize) {
   }
 }
 for (;;) {
-  const left = [];
+  const left = [],
+    counts = countedRound();
   const inCI = []; // B-148: PRs ahead of the current one this round whose checks are running (not drafts, not held)
   /** Keeps the PR for the next round; `ci`: its checks are running, so it takes one of the two CI places. */
   const wait = (pr, ci) => {
@@ -942,9 +1212,9 @@ for (;;) {
   for (const pr of prs) {
     let p, q;
     try {
-      p = JSON.parse(
-        gh('pr', 'view', pr, '--json', 'state,mergeable,isDraft,headRefOid,baseRefName,statusCheckRollup'),
-      );
+      const view = () =>
+        gh('pr', 'view', pr, '--json', 'state,mergeable,isDraft,headRefOid,baseRefName,statusCheckRollup');
+      p = await settleConflict(JSON.parse(view()), view);
       if (p.state === 'OPEN') q = queueOf(pr);
       failures.view = 0;
     } catch (e) {
@@ -984,16 +1254,28 @@ for (;;) {
     }
     const checks = p.statusCheckRollup ?? [];
     const failed = checks.filter((c) => outcome(c) === 'fail').map((c) => c.name || c.context);
+    // a superseded run waits as a pending one does, its rounds counted below (review of #583)
+    const stale =
+      failed.length > 0 &&
+      superseded(
+        checks.filter((c) => outcome(c) === 'fail'),
+        p.headRefOid,
+      );
+    if (stale)
+      sayingSuperseded(
+        pr,
+        checks.filter((c) => outcome(c) === 'fail'),
+      );
     // a failure counts when seen twice on the same commit: just after a push, GitHub can still report the last run
-    if (failed.length && failedAt.get(pr) === p.headRefOid) {
+    if (!stale && failed.length && failedAt.get(pr) === p.headRefOid) {
       const failing = checks.filter((c) => outcome(c) === 'fail');
       // just after a rerun GitHub can still show the job it replaced: wait for the new one (review of #386)
       if (failing.every((c) => c.detailsUrl && rerun.get(`${pr}\0${failed[failing.indexOf(c)]}`) === c.detailsUrl)) {
         wait(pr, true);
         continue;
       }
-      const runs = failed.map((name, i) => (rerun.has(`${pr}\0${name}`) ? null : unstartedRun(failing[i])));
-      if (runs.every(Boolean)) {
+      const runs = failed.some((name) => rerun.has(`${pr}\0${name}`)) ? null : unstartedRuns(failing);
+      if (runs) {
         try {
           for (const run of new Set(runs))
             gh('run', 'rerun', run, '--failed', ...(repoSlug ? ['--repo', repoSlug] : []));
@@ -1008,7 +1290,7 @@ for (;;) {
         }
         failed.forEach((name, i) => {
           rerun.set(`${pr}\0${name}`, failing[i].detailsUrl);
-          console.log(`#${pr}: ${name} was cancelled before any runner took it; rerunning it once`);
+          console.log(`#${pr}: ${name} ${rerunWhy(failing[i])}; rerunning it once`);
         });
         failedAt.delete(pr);
         wait(pr, true);
@@ -1020,7 +1302,7 @@ for (;;) {
       console.log(`#${pr}: failed: ${named.join(', ')}`);
       process.exit(3);
     }
-    if (failed.length) {
+    if (!stale && failed.length) {
       failedAt.set(pr, p.headRefOid);
       wait(pr, false);
       continue;
@@ -1029,9 +1311,9 @@ for (;;) {
     const pending = !checks.length || checks.some((c) => outcome(c) !== 'pass');
     // counted per head: a push restarts the checks, so it restarts the count (review of #371)
     const last = pendingRounds.get(pr);
-    const rounds = pending ? (last?.head === p.headRefOid ? last.rounds : 0) + 1 : 0;
+    const rounds = pending ? (last?.head === p.headRefOid ? last.rounds + counts : 1) : 0;
     pendingRounds.set(pr, { head: p.headRefOid, rounds });
-    if (rounds >= PENDING_ROUNDS) {
+    if (rounds >= PENDING_ROUNDS && counts) {
       const incident = await actionsIncident();
       if (incident && !reported.has(`${pr}\0${incident.name}`)) {
         reported.add(`${pr}\0${incident.name}`);
@@ -1048,7 +1330,7 @@ for (;;) {
       if (!q.isMergeQueueEnabled) {
         // just after an update GitHub can still report the old head: wait for the new one
         if (updatedFrom.get(pr) === p.headRefOid) {
-          const n = (waitedOn.get(pr) ?? 0) + 1;
+          const n = waitedOn.has(pr) ? waitedOn.get(pr) + counts : 1;
           waitedOn.set(pr, n);
           // ten rounds without a new head: the update did not happen; ask again (a refusal then stops the run)
           if (n >= 10) {
@@ -1152,6 +1434,6 @@ for (;;) {
   prs = left;
   roundIncident = undefined;
   if (!prs.length) break;
-  await new Promise((r) => setTimeout(r, every * 1000));
+  await nextRound(prs);
 }
 console.log('all done');
