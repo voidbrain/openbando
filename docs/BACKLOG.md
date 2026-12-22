@@ -632,6 +632,47 @@ Current work ledger, reviewed 22 December 2026 against main `573e68d` (#343, mer
 
 ---
 
+### <a id="b-078"></a>[🐞 B-078](#top)
+
+**The assistant cuts the height of a structure to 6 metres**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔹 P3 | 🟢 Small | 0.5 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: B-078-T01 — Give a structure's height its own range (Planned).
+
+| | |
+|---|---|
+| **Issue** | normalizeCommands limits every height to 0.3 to 6 metres, a range for doors and windows, also for add_structure. A pilot who asks the assistant for a silo 12 metres high, or a chimney of 30, gets one of 6 metres, and the reply can still say 12 |
+| **Reproduce** | normalizeCommands([{ op: 'add_structure', structure: 'silo', height: 12 }]) returns height 6 (src/app/core/ai-commands.ts, the list with ['height', 0.3, 6]). Found on 2026-12-22 by the evaluation pack's builder (F-057-T02), which refuses an expected command the app would change |
+| **Check** | A structure gets the height asked for, within a range that fits structures; doors and windows keep theirs; a test covers both |
+
+**Steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="b-078-t01"></a>B-078-T01 — Give a structure's height its own range | — | 0 h | 0.5 h | Planned | editor | PR #365 recorded |
+| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0.5 h | 0 of 1 completed | | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/B-078.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: B-078-T01: PR #365 recorded. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-22 |
+| Verification | Pending |
+| Reviewed | 2026-12-22 |
+
+</details>
+
+---
+
 ### <a id="b-071"></a>[🐞 B-071](#top)
 
 **The push guard is not installed in the owner's clone**
@@ -780,9 +821,9 @@ Current work ledger, reviewed 22 December 2026 against main `573e68d` (#343, mer
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔶 P2 | 🟡 Medium | 3 h agent + 0.25 h owner | — | — | 🤖 | — | ⏳ 🤔 |
+| 🔴 Open | 🔶 P2 | 🟡 Medium | 2 h agent + 0.25 h owner | — | — | 🤖 | — | ⏳ 🤔 |
 
-💻 **→** Next: F-057-T01 — Pin gauntlet-protocol, validate in CI, record the skip and the grader route (Implemented; verification pending).
+💻 **→** Next: F-057-T02 — Command and clarification cases, Italian and English (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -794,11 +835,18 @@ Current work ledger, reviewed 22 December 2026 against main `573e68d` (#343, mer
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | Who | PRs |
 |---|---|---|---|---|---|---|---|---|:---:|---|
-| 🟢 Small | <a id="f-057-t01"></a>F-057-T01 — Pin gauntlet-protocol, validate in CI, record the skip and the grader route | 1 h | 0 h | 1 h | Implemented; verification pending | — | [F-057-T02](#f-057-t02) | maintenance | 🤖 | PR #364 implemented |
-| 🟡 Medium | <a id="f-057-t02"></a>F-057-T02 — Command and clarification cases, Italian and English | 1.5 h | 0 h | 1.5 h | Planned | [F-057-T01](#f-057-t01) | [F-057-T03](#f-057-t03) | maintenance | ⏳ 🤖 | — |
+| 🟡 Medium | <a id="f-057-t02"></a>F-057-T02 — Command and clarification cases, Italian and English | 1.5 h | 0 h | 1.5 h | Implemented; verification pending | — | [F-057-T03](#f-057-t03) | maintenance | 🤖 | PR #365 implemented |
 | 🟢 Small | <a id="f-057-t03"></a>F-057-T03 — Owner approves the first model run | 0 h | 0 h | 0 h agent + 0.25 h owner | Planned | [F-057-T02](#f-057-t02) | [F-057-T04](#f-057-t04) | maintenance | ⏳ 🤔 | PR #324 2026-12-13 gap review proposals 7, 16 |
 | 🟢 Small | <a id="f-057-t04"></a>F-057-T04 — First run and the recommended entry in AI&#95;MODELS | 0.5 h | 0 h | 0.5 h | Planned | [F-057-T03](#f-057-t03) | — | maintenance | ⏳ 🤖 | — |
-| 🟡 Medium | **Total** | 3 h | 0 h (0 of 4 steps recorded) | 3 h agent + 0.25 h owner | 0 of 4 completed | | | | | |
+| 🟡 Medium | **Total** | 3 h | 0 h (0 of 4 steps recorded) | 2 h agent + 0.25 h owner | 1 of 4 completed | | | | | |
+
+<details><summary>Done steps (1)</summary>
+
+| Effort | Step | Estimate | Actual | Status | PRs |
+|---|---|---|---|---|---|
+| — | <a id="f-057-t01"></a>F-057-T01 — Pin gauntlet-protocol, validate in CI, record the skip and the grader route | 1 h | 0 h | Completed | PR #364 implemented |
+
+</details>
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -807,7 +855,7 @@ Current work ledger, reviewed 22 December 2026 against main `573e68d` (#343, mer
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-057-T01: PR #364 implemented · F-057-T03: PR #324 2026-12-13 gap review proposals 7, 16. — |
+| PR / evidence | Steps: F-057-T01: PR #364 implemented · F-057-T02: PR #365 implemented · F-057-T03: PR #324 2026-12-13 gap review proposals 7, 16. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-11-26 |
@@ -1428,9 +1476,9 @@ Current work ledger, reviewed 22 December 2026 against main `573e68d` (#343, mer
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟣 Very large | 11.5 h agent + 0.5 h owner | [F-059-T01](#f-059-t01) | — | 🤖 | ⏳ 🧑‍🔧 | — |
+| 🔴 Open | 🔹 P3 | 🟣 Very large | 10.5 h agent + 0.5 h owner | [F-059-T01](#f-059-t01) | — | 🤖 | ⏳ 🧑‍🔧 | — |
 
-💻 **→** Next: F-060-T01 — Map OpenBando's hand-built parts and tokens to Bricks (Implemented; verification pending).
+💻 **→** Next: F-060-T02 — OpenBando's look on Bricks tokens (Planned).
 
 | | |
 |---|---|
@@ -1442,13 +1490,20 @@ Current work ledger, reviewed 22 December 2026 against main `573e68d` (#343, mer
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | Who | PRs |
 |---|---|---|---|---|---|---|---|---|:---:|---|
-| 🟢 Small | <a id="f-060-t01"></a>F-060-T01 — Map OpenBando's hand-built parts and tokens to Bricks | — | 0 h | 1 h | Implemented; verification pending | — | [F-060-T02](#f-060-t02) | maintenance | 🤖 | PR #362 opened by NERV |
-| 🟡 Medium | <a id="f-060-t02"></a>F-060-T02 — OpenBando's look on Bricks tokens | — | 0 h | 3 h | Planned | [F-060-T01](#f-060-t01) | [F-060-T03](#f-060-t03) | maintenance | ⏳ 🤖 | — |
+| 🟡 Medium | <a id="f-060-t02"></a>F-060-T02 — OpenBando's look on Bricks tokens | — | 0 h | 3 h | Planned | — | [F-060-T03](#f-060-t03) | maintenance | 🤖 | — |
 | 🟡 Medium | <a id="f-060-t03"></a>F-060-T03 — Buttons and icon buttons move to Bricks | — | 0 h | 3 h | Planned | [F-060-T02](#f-060-t02), [F-059-T01](#f-059-t01) | [F-060-T04](#f-060-t04) | maintenance | ⏳ 🤖 | — |
 | 🟡 Medium | <a id="f-060-t04"></a>F-060-T04 — Inputs, selects, toggles and checkboxes move to Bricks | — | 0 h | 3 h | Planned | [F-060-T03](#f-060-t03) | [F-060-T05](#f-060-t05) | maintenance | ⏳ 🤖 | — |
 | 🟡 Medium | <a id="f-060-t05"></a>F-060-T05 — Tabs and toasts move to Bricks | — | 0 h | 1.5 h | Planned | [F-060-T04](#f-060-t04) | [F-060-T06](#f-060-t06) | maintenance | ⏳ 🤖 | — |
 | 🟢 Small | <a id="f-060-t06"></a>F-060-T06 — Owner: the app looks and works as before | — | 0 h | 0 h agent + 0.5 h owner | Planned | [F-060-T05](#f-060-t05) | — | maintenance | ⏳ 🧑‍🔧 | — |
-| 🟣 Very large | **Total** | — | 0 h (0 of 6 steps recorded) | 11.5 h agent + 0.5 h owner | 0 of 6 completed | | | | | |
+| 🟣 Very large | **Total** | — | 0 h (0 of 6 steps recorded) | 10.5 h agent + 0.5 h owner | 1 of 6 completed | | | | | |
+
+<details><summary>Done steps (1)</summary>
+
+| Effort | Step | Estimate | Actual | Status | PRs |
+|---|---|---|---|---|---|
+| — | <a id="f-060-t01"></a>F-060-T01 — Map OpenBando's hand-built parts and tokens to Bricks | — | 0 h | Completed | PR #362 opened by NERV |
+
+</details>
 
 <details>
 <summary>Next action, estimates and evidence</summary>
