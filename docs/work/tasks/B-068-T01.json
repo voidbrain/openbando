@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "id": "B-068-T01",
+  "parent": "B-068",
+  "title": "Expire the cache, cap it and limit requests in the map-data proxy",
+  "goal": "Expire the cache, cap it and limit requests in the map-data proxy",
+  "status": "ready",
+  "acceptance": [
+    "Expired cache files are deleted, the cache has a size limit, requests are limited per address like ai-proxy.php, the cache folder is not served by the web server, and the header comment says what the host stores"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "tools/overpass-proxy.php"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "1 h agent",
+    "basis": "Estimated 2026-12-22 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-22",
+    "agentHours": 1
+  },
+  "category": "code",
+  "prs": [
+    {
+      "pr": 350,
+      "note": "recorded"
+    }
+  ],
+  "areas": [
+    "maintenance"
+  ]
+}
