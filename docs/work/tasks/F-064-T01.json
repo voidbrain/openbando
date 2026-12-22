@@ -4,7 +4,7 @@
   "parent": "F-064",
   "title": "Export a site's 3D model as a mesh with scale, origin and axes in a sidecar JSON",
   "goal": "Export a site's 3D model as a mesh with scale, origin and axes in a sidecar JSON",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "One action exports a site's 3D model as a mesh file a simulator imports (glTF binary .glb, with STL or OBJ for MuJoCo's mesh loader), plus a small JSON beside it giving units (metres), scale, the origin (the site's take-off pad or its geographic anchor, latitude, longitude, height) and the axis convention (Z up for MuJoCo and Gazebo); a test exports an invented site and reads back the vertex extent in metres and the origin; nothing private (real coordinates of an owner site) is committed. Cites 🚦 Coordinator:F-027-T03."
   ],
@@ -24,10 +24,12 @@
   ],
   "effort": {
     "size": "medium",
-    "estimate": "2 h agent",
-    "basis": "Estimated 2026-12-14 at agent speed. Not a measurement.",
-    "reviewed": "2026-12-14",
-    "agentHours": 2
+    "estimate": "0 remaining",
+    "basis": "Estimated 2026-12-14 at agent speed. Not a measurement. Closed 2026-12-22: #342 merged in train #351 on green CI (run 51060813059); a real export imported in MuJoCo (record, 2026-12-22).",
+    "reviewed": "2026-12-22",
+    "agentHours": 0,
+    "baselineAgentHours": 2,
+    "estimateAgentHours": 2
   },
   "category": "code",
   "prs": [

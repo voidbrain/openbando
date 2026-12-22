@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "id": "F-040-T03",
+  "parent": "F-040",
+  "title": "Owner checks on the demo flight that a corrected height holds past 0:28",
+  "goal": "See on the live site that a height set with Adjust position still holds a second later",
+  "status": "planned",
+  "acceptance": [
+    "The owner's dated reply: the height set at 0:28 of the demo flight still holds a few seconds later"
+  ],
+  "dependsOn": [
+    "F-040-T01"
+  ],
+  "resources": [
+    "docs/work/records/F-040.md"
+  ],
+  "capabilities": [
+    "owner-check"
+  ],
+  "privacy": "The owner's reply is recorded without coordinates, addresses or private flight data",
+  "validation": [
+    "The owner's dated reply in the record"
+  ],
+  "escalation": [
+    "A failure reopens the record with a failing case before any fix"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0.25 h owner",
+    "basis": "One look at one moment of the demo flight. Estimated 2026-12-22. Not a measurement.",
+    "reviewed": "2026-12-22",
+    "agentHours": 0,
+    "ownerHours": 0.25,
+    "ownerKind": "procedure"
+  },
+  "category": "owner-check",
+  "ownerLink": "docs/owner-checks.md#f-040-a-corrected-height-holds",
+  "areas": [
+    "replay"
+  ]
+}

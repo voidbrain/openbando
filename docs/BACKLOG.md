@@ -96,9 +96,9 @@ Current work ledger, reviewed 22 December 2026 against main `573e68d` (#343, mer
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔶 P2 | 🟢 Small | 1 h | — | — | 🤖 | — | — |
+| 🟡 Implemented | 🔶 P2 | 🟢 Small | 0.25 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: B-067-T01 — Refuse a WebSocket from an unknown Origin, and untrack the compiled copy (Ready).
+💻 **→** Next: B-067-T01 — Refuse a WebSocket from an unknown Origin, and untrack the compiled copy (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -110,8 +110,8 @@ Current work ledger, reviewed 22 December 2026 against main `573e68d` (#343, mer
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
 |---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="b-067-t01"></a>B-067-T01 — Refuse a WebSocket from an unknown Origin, and untrack the compiled copy | — | 0 h | 1 h | Ready | flying | PR #350 recorded; PR #352 set to ready |
-| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 1 h | 0 of 1 completed | | |
+| 🟢 Small | <a id="b-067-t01"></a>B-067-T01 — Refuse a WebSocket from an unknown Origin, and untrack the compiled copy | 1 h | 0 h | 0.25 h | Implemented; verification pending | flying | PR #350 recorded; PR #352 set to ready; PR #358 fix |
+| 🟢 Small | **Total** | 1 h | 0 h (0 of 1 steps recorded) | 0.25 h | 0 of 1 completed | | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -120,7 +120,7 @@ Current work ledger, reviewed 22 December 2026 against main `573e68d` (#343, mer
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: B-067-T01: PR #350 recorded; PR #352 set to ready. — |
+| PR / evidence | Steps: B-067-T01: PR #350 recorded; PR #352 set to ready; PR #358 fix. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-22 |
@@ -345,54 +345,6 @@ Current work ledger, reviewed 22 December 2026 against main `573e68d` (#343, mer
 
 ---
 
-### <a id="b-064"></a>[🐞 B-064](#top)
-
-**A crash in the simulator never says so: the Disarmed toast replaces Crash at once**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0 h | — | — | — | — | — |
-
-💻 **→** Next: all steps closed; verify and close the record.
-
-| | |
-|---|---|
-| **Issue** | In the simulator a crash shows "Crash — motors off" and, in the same frame, setArmed(false) shows "Disarmed · log saved (N pts)", which replaces it: once more than 5 points are recorded the pilot never sees that the drone crashed (found in B-009-T01 on the live site, 2026-12-16). |
-| **Reproduce** | Live site v1.340: a bando with trees round the pad, Fly → Simulator → Arm + record, throttle up and pitch forward into a tree: the toast reads "Disarmed · log saved (19 pts)", never "Crash — motors off". |
-| **Check** | After a crash the toast names the crash (and that the log was saved); a unit test of SimulatorService fails before the fix. |
-
-**Steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | PRs |
-|---|---|---|---|---|---|---|
-| — | **Total** | — | 0 h (0 of 1 steps recorded) | 0 h | 1 of 1 completed | |
-
-<details><summary>Done steps (1)</summary>
-
-| Effort | Step | Estimate | Actual | Status | PRs |
-|---|---|---|---|---|---|
-| — | <a id="b-064-t01"></a>B-064-T01 — Keep the crash message when a crash disarms and saves the log | — | 0 h | Completed | PR #336 recorded; PR #340 opened by NERV; PR #354 derived closing 2026-12-22 |
-
-</details>
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/B-064.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: B-064-T01: PR #336 recorded; PR #340 opened by NERV; PR #354 derived closing 2026-12-22. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-12-16 |
-| Verification | Pending |
-| Reviewed | 2026-12-16 |
-
-</details>
-
----
-
 ### <a id="b-068"></a>[🐞 B-068](#top)
 
 **The map-data proxy keeps every area asked for on disk and lets anyone without an Origin use it**
@@ -477,54 +429,6 @@ Current work ledger, reviewed 22 December 2026 against main `573e68d` (#343, mer
 
 ## Features and limitations
 
-### <a id="f-040"></a>[✨ F-040](#top)
-
-**Adjust the replay drone's position in 3D, height included**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔶 P2 | 🟢 Small | 0 h | — | — | — | — | — |
-
-💻 **→** Next: all steps closed; verify and close the record.
-
-| | |
-|---|---|
-| **Issue** | Adjust the replay drone's position in 3D, height included. |
-| **Reproduce** | Villetta demo: Adjust position at 0:28, correct height, then replay about a metre onward; also try editor 3D. |
-| **Check** | Height follows the intended pin blend without an unexplained reset; adjustment works in the agreed 3D views. |
-
-**Feature steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | PRs |
-|---|---|---|---|---|---|---|
-| — | **Total** | 3 h | 0 h (0 of 1 steps recorded) | 0 h | 1 of 1 completed | |
-
-<details><summary>Done steps (1)</summary>
-
-| Effort | Step | Estimate | Actual | Status | PRs |
-|---|---|---|---|---|---|
-| — | <a id="f-040-t01"></a>F-040-T01 — Find and fix the height pin that resets about a metre later | 3 h | 0 h | Completed | PR #341 opened by NERV; PR #354 derived closing 2026-12-22 |
-
-</details>
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/F-040.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: F-040-T01: PR #341 opened by NERV; PR #354 derived closing 2026-12-22. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-10-30 |
-| Verification | Pending |
-| Reviewed | 2026-10-31 |
-
-</details>
-
----
-
 ### <a id="f-065"></a>[✨ F-065](#top)
 
 **Reconcile Harness v14.1.0 (hand-built UI baseline)**
@@ -569,6 +473,56 @@ Current work ledger, reviewed 22 December 2026 against main `573e68d` (#343, mer
 | Opened | 2026-12-14 |
 | Verification | Pending |
 | Reviewed | 2026-12-14 |
+
+</details>
+
+---
+
+### <a id="f-040"></a>[✨ F-040](#top)
+
+**Adjust the replay drone's position in 3D, height included**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔶 P2 | 🟡 Medium | 3 h agent + 0.25 h owner | — | — | 🤖 | 🧑‍🔧 | — |
+
+💻 **→** Next: F-040-T02 — Adjust position in the editor's 3D view (Planned).
+
+| | |
+|---|---|
+| **Issue** | Adjust the replay drone's position in 3D, height included. |
+| **Reproduce** | Villetta demo: Adjust position at 0:28, correct height, then replay about a metre onward; also try editor 3D. |
+| **Check** | Height follows the intended pin blend without an unexplained reset; adjustment works in the agreed 3D views. |
+
+**Feature steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | Who | PRs |
+|---|---|---|---|---|---|---|:---:|---|
+| 🟡 Medium | <a id="f-040-t02"></a>F-040-T02 — Adjust position in the editor's 3D view | — | 0 h | 3 h | Planned | replay | 🤖 | — |
+| 🟢 Small | <a id="f-040-t03"></a>F-040-T03 — Owner checks on the demo flight that a corrected height holds past 0:28 | — | 0 h | 0 h agent + 0.25 h owner | Planned | replay | [🧑‍🔧](owner-checks.md#f-040-a-corrected-height-holds) | — |
+| 🟡 Medium | **Total** | 3 h (1 of 3 steps) | 0 h (0 of 3 steps recorded) | 3 h agent + 0.25 h owner | 1 of 3 completed | | | |
+
+<details><summary>Done steps (1)</summary>
+
+| Effort | Step | Estimate | Actual | Status | PRs |
+|---|---|---|---|---|---|
+| — | <a id="f-040-t01"></a>F-040-T01 — Find and fix the height pin that resets about a metre later | 3 h | 0 h | Completed | PR #341 opened by NERV; PR #354 derived closing 2026-12-22 |
+
+</details>
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/F-040.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: F-040-T01: PR #341 opened by NERV; PR #354 derived closing 2026-12-22. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-10-30 |
+| Verification | Pending |
+| Reviewed | 2026-10-31 |
 
 </details>
 
@@ -878,6 +832,47 @@ Current work ledger, reviewed 22 December 2026 against main `573e68d` (#343, mer
 
 ---
 
+### <a id="f-021"></a>[✨ F-021](#top)
+
+**Move the take-off pad in the editor**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0.25 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: F-021-T01 — Three take-off pad drag fixes: live 3D preview, drag the pad itself, pad on a raised building (Implemented; verification pending).
+
+| | |
+|---|---|
+| **Issue** | Move the take-off pad in the editor. |
+| **Reproduce** | Select and drag the take-off pad slab in editor 3D, including onto the raised greenhouse. |
+| **Check** | The slab itself drags with live preview, remains visible on drop, and moves in one undo step. |
+
+**Feature steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="f-021-t01"></a>F-021-T01 — Three take-off pad drag fixes: live 3D preview, drag the pad itself, pad on a raised building | 4 h | 0 h | 0.25 h | Implemented; verification pending | editor | PR #356 three drag fixes |
+| 🟢 Small | **Total** | 4 h | 0 h (0 of 1 steps recorded) | 0.25 h | 0 of 1 completed | | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/F-021.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: F-021-T01: PR #356 three drag fixes. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-10-29 |
+| Verification | Pending |
+| Reviewed | 2026-10-31 |
+
+</details>
+
+---
+
 ### <a id="f-097"></a>[✨ F-097](#top)
 
 **Reconcile Harness 14.2.1 -> 14.2.2**
@@ -921,47 +916,6 @@ Current work ledger, reviewed 22 December 2026 against main `573e68d` (#343, mer
 | Opened | 2026-12-14 |
 | Verification | Pending |
 | Reviewed | 2026-12-14 |
-
-</details>
-
----
-
-### <a id="f-021"></a>[✨ F-021](#top)
-
-**Move the take-off pad in the editor**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟡 Medium | 4 h | — | — | 🤖 | — | — |
-
-💻 **→** Next: F-021-T01 — Three take-off pad drag fixes: live 3D preview, drag the pad itself, pad on a raised building (Planned).
-
-| | |
-|---|---|
-| **Issue** | Move the take-off pad in the editor. |
-| **Reproduce** | Select and drag the take-off pad slab in editor 3D, including onto the raised greenhouse. |
-| **Check** | The slab itself drags with live preview, remains visible on drop, and moves in one undo step. |
-
-**Feature steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas |
-|---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="f-021-t01"></a>F-021-T01 — Three take-off pad drag fixes: live 3D preview, drag the pad itself, pad on a raised building | 4 h | 0 h | 4 h | Planned | editor |
-| 🟡 Medium | **Total** | 4 h | 0 h (0 of 1 steps recorded) | 4 h | 0 of 1 completed | |
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/F-021.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-10-29 |
-| Verification | Pending |
-| Reviewed | 2026-10-31 |
 
 </details>
 
@@ -1055,9 +1009,9 @@ Current work ledger, reviewed 22 December 2026 against main `573e68d` (#343, mer
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟡 Medium | 2.5 h | — | — | 🤖 | — | — |
+| 🔴 Open | 🔹 P3 | 🟡 Medium | 1.75 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: F-056-T01 — Threat-map checker with the closed-gap rule (Planned).
+💻 **→** Next: F-056-T01 — Threat-map checker with the closed-gap rule (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -1067,11 +1021,11 @@ Current work ledger, reviewed 22 December 2026 against main `573e68d` (#343, mer
 
 **Feature steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas |
-|---|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-056-t01"></a>F-056-T01 — Threat-map checker with the closed-gap rule | 1 h | 0 h | 1 h | Planned | — | [F-056-T02](#f-056-t02) | maintenance |
-| 🟡 Medium | <a id="f-056-t02"></a>F-056-T02 — Write the threat map | 1.5 h | 0 h | 1.5 h | Planned | [F-056-T01](#f-056-t01) | — | maintenance |
-| 🟡 Medium | **Total** | 2.5 h | 0 h (0 of 2 steps recorded) | 2.5 h | 0 of 2 completed | | | |
+| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
+|---|---|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="f-056-t01"></a>F-056-T01 — Threat-map checker with the closed-gap rule | 1 h | 0 h | 0.25 h | Implemented; verification pending | — | [F-056-T02](#f-056-t02) | maintenance | PR #357 checker |
+| 🟡 Medium | <a id="f-056-t02"></a>F-056-T02 — Write the threat map | 1.5 h | 0 h | 1.5 h | Planned | [F-056-T01](#f-056-t01) | — | maintenance | — |
+| 🟡 Medium | **Total** | 2.5 h | 0 h (0 of 2 steps recorded) | 1.75 h | 0 of 2 completed | | | | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -1080,53 +1034,12 @@ Current work ledger, reviewed 22 December 2026 against main `573e68d` (#343, mer
 
 | Field | Value |
 |---|---|
-| PR / evidence | — |
+| PR / evidence | Steps: F-056-T01: PR #357 checker. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-11-26 |
 | Verification | Pending |
-| Reviewed | 2026-11-27 |
-
-</details>
-
----
-
-### <a id="f-064"></a>[✨ F-064](#top)
-
-**Export a site model for simulators: mesh plus scale and origin**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔹 P3 | 🟡 Medium | 2 h | — | — | 🤖 | — | — |
-
-💻 **→** Next: F-064-T01 — Export a site's 3D model as a mesh with scale, origin and axes in a sidecar JSON (Implemented; verification pending).
-
-| | |
-|---|---|
-| **Issue** | Owner 2026-12-14, on 🚦 Coordinator:F-027-T03 (👺 J. F. Sebastian Army): "ok sebastian, with openbando sites". The Army's real places come from OpenBando's 3D site models (the generated bando model, or a point cloud built from flight video, F-053), imported as simulator worlds (a MuJoCo mesh, a Gazebo model) instead of heightmaps from photos or elevation data. OpenBando has no export of a site model today: the model lives only in the browser scene. |
-| **Reproduce** | Open a bando in the editor: no action writes its 3D model to a file; grep src for GLTFExporter, STLExporter or OBJExporter finds none (2026-12-14). |
-| **Check** | One action exports a site's 3D model as a mesh file a simulator imports (glTF binary .glb, with STL or OBJ for MuJoCo's mesh loader), plus a small JSON beside it giving units (metres), scale, the origin (the site's take-off pad or its geographic anchor, latitude, longitude, height) and the axis convention (Z up for MuJoCo and Gazebo); a test exports an invented site and reads back the vertex extent in metres and the origin; nothing private (real coordinates of an owner site) is committed. Cites 🚦 Coordinator:F-027-T03. |
-
-**Feature steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
-|---|---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="f-064-t01"></a>F-064-T01 — Export a site's 3D model as a mesh with scale, origin and axes in a sidecar JSON | — | 0 h | 2 h | Implemented; verification pending | editor | PR #327 record; PR #342 opened by NERV |
-| 🟡 Medium | **Total** | — | 0 h (0 of 1 steps recorded) | 2 h | 0 of 1 completed | | |
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/F-064.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: F-064-T01: PR #327 record; PR #342 opened by NERV. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-12-14 |
-| Verification | Pending |
-| Reviewed | 2026-12-14 |
+| Reviewed | 2026-12-21 |
 
 </details>
 

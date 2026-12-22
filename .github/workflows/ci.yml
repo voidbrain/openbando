@@ -128,6 +128,9 @@ jobs:
       - name: Race relay integration
         run: npm run test:race-relay
 
+      - name: Telemetry bridge answers only OpenBando's pages (B-067)
+        run: node --test tools/elrs-bridge.test.mjs
+
       - name: Every UI text has its Italian
         run: npm run check:i18n
 
@@ -142,6 +145,9 @@ jobs:
 
       - name: No merge conflict markers in tracked files
         run: npm run check:conflict-markers
+
+      - name: Threat map rows cite a test or an open gap record (F-056)
+        run: npm run test:threat-map && npm run check:threat-map
 
       - name: Archive blocks and closure index (F-135, B-160)
         run: npm run check:archive-recap
