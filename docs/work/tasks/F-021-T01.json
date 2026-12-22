@@ -52,6 +52,10 @@
     {
       "pr": 356,
       "note": "three drag fixes"
+    },
+    {
+      "pr": 360,
+      "note": "closed"
     }
   ]
 }

@@ -35,7 +35,12 @@
     "estimateAgentHours": 0.5
   },
   "category": "code",
-  "prs": [],
+  "prs": [
+    {
+      "pr": 360,
+      "note": "fix"
+    }
+  ],
   "areas": [
     "maintenance"
   ]

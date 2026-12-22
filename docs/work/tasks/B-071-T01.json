@@ -32,7 +32,12 @@
     "ownerKind": "decision"
   },
   "category": "owner-check",
-  "prs": [],
+  "prs": [
+    {
+      "pr": 360,
+      "note": "recorded"
+    }
+  ],
   "areas": [
     "maintenance"
   ],
