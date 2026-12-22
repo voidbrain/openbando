@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "id": "F-040-T02",
+  "parent": "F-040",
+  "title": "Adjust position in the editor's 3D view",
+  "goal": "Move the replay drone at this moment, height included, with the main view's control in the editor's 3D view",
+  "status": "planned",
+  "acceptance": [
+    "In the editor's 3D view with a flight shown, Adjust position puts the same move control on the replay drone as the main 3D view: a drag previews the path live, Enter keeps one pin with its height, Esc restores",
+    "A browser case covers it, failing before the change"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "src/app/three/adjust-gizmo.ts",
+    "src/app/three/site-view.ts",
+    "src/app/ui/studio/site-view.ts",
+    "src/app/ui/studio/bando-editor.ts",
+    "e2e/moment-pins.e2e.ts",
+    "docs/work/records/F-040.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "medium",
+    "estimate": "3 h agent",
+    "basis": "Estimated 2026-12-22 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-22",
+    "agentHours": 3
+  },
+  "category": "code",
+  "prs": [],
+  "areas": [
+    "replay"
+  ]
+}

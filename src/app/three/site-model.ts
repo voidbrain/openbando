@@ -25,7 +25,7 @@ import {
   takeoffPadIndex,
 } from '../core/site-spec';
 import { SiteCollider, type SolidBox, type StandingSurface, type TreeCylinder } from '../core/sim/collider';
-import { standingLevels, takeoffHeight } from '../core/takeoff-place';
+import { platformHeight, standingLevels, takeoffHeight } from '../core/takeoff-place';
 import { FLUSH_INSET, flushWalls } from '../core/flush-walls';
 import { siteGround, siteOutline, type SiteGround } from '../core/site-ground';
 import { heightColor, heightRange, meshHeightAt, type HeightGrid } from '../core/terrain';
@@ -1561,8 +1561,11 @@ export function buildSiteFromSpec(spec: SiteSpec, opts: { bare?: boolean; merge?
     roof.attach(localRoof);
     units.push(inner, localRoof);
     liftSolids(solids, firstSolid, by);
-    if (!opts.bare)
+    if (!opts.bare) {
       for (const lv of standingLevels(b)) standing.push({ pts: siteOutline(b), top: by + lv.height, roof: lv.roof });
+      const platform = platformHeight(b);
+      if (platform) standing.push({ pts: siteOutline(b), top: by + platform, roof: false });
+    }
   }
 
   // ---- free-standing walls / fences
