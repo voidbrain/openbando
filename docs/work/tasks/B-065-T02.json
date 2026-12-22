@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "id": "B-065-T02",
+  "parent": "B-065",
+  "title": "Owner decides whether Alt+click may send the clicked coordinates to the geocoder",
+  "goal": "Owner decides whether Alt+click may send the clicked coordinates to the geocoder",
+  "status": "planned",
+  "acceptance": [
+    "The owner answers \"allow\" or \"stop\"; the answer and its date are recorded here",
+    "Allow: nothing changes, Alt+click on the 3D scene sends the clicked latitude and longitude to Nominatim, which returns the address used as the new bando's name; the rule in AGENTS.md (typed coordinates never go to the geocoder) gets this exception. Stop: no lookup, the new bando is called \"New bando\" and the pilot renames it; a code step is opened for it"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "docs/work/records/B-065.md"
+  ],
+  "capabilities": [
+    "owner-check"
+  ],
+  "privacy": "Neutral content only; no real place in the record",
+  "validation": [
+    "The owner's dated reply in the record"
+  ],
+  "escalation": [
+    "None: the change after \"stop\" is small and local"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0.25 h owner",
+    "basis": "One choice between two written options. Estimated 2026-12-22. Not a measurement.",
+    "reviewed": "2026-12-22",
+    "agentHours": 0,
+    "ownerHours": 0.25,
+    "ownerKind": "decision"
+  },
+  "category": "owner-check",
+  "prs": [
+    {
+      "pr": 346,
+      "note": "recorded"
+    }
+  ],
+  "areas": [
+    "editor"
+  ],
+  "ownerLink": "docs/work/records/B-065.md"
+}
