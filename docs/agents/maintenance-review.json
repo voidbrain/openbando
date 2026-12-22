@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "reviewed": "2026-12-22T10:16:32.572Z",
+  "reviewed": "2026-12-22T14:45:28.250Z",
   "policy": "bbcee169337c26dac3af0542af1082135546a3a8f9e43505203a9da3b38d64b5",
   "inputs": {
     "AGENTS.md": "ca772aff2fdae4cc86f57988db38c8a087d01d21745a3158c76557850d0fae50",
@@ -17,7 +17,7 @@
     "docs/agents/areas/harness.md": "cc6efc514a070df75e7f7f7d52c2c578dfaff78ec331deddb54d5866fc6c04d4",
     "docs/agents/areas/languages.md": "3a98ef9574cc79aed940e4eec6e5b04bcefb73732e69d8eb6a8e54645ed83fa9",
     "docs/agents/areas/panels.md": "04b0749646a7d05c5a011b11152c735fc9c3837d8aacb4499ffa85729a54b8bb",
-    "docs/agents/areas/sharing.md": "6147c892694d1e27fe6d950ae04bf59676326ce4e44bab879c9631f1964ab8f3",
+    "docs/agents/areas/sharing.md": "1f3eabad7948faf9375972432ffcb8b0e9e19ca7cda6b9d2cef7fb70c576634b",
     "docs/agents/areas/terrain.md": "11c57030c0e1b015e36a2cd1f75abdd5548f7702996f6f5a304793b64f859bf8",
     "docs/agents/areas/ui-chrome.md": "cb901371da976d9f2a3678d233dd273c5c557be3481ee4ff37c503b665df3d5e",
     "docs/agents/areas/welcome.md": "776dccf506de28490a762f91ca583c64abf9a37441ab1115bdc16e5089ba6992",
@@ -126,6 +126,12 @@
       "disposition": "backlog",
       "target": "F-065",
       "evidence": "conventions.uiRoles and docs/ui-baseline.json wait on Bricks' role map (Bricks:F-062-T01, Bricks#338; no ui-roles.json on npm on 2026-12-14); F-065-T02 holds the step."
+    },
+    {
+      "kind": "rule",
+      "disposition": "implemented",
+      "target": "docs/agents/areas/sharing.md",
+      "evidence": "2026-12-22 (F-021-T01): the sharing note says how the take-off pad is dragged now (the pad itself, no blue box) and that it stands on a raised greenhouse's platform; no safeguard removed. Tests: e2e/takeoff-pad-3d.e2e.ts, failing on main's code. The other inputs are as reviewed in F-098-T01."
     }
   ]
 }
