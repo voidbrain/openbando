@@ -119,3 +119,7 @@ PR #343 merged on green CI. Scoped audit of security, delivery and backlog ([rep
 ## 2026-12-22 — merge train #351
 
 Merge train #351: #342, #339, #341, merged together from main and tested by one CI run; each PR keeps its own merge commit and its own record names.
+
+## 2026-12-22 — merge train #359
+
+Merge train #359: #356, #357, #358, merged together from main and tested by one CI run; each PR keeps its own merge commit and its own record names.
