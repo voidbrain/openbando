@@ -11,7 +11,7 @@ import { SimulatorService } from './simulator.service';
 import { ToastService } from './toast.service';
 
 describe('keyboard shortcuts', () => {
-  it('Enter arms the simulator from the page, and only presses a button that has the focus', () => {
+  it('Enter arms the simulator from the page, and only presses a button, heading or link that has the focus', () => {
     const toggleArmed = vi.fn();
     TestBed.configureTestingModule({
       providers: [
@@ -33,6 +33,13 @@ describe('keyboard shortcuts', () => {
     enter(icon);
     expect(toggleArmed).not.toHaveBeenCalled();
     button.remove();
+    for (const html of ['<summary>Advanced</summary>', '<a href="#">Help</a>', '<div role="button">Pick</div>']) {
+      document.body.insertAdjacentHTML('beforeend', html);
+      const control = document.body.lastElementChild!;
+      enter(control);
+      expect(toggleArmed, html).not.toHaveBeenCalled();
+      control.remove();
+    }
     enter(document.body);
     expect(toggleArmed).toHaveBeenCalledOnce();
   });
