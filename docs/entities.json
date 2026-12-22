@@ -4,7 +4,7 @@
     { "name": "Vec3", "file": "src/app/core/math3d.ts", "reason": "Still declared in more than one file: B-061-T01 keeps one and registers it as an entity; remove this entry then." }
   ],
   "version": 1,
-  "read": "2026-12-10 at openbando 856cefb by grep over src/app/core; a first pass, not exhaustive (F-058-T01); held by check:conventions. Not registered yet: the point type Pt is declared in elements.ts, footprint.ts, measure.ts and scatter.ts, and Vec in math3d.ts and shapes.ts (F-058 notes)",
+  "read": "2026-12-10 at openbando 856cefb by grep over src/app/core; a first pass, not exhaustive (F-058-T01); held by check:conventions. The point type Pt and the vector class Vec3 were added 2026-12-21 (B-061-T01)",
   "entities": [
     {
       "id": "flight",
@@ -417,6 +417,26 @@
       "proposal": "Keep: the one mapping model.",
       "file": "src/app/core/radio/radio-input.ts",
       "names": ["RadioMapping", "AxisMap", "MappingPreset"]
+    },
+    {
+      "id": "plan-point",
+      "what": "A point on the ground plane in metres, x east and z south, in a building's or the site's frame",
+      "truth": "The footprint geometry",
+      "module": "src/app/core/footprint.ts (Pt)",
+      "repeats": [],
+      "proposal": "Keep: the one point type; the measure, scatter, elements and road code import it.",
+      "file": "src/app/core/footprint.ts",
+      "names": ["Pt"]
+    },
+    {
+      "id": "vector",
+      "what": "A mutable 3D vector with its maths (add, cross, applyQuat); not the plain x, y, z data a saved shape holds",
+      "truth": "The core's 3D maths",
+      "module": "src/app/core/math3d.ts (Vec3)",
+      "repeats": [],
+      "proposal": "Keep: the one vector class; plain saved data has its own name (ShapeVec in shapes.ts).",
+      "file": "src/app/core/math3d.ts",
+      "names": ["Vec3"]
     }
   ]
 }

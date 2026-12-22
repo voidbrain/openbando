@@ -6,7 +6,8 @@
 import type { SolidBox, TreeCylinder } from './sim/collider';
 import type { Vec2 } from './site-spec';
 
-export interface Vec3 {
+/** Plain x, y, z data as saved in a shape (metres); the vector with maths is `Vec3` in math3d.ts. */
+export interface ShapeVec {
   x: number;
   y: number;
   z: number;
@@ -14,10 +15,10 @@ export interface Vec3 {
 
 /** A primitive of a 'shapes' structure, in its local metres (x east, y up, z south, origin at the insertion point). */
 export type ShapeSpec =
-  | { prim: 'box'; at: Vec3; size: Vec3; rotDeg?: number; color: string }
-  | { prim: 'cylinder'; at: Vec3; radius: number; height: number; segments?: number; color: string }
-  | { prim: 'extrude'; outline: Vec2[]; at: Vec3; height: number; color: string }
-  | { prim: 'array'; of: ShapeSpec; count: number; step: Vec3 };
+  | { prim: 'box'; at: ShapeVec; size: ShapeVec; rotDeg?: number; color: string }
+  | { prim: 'cylinder'; at: ShapeVec; radius: number; height: number; segments?: number; color: string }
+  | { prim: 'extrude'; outline: Vec2[]; at: ShapeVec; height: number; color: string }
+  | { prim: 'array'; of: ShapeSpec; count: number; step: ShapeVec };
 
 /** One placed primitive after arrays are expanded (box, cylinder or extrusion). */
 export type Prim = Exclude<ShapeSpec, { prim: 'array' }>;
@@ -30,8 +31,8 @@ const clamp = (v: number, a: number, b: number): number => Math.min(b, Math.max(
 const isNum = (v: unknown): v is number => typeof v === 'number' && isFinite(v);
 const COLOR = /^#[0-9a-fA-F]{6}$/;
 
-const v3 = (v: unknown, lim: number, def = 0): Vec3 => {
-  const o = (v && typeof v === 'object' ? v : {}) as Partial<Vec3>;
+const v3 = (v: unknown, lim: number, def = 0): ShapeVec => {
+  const o = (v && typeof v === 'object' ? v : {}) as Partial<ShapeVec>;
   return {
     x: isNum(o.x) ? clamp(o.x, -lim, lim) : def,
     y: isNum(o.y) ? clamp(o.y, -lim, lim) : def,
@@ -108,7 +109,7 @@ const countPrims = (s: ShapeSpec): number => (s.prim === 'array' ? s.count * cou
 /** Arrays expanded into plain primitives (each copy moved by `step`), at most {@link MAX_PRIMS}. */
 export function expandShapes(shapes: readonly ShapeSpec[]): Prim[] {
   const out: Prim[] = [];
-  const add = (s: ShapeSpec, d: Vec3): void => {
+  const add = (s: ShapeSpec, d: ShapeVec): void => {
     if (out.length >= MAX_PRIMS) return;
     if (s.prim === 'array') {
       for (let i = 0; i < s.count; i++)
