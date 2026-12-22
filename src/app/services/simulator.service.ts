@@ -61,7 +61,8 @@ export class SimulatorService {
     });
   }
 
-  setArmed(on: boolean): void {
+  /** `cause` names why the motors stopped (a crash); the toast keeps it beside the saved log. */
+  setArmed(on: boolean, cause = 'Disarmed'): void {
     if (on === this.state.armed) return;
     this.state.armed = on;
     this.armed.set(on);
@@ -71,7 +72,9 @@ export class SimulatorService {
     } else if (this.recorder.length > 5) {
       this.hasRecording.set(true);
       this.flights.add(this.flights.nextSimulatedName(), this.recorder.toGeoSamples());
-      this.toast.show(`Disarmed · log saved (${this.recorder.length} pts)`);
+      this.toast.show(`${cause} · log saved (${this.recorder.length} pts)`);
+    } else if (cause !== 'Disarmed') {
+      this.toast.show(cause);
     }
   }
   toggleArmed(): void {
@@ -130,8 +133,7 @@ export class SimulatorService {
       this.view.collisions() ? this.world : null,
     );
     if (result.crashed && s.armed) {
-      this.toast.show('Crash — motors off');
-      this.setArmed(false);
+      this.setArmed(false, 'Crash — motors off');
     } else if (s.armed) {
       this.recorder.tick(dt, s, result.throttle, this.calibration.calibration());
     }
