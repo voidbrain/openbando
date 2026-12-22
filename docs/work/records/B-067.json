@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "B-067",
+  "kind": "bug",
+  "title": "Any web page can read the drone's live position from the telemetry bridge",
+  "priority": "P2",
+  "opened": "2026-12-22",
+  "reviewed": "2026-12-22"
+}

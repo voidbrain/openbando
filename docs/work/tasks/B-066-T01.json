@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "id": "B-066-T01",
+  "parent": "B-066",
+  "title": "Owner decides whether the history stays, now that its whole extent is known",
+  "goal": "Owner decides whether the history stays, now that its whole extent is known",
+  "status": "planned",
+  "acceptance": [
+    "The owner answers \"keep\" or \"rewrite\" after reading the auditor's private list; the answer and its date are recorded here",
+    "Keep: nothing changes, the material stays readable in every clone. Rewrite: every commit since October gets a new ID, main needs a force push past \"protect main\", open PRs are rebuilt, GitHub support clears cached views, and clones made before keep the old history"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "docs/work/records/B-066.md"
+  ],
+  "capabilities": [
+    "owner-check"
+  ],
+  "privacy": "No commit, file name, coordinate or address of a private place is written in this repository",
+  "validation": [
+    "The owner's dated reply in the record"
+  ],
+  "escalation": [
+    "A history rewrite and a force push need the owner's explicit approval first"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0.25 h owner",
+    "basis": "One choice between two written options. Estimated 2026-12-22. Not a measurement.",
+    "reviewed": "2026-12-22",
+    "agentHours": 0,
+    "ownerHours": 0.25,
+    "ownerKind": "decision"
+  },
+  "category": "owner-check",
+  "prs": [],
+  "areas": [
+    "maintenance"
+  ],
+  "ownerLink": "docs/work/records/B-066.md"
+}

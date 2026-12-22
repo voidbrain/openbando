@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "B-066",
+  "kind": "bug",
+  "title": "The owner's choice not to purge git history was made about one photo only",
+  "priority": "P2",
+  "opened": "2026-12-22",
+  "reviewed": "2026-12-22"
+}

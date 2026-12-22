@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "id": "B-065-T01",
+  "parent": "B-065",
+  "title": "Drop a map-given name from a hidden copy and its file name",
+  "goal": "Drop a map-given name from a hidden copy and its file name",
+  "status": "planned",
+  "acceptance": [
+    "A hidden copy and its file name never carry a name that came from the map or a pair of coordinates; a name the pilot typed is kept or asked about, as decided in the step; bandos saved before the fix are covered; a test of shareCopy and exportShared fails before the fix",
+    "The step also decides and records whether Alt+click may send the clicked coordinates to the geocoder (SiteService.generateFromPoint calls GeoService.reverse), since AGENTS says typed coordinates never go there",
+    "If #342 (3D export) has landed, its file names and the site field of its JSON follow the same rule for a hidden bando"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "src/app/core/share.ts",
+    "src/app/core/share.spec.ts",
+    "src/app/services/site.service.ts",
+    "src/app/ui/studio/bando-editor.ts"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "medium",
+    "estimate": "1.5 h agent",
+    "basis": "Estimated 2026-12-22 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-22",
+    "agentHours": 1.5
+  },
+  "category": "code",
+  "prs": [],
+  "areas": [
+    "editor"
+  ]
+}
