@@ -196,6 +196,17 @@ describe('site ground', () => {
     expect(g.start).toBeCloseTo(g.at(spec.droneStart.x, spec.droneStart.z));
   });
 
+  it('the same buildings under new ids keep their heights (a hidden copy imported in the same visit, B-065)', () => {
+    const spec = emptySpec();
+    spec.buildings = [bld(30, 0, 8, 8, 30)];
+    spec.terrain = flat(80);
+    spec.terrain.strokes.push({ op: 'hill', pts: [{ x: 30, z: 0 }], radius: 25, strength: 6 });
+    const y = siteGround(spec).building.get('b30')!;
+    expect(y).toBeGreaterThan(0.5);
+    const copy = { ...spec, buildings: [{ ...spec.buildings[0]!, id: 'other' }] };
+    expect(siteGround(copy).building.get('other')).toBeCloseTo(y);
+  });
+
   it('sanitizes saved terrain: clamps numbers, drops unknown ops, keeps old specs loading', () => {
     const t = sanitizeTerrain({
       cell: 99,
