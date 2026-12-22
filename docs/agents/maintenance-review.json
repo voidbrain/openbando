@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "reviewed": "2026-12-22T21:18:56.533Z",
+  "reviewed": "2026-12-22T21:45:49.471Z",
   "policy": "bbcee169337c26dac3af0542af1082135546a3a8f9e43505203a9da3b38d64b5",
   "inputs": {
     "AGENTS.md": "93a103a35ca8a1986cca5777d5fabb8db6acc6d67eb3153d20b786ac89e362ec",
     "design-system/README.md": "f020e9fb7f023cd5734c33e538d04c089c3c5ca773af3a749ad1f9c78962d367",
     "docs/BACKLOG-RULES.md": "39fec5caaa975617116abc02641c4e655bd4f7cce8ff13e32a6b10bdf938fb1b",
-    "docs/agents/adding-things.md": "36acde3c36530665aa9e113dea0ef4b1a6b190c0c7a65c630084f60c796fc06b",
+    "docs/agents/adding-things.md": "88d2ab653effa75d5c9be58c8fc277cfd2b7ce18680d980619ead4b0b6f0d8c2",
     "docs/agents/angular.md": "915e7f90734cdea344c8a8ab98f8cd7527cd25480ecde5fb77b357388cc9de82",
     "docs/agents/areas.md": "c501cb638a47c8cacf35feb18bd18dc56ede08fe773a51b81850c83a6b878ec2",
     "docs/agents/areas/buildings.md": "8564f89d44a9ca54d47678dafe3adc4772848936537a0359647c5bde60c2e856",
@@ -162,6 +162,12 @@
       "disposition": "implemented",
       "target": "AGENTS.md",
       "evidence": "2026-12-22 (F-060-T01, #362): one row in the area-notes table and one line in docs/agents/areas.md link the new page docs/agents/areas/bricks.md (hand-built parts and tokens, their counts, their Bricks parts, eight requests). No rule added, changed or removed; the row says when to read it, so it loads only for work on Bricks. Checked: every count in the page against node tools/bricks-counts.mjs, every named part against Bricks' source at 0.40.0; check:rules passes. The other inputs are as reviewed in F-042-T01."
+    },
+    {
+      "kind": "tool",
+      "disposition": "implemented",
+      "target": ".github/workflows/ci.yml",
+      "evidence": "2026-12-22 (F-057-T01): one CI step builds the assistant's evaluation pack and validates it with the pinned gauntlet-protocol 0.12.0; a changed prompt with the old pack made its comparison fail, the unchanged one passed. One impact-map row and one line in docs/agents/adding-things.md name the command. No rule added, changed or removed. The other inputs are as reviewed in F-060-T01."
     }
   ]
 }
