@@ -1,12 +1,13 @@
 /**
  * Sharing a bando. A shared copy keeps its exact place or hides it; a bando whose place is already hidden is always
  * shared hidden (its origin is 0, 0: an "exact" copy would claim a place that is not its own). Hidden, the things that
- * give the place away go (the bando's own name, often the address searched for; the example it was copied from; the map
- * area, the GPS landmarks, the pilot's alignment, the height above sea level), and the real ground, which could
+ * give the place away go (every name, often an address or a shop; the example it was copied from; the map area, the GPS
+ * landmarks, the pilot's alignment, the height above sea level), and so does what would tie the file to an exact one of
+ * the same bando (ids, creation time, library blocks); and the real ground, which could
  * otherwise be downloaded again only from the coordinates, travels inside the file. A flight loaded into such a bando
  * starts on its take-off pad. Pure.
  */
-import { cloneSpec, uid, type SiteSpec, type StructureKind, type Vec2 } from './site-spec';
+import { cloneSpec, uid, type SiteSpec, type StructureKind, type StructureSpec, type Vec2 } from './site-spec';
 
 export type Privacy = 'exact' | 'hidden';
 
@@ -37,8 +38,8 @@ export function decodeHeights(text: string, n: number): Float32Array | null {
   return out;
 }
 
-/** The plain name of a structure kind, for a copy that must not carry names from the map. */
-const GENERIC_NAME: Partial<Record<StructureKind, string>> = {
+/** The plain name of a structure kind, for a copy that must not tell its place. */
+const GENERIC_NAME: Record<StructureKind, string> = {
   bridge: 'Bridge',
   stairs: 'Steps',
   chimney: 'Chimney',
@@ -48,6 +49,11 @@ const GENERIC_NAME: Partial<Record<StructureKind, string>> = {
   lattice_tower: 'Lattice tower',
   ramp: 'Ramp',
   tower_crane: 'Tower crane',
+  container: 'Container',
+  car: 'Car',
+  truck: 'Truck',
+  excavator: 'Excavator',
+  shapes: 'Structure',
 };
 
 /**
@@ -61,8 +67,6 @@ export function shareCopy(spec: SiteSpec, privacy: Privacy, heights: Float32Arra
     return s;
   }
   s.privacy = 'hidden';
-  // the name is often the address searched for or the coordinates clicked, and older bandos do not say which: it always
-  // goes. An example's copy names the example in its id and in `derivedFrom`.
   s.name = 'Hidden bando';
   s.id = uid();
   delete s.derivedFrom;
@@ -71,15 +75,37 @@ export function shareCopy(spec: SiteSpec, privacy: Privacy, heights: Float32Arra
   delete s.areas;
   delete s.geoCorners;
   delete s.calibration;
-  // names from the map data give the place away (a street, a shop): back to plain names. Bridges and steps are named
-  // after the road they carry, so they always are (bandos made before the names were marked included).
-  s.buildings.forEach((b, i) => {
-    if (b.nameFromMap) b.name = b.frame ? 'Greenhouse' : `Building ${i + 1}`;
-    delete b.nameFromMap;
-  });
-  for (const st of s.structures ?? []) {
-    if (st.nameFromMap || st.kind === 'bridge' || st.kind === 'stairs') st.name = GENERIC_NAME[st.kind] ?? 'Structure';
+  s.createdAt = Date.now();
+  // Every name goes, the pilot's own included: bandos saved before map names were marked cannot tell them apart. New ids:
+  // the old ones are in every exact copy, and some hold a name. A ruin follows its building's id, so it crumbles elsewhere.
+  const fresh = (prefix: string, i: number): string => `${uid(prefix)}-${i}`;
+  const plain = (st: StructureSpec, i: number): void => {
+    st.id = fresh('s', i);
+    st.name = GENERIC_NAME[st.kind] ?? 'Structure';
     delete st.nameFromMap;
+    delete st.block; // a block's id can hold a name, and its placement id is in every copy
+  };
+  const ids = new Map<string, string>();
+  s.buildings.forEach((b, i) => {
+    const id = fresh('b', i);
+    ids.set(b.id, id);
+    b.id = id;
+    b.name = b.frame ? 'Greenhouse' : `Building ${i + 1}`;
+    delete b.nameFromMap;
+    delete b.block;
+    b.fixtures?.forEach(plain);
+  });
+  s.structures?.forEach(plain);
+  s.walls?.forEach((w) => delete w.block);
+  s.trees.forEach((t) => delete t.block);
+  s.underground?.forEach((u, i) => {
+    u.id = fresh('ug', i);
+    u.name = `Underground ${i + 1}`;
+  });
+  if (s.takeoffOn) {
+    const building = ids.get(s.takeoffOn.building);
+    if (building) s.takeoffOn.building = building;
+    else delete s.takeoffOn;
   }
   if (s.terrain?.base) {
     if (heights)

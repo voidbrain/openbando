@@ -471,10 +471,11 @@ export const IT: Readonly<Record<string, string>> = {
   'This bando was shared without its place: no map, no map data, no Area step. Flights start on its take-off pad; pin start / end and the compass fine-tune them.':
     'Questo bando è stato condiviso senza il luogo: niente mappa, niente dati della mappa, niente passo Area. I voli partono dalla sua piazzola di decollo; fissa partenza / arrivo e la bussola li regolano.',
   'place hidden': 'luogo nascosto',
-  'Save it as a file to share; its place stays hidden': 'Salvalo come file da condividere; il luogo resta nascosto',
+  'Save it as a file to share; its place stays hidden, and the bando and its parts get plain names':
+    'Salvalo come file da condividere; il luogo resta nascosto, e il bando e le sue parti prendono nomi generici',
   'Save it as a file to share, with its place': 'Salvalo come file da condividere, con il luogo',
-  'Save a copy to share without its place: no bando name, no map, no map names, no GPS landmarks':
-    'Salva una copia da condividere senza il luogo: niente nome del bando, niente mappa, niente nomi dalla mappa, niente riferimenti GPS',
+  'Save a copy to share without its place: no map, no GPS landmarks; the bando and its parts get plain names, yours too':
+    'Salva una copia da condividere senza il luogo: niente mappa, niente riferimenti GPS; il bando e le sue parti prendono nomi generici, anche al posto dei tuoi',
   'Export hidden': 'Esporta nascosto',
   '{0} buildings · place hidden': '{0} edifici · luogo nascosto',
   '{0} buildings · {1}': '{0} edifici · {1}',
