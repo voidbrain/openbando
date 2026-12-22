@@ -138,8 +138,9 @@ export class SiteView {
   }
   protected readonly compassCamera = () => this.r?.compassCamera ?? null;
   private timer: ReturnType<typeof setTimeout> | undefined;
-  /** How long the last rebuild took. */
+  /** How long the last rebuild took, and when it ended. */
   private showMs = 0;
+  private shownAt = 0;
 
   constructor() {
     afterNextRender(() => {
@@ -211,7 +212,7 @@ export class SiteView {
       this.focus();
       this.indoorFloor();
       // an edit drag changes the spec many times a second: redraw at a steady pace, at most half the time on a slow site
-      untracked(() => this.schedule(Math.max(60, this.showMs)));
+      untracked(() => this.schedule(Math.max(60, this.shownAt + this.showMs - performance.now())));
     });
     inject(DestroyRef).onDestroy(() => {
       clearTimeout(this.timer);
@@ -235,7 +236,8 @@ export class SiteView {
       } catch {
         this.failed.set(true);
       }
-      this.showMs = performance.now() - start;
+      this.shownAt = performance.now();
+      this.showMs = this.shownAt - start;
     }, ms);
   }
 }
