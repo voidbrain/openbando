@@ -327,6 +327,12 @@
       "names": ["SitePick"]
     },
     {
+      "id": "site-context",
+      "what": "A right click in the 3D editor: where on the screen, and what is under it",
+      "file": "src/app/three/site-view.ts",
+      "names": ["SiteContext"]
+    },
+    {
       "id": "path-renderer",
       "what": "The flight paths in the 3D scene",
       "file": "src/app/three/path-renderer.ts",
