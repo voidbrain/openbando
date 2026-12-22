@@ -1070,6 +1070,47 @@ Current work ledger, reviewed 22 December 2026 against main `573e68d` (#343, mer
 
 ---
 
+### <a id="f-099"></a>[✨ F-099](#top)
+
+**A PR that changes only records skips the heavy CI steps**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔹 P3 | 🟡 Medium | 2 h | `project-harness:F-164-T01` | — | ⏳ | — | — |
+
+💻 **→** Next: F-099-T01 — A PR that changes only records skips the heavy CI steps (Planned).
+
+| | |
+|---|---|
+| **Issue** | CI runs every step on every PR (53 min, 6 jobs, median of eight runs on 2026-12-22), also when only records changed: the verification planner is off here. Owner 2026-12-22 in chat, about running only the tests a change needs: "shouldnt have been already ??", then "on on all". |
+| **Reproduce** | Open a PR that changes only docs/work/**: every test step runs. |
+| **Check** | A records-only PR skips the heavy steps, says so in the job summary and still reports every check under its own name; any other change, a train, a push to main and a failed plan run everything. |
+
+**Feature steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
+|---|---|---|---|---|---|---|---|---|---|
+| 🟡 Medium | <a id="f-099-t01"></a>F-099-T01 — A PR that changes only records skips the heavy CI steps | — | 0 h | 2 h | Planned | `project-harness:F-164-T01` | — | maintenance | PR #345 recorded |
+| 🟡 Medium | **Total** | — | 0 h (0 of 1 steps recorded) | 2 h | 0 of 1 completed | | | | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/F-099.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: F-099-T01: PR #345 recorded. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-22 |
+| Verification | Pending |
+| Reviewed | 2026-12-22 |
+
+</details>
+
+---
+
 ### <a id="f-041"></a>[✨ F-041](#top)
 
 **Align a replay to the model automatically, with a confidence level**
