@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "id": "F-021-T02",
+  "parent": "F-021",
+  "title": "Owner checks the three take-off pad fixes on the live site",
+  "goal": "See on the live site that the take-off pad previews its move in 3D, is dragged by itself and stays visible on the greenhouse",
+  "status": "planned",
+  "acceptance": [
+    "The owner's dated reply: the pad moves with the pointer in 3D, is grabbed directly, and stays visible on the greenhouse"
+  ],
+  "dependsOn": [
+    "F-021-T01"
+  ],
+  "resources": [
+    "docs/work/records/F-021.md"
+  ],
+  "capabilities": [
+    "owner-check"
+  ],
+  "privacy": "The owner's reply is recorded without coordinates or addresses",
+  "validation": [
+    "The owner's dated reply in the record"
+  ],
+  "escalation": [
+    "A failure reopens the record with a failing case before any fix"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0.25 h owner",
+    "basis": "Three looks in the editor. Estimated 2026-12-22. Not a measurement.",
+    "reviewed": "2026-12-22",
+    "agentHours": 0,
+    "ownerHours": 0.25,
+    "ownerKind": "procedure"
+  },
+  "category": "owner-check",
+  "prs": [
+    {
+      "pr": 360,
+      "note": "recorded"
+    }
+  ],
+  "areas": [
+    "editor"
+  ],
+  "ownerLink": "docs/owner-checks.md#f-021-take-off-pad-dragged-in-3d"
+}
