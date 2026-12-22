@@ -53,7 +53,7 @@
     "check:conflict-markers": "node tools/check-conflict-markers.mjs",
     "check:threat-map": "node tools/check-threat-map.mjs",
     "test:threat-map": "node --test tools/check-threat-map.test.mjs",
-    "check:overlap":"node tools/overlap.mjs",
+    "check:overlap": "node tools/overlap.mjs",
     "new": "node tools/new.mjs",
     "check:fast": "npm run -s format:check && npm run -s lint && npm run -s check:backlog && npm run -s check:work && npm run -s check:rules && npm run -s check:tooling && npm run -s check:threat-map && npm run -s check:maintenance && npm run -s check:conflict-markers",
     "archive:recap": "node tools/archive-recap.mjs",
