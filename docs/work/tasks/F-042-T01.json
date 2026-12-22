@@ -41,5 +41,11 @@
   "category": "code",
   "areas": [
     "editor"
+  ],
+  "prs": [
+    {
+      "pr": 362,
+      "note": "implements"
+    }
   ]
 }
