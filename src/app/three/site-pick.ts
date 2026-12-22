@@ -6,6 +6,33 @@ export type SitePick =
   | { kind: 'column' | 'wall'; id: string; li: number; i: number }
   | { kind: 'fence' | 'tree' | 'road' | 'surface' | 'water'; i: number }
   | { kind: 'pad' };
+
+/** The plan's `data-pk` of what was picked; null when it is no longer in the site (deleted, its mesh still drawn). */
+export function pickKey(p: SitePick, spec: SiteSpec): string | null {
+  const at = (key: string, i: number): string | null => (i < 0 ? null : `${key}:${i}`);
+  switch (p.kind) {
+    case 'building':
+    case 'basement':
+      return `building:${p.id}`;
+    case 'structure':
+      return at(
+        'structure',
+        (spec.structures ?? []).findIndex((x) => x.id === p.id),
+      );
+    case 'underground':
+      return at(
+        'under',
+        (spec.underground ?? []).findIndex((x) => x.id === p.id),
+      );
+    case 'column':
+      return at('col', p.i);
+    case 'pad':
+      return 'pad';
+    default:
+      return at(p.kind, p.i);
+  }
+}
+
 /** Nearest visible surface only: terrain occludes underground selections. */
 export function pickModel(ray: THREE.Raycaster, model: SiteModel, spec: SiteSpec): SitePick | null {
   model.group.updateMatrixWorld(true);

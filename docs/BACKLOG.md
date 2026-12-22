@@ -550,6 +550,47 @@ Current work ledger, reviewed 22 December 2026 against main `573e68d` (#343, mer
 
 ---
 
+### <a id="b-075"></a>[🐞 B-075](#top)
+
+**The basement browser test sometimes finds no debug readout**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔹 P3 | 🟢 Small | 0.5 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: B-075-T01 — Find why the debug readout is missing after a floor click (Planned).
+
+| | |
+|---|---|
+| **Issue** | The browser test for the basement controls fails now and then: after a click on the floor with Debug coordinates on, the readout never appears. Seen on a loaded Mac only; whether the test or the editor loses the click is not known yet |
+| **Reproduce** | Run e2e/editor-regressions.e2e.ts with -g basement.controls --repeat-each=3: on 2026-12-22 one run in three failed at line 162 with main's code (bcb9e0a) and one in three with F-042-T01's change; the machine's load was above 50 |
+| **Check** | The cause is named, and the test passes 10 times in a row with its assertions and timeouts unchanged |
+
+**Steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="b-075-t01"></a>B-075-T01 — Find why the debug readout is missing after a floor click | — | 0 h | 0.5 h | Planned | editor | PR #363 recorded |
+| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0.5 h | 0 of 1 completed | | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/B-075.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: B-075-T01: PR #363 recorded. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-22 |
+| Verification | Pending |
+| Reviewed | 2026-12-22 |
+
+</details>
+
+---
+
 ### <a id="b-071"></a>[🐞 B-071](#top)
 
 **The push guard is not installed in the owner's clone**
@@ -1037,6 +1078,47 @@ Current work ledger, reviewed 22 December 2026 against main `573e68d` (#343, mer
 
 ---
 
+### <a id="f-042"></a>[✨ F-042](#top)
+
+**Right-click in the editor's 3D view: the same context menu as on the plan**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0.25 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: F-042-T01 — Right-click in the editor 3D view opens the plan's context menu (Implemented; verification pending).
+
+| | |
+|---|---|
+| **Issue** | Right-click in the editor's 3D view: the same context menu as on the plan. |
+| **Reproduce** | Editor 3D view: right-click a building, another element and empty ground. |
+| **Check** | The same contextual actions as the plan open for the picked element or ground point. |
+
+**Feature steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="f-042-t01"></a>F-042-T01 — Right-click in the editor 3D view opens the plan's context menu | 3 h | 0 h | 0.25 h | Implemented; verification pending | editor | PR #363 implements |
+| 🟢 Small | **Total** | 3 h | 0 h (0 of 1 steps recorded) | 0.25 h | 0 of 1 completed | | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/F-042.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: F-042-T01: PR #363 implements. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-10-31 |
+| Verification | Pending |
+| Reviewed | 2026-10-31 |
+
+</details>
+
+---
+
 ### <a id="f-097"></a>[✨ F-097](#top)
 
 **Reconcile Harness 14.2.1 -> 14.2.2**
@@ -1121,47 +1203,6 @@ Current work ledger, reviewed 22 December 2026 against main `573e68d` (#343, mer
 | Opened | 2026-10-30 |
 | Verification | Pending |
 | Reviewed | 2026-11-26 |
-
-</details>
-
----
-
-### <a id="f-042"></a>[✨ F-042](#top)
-
-**Right-click in the editor's 3D view: the same context menu as on the plan**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟡 Medium | 3 h | — | — | 🤖 | — | — |
-
-💻 **→** Next: F-042-T01 — Right-click in the editor 3D view opens the plan's context menu (Ready).
-
-| | |
-|---|---|
-| **Issue** | Right-click in the editor's 3D view: the same context menu as on the plan. |
-| **Reproduce** | Editor 3D view: right-click a building, another element and empty ground. |
-| **Check** | The same contextual actions as the plan open for the picked element or ground point. |
-
-**Feature steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas |
-|---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="f-042-t01"></a>F-042-T01 — Right-click in the editor 3D view opens the plan's context menu | 3 h | 0 h | 3 h | Ready | editor |
-| 🟡 Medium | **Total** | 3 h | 0 h (0 of 1 steps recorded) | 3 h | 0 of 1 completed | |
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/F-042.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-10-31 |
-| Verification | Pending |
-| Reviewed | 2026-10-31 |
 
 </details>
 

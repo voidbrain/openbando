@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "reviewed": "2026-12-22T18:20:20.804Z",
+  "reviewed": "2026-12-22T18:59:30.118Z",
   "policy": "bbcee169337c26dac3af0542af1082135546a3a8f9e43505203a9da3b38d64b5",
   "inputs": {
     "AGENTS.md": "60e4dedea4a4f0721222196528ad7d80a53621977127056fb30fe183322d37cc",
@@ -12,7 +12,7 @@
     "docs/agents/areas/buildings.md": "8564f89d44a9ca54d47678dafe3adc4772848936537a0359647c5bde60c2e856",
     "docs/agents/areas/editor-geometry.md": "239de69c8fa55c16e48b3733f3fd6754a2ab8d74671bad0a7b01c76f6923a3fc",
     "docs/agents/areas/editor-library.md": "de05bf2a3eb355c35dee6d23e722ab96b0dfc228281baa23b21d8e716dc090bd",
-    "docs/agents/areas/editor.md": "348185424e7217af0fde7e23ee94e0458989b12019fb18384e75c35e8861fa0c",
+    "docs/agents/areas/editor.md": "e4e87aa42f7897b807d44ef32f4798827270030a13e71fcbce589b98b32cb246",
     "docs/agents/areas/flights.md": "89f1986c748960ca3652f62b778eda1685b759f65f4d1c7ae7d99962d158eb38",
     "docs/agents/areas/harness.md": "cc6efc514a070df75e7f7f7d52c2c578dfaff78ec331deddb54d5866fc6c04d4",
     "docs/agents/areas/languages.md": "3a98ef9574cc79aed940e4eec6e5b04bcefb73732e69d8eb6a8e54645ed83fa9",
@@ -150,6 +150,12 @@
       "disposition": "implemented",
       "target": "docs/agents/areas/sharing.md",
       "evidence": "2026-12-22 (B-070-T01): the sharing note names the bridge's Origin check (B-067) and asks the same of a new position listener; no safeguard removed. Tests: tools/elrs-bridge.test.mjs. The other inputs are as reviewed in F-098-T01, B-065-T01 and F-021-T01."
+    },
+    {
+      "kind": "rule",
+      "disposition": "implemented",
+      "target": "docs/agents/areas/editor.md",
+      "evidence": "F-042-T01: the editor note says how a right click in the 3D view that did not move the view opens the plan's menu; no safeguard removed. Tests: e2e/context-menu-3d.e2e.ts, failing first. The other inputs are as reviewed in B-070-T01 and F-100-T01"
     }
   ]
 }
