@@ -16,7 +16,7 @@ It looks for valid CRSF frames (CRC-checked) anywhere in the incoming bytes, so 
 a transport wraps them. It decodes GPS, battery, attitude, flight mode and link statistics.
 Open the page over http (for example:  python -m http.server 8000  and  the app (npm start, http://localhost:4200) ).
 """
-import argparse, asyncio, base64, hashlib, json, math, re, socket, struct, sys, threading, time
+import argparse, asyncio, base64, hashlib, ipaddress, json, math, re, shlex, socket, struct, subprocess, sys, threading, time
 
 # ------------------------------------------------------------------ CRSF
 def crc8(data, poly=0xD5):
@@ -158,6 +158,16 @@ def origin_allowed(origin, extra=()):
     pages get it. A client that sends no Origin is refused too: the page always sends one."""
     return bool(origin) and (origin == PUBLISHED or origin in extra or bool(LOCAL.fullmatch(origin)))
 
+def accept_command(origin):
+    """This bridge's own command line plus --origin, for a page on the local network; None for anything else, so that an
+    outside site never gets a ready command printed for it."""
+    m = re.fullmatch(r'https?://(\d{1,3}(?:\.\d{1,3}){3})(?::\d{1,5})?', origin, re.ASCII)
+    try:
+        if not m or not ipaddress.ip_address(m[1]).is_private: return None
+    except ValueError: return None
+    args = ['python' if sys.platform == 'win32' else 'python3', *sys.argv, '--origin', origin]
+    return subprocess.list2cmdline(args) if sys.platform == 'win32' else shlex.join(args)
+
 async def ws_handler(reader, writer, clients, origins=()):
     try:
         req = await reader.readuntil(b'\r\n\r\n')
@@ -171,7 +181,9 @@ async def ws_handler(reader, writer, clients, origins=()):
             await writer.drain(); writer.close(); return
         origin = h.get('origin', '')
         if not origin_allowed(origin, origins):
-            print('refused a page from %a (if it is your OpenBando, start the bridge with --origin and its address)' % origin[:200])
+            command = accept_command(origin)
+            print('refused a page from %a; if it is your OpenBando, ' % origin[:200] + ('stop the bridge and start it with:\n  ' + command
+                  if command else 'start the bridge with --origin and its address'))
             writer.write(b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nContent-Length: 0\r\n\r\n')
             await writer.drain(); return
         acc = base64.b64encode(hashlib.sha1((h['sec-websocket-key'] + GUID).encode()).digest()).decode()
