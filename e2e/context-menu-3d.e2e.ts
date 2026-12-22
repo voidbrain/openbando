@@ -1,7 +1,7 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
 
 /** Opens an invented yard in the editor's 3D view: a building in the middle, its take-off pad behind it. */
-async function open3d(page: Page): Promise<Locator> {
+async function open3d(page: Page, floor: Record<string, unknown> = {}): Promise<Locator> {
   await page.addInitScript(() => localStorage.setItem('openbando-welcome', JSON.stringify({ completed: true })));
   await page.goto('/');
   await page.locator('app-welcome-panel footer').getByRole('button', { name: 'Open the bandos', exact: true }).click();
@@ -36,6 +36,7 @@ async function open3d(page: Page): Promise<Locator> {
             partitions: [],
             roof: 'flat',
             roofRise: 0,
+            ...floor,
           },
         ],
       },
@@ -104,4 +105,69 @@ test('a right click in the 3D view opens the plan menu of what is under it', asy
   await page.locator('[data-tour="view-2d"]').click();
   const pad = page.locator('app-bando-editor [data-pk="pad"]');
   await expect.poll(async () => Number(await pad.getAttribute('y'))).toBeGreaterThan(0); // moved in front of the building
+});
+
+/** Ctrl + click on a Mac: a left press during which the browser asks for the menu. */
+async function ctrlClick(page: Page, canvas: Locator, at: { x: number; y: number }): Promise<void> {
+  await page.mouse.move(at.x, at.y);
+  await page.keyboard.down('Control');
+  await page.mouse.down();
+  await canvas.evaluate((el, p) => {
+    el.dispatchEvent(
+      new MouseEvent('contextmenu', { clientX: p.x, clientY: p.y, ctrlKey: true, bubbles: true, cancelable: true }),
+    );
+  }, at); // macOS sends it by itself; the other systems do not
+  await page.mouse.up();
+  await page.keyboard.up('Control');
+}
+
+test('a Ctrl + click with a drawing tool ends its gesture on the release', async ({ page }) => {
+  test.setTimeout(180_000);
+  const canvas = await open3d(page);
+  const box = (await canvas.boundingBox())!;
+  const spot = { x: box.x + box.width * 0.21, y: box.y + box.height * 0.62 }; // open ground, clear of the tool bars
+  await page.locator('app-bando-editor .palette button[title^="Terrain ·"]').click();
+  const ground = page.locator('app-bando-editor .read').filter({ hasText: /^\s*ground -?[\d.]+ m/ });
+  await expect(async () => {
+    await page.mouse.move(spot.x + 2, spot.y);
+    await page.mouse.move(spot.x, spot.y);
+    await expect(ground).toBeVisible({ timeout: 500 });
+  }).toPass({ timeout: 15_000 });
+
+  await ctrlClick(page, canvas, spot);
+  await page.mouse.move(spot.x + 1, spot.y);
+  await page.waitForTimeout(300);
+  const released = await ground.textContent();
+  await page.waitForTimeout(2000); // the brush grows for as long as it is held
+  expect(await ground.textContent()).toBe(released);
+});
+
+test('a right click on a column opens the column menu after its row and then the building were selected', async ({
+  page,
+}) => {
+  test.setTimeout(180_000);
+  // an open floor: its columns are seen from outside, under the roof
+  const canvas = await open3d(page, {
+    sides: { n: false, s: false, e: false, w: false },
+    columns: [3, 10, 17].map((x) => ({ x, z: 14, size: 1.5 })),
+  });
+  const box = (await canvas.boundingBox())!;
+  const menu = page.locator('app-bando-editor .ctx');
+  const at = (x: number, y: number) => ({ x: box.x + box.width * x, y: box.y + box.height * y });
+  const column = at(0.365, 0.54),
+    other = at(0.535, 0.66),
+    roof = at(0.46, 0.5);
+  await expect(async () => {
+    await page.mouse.click(column.x, column.y, { button: 'right' });
+    await expect(menu.locator('.head')).toHaveText('Column', { timeout: 1000 });
+  }).toPass({ timeout: 30_000 });
+  await menu.getByRole('button', { name: /^Select its row/ }).click();
+  await page.mouse.click(roof.x, roof.y);
+  await expect(menu).toHaveCount(0);
+  await page.mouse.click(other.x, other.y, { button: 'right' });
+  await expect(menu.locator('.head')).toHaveText('Column');
+  // its Delete takes the column, not the building
+  await menu.getByRole('button', { name: 'Delete', exact: true }).click();
+  await page.mouse.click(roof.x, roof.y, { button: 'right' });
+  await expect(menu.locator('.head')).toHaveText('Shed');
 });
