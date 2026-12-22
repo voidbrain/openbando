@@ -1,0 +1,91 @@
+import { expect, test, type Locator, type Page } from '@playwright/test';
+
+/** Opens an invented yard in the editor's 3D view: a building in the middle, its take-off pad behind it. */
+async function open3d(page: Page): Promise<Locator> {
+  await page.addInitScript(() => localStorage.setItem('openbando-welcome', JSON.stringify({ completed: true })));
+  await page.goto('/');
+  await page.locator('app-welcome-panel footer').getByRole('button', { name: 'Open the bandos', exact: true }).click();
+  const yard = {
+    version: 1,
+    id: 'menu3d',
+    name: 'Menu yard',
+    createdAt: 0,
+    privacy: 'hidden',
+    origin: { lat: 0, lon: 0 },
+    bearingDeg: 0,
+    genScale: 1,
+    extent: 60,
+    seed: 1,
+    trees: [],
+    pads: [{ x: -40, z: -40, w: 6, d: 6 }],
+    droneStart: { x: -40, z: -40 },
+    buildings: [
+      {
+        id: 'b',
+        name: 'Shed',
+        pos: { x: 0, z: 0 },
+        rotDeg: 0,
+        length: 20,
+        width: 16,
+        levels: [
+          {
+            baseY: 0,
+            height: 6,
+            sides: { n: true, s: true, e: true, w: true },
+            doors: {},
+            partitions: [],
+            roof: 'flat',
+            roofRise: 0,
+          },
+        ],
+      },
+    ],
+  };
+  const studio = page.locator('app-studio-panel');
+  await studio
+    .locator('input[type=file]')
+    .first()
+    .setInputFiles({ name: 'yard.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(yard)) });
+  await studio
+    .locator('.card')
+    .filter({ hasText: yard.name })
+    .getByRole('button', { name: 'Edit', exact: true })
+    .click();
+  await page.locator('[data-tour="view-3d"]').click();
+  const canvas = page.locator('app-site-view canvas');
+  await expect(canvas).toBeVisible();
+  return canvas;
+}
+
+/** The right-click menu of the plan, opened in the 3D view (F-042). */
+test('a right click in the 3D view opens the plan menu of what is under it', async ({ page }) => {
+  test.setTimeout(180_000);
+  const canvas = await open3d(page);
+  const box = (await canvas.boundingBox())!;
+  const right = { x: box.x + box.width * 0.5, y: box.y + box.height * 0.88 }; // open ground in front of the building
+  const menu = page.locator('app-bando-editor .ctx');
+
+  // the ground: its actions work at the point clicked
+  await expect(async () => {
+    await page.mouse.click(right.x, right.y, { button: 'right' });
+    await expect(menu.locator('.head')).toHaveText('Ground', { timeout: 1000 });
+  }).toPass({ timeout: 30_000 });
+  await menu.getByRole('button', { name: 'Move the take-off pad here', exact: true }).click();
+  await expect(menu).toHaveCount(0);
+
+  // the building: selected, with its own actions
+  await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2, { button: 'right' });
+  await expect(menu.locator('.head')).toHaveText('Shed');
+  await expect(menu.getByRole('button', { name: 'Edit indoors', exact: true })).toBeVisible();
+
+  // a right drag still moves the view, without a menu
+  await page.mouse.move(right.x, right.y);
+  await page.mouse.down({ button: 'right' });
+  await page.mouse.move(right.x + 60, right.y - 20, { steps: 4 });
+  await page.mouse.up({ button: 'right' });
+  await expect(menu).toHaveCount(0);
+
+  await page.locator('[data-tour="view-2d"]').click();
+  const pad = page.locator('app-bando-editor [data-pk="pad"]');
+  await expect.poll(async () => Number(await pad.getAttribute('y'))).toBeGreaterThan(0); // moved in front of the building
+});
