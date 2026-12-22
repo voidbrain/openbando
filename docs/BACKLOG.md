@@ -318,9 +318,9 @@ Current work ledger, reviewed 21 December 2026 against main `e695a49` (#338; PRs
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟢 Small | 0.5 h | — | — | 🤖 | — | — |
+| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0.5 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: B-064-T01 — Keep the crash message when a crash disarms and saves the log (Planned).
+💻 **→** Next: B-064-T01 — Keep the crash message when a crash disarms and saves the log (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -332,7 +332,7 @@ Current work ledger, reviewed 21 December 2026 against main `e695a49` (#338; PRs
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
 |---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="b-064-t01"></a>B-064-T01 — Keep the crash message when a crash disarms and saves the log | — | 0 h | 0.5 h | Planned | flying | PR #336 recorded |
+| 🟢 Small | <a id="b-064-t01"></a>B-064-T01 — Keep the crash message when a crash disarms and saves the log | — | 0 h | 0.5 h | Implemented; verification pending | flying | PR #336 recorded; PR #340 opened by NERV |
 | 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0.5 h | 0 of 1 completed | | |
 
 <details>
@@ -342,7 +342,7 @@ Current work ledger, reviewed 21 December 2026 against main `e695a49` (#338; PRs
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: B-064-T01: PR #336 recorded. — |
+| PR / evidence | Steps: B-064-T01: PR #336 recorded; PR #340 opened by NERV. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-16 |
