@@ -2,7 +2,7 @@
 
 Area notes for OpenBando ([index](../areas.md)). Read before you replace a hand-built part or a design token with one of 🧱 Bricks (`@voidbrain/bricks`).
 
-The Bricks column was read on 2026-12-22 from Bricks' `main` at release 0.40.0: each part's source and its style guide, not tried in OpenBando (the package is not installed). "R1" to "R6" are [requests to Bricks](#requests-to-bricks). Before you adopt a part, read its entry in Bricks' `docs/STYLE-GUIDE.md`; a part may have changed since.
+The Bricks column was read on 2026-12-22 from Bricks' `main` at release 0.40.0: source and style guide, not tried here (the package is not installed). "R1" to "R6" are [requests to Bricks](#requests-to-bricks). Before you adopt a part, read its entry in Bricks' `docs/STYLE-GUIDE.md`.
 
 ## Counts
 
@@ -18,8 +18,8 @@ Counted 2026-12-22 in the source of `src/app`, tests excluded: a part written on
 | Part | Count | Where it lives | Bricks part |
 |---|---|---|---|
 | Text button | 189 | `.btn` in `src/styles.scss` (`primary`, `danger`, `on`); list rows, fold headings and links have their own local styles; 64 in `bando-editor.html` | `bx-button` (`variant`, `size="sm"` for the dense rows); a list row: `bx-list-row` with `interactive`; a fold heading: `bx-disclosure`. No Bricks part is a text link: those stay |
-| Icon button | 51 | no shared class: `.gb` (panel), `.ico` (path), `.ib` (views), `.pbtn` (tool palette) and unclassed ones | `bx-icon-button`; the tool palette as a whole: `bx-tool-palette`. Both draw only Bricks' own icons: see R1 |
-| Toggle | 50 | buttons with `[class.on]` or `aria-pressed`, already counted in the two rows above; there is no switch control | the button itself: `bx-button` with `[(on)]`, or `bx-icon-button` with `kind="toggle"`. Not `bx-toggle`, which is only a switch. One choice of several is a segmented control |
+| Icon button | 51 | `.gb` (panel), `.ico` (path), `.ib` (views), `.pbtn` (tool palette) and unclassed ones | `bx-icon-button`; the tool palette as a whole: `bx-tool-palette`. Both draw only Bricks' own icons: see R1 |
+| Toggle | 50 | `[class.on]` or `aria-pressed`; already counted in the two rows above | `bx-button` with `[(on)]`, or `bx-icon-button` with `kind="toggle"`. Not `bx-toggle`, which is only a switch. |
 | Segmented control | 7 | `.seg` in the editor (4), Fly, Views and the assistant, each with its own style | None: R2. `bx-tabs` moves between views, it is not a choice |
 | Tabs | 3 | `role="tab"` in `blocks-box.ts` (1) and `elements-box.ts` (2) | `bx-tabs` |
 | Text input | 19 | text, url, search, password; styled by type in `src/styles.scss` | `bx-input` in `bx-form-field` |
@@ -29,16 +29,16 @@ Counted 2026-12-22 in the source of `src/app`, tests excluded: a part written on
 | Range | 3 | racing (1) and the editor (2) | None: R3 |
 | File | 7 | a small button that opens the picker: imports, logs, video, race | `bx-file-drop` is a whole drop zone, which fits an empty panel; none for a small button: R4 |
 | Colour | 1 | racing | None. One use: the native input stays, no request |
-| Text area | 2 | `assistant-box.ts`, `blocks-box.ts` | the native `textarea` inside `bx-form-field`, which names it as a control it wraps |
+| Text area | 2 | `assistant-box.ts`, `blocks-box.ts` | the native `textarea` inside `bx-form-field` |
 | Select | 16 | native `select`, styled in `src/styles.scss` | `bx-select` |
 | Pick menu | 21 | `app-pick-menu` (`pick-menu.ts`), all in the editor: a list with tool icons | None: `bx-select`, `bx-listbox` and `bx-combobox` show no picture beside an option, R1 |
 | Fold-out | 21 | native `details`; 11 in `elements-box.ts` | `bx-disclosure`, with its own heading content in `bx-disclosure-summary` |
 | Toast | 1 | `toast-host.ts`, `.toast` in `src/styles.scss` | `bx-toast`; where it stands (the top while a guide plays) stays OpenBando's |
 | Panel | 19 | `app-panel` (`panel.ts`): drag, collapse, transparent, close, stacking, remembered place and size | `bx-floating-panel`, released in 0.37.0 (F-059-T01). Its place is set only on load: R5 first |
-| Float box | 4 | `app-float-box` (`float-box.ts`), inside the editor | `bx-floating-panel`: it stays inside its positioned parent, so it can stand in a panel. Docking and the remembered size: R5 |
+| Float box | 4 | `app-float-box` (`float-box.ts`), inside the editor | `bx-floating-panel` stays inside its positioned parent, so it can stand in a panel. Docking and size: R5 |
 | Right-click menu | 1 | `.ctx` in `bando-editor.html`, for the plan and the 3D view; no menu role, no arrow keys | `bx-menu` at a `point` (roles and keys included). It has no heading, separator or danger item: R6 |
 | Language menu | 1 | `version-badge.ts`: two languages with flags, `role="menuitemradio"` | `bx-language-switch` (short codes as radios, no flags) |
-| Tour tip box | 1 | `.tip` in `tour-overlay.ts`: opens after a hover on any marked control | None: `bx-popover` opens from its own button. The box stays with the tour; its button is a `bx-button` |
+| Tour tip box | 1 | `.tip` in `tour-overlay.ts`: opens after a hover on any marked control | None: `bx-popover` opens from its own button. The box stays; its button is a `bx-button` |
 | Notice | 2 | `.notice` in the editor and Studio | `bx-alert`, with its actions slot |
 | Spinner | 6 | `.spin`, styled locally | `bx-spinner` (needs a label) |
 | Browser dialog | 7 | `confirm()` and `prompt()` in the editor, Studio, blocks and `studio.service.ts` | `bx-dialog`, with a `bx-input` for the four that ask for text |
@@ -56,7 +56,7 @@ Six undeclared tokens are used all the same, with no fallback, so those styles h
 | Type | 10 | 1 | 6 | `--mono` declared; the rest literal | `--bx-font-sans`, `--bx-font-mono`; 11, 12 and 14 px are `--bx-font-size-xs`, `-sm`, `-md`. None for the 10 px section label |
 | Spacing | 6 | 0 | 4 | literal; the uses resolve to nothing | 4, 8 and 12 px are `--bx-space-1`, `-2`, `-3`. None for 2, 6 and 10 px |
 | Radius | 7 | 1 | 8 | `--radius` declared; the rest literal, or used undeclared | 3, 6 and 8 px are `--bx-radius-sm`, `-md`, `-lg`. None for 5, 7, 9 and 10 px |
-| Shadow | 3 | 0 | 1 | literal | None: Bricks' panels and menus have a border and no shadow |
+| Shadow | 3 | 0 | 1 | literal | None |
 | Z-index | 7 | 0 | 0 | literal | None as a scale: parts carry their own (panel 15, dialog 20); menus and popovers read `--bx-combobox-popover-z` (10) |
 
 The chrome colours, for F-060-T02, which gives the Bricks tokens OpenBando's values:
