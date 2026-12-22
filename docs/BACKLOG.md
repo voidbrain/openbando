@@ -90,6 +90,47 @@ Current work ledger, reviewed 22 December 2026 against main `573e68d` (#343, mer
 
 ---
 
+### <a id="b-072"></a>[🐞 B-072](#top)
+
+**Enter on a button also arms the simulator**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🟡 Implemented | 🔶 P2 | 🟢 Small | 0.25 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: B-072-T01 — Enter on a focused button only presses it (Implemented; verification pending).
+
+| | |
+|---|---|
+| **Issue** | ShortcutsService arms or disarms the simulator on every Enter outside a text field, so Enter on a focused button does both: it presses the button and arms the simulator. The next one disarms it and adds a simulator flight, which becomes the active flight in place of the pilot's own (found on Adjust position and on the moments inside a solid, review of #361) |
+| **Reproduce** | Load a flight, move the focus to Adjust position with Tab, press Enter, finish, and press Enter on it again: the toast says Armed, then Sim flight 1 is the active flight |
+| **Check** | Enter on a focused button only presses it; Enter elsewhere still arms the simulator |
+
+**Steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="b-072-t01"></a>B-072-T01 — Enter on a focused button only presses it | 0.5 h | 0 h | 0.25 h | Implemented; verification pending | flying | PR #361 fix |
+| 🟢 Small | **Total** | 0.5 h | 0 h (0 of 1 steps recorded) | 0.25 h | 0 of 1 completed | | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/B-072.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: B-072-T01: PR #361 fix. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-22 |
+| Verification | Pending |
+| Reviewed | 2026-12-22 |
+
+</details>
+
+---
+
 ### <a id="b-017"></a>[🐞 B-017](#top)
 
 **Villetta replay misalignment with video**
@@ -417,6 +458,88 @@ Current work ledger, reviewed 22 December 2026 against main `573e68d` (#343, mer
 | Field | Value |
 |---|---|
 | PR / evidence | Steps: B-070-T01: PR #360 fix. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-22 |
+| Verification | Pending |
+| Reviewed | 2026-12-22 |
+
+</details>
+
+---
+
+### <a id="b-073"></a>[🐞 B-073](#top)
+
+**Space does nothing on a focused button**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔹 P3 | 🟢 Small | 0.5 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: B-073-T01 — Space presses a focused button (Planned).
+
+| | |
+|---|---|
+| **Issue** | RadioService prevents the default of every Space keydown outside a text field, because Space is the simulator's throttle, so Space does not press a focused button anywhere in the app. Keyboard users expect it to (WCAG 2.1.1; Enter works) |
+| **Reproduce** | Move the focus to any button with Tab and press Space: nothing happens (review of #361, 2026-12-22) |
+| **Check** | Space presses a focused button, and still raises the throttle when no button has the focus |
+
+**Steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="b-073-t01"></a>B-073-T01 — Space presses a focused button | — | 0 h | 0.5 h | Planned | flying | PR #361 recorded |
+| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0.5 h | 0 of 1 completed | | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/B-073.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: B-073-T01: PR #361 recorded. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-22 |
+| Verification | Pending |
+| Reviewed | 2026-12-22 |
+
+</details>
+
+---
+
+### <a id="b-074"></a>[🐞 B-074](#top)
+
+**Panels open partly off a narrow screen**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔹 P3 | 🟢 Small | 1 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: B-074-T01 — Panels open inside a narrow screen (Planned).
+
+| | |
+|---|---|
+| **Issue** | Panels open at a fixed distance from the left or right edge (panel-defs.ts anchors, such as left 280 or right 360), so on a 390 px wide screen some open partly outside it |
+| **Reproduce** | At 390 px wide open Flight path and the other panels from Views: some are partly outside the screen (review of #361, 2026-12-22) |
+| **Check** | Every panel opens fully inside a 390 px wide screen, with its title bar and Close reachable |
+
+**Steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="b-074-t01"></a>B-074-T01 — Panels open inside a narrow screen | — | 0 h | 1 h | Planned | replay | PR #361 recorded |
+| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 1 h | 0 of 1 completed | | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/B-074.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: B-074-T01: PR #361 recorded. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-22 |
@@ -1140,9 +1263,9 @@ Current work ledger, reviewed 22 December 2026 against main `573e68d` (#343, mer
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🔴 Large | 8 h | — | — | 🤖 | — | — |
+| 🔴 Open | 🔹 P3 | 🔴 Large | 4.25 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: F-041-T01 — Collision detector for a replay: moments inside a solid, one click to fix (Ready).
+💻 **→** Next: F-041-T01 — Collision detector for a replay: moments inside a solid, one click to fix (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -1152,11 +1275,11 @@ Current work ledger, reviewed 22 December 2026 against main `573e68d` (#343, mer
 
 **Feature steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas |
-|---|---|---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="f-041-t01"></a>F-041-T01 — Collision detector for a replay: moments inside a solid, one click to fix | 4 h | 0 h | 4 h | Ready | — | [F-041-T02](#f-041-t02) | replay |
-| 🟡 Medium | <a id="f-041-t02"></a>F-041-T02 — Measure learned image features in place of edges on the three moments | 4 h | 0 h | 4 h | Planned | [F-041-T01](#f-041-t01) | — | replay |
-| 🔴 Large | **Total** | 8 h | 0 h (0 of 2 steps recorded) | 8 h | 0 of 2 completed | | | |
+| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
+|---|---|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="f-041-t01"></a>F-041-T01 — Collision detector for a replay: moments inside a solid, one click to fix | 4 h | 0 h | 0.25 h | Implemented; verification pending | — | [F-041-T02](#f-041-t02) | replay | PR #361 detector and list |
+| 🟡 Medium | <a id="f-041-t02"></a>F-041-T02 — Measure learned image features in place of edges on the three moments | 4 h | 0 h | 4 h | Planned | [F-041-T01](#f-041-t01) | — | replay | — |
+| 🔴 Large | **Total** | 8 h | 0 h (0 of 2 steps recorded) | 4.25 h | 0 of 2 completed | | | | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -1165,12 +1288,12 @@ Current work ledger, reviewed 22 December 2026 against main `573e68d` (#343, mer
 
 | Field | Value |
 |---|---|
-| PR / evidence | — |
+| PR / evidence | Steps: F-041-T01: PR #361 detector and list. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-10-30 |
 | Verification | Pending |
-| Reviewed | 2026-10-31 |
+| Reviewed | 2026-12-22 |
 
 </details>
 

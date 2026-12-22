@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "id": "B-074-T01",
+  "parent": "B-074",
+  "title": "Panels open inside a narrow screen",
+  "goal": "Panels open inside a narrow screen",
+  "status": "planned",
+  "acceptance": [
+    "Every panel opens fully inside a 390 px wide screen, with its title bar and Close reachable"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "src/app/ui/panel-defs.ts",
+    "src/app/ui/panel/panel.ts"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "1 h agent",
+    "basis": "Estimated 2026-12-22 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-22",
+    "agentHours": 1
+  },
+  "category": "code",
+  "prs": [
+    {
+      "pr": 361,
+      "note": "recorded"
+    }
+  ],
+  "areas": [
+    "replay"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "B-073",
+  "kind": "bug",
+  "title": "Space does nothing on a focused button",
+  "priority": "P3",
+  "opened": "2026-12-22",
+  "reviewed": "2026-12-22"
+}
