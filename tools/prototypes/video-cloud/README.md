@@ -36,8 +36,8 @@ tools/prototypes/video-cloud/colmap.sh . $OUT/demo                          # th
 tools/prototypes/video-cloud/colmap.sh . $OUT/survey video.mp4 log.csv     # another flight; [fps] [offset] optional
 ```
 
-Run `npm ci` in the repository first. Use one work folder per video: the script keeps the frames for a second run, and
-stops, changing nothing, when the folder holds frames of another video or another rate. Its test, on a Mac:
+Run `npm ci` in the repository first. Use a new or empty work folder per video. The script keeps the frames for a second
+run, and stops, changing nothing, when the folder holds anything else: another video or rate, or files of your own. Its test, on a Mac:
 `node --test tools/prototypes/video-cloud/colmap.test.mjs`.
 
 ## Results on the demo flight (2026-11-24, M3 Pro)
