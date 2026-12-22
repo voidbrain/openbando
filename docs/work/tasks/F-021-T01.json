@@ -4,10 +4,11 @@
   "parent": "F-021",
   "title": "Three take-off pad drag fixes: live 3D preview, drag the pad itself, pad on a raised building",
   "goal": "Fix the three defects from the owner's 2026-10-31 check, each with a browser case",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "A browser case per defect fails before and passes after its fix",
-    "Every drag previews its result live"
+    "Every drag previews its result live",
+    "2026-12-22, closed: #356 merged in train #359 on green CI; the three browser cases in e2e/takeoff-pad-3d.e2e.ts fail on the code before and pass after"
   ],
   "dependsOn": [],
   "resources": [
@@ -35,10 +36,10 @@
   ],
   "effort": {
     "size": "medium",
-    "estimate": "0.25 h agent remaining",
+    "estimate": "0 h, closed",
     "basis": "Three concrete editor defects with known reproductions; 3D picking and the raised-building case are the risk. Estimated 2026-11-26 from the record's scope at the harness 10.21.3 reconcile; no calibration samples exist yet (first hour estimates here). Estimate, not a measurement. Implemented 2026-12-21; the PR's review and CI remain.",
     "reviewed": "2026-12-22",
-    "agentHours": 0.25,
+    "agentHours": 0,
     "ownerHours": 0,
     "baselineAgentHours": 4,
     "estimateAgentHours": 4
@@ -51,6 +52,10 @@
     {
       "pr": 356,
       "note": "three drag fixes"
+    },
+    {
+      "pr": 360,
+      "note": "closed"
     }
   ]
 }
