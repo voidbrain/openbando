@@ -262,9 +262,9 @@ Current work ledger, reviewed 22 December 2026 against main `573e68d` (#343, mer
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0.25 h | — | — | 🤖 | — | — |
+| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0 h | — | — | — | — | — |
 
-💻 **→** Next: B-061-T01 — Compare the Pt and Vec declarations and merge or rename them (Implemented; verification pending).
+💻 **→** Next: all steps closed; verify and close the record.
 
 | | |
 |---|---|
@@ -274,10 +274,17 @@ Current work ledger, reviewed 22 December 2026 against main `573e68d` (#343, mer
 
 **Steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
-|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="b-061-t01"></a>B-061-T01 — Compare the Pt and Vec declarations and merge or rename them | 1 h | 0 h | 0.25 h | Implemented; verification pending | editor | PR #344 opened by NERV |
-| 🟢 Small | **Total** | 1 h | 0 h (0 of 1 steps recorded) | 0.25 h | 0 of 1 completed | | |
+| Effort | Step | Estimate | Actual | Remaining | Status | PRs |
+|---|---|---|---|---|---|---|
+| — | **Total** | 1 h | 0 h (0 of 1 steps recorded) | 0 h | 1 of 1 completed | |
+
+<details><summary>Done steps (1)</summary>
+
+| Effort | Step | Estimate | Actual | Status | PRs |
+|---|---|---|---|---|---|
+| — | <a id="b-061-t01"></a>B-061-T01 — Compare the Pt and Vec declarations and merge or rename them | 1 h | 0 h | Completed | PR #344 opened by NERV; PR #354 derived closing 2026-12-22 |
+
+</details>
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -286,7 +293,7 @@ Current work ledger, reviewed 22 December 2026 against main `573e68d` (#343, mer
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: B-061-T01: PR #344 opened by NERV. — |
+| PR / evidence | Steps: B-061-T01: PR #344 opened by NERV; PR #354 derived closing 2026-12-22. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-10 |
@@ -344,9 +351,9 @@ Current work ledger, reviewed 22 December 2026 against main `573e68d` (#343, mer
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0.5 h | — | — | 🤖 | — | — |
+| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0 h | — | — | — | — | — |
 
-💻 **→** Next: B-064-T01 — Keep the crash message when a crash disarms and saves the log (Implemented; verification pending).
+💻 **→** Next: all steps closed; verify and close the record.
 
 | | |
 |---|---|
@@ -356,10 +363,17 @@ Current work ledger, reviewed 22 December 2026 against main `573e68d` (#343, mer
 
 **Steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
-|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="b-064-t01"></a>B-064-T01 — Keep the crash message when a crash disarms and saves the log | — | 0 h | 0.5 h | Implemented; verification pending | flying | PR #336 recorded; PR #340 opened by NERV |
-| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0.5 h | 0 of 1 completed | | |
+| Effort | Step | Estimate | Actual | Remaining | Status | PRs |
+|---|---|---|---|---|---|---|
+| — | **Total** | — | 0 h (0 of 1 steps recorded) | 0 h | 1 of 1 completed | |
+
+<details><summary>Done steps (1)</summary>
+
+| Effort | Step | Estimate | Actual | Status | PRs |
+|---|---|---|---|---|---|
+| — | <a id="b-064-t01"></a>B-064-T01 — Keep the crash message when a crash disarms and saves the log | — | 0 h | Completed | PR #336 recorded; PR #340 opened by NERV; PR #354 derived closing 2026-12-22 |
+
+</details>
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -368,7 +382,7 @@ Current work ledger, reviewed 22 December 2026 against main `573e68d` (#343, mer
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: B-064-T01: PR #336 recorded; PR #340 opened by NERV. — |
+| PR / evidence | Steps: B-064-T01: PR #336 recorded; PR #340 opened by NERV; PR #354 derived closing 2026-12-22. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-16 |
@@ -422,6 +436,54 @@ Current work ledger, reviewed 22 December 2026 against main `573e68d` (#343, mer
 
 ## Features and limitations
 
+### <a id="f-040"></a>[✨ F-040](#top)
+
+**Adjust the replay drone's position in 3D, height included**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🟡 Implemented | 🔶 P2 | 🟢 Small | 0 h | — | — | — | — | — |
+
+💻 **→** Next: all steps closed; verify and close the record.
+
+| | |
+|---|---|
+| **Issue** | Adjust the replay drone's position in 3D, height included. |
+| **Reproduce** | Villetta demo: Adjust position at 0:28, correct height, then replay about a metre onward; also try editor 3D. |
+| **Check** | Height follows the intended pin blend without an unexplained reset; adjustment works in the agreed 3D views. |
+
+**Feature steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | PRs |
+|---|---|---|---|---|---|---|
+| — | **Total** | 3 h | 0 h (0 of 1 steps recorded) | 0 h | 1 of 1 completed | |
+
+<details><summary>Done steps (1)</summary>
+
+| Effort | Step | Estimate | Actual | Status | PRs |
+|---|---|---|---|---|---|
+| — | <a id="f-040-t01"></a>F-040-T01 — Find and fix the height pin that resets about a metre later | 3 h | 0 h | Completed | PR #341 opened by NERV; PR #354 derived closing 2026-12-22 |
+
+</details>
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/F-040.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: F-040-T01: PR #341 opened by NERV; PR #354 derived closing 2026-12-22. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-10-30 |
+| Verification | Pending |
+| Reviewed | 2026-10-31 |
+
+</details>
+
+---
+
 ### <a id="f-065"></a>[✨ F-065](#top)
 
 **Reconcile Harness v14.1.0 (hand-built UI baseline)**
@@ -466,47 +528,6 @@ Current work ledger, reviewed 22 December 2026 against main `573e68d` (#343, mer
 | Opened | 2026-12-14 |
 | Verification | Pending |
 | Reviewed | 2026-12-14 |
-
-</details>
-
----
-
-### <a id="f-040"></a>[✨ F-040](#top)
-
-**Adjust the replay drone's position in 3D, height included**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔶 P2 | 🟡 Medium | 3 h | — | — | 🤖 | — | — |
-
-💻 **→** Next: F-040-T01 — Find and fix the height pin that resets about a metre later (Implemented; verification pending).
-
-| | |
-|---|---|
-| **Issue** | Adjust the replay drone's position in 3D, height included. |
-| **Reproduce** | Villetta demo: Adjust position at 0:28, correct height, then replay about a metre onward; also try editor 3D. |
-| **Check** | Height follows the intended pin blend without an unexplained reset; adjustment works in the agreed 3D views. |
-
-**Feature steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
-|---|---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="f-040-t01"></a>F-040-T01 — Find and fix the height pin that resets about a metre later | 3 h | 0 h | 3 h | Implemented; verification pending | replay | PR #341 opened by NERV |
-| 🟡 Medium | **Total** | 3 h | 0 h (0 of 1 steps recorded) | 3 h | 0 of 1 completed | | |
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/F-040.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: F-040-T01: PR #341 opened by NERV. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-10-30 |
-| Verification | Pending |
-| Reviewed | 2026-10-31 |
 
 </details>
 
