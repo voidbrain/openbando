@@ -43,7 +43,7 @@ describe('sharing a bando', () => {
     expect(back.terrain!.base!.data).toBe(c.terrain!.base!.data);
   });
 
-  it('a hidden copy drops names that came from the map, and always the road names of bridges and steps', () => {
+  it('a hidden copy gives every building and structure a plain name: a saved bando cannot tell a map name from a typed one', () => {
     const s = bando();
     s.buildings = [
       { ...s.buildings[0]!, name: 'Ospedale di Asolo', nameFromMap: true },
@@ -55,8 +55,8 @@ describe('sharing a bando', () => {
       { id: 'c', kind: 'water_tower', name: 'Cuore tower', x: 0, z: 0, rotDeg: 0, height: 26, size: 4 }, // the pilot's own name
     ];
     const c = shareCopy(s, 'hidden', null);
-    expect(c.buildings.map((b) => b.name)).toEqual(['Building 1', 'Main store']);
-    expect(c.structures!.map((x) => x.name)).toEqual(['Bridge', 'Silo', 'Cuore tower']);
+    expect(c.buildings.map((b) => b.name)).toEqual(['Building 1', 'Building 2']);
+    expect(c.structures!.map((x) => x.name)).toEqual(['Bridge', 'Silo', 'Water tower']);
     expect(JSON.stringify(c)).not.toContain('nameFromMap');
     expect(shareCopy(s, 'exact', null).buildings[0]!.name).toBe('Ospedale di Asolo'); // the exact copy keeps them
   });

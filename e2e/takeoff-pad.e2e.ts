@@ -83,9 +83,12 @@ test('the take-off pad can be selected, dragged and moved from the ground menu',
   const here = { x: s2.x + s2.width / 2, y: s2.y - 40 };
   await page.mouse.click(here.x, here.y, { button: 'right' });
   await page.getByRole('button', { name: 'Move the take-off pad here', exact: true }).click();
-  const moved = (await pad.boundingBox())!;
-  expect(Math.abs(moved.x + moved.width / 2 - here.x)).toBeLessThan(6); // the click snaps to whole metres
-  expect(Math.abs(moved.y + moved.height / 2 - here.y)).toBeLessThan(6);
+  // the plan redraws a moment after the click: read the pad until it stands there, not once (it was still at its old spot)
+  await expect(async () => {
+    const moved = (await pad.boundingBox())!;
+    expect(Math.abs(moved.x + moved.width / 2 - here.x)).toBeLessThan(6); // the click snaps to whole metres
+    expect(Math.abs(moved.y + moved.height / 2 - here.y)).toBeLessThan(6);
+  }).toPass({ timeout: 10_000 });
   spec = await exported();
   expect(spec.droneStart.x).toBeCloseTo(10, 0);
   expect(spec.droneStart.z).toBeLessThan(-3);
@@ -165,7 +168,9 @@ test('the take-off pad can stand on a flat roof', async ({ page }) => {
   const downloading = page.waitForEvent('download');
   await card.getByRole('button', { name: 'Export', exact: true }).click();
   const spec = JSON.parse((await readFile((await (await downloading).path())!)).toString()) as SiteSpec;
-  expect(spec.takeoffOn).toEqual({ building: 'h', level: 2 });
+  // a hidden bando leaves with new ids (B-065): the pad still stands on the same building's roof
+  expect(spec.buildings[0]!.id).not.toBe('h');
+  expect(spec.takeoffOn).toEqual({ building: spec.buildings[0]!.id, level: 2 });
 });
 
 /** In the 3D view the selected take-off pad has a move handle; dragging it moves pad and start together (F-035). */
