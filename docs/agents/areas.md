@@ -13,5 +13,6 @@ One file per area, so a task reads only the area it changes:
 - [Panels and Views](areas/panels.md)
 - [Languages](areas/languages.md)
 - [UI chrome and contrast](areas/ui-chrome.md)
+- [Moving to Bricks](areas/bricks.md)
 - [Future (not done yet)](areas/future.md)
 - [Harness capabilities and reconciliation](areas/harness.md)
