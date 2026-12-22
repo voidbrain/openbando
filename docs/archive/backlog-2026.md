@@ -11,7 +11,7 @@ Closed records in this archive, grouped by closing date (Monday–Sunday). Links
 
 | Closing week | Features closed | Bugs closed |
 |---|---:|---:|
-| [2026-12-21 – 2026-12-27](#archive-week-2026-12-21) | 1 | 0 |
+| [2026-12-21 – 2026-12-27](#archive-week-2026-12-21) | 1 | 2 |
 | [2026-12-14 – 2026-12-20](#archive-week-2026-12-14) | 5 | 1 |
 | [2026-11-23 – 2026-11-29](#archive-week-2026-11-23) | 6 | 5 |
 | [2026-11-02 – 2026-11-08](#archive-week-2026-11-02) | 1 | 5 |
@@ -2175,6 +2175,80 @@ Earlier: Add a deferred-scan service/browser test to confirm or refute stale pai
 | Opened | 2026-11-26 |
 | Verification | Pending |
 | Reviewed | 2026-11-27 |
+
+</details>
+
+---
+
+## Closed 2026-12-22
+
+### B-009
+
+**Simulator and selected-flight/video regression**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P2 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-22: live-site check passed 2026-12-16 (B-009-T01, agent); [#336](https://github.com/voidbrain/openbando/pull/336) merged on green CI (runs 49776531164 and train 49779222204); closed by the audit of 2026-12-22.
+
+| | |
+|---|---|
+| **Issue** | Simulator entry, collisions and a selected flight with its video might regress after editor and racing changes. |
+| **Reproduce** | Live site: open a bando, Fly the simulator, hit a wall; then select a recorded flight with its video and play it. [Owner checks](../owner-checks.md#b-009-simulator-and-selected-flight-replay). |
+| **Check** | The simulator starts on the pad, a crash stops it, the flight replays in step with its video. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-22: live-site check passed 2026-12-16 (B-009-T01, agent); [#336](https://github.com/voidbrain/openbando/pull/336) merged on green CI (runs 49776531164 and train 49779222204); closed by the audit of 2026-12-22. 2026-12-16: B-009-T01 implemented on branch `queue/x2o-1216`: the live-site check passed (evidence in the step). Manually check simulator entry, collisions and selected-flight/video replay: [steps and expected results](../owner-checks.md#b-009-simulator-and-selected-flight-replay). Manually exercise simulator entry/exit, collision and selected-flight/video replay and synchronization after editor/racing changes. Verification: Live-site check · 2026-12-16 · pass, B-009-T01 (agent, headless Chrome; crash-toast finding B-064) PR / evidence: —; owner check page [#291](https://github.com/voidbrain/openbando/pull/291)
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-10-27 |
+| Verification | Pending |
+| Reviewed | 2026-10-31 |
+
+</details>
+
+---
+
+### B-028
+
+**New bando: grey map after a hidden bando, full addresses not found, Generate before a place**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P2 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-22: live-site check passed 2026-12-16 (B-028-T01, agent); [#336](https://github.com/voidbrain/openbando/pull/336) merged on green CI (runs 49776531164 and train 49779222204); closed by the audit of 2026-12-22.
+
+| | |
+|---|---|
+| **Issue** | New bando: grey map after a hidden bando, full street addresses not found, Generate before a place. |
+| **Reproduce** | Live site: open a hidden bando, then New; search a full street address. [Owner checks](../owner-checks.md#b-028-new-bando-after-a-hidden-one). |
+| **Check** | The map shows, the matches list fills (first match chosen), Generate waits for a place. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-22: live-site check passed 2026-12-16 (B-028-T01, agent); [#336](https://github.com/voidbrain/openbando/pull/336) merged on green CI (runs 49776531164 and train 49779222204); closed by the audit of 2026-12-22. 2026-12-16: B-028-T01 implemented on branch `queue/x2o-1216`: the live-site check passed (evidence in the step). On the live site after merge: open a hidden bando, then New; search a full street address; check the map, the matches list and Generate: [steps and expected results](../owner-checks.md#b-028-new-bando-after-a-hidden-one). Reported 2026-10-29 on the live site (Bandos → New → search). Causes and fixes: (1) the editor's "place hidden" state read the draft of the bando open before, so New after a hidden bando showed a grey map, "no map · place hidden" and a disabled Area step: a new bando is never place-hidden. (2) Nominatim answers nothing when OpenStreetMap lacks the street or its number (checked against the reported address): the search now retries without the house number, then without the leading parts (`coarserQueries`, two parts kept), at one request a second (Nominatim policy), and says the exact address was not found. (3) Go with several matches only opened a list: it now moves to the first match and lists all matches, the shown one marked (`aria-pressed`); another row moves the map there; the list closes with ✕ or a map drag. (4) Generate 3D was enabled before any place was chosen: on a new bando it waits for a picked match, typed coordinates or a map drag (the standalone guide step sets the place). Covered by `coarserQueries` and map-search unit cases and `e2e/new-bando.e2e.ts` (which fails with the old place-hidden check). Not checked: a real geocoder answer for a coarse fallback in a browser, pointer use on a device. Verification: Unit/browser · 2026-10-29 · unit suite, `new-bando.e2e.ts` and the guide steps passed locally and in #201's CI; live-site check · 2026-12-16 · pass, B-028-T01 (agent, headless Chrome) PR / evidence: [#201](https://github.com/voidbrain/openbando/pull/201) (all CI jobs green, no retries); report 2026-10-29; owner check page [#291](https://github.com/voidbrain/openbando/pull/291)
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-10-29 |
+| Verification | Pending |
+| Reviewed | 2026-10-31 |
 
 </details>
 
