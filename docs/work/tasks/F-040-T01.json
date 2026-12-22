@@ -4,7 +4,7 @@
   "parent": "F-040",
   "title": "Find and fix the height pin that resets about a metre later",
   "goal": "Reproduce on the demo flight with one height pin at 0:28, name the cause (blend, missing height on a later pin, or ground clamp) and fix it with a test",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "A unit test reproduces the reset and passes after the fix",
     "The cause is named in the record"
@@ -43,5 +43,11 @@
   "category": "code",
   "areas": [
     "replay"
+  ],
+  "prs": [
+    {
+      "pr": 341,
+      "note": "opened by NERV"
+    }
   ]
 }
