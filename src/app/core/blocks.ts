@@ -33,7 +33,7 @@ export interface BlockParam {
   options?: string[];
 }
 
-export type { Prim, ShapeSpec, Vec3 } from './shapes';
+export type { Prim, ShapeSpec, ShapeVec } from './shapes';
 
 /** A number that may come from a parameter: `{ "$": "floors", "mul": 3.2, "add": 0 }` = floors × 3.2 + 0. */
 export type ParamRef = { $: string; mul?: number; add?: number };

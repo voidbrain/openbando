@@ -1,5 +1,6 @@
 import { Component, computed, input, output, signal } from '@angular/core';
-import { columnGroups, stairsIn, treeZones, type Pt } from '../../core/elements';
+import { columnGroups, stairsIn, treeZones } from '../../core/elements';
+import type { Pt } from '../../core/footprint';
 import { listOpenings, outlineOf } from '../../core/openings';
 import { WATER_COLOR, polygonArea, roadDef, surfaceDef } from '../../core/layers';
 import type { BuildingSpec, SiteSpec, StructureKind, Vec2 } from '../../core/site-spec';
