@@ -56,8 +56,18 @@ function connect(port, origin) {
 
 /** Runs the bridge on its simulated flight (invented data) until the test ends. */
 async function bridge(t, ...options) {
+  return (await printingBridge(t, ...options)).port;
+}
+
+/** The same bridge, with what it prints. */
+async function printingBridge(t, ...options) {
   const port = await freePort();
-  const child = spawn('python3', [BRIDGE, '--simulate', '--ws-port', String(port), ...options], { stdio: 'ignore' });
+  const child = spawn('python3', [BRIDGE, '--simulate', '--ws-port', String(port), ...options], {
+    stdio: ['ignore', 'pipe', 'ignore'],
+    env: { ...process.env, PYTHONUNBUFFERED: '1' },
+  });
+  let printed = '';
+  child.stdout.on('data', (chunk) => (printed += chunk));
   const closed = new Promise((r) => child.once('close', r));
   t.after(async () => {
     child.kill();
@@ -69,7 +79,7 @@ async function bridge(t, ...options) {
       (r) => r.ok,
       () => false,
     );
-    if (up) return port;
+    if (up) return { port, printed: () => printed };
     await sleep(100);
   }
   throw new Error('the bridge did not start');
@@ -106,4 +116,36 @@ test('an origin named with --origin is accepted, and only that one', async (t) =
   const port = await bridge(t, '--origin', 'http://192.0.2.10:4200');
   assert.equal((await connect(port, 'http://192.0.2.10:4200')).status, 101);
   assert.equal((await connect(port, 'http://192.0.2.10:4300')).status, 403);
+});
+
+test('a refused page on the local network gets the exact command that accepts it', async (t) => {
+  const { port, printed } = await printingBridge(t, '--origin', 'http://192.0.2.10:4300');
+  assert.equal((await connect(port, 'http://192.0.2.10:4200')).status, 403);
+  await sleep(200);
+  const command = printed()
+    .split('\n')
+    .find((line) => line.includes('elrs_bridge.py'));
+  assert.ok(
+    command?.endsWith(
+      `elrs_bridge.py --simulate --ws-port ${port} --origin http://192.0.2.10:4300 --origin http://192.0.2.10:4200`,
+    ),
+    printed(),
+  );
+});
+
+test('no command is offered for an outside site or for text that is not an address', async (t) => {
+  const { port, printed } = await printingBridge(t);
+  for (const origin of [
+    'https://untrusted.invalid',
+    'http://198.41.0.4',
+    'http://192.0.2.10:4200;id',
+    'http://192.0.2.10:4200/$(id)',
+    'http://192.0.2.10.untrusted.invalid:4200',
+    'http://999.0.2.10:4200',
+  ]) {
+    assert.equal((await connect(port, origin)).status, 403, origin);
+  }
+  await sleep(200);
+  assert.match(printed(), /refused a page/);
+  assert.doesNotMatch(printed(), /elrs_bridge\.py/);
 });
