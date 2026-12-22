@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "B-062",
+  "kind": "bug",
+  "title": "Adopt tools/work-usage.mjs once its CodeQL regex-injection alert is fixed in the template",
+  "priority": "P3",
+  "opened": "2026-12-13",
+  "reviewed": "2026-12-13"
+}

@@ -7,13 +7,58 @@ import {
   writeFileSync,
   lstatSync,
   realpathSync,
+  statSync,
   unlinkSync,
+  rmSync,
 } from 'node:fs';
 import { resolve, join, relative, isAbsolute, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 import { spawnSync } from 'node:child_process';
 export const TASK = /^[BF]-\d{3}-T\d{2}$/;
+/** F-127-T01: the kinds of work a step can be (nerv docs/decisions/workshop-v2.md §1). */
+export const TASK_CATEGORIES = Object.freeze([
+  'code',
+  'docs',
+  'research',
+  'evaluation',
+  'owner-check',
+  'night-run',
+  'purchase',
+  'hardware',
+]);
+/** F-138-T01: what a step changes that a trend chart marks on the day it closes. */
+export const MARK_KINDS = Object.freeze(['rule', 'format', 'process', 'release', 'tool']);
+/** F-138-T01: a step's marks, { kind, label }: one of MARK_KINDS and a one-line label without "|". */
+export const validMarks = (m) =>
+  m !== null &&
+  typeof m === 'object' &&
+  !Array.isArray(m) &&
+  Object.keys(m).sort().join() === 'kind,label' &&
+  MARK_KINDS.includes(m.kind) &&
+  typeof m.label === 'string' &&
+  m.label.trim() !== '' &&
+  m.label === m.label.trim() &&
+  m.label.length <= 120 &&
+  !/[\r\n\u2028\u2029|]/.test(m.label);
+// F-095-T01: a step of another repository, `<repo>:<STEP-ID>`, where <repo> is a solution manifest ID. This repository
+// never resolves it: it is an external prerequisite that waits until the step records it in `externalMet`.
+export const EXTERNAL_STEP = /^([a-z][a-z0-9-]*):([BF]-\d{3}-T\d{2})$/;
+// F-129-T01: how a step relates to one that looks alike (check:overlap).
+export const RELATES_KINDS = Object.freeze(['overlaps', 'supersedes', 'contradicts', 'distinct']);
+// The prerequisites a step still waits on: every dependsOn entry except external ones the step records as met.
+export const waitsOn = (t) => (t.dependsOn ?? []).filter((d) => !(t.externalMet ?? []).includes(d));
+// F-126-T01: the date an open step waits for (YYYY-MM-DD), or null. The ledger is a committed view and never reads the
+// clock, so it treats a dated open step as waiting; the live views compare the date with today.
+export const notBeforeOf = (t) => (['planned', 'ready'].includes(t.status) && t.notBefore) || null;
+// An external step reference, linked to the other repository's ledger row when workItems.externalRepositories names
+// its GitHub owner/name, else plain code text.
+const externalRef = (d, externals = {}) => {
+  const [, repo, step] = EXTERNAL_STEP.exec(d);
+  return externals[repo]
+    ? `[${d}](https://github.com/${externals[repo]}/blob/HEAD/docs/BACKLOG.md#${step.toLowerCase()})`
+    : `\`${d}\``;
+};
 const recap = /<!-- recap:start[^>]*-->[\s\S]*?<!-- recap:end[^>]*-->/;
 // Generated effort totals (F-053): the layout places the markers, renderLedger fills them from task files.
 const totalsBlock = /<!-- totals:start -->[\s\S]*?<!-- totals:end -->/;
@@ -35,28 +80,81 @@ function local(root, path) {
   if (existsSync(full) && lstatSync(full).isSymbolicLink()) throw Error('Symlink source refused');
   return full;
 }
+// F-100: workItems.publishHooks names project build steps run after the views are built and before they are published,
+// e.g. "node tools/backlog-recap.mjs". Each entry is `node <repository script> [arguments]`, single-spaced, from a
+// character set with no shell meaning; it runs as argv (process.execPath, no shell), never with write access.
+const HOOK_WORD = /^[A-Za-z0-9_@%+=:,./-]+$/;
+function hookArgv(entry) {
+  const words = typeof entry === 'string' ? entry.split(' ') : [];
+  const [program, script = '', ...args] = words;
+  if (
+    program !== 'node' ||
+    !words.slice(1).every((word) => HOOK_WORD.test(word)) ||
+    script.startsWith('-') ||
+    !/\.(mjs|cjs|js)$/.test(script) ||
+    script.split('/').some((part) => ['', '.', '..'].includes(part))
+  )
+    throw Error(
+      `Invalid workItems.publishHooks entry ${JSON.stringify(entry)}: use "node <repository script>.mjs [arguments]", single spaces, letters, digits and _@%+=:,./- only (run as argv, never through a shell)`,
+    );
+  return [script, ...args];
+}
+export const publishHooks = (config) => (config?.publishHooks ?? []).map(hookArgv);
 // F-066: workItems.repository is "owner/name" on GitHub, used to link the PRs a task file records; without it they
 // are plain text.
 const repositorySetting = (config) => {
   if (config.repository !== undefined && !/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(config.repository))
     throw Error('Invalid workItems.repository (owner/name)');
+  const externals = config.externalRepositories;
+  if (
+    externals !== undefined &&
+    (!externals ||
+      typeof externals !== 'object' ||
+      Array.isArray(externals) ||
+      Object.entries(externals).some(
+        ([id, repo]) =>
+          !/^[a-z][a-z0-9-]*$/.test(id) || typeof repo !== 'string' || !/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(repo),
+      ))
+  )
+    throw Error('Invalid workItems.externalRepositories ({"<manifest id>": "owner/name"})');
 };
+// F-096-T02: with workItems.views "built" the ledger is a build output, ignored by git and never committed, so parallel
+// PRs that change different sources never conflict on it. F-140-T01 (13.0.0): an unset views means "built"; a project
+// that keeps committing its ledger sets "committed" and says why in workItems.viewsReason.
+const builtViews = (config) => config.views === 'built';
+// F-123-T02: with workItems.views "live" the live index is the status: no header and no published views. The checks
+// still read a fresh build of the sources, git-ignored and never committed, as with built views.
+const localViews = (config) => ['built', 'live'].includes(config.views);
 export function settings(root = process.cwd()) {
   const harness = JSON.parse(readFileSync(join(root, '.harness.json'), 'utf8'));
   const config = harness.workItems;
   if (!config?.enabled) return null;
   if (config.order !== undefined && !['id', 'queue'].includes(config.order)) throw Error('Invalid workItems.order');
   if (config.estimation !== undefined) estimationSettings(config.estimation);
+  if (config.categoryRequired !== undefined && typeof config.categoryRequired !== 'boolean')
+    throw Error('Invalid workItems.categoryRequired: true once every step names its category');
   if (config.featurePlans !== undefined && typeof config.featurePlans !== 'boolean')
     throw Error('Invalid featurePlans setting');
+  if (config.views !== undefined && !['committed', 'built', 'live'].includes(config.views))
+    throw Error('Invalid workItems.views: use "built" (the default), "committed" or "live"');
+  const views = config.views ?? 'built';
+  if (views === 'committed' && !(typeof config.viewsReason === 'string' && config.viewsReason.trim()))
+    throw Error('workItems.views "committed" needs workItems.viewsReason: why this project still commits its ledger');
+  if (config.publishHooks !== undefined) {
+    if (!Array.isArray(config.publishHooks) || !config.publishHooks.length || config.publishHooks.length > 10)
+      throw Error('Invalid workItems.publishHooks: a list of 1 to 10 entries');
+    config.publishHooks.forEach(hookArgv);
+    if (views !== 'built')
+      throw Error('workItems.publishHooks needs workItems.views "built": hooks run only when the views are published');
+  }
   repositorySetting(config);
   for (const name of ['layout', 'records', 'tasks', 'profiles']) local(root, config[name]);
   // Queue order reads the roadmap the work queue uses, so the ledger and the queue page agree.
   if (config.order === 'queue' && harness.workQueue?.roadmap !== undefined) {
     local(root, harness.workQueue.roadmap);
-    return { ...config, queueRoadmap: harness.workQueue.roadmap };
+    return { ...config, views, queueRoadmap: harness.workQueue.roadmap };
   }
-  return config;
+  return { ...config, views };
 }
 function readJSON(path) {
   if (lstatSync(path).size > 1024 * 1024) throw Error('Input exceeds 1 MiB');
@@ -123,7 +221,8 @@ const effortKeys = ['size', 'estimate', 'basis', 'reviewed'],
   // until then). The steps table shows it; calibration keeps comparing actual with baseline.
   hourKeys = ['agentHours', 'ownerHours', 'baselineAgentHours', 'estimateAgentHours', 'actualAgentHours'];
 // F-068: what an owner step asks of the owner (run or check something, decide, or both). A ready one (not started,
-// every prerequisite step verified or closed) marks its record's Procedures and Decisions cells.
+// every prerequisite step verified or closed) marks its record's Procedures and Decisions cells; B-156: one that still
+// waits marks them with ⏳ before the face.
 const ownerKinds = ['procedure', 'decision', 'both'];
 const actualDays = (v) => typeof v === 'number' && Number.isFinite(v) && v >= 0 && v <= 100;
 const quarterHours = (v) =>
@@ -426,7 +525,7 @@ const logText = (path) =>
     .replace(/^(`{3,}|~{3,})[^\n]*\n[\s\S]*?^\1[^\n]*$/gm, '');
 const descends = (root, child, parent) =>
   spawnSync('git', ['merge-base', '--is-ancestor', parent, child], { cwd: root, stdio: 'ignore' }).status === 0;
-export function headerSegment(root, path) {
+export function headerSegment(root, path, built = false) {
   const dir = local(root, path);
   const files = existsSync(dir)
     ? readdirSync(dir)
@@ -455,11 +554,14 @@ export function headerSegment(root, path) {
   // docs/BACKLOG.md chooses among the tied entries, so the result does not change with clone depth.
   const known = (sha) =>
     spawnSync('git', ['cat-file', '-e', `${sha}^{commit}`], { cwd: root, stdio: 'ignore' }).status === 0;
-  const committed = existsSync(join(root, 'docs/BACKLOG.md'))
-    ? readFileSync(join(root, 'docs/BACKLOG.md'), 'utf8').match(
-        /^Current work ledger, reviewed [^\n]*? against [^\s`]+ `([0-9a-f]{7,40})`/m,
-      )?.[1]
-    : undefined;
+  // F-096-T02: a built view is a build output, never an input: only ancestry orders tied entries (CI fetches history).
+  const committed = built
+    ? undefined
+    : existsSync(join(root, 'docs/BACKLOG.md'))
+      ? readFileSync(join(root, 'docs/BACKLOG.md'), 'utf8').match(
+          /^Current work ledger, reviewed [^\n]*? against [^\s`]+ `([0-9a-f]{7,40})`/m,
+        )?.[1]
+      : undefined;
   const chosen =
     tied.length > 1 && !tied.every((e) => known(e.sha)) && committed
       ? tied.find((e) => e.sha.startsWith(committed) || committed.startsWith(e.sha))
@@ -479,7 +581,7 @@ const prText = (t, repository) =>
     )
     .join('; ');
 const NEXT_FROM_TASKS = /^(💻 \*\*→ Human action required: No\*\*<br \/>)Next: from tasks\.$/m;
-function featurePlan(text, id, tasks, repository, ownerHref = (link) => link) {
+function featurePlan(text, id, tasks, repository, ownerHref = (link) => link, externals = {}) {
   const steps = tasks.filter((t) => t.parent === id);
   // F-059: with feature plans every active record, bugs included, has at least one step (owner, 2026-11-12).
   if (!steps.length) throw Error(`${id.startsWith('F-') ? 'Feature' : 'Record'} needs an upfront task plan: ${id}`);
@@ -490,6 +592,9 @@ function featurePlan(text, id, tasks, repository, ownerHref = (link) => link) {
     verified: 'Verified',
     closed: 'Completed',
   };
+  // F-126-T01: a dated open step is never Ready; its Depends on cell names the date. The Status words stay the five
+  // that solution.mjs reads, so an older reader still reads a newer ledger.
+  const word = (t) => (notBeforeOf(t) ? states.planned : states[t.status]);
   for (const t of steps) validateEffort(t.effort, t.status);
   // F-066: a step's PRs and review live in its task file; they lead the record's PR / evidence cell.
   const evidenced = steps.filter((t) => t.prs?.length || t.review);
@@ -513,7 +618,10 @@ function featurePlan(text, id, tasks, repository, ownerHref = (link) => link) {
   const finished = new Set(tasks.filter((t) => ['closed', 'verified'].includes(t.status)).map((t) => t.id));
   // F-072 (8.9.0): an owner step whose prerequisites are not all verified or closed is not the owner's turn yet: ⏳
   // in its owner column and the steps it waits on in its Depends on cell; 🤖 marks a step with agent work.
-  const unmet = (t) => (['planned', 'ready'].includes(t.status) ? t.dependsOn.filter((d) => !finished.has(d)) : []);
+  const unmet = (t) => [
+    ...(['planned', 'ready'].includes(t.status) ? waitsOn(t).filter((d) => !finished.has(d)) : []),
+    ...(notBeforeOf(t) ? [`not before ${t.notBefore}`] : []),
+  ];
   // F-074 (8.11.0): one Who cell per step, since a step has one actor (8.10.0): 🤖 agent work, 🧑‍🔧 / 🤔 the owner's
   // procedure or decision linked to its page, ⏳ before the face while the step still waits (agent or owner). A step not yet
   // split shows each actor it has.
@@ -546,7 +654,7 @@ function featurePlan(text, id, tasks, repository, ownerHref = (link) => link) {
   if (NEXT_FROM_TASKS.test(text)) {
     const done = new Set(tasks.filter((t) => ['closed', 'verified'].includes(t.status)).map((t) => t.id));
     const open = steps.filter((t) => !done.has(t.id));
-    const runnable = open.filter((t) => t.dependsOn.every((d) => done.has(d)));
+    const runnable = open.filter((t) => waitsOn(t).every((d) => done.has(d)) && !notBeforeOf(t));
     // An agent step that can start comes first, so a record with agent work stays among the agent candidates.
     const next = runnable.find((t) => who(t).split(' ').includes(AGENT)) ?? runnable[0] ?? open[0];
     const face = next ? who(next) : '';
@@ -554,23 +662,31 @@ function featurePlan(text, id, tasks, repository, ownerHref = (link) => link) {
     const kind = { decision: 'Decision', both: 'Both' }[next?.effort?.ownerKind] ?? 'Procedure';
     text = text.replace(
       NEXT_FROM_TASKS,
-      `${owner ? `🧑 **→ Human action required: ${kind}**<br />` : '$1'}Next: ${owner ? face + ' ' : ''}${next ? `${next.id} — ${cell(next.title)} (${states[next.status]})` : 'all steps closed; verify and close the record'}.`,
+      `${owner ? `🧑 **→ Human action required: ${kind}**<br />` : '$1'}Next: ${owner ? face + ' ' : ''}${next ? `${next.id} — ${cell(next.title)} (${word(next)})` : 'all steps closed; verify and close the record'}.`,
     );
   }
   // F-085 (10.1.0): every open step shows its open prerequisites (Depends on) and the open steps that wait on it
   // (Unlocks), in any record, each linked to its row; verified and closed steps are not shown. The columns appear when
   // some open step of the record has one. Before, a waiting step's Status named its prerequisites (F-074, 8.11.0).
-  const stepRef = (d) => `[${d}](${ownerHref('docs/BACKLOG.md')}#${d.toLowerCase()})`;
+  // F-095-T01: a step of another repository is shown as `repo:STEP-ID`, linked there when its repository is known.
+  const stepRef = (d) =>
+    EXTERNAL_STEP.test(d) ? externalRef(d, externals) : `[${d}](${ownerHref('docs/BACKLOG.md')}#${d.toLowerCase()})`;
   const pending = (t) => !finished.has(t.id);
-  const dependsCell = (t) => t.dependsOn.filter((d) => !finished.has(d));
+  const dependsCell = (t) => waitsOn(t).filter((d) => !finished.has(d));
   const unlocksCell = (t) =>
     tasks
       .filter((u) => pending(u) && u.dependsOn.includes(t.id))
       .map((u) => u.id)
       .sort();
-  const linked = steps.some((t) => pending(t) && (dependsCell(t).length || unlocksCell(t).length));
+  const linked = steps.some((t) => pending(t) && (dependsCell(t).length || unlocksCell(t).length || notBeforeOf(t)));
   const refs = (ids) => ids.map(stepRef).join(', ') || '—';
-  const status = (t) => states[t.status] + (linked ? ` | ${refs(dependsCell(t))} | ${refs(unlocksCell(t))}` : '');
+  const dependsText = (t) =>
+    [...dependsCell(t).map(stepRef), ...(notBeforeOf(t) ? [`not before ${t.notBefore}`] : [])].join(', ') || '—';
+  const status = (t) => word(t) + (linked ? ` | ${dependsText(t)} | ${refs(unlocksCell(t))}` : '');
+  // F-113: a Runner column when some open step of the record names who runs it.
+  const runners = steps.some((t) => pending(t) && t.runner);
+  // F-114: an Areas column when some open step of the record tags project areas.
+  const hasAreas = steps.some((t) => pending(t) && t.areas?.length);
   // F-074: rows in the order work can happen: steps that can move now (open, every prerequisite verified or closed),
   // then waiting steps, each below every prerequisite it has in this record, then verified and closed steps; ties by ID.
   const done = (t) => ['verified', 'closed'].includes(t.status);
@@ -602,16 +718,18 @@ function featurePlan(text, id, tasks, repository, ownerHref = (link) => link) {
       '\n\n</details>\n\n'
     : '';
   const table =
-    `**${id.startsWith('F-') ? 'Feature steps' : 'Steps'}**\n\n| Effort | Step | Estimate | Actual | Remaining | Status |${linked ? ' Depends on | Unlocks |' : ''}${owners ? ' Who |' : ''}${evidence ? ' PRs |' : ''}\n|---|---|---|---|---|---|${linked ? '---|---|' : ''}${owners ? ':---:|' : ''}${evidence ? '---|' : ''}\n` +
+    `**${id.startsWith('F-') ? 'Feature steps' : 'Steps'}**\n\n| Effort | Step | Estimate | Actual | Remaining | Status |${linked ? ' Depends on | Unlocks |' : ''}${runners ? ' Runner |' : ''}${hasAreas ? ' Areas |' : ''}${owners ? ' Who |' : ''}${evidence ? ' PRs |' : ''}\n|---|---|---|---|---|---|${linked ? '---|---|' : ''}${runners ? '---|' : ''}${hasAreas ? '---|' : ''}${owners ? ':---:|' : ''}${evidence ? '---|' : ''}\n` +
     ordered
       .filter((t) => !done(t))
       .map(
         (t) =>
-          `| ${stepSize(t)} | <a id="${t.id.toLowerCase()}"></a>${t.id} — ${cell(t.title)} | ${stepEstimate(t.effort)} | ${stepActual(t)} | ${stepRemaining(t.effort, t.status)} | ${status(t)} |${owners ? ` ${who(t)} |` : ''}${evidence ? ` ${prText(t, repository) || '—'} |` : ''}\n`,
+          `| ${stepSize(t)} | <a id="${t.id.toLowerCase()}"></a>${t.id} — ${cell(t.title)} | ${stepEstimate(t.effort)} | ${stepActual(t)} | ${stepRemaining(t.effort, t.status)} | ${status(t)} |${runners ? ` ${t.runner ?? '—'} |` : ''}${hasAreas ? ` ${t.areas?.join(', ') || '—'} |` : ''}${owners ? ` ${who(t)} |` : ''}${evidence ? ` ${prText(t, repository) || '—'} |` : ''}\n`,
       )
       .join('') + // B-043: no row line when every step is done, so the Total row follows the header
     totalRow(steps) +
     (linked ? ' | |' : '') +
+    (runners ? ' |' : '') +
+    (hasAreas ? ' |' : '') +
     (owners ? ' |' : '') +
     (evidence ? ' |' : '') +
     '\n\n' +
@@ -621,7 +739,7 @@ function featurePlan(text, id, tasks, repository, ownerHref = (link) => link) {
   if (!details) throw Error('Feature plan requires record details: ' + id);
   return text.slice(0, details.index) + table + text.slice(details.index);
 }
-function compactDetails(text, relRecord) {
+function compactDetails(text, relRecord, relNotes) {
   const m = /^(<details>\n(?:<summary>[^\n]*<\/summary>\n)?)([\s\S]*?)^<\/details>/m.exec(text);
   if (!m) return text;
   const lines = m[2].split('\n');
@@ -630,7 +748,10 @@ function compactDetails(text, relRecord) {
   if (start >= 0) {
     for (let i = start; i < lines.length && lines[i].startsWith('|'); i++) tableLines.push(lines[i]);
   }
-  const body = `[Full notes & evidence](${relRecord})` + (tableLines.length ? '\n\n' + tableLines.join('\n') : '');
+  const body =
+    `[Full notes & evidence](${relRecord})` +
+    (relNotes ? ` · [Notes](${relNotes})` : '') +
+    (tableLines.length ? '\n\n' + tableLines.join('\n') : '');
   return text.slice(0, m.index) + `${m[1]}\n${body}\n\n</details>` + text.slice(m.index + m[0].length);
 }
 // Work-queue order (F-055): rank each active record by tools/backlog-queue.mjs over the ID-ordered ledger, its
@@ -693,6 +814,11 @@ function dependencyLinks(root, config, tasks = null) {
       if (t.parent === record.id) depends.push(stepLink(d.id, d.parent));
       if (d.parent === record.id) unlocks.push(stepLink(t.id, t.parent));
     }
+    // F-095-T01: an open step's external prerequisites not yet recorded as met.
+    for (const t of steps)
+      if (t.parent === record.id && open(t))
+        for (const d of waitsOn(t))
+          if (EXTERNAL_STEP.test(d)) depends.push(externalRef(d, config.externalRepositories));
     links.set(record.id, {
       depends: [...new Set(depends)].join(', ') || '—',
       unlocks: [...new Set(unlocks)].join(', ') || '—',
@@ -719,7 +845,7 @@ function remainingCell(steps) {
 // The generated summary table (F-059): the authored Signal | Priority | Status | Effort table gains Remaining, Depends
 // on and Unlocks (when the dependency helper is adopted) and the human-action kind as Procedures and Decisions cells
 // (8.0.0: 🧑 where the cue is Procedure, Decision or Both, — otherwise; F-068: also where a ready owner step asks for
-// that kind, so a record an agent can advance still shows what waits on the owner), and the authored human-action
+// that kind, B-156: ⏳ before the face while it waits, so a record an agent can advance still shows what waits on the owner), and the authored human-action
 // line keeps only its icon and sentence. F-063: Signal merges into Status ("🔴 Open"), and Effort is read from the remaining
 // agent hours when every open step is in hours. Record sources keep the authored form.
 export const HUMAN_LINE = /^(🧑|💻) \*\*→ Human action required: (Procedure|Decision|Both|No)\*\*<br \/>(.+)$/m;
@@ -735,18 +861,19 @@ export const humanCells = (kind) => [
   ['Procedure', 'Both'].includes(kind) ? PROCEDURE : '—',
   ['Decision', 'Both'].includes(kind) ? DECISION : '—',
 ];
-// F-068: the kinds asked by a record's ready owner steps: not started (planned or ready; once implemented the owner
+// F-068: the kinds asked by a record's open owner steps (B-156: ⏳ before the face while they wait): not started (planned or ready; once implemented the owner
 // has acted), effort.ownerKind set, every prerequisite step verified or closed, as task-claims reads a prerequisite
 // (one the catalogue does not hold counts as open).
 function ownerAsks(steps, all) {
   const done = new Set(all.filter((t) => ['verified', 'closed'].includes(t.status)).map((t) => t.id));
-  const kinds = steps
-    .filter(
-      (t) =>
-        ['planned', 'ready'].includes(t.status) && t.effort?.ownerKind && (t.dependsOn ?? []).every((d) => done.has(d)),
-    )
-    .map((t) => t.effort.ownerKind);
-  return [kinds.some((k) => k !== 'decision'), kinds.some((k) => k !== 'procedure')];
+  const open = steps.filter((t) => ['planned', 'ready'].includes(t.status) && t.effort?.ownerKind);
+  const ready = (t) => !notBeforeOf(t) && waitsOn(t).every((d) => done.has(d));
+  // B-156 (owner decision 2026-12-10): a waiting owner step marks its cell too, with ⏳ before the face; a ready one wins.
+  const cell = (icon, other) => {
+    const asking = open.filter((t) => t.effort.ownerKind !== other);
+    return asking.some(ready) ? icon : asking.length ? `${WAITING} ${icon}` : null;
+  };
+  return [cell(PROCEDURE, 'decision'), cell(DECISION, 'procedure')];
 }
 // F-073 (8.10.0): whether an agent can move the record now: 🤖 a planned or ready step with agent work (no ownerKind, or
 // agent hours on a step not yet split) has every prerequisite verified or closed, ⏳ such steps all wait, — none.
@@ -763,9 +890,11 @@ function agentNow(steps, all) {
   );
   if (verify) return AGENT;
   if (!open.length) return '—';
-  return open.some((t) => (t.dependsOn ?? []).every((d) => done.has(d))) ? AGENT : WAITING;
+  return open.some((t) => waitsOn(t).every((d) => done.has(d)) && !notBeforeOf(t)) ? AGENT : WAITING;
 }
-function summaryTable(text, id, { remaining, size, links, asks = [false, false], agent = null }) {
+// B-156: a ready owner step's face, else the record's own cue (the owner acts now), else a waiting step's ⏳ mark.
+const ownerCell = (asked, hand) => (asked && !asked.startsWith(WAITING) ? asked : hand !== '—' ? hand : (asked ?? '—'));
+function summaryTable(text, id, { remaining, size, links, asks = [null, null], agent = null }) {
   const lines = text.split('\n');
   const at = lines.findIndex(
     (l, i) =>
@@ -785,6 +914,7 @@ function summaryTable(text, id, { remaining, size, links, asks = [false, false],
     return text;
   }
   const human = HUMAN_LINE.exec(text);
+  const hand = human ? humanCells(human[2]) : ['—', '—'];
   const extra = [
     ['Remaining', remaining],
     ...(links
@@ -794,8 +924,8 @@ function summaryTable(text, id, { remaining, size, links, asks = [false, false],
         ]
       : []),
     ...(agent ? [['Agent', agent]] : []),
-    ['Procedures', asks[0] ? PROCEDURE : human ? humanCells(human[2])[0] : '—'],
-    ['Decisions', asks[1] ? DECISION : human ? humanCells(human[2])[1] : '—'],
+    ['Procedures', ownerCell(asks[0], hand[0])],
+    ['Decisions', ownerCell(asks[1], hand[1])],
   ];
   const [signal, priority, status, effort] = lines[at + 2]
     .trim()
@@ -882,14 +1012,420 @@ function queueRank(root, config, plannedTasks = null) {
   sorted.forEach(place);
   return new Map(out.map((r, i) => [r.id + '.md', i]));
 }
+// F-125-T03: a record kept as `<ID>.json` (the fields a person decides) and `<ID>.md` (prose under ## Issue, ## Reproduce,
+// ## Check and ## Notes). Status, size, human action, next, depends on and unlocks are computed from the steps and
+// never authored; the record is rendered in the Markdown form, so every reader of that form reads both during migration.
+const RECORD_FIELDS = new Set([
+  'version',
+  'id',
+  'kind',
+  'title',
+  'priority',
+  'opened',
+  'hold',
+  'components',
+  'decisions',
+  'mock',
+  'verification',
+  'reviewed',
+]);
+const MOCK_KEYS = ['picture', 'source', 'approved', 'by'];
+const DERIVED_FIELDS = [
+  'status',
+  'signal',
+  'size',
+  'effort',
+  'remaining',
+  'agentHours',
+  'ownerHours',
+  'dependsOn',
+  'unlocks',
+  'human',
+  'humanAction',
+  'next',
+  'estimates',
+];
+const isDay = (d) =>
+  typeof d === 'string' &&
+  /^\d{4}-\d{2}-\d{2}$/.test(d) &&
+  Number.isFinite(Date.parse(d)) &&
+  new Date(d).toISOString().startsWith(d);
+function jsonRecord(root, config, id, steps) {
+  const read = readJSON(local(root, `${config.records}/${id}.json`));
+  const data = read && typeof read === 'object' && !Array.isArray(read) ? read : {};
+  const bad = (why) => {
+    throw Error(`${id}: ${why} (docs/work/records/${id}.json)`);
+  };
+  for (const key of Object.keys(data)) {
+    if (DERIVED_FIELDS.includes(key)) bad(`${key} is derived from the steps; remove it`);
+    if (!RECORD_FIELDS.has(key)) bad(`unknown field ${key}`);
+  }
+  if (data.version !== 1) bad('version must be 1');
+  if (data.id !== id) bad(`id must be ${id}`);
+  if (data.kind !== (id.startsWith('B-') ? 'bug' : 'feature'))
+    bad(`kind must be ${id.startsWith('B-') ? 'bug' : 'feature'}`);
+  if (typeof data.title !== 'string' || !data.title.trim() || data.title.includes('\n')) bad('title must be one line');
+  if (!/^P[123]$/.test(data.priority)) bad('priority must be P1, P2 or P3');
+  for (const key of ['opened', 'reviewed']) if (!isDay(data[key])) bad(`${key} must be a YYYY-MM-DD date`);
+  const hold = data.hold ?? null;
+  if (hold !== null && (!['Blocked', 'Investigate'].includes(hold.state) || typeof hold.why !== 'string' || !hold.why))
+    bad('hold must be {state: "Blocked" or "Investigate", why}');
+  for (const key of ['components', 'decisions'])
+    if (data[key] !== undefined && (!Array.isArray(data[key]) || data[key].some((v) => typeof v !== 'string' || !v)))
+      bad(`${key} must be a list of paths or links`);
+  const mockPath = (p, image = false) => {
+    if (
+      typeof p !== 'string' ||
+      /[\s\\]/.test(p) ||
+      !/^docs\/design\/[^/]+\/.+$/.test(p) ||
+      p.split('/').some((seg) => !seg || seg === '.' || seg === '..') ||
+      (image && !/\.(?:png|jpe?g|webp|svg|gif|avif)$/i.test(p))
+    )
+      return false;
+    try {
+      const full = local(root, p);
+      return existsSync(full) && statSync(full).isFile();
+    } catch {
+      return false;
+    }
+  };
+  const m = data.mock ?? null;
+  // one picture, or a list of them (one per width), each an image in the source's folder
+  const pictures = Array.isArray(m?.picture) ? m.picture : [m?.picture];
+  if (
+    data.mock !== undefined &&
+    (!m ||
+      typeof m !== 'object' ||
+      Array.isArray(m) ||
+      !MOCK_KEYS.every((k) => k in m) ||
+      Object.keys(m).some((k) => !MOCK_KEYS.includes(k)) ||
+      !pictures.length ||
+      new Set(pictures).size !== pictures.length ||
+      !mockPath(m.source) ||
+      pictures.some((p) => !mockPath(p, true) || p.split('/')[2] !== m.source.split('/')[2]) ||
+      !isDay(m.approved) ||
+      typeof m.by !== 'string' ||
+      !m.by.trim() ||
+      /[\r\n]/.test(m.by))
+  )
+    bad(
+      'mock must be {picture, source, approved: "YYYY-MM-DD", by} with existing files under docs/design/<feature>/ (picture an image or a list of them)',
+    );
+  const v = data.verification ?? null;
+  if (v !== null && (!isDay(v.date) || ['method', 'result', 'evidence'].some((k) => typeof v[k] !== 'string' || !v[k])))
+    bad('verification must be {date, method, result, evidence}');
+  const proseFile = `${config.records}/${id}.md`;
+  const prose = readFileSync(local(root, proseFile), 'utf8').replace(/\r\n/g, '\n');
+  if (!prose.startsWith(`# ${id}\n`)) throw Error(`${id}.md: prose starts with "# ${id}"`);
+  if (/^\s*\|/m.test(prose)) throw Error(`${id}.md: prose holds a table; its fields belong in ${id}.json`);
+  // F-125-T04: `<details>` as inline code is prose about it (an escaped backtick opens no code span); a status line
+  // is refused anywhere.
+  const outsideCode = prose.replace(/\\`/g, '').replace(/`[^`\n]*`/g, '');
+  if (/<details>/.test(outsideCode) || /Human action required/.test(prose))
+    throw Error(`${id}.md: prose holds a status line or <details>`);
+  const found = [...prose.matchAll(/^## (.+)\n([\s\S]*?)(?=^## |(?![\s\S]))/gm)].map((m) => [m[1].trim(), m[2].trim()]);
+  // F-125-T04 review: the rendered record shows only these sections, so another or a repeated one would lose words.
+  for (const [i, [name]] of found.entries()) {
+    if (!['Issue', 'Reproduce', 'Check', 'Notes'].includes(name)) throw Error(`${id}.md: unknown section ${name}`);
+    if (found.findIndex(([n]) => n === name) !== i) throw Error(`${id}.md: repeated section ${name}`);
+  }
+  const sections = new Map(found);
+  const cellText = (name) => {
+    const text = sections.get(name);
+    if (!text) throw Error(`${id}.md: missing ## ${name}`);
+    return text
+      .replace(/\\/g, '\\\\')
+      .replace(/\|/g, '\\|')
+      .replace(/\s*\n\s*/g, ' ');
+  };
+  const status =
+    hold?.state ??
+    (v
+      ? 'Verified'
+      : steps.length && steps.every((t) => t.status !== 'planned' && t.status !== 'ready')
+        ? 'Implemented'
+        : 'Open');
+  const cues = { Open: '🔴', Investigate: '🟠', Implemented: '🟡', Verified: '🟢', Blocked: '🟣' };
+  const marker = status === 'Blocked' ? '◻️' : { P1: '🔺', P2: '🔶', P3: '🔹' }[data.priority];
+  const open = steps.filter((t) => t.status !== 'closed');
+  const size = recordSize(steps) ?? (open.length ? stepSize(open.at(-1)) : '🟢 Small');
+  const notes = [
+    hold && `${hold.state}: ${hold.why}`,
+    mergedNotes(sections.get('Notes'), noteFragments(root, config, id)),
+  ].filter(Boolean);
+  const list = (key) => (data[key]?.length ? data[key].join(', ') : '—');
+  return (
+    `### ${id}\n\n**${data.title}**\n\n| Signal | Priority | Status | Effort |\n|:---:|---|---|---|\n` +
+    `| ${cues[status]} | ${marker} ${data.priority} | ${status} | ${size} |\n\n` +
+    `💻 **→ Human action required: No**<br />Next: from tasks.\n\n| | |\n|---|---|\n` +
+    `| **Issue** | ${cellText('Issue')} |\n| **Reproduce** | ${cellText('Reproduce')} |\n| **Check** | ${cellText('Check')} |\n\n` +
+    `<details>\n<summary>Next action, estimates and evidence</summary>\n\n` +
+    `**Next action / closure evidence:** ${notes.join(' ') || '—'}\n\n**Estimates:** from the steps.\n\n` +
+    `| Field | Value |\n|---|---|\n| PR / evidence | — |\n| Components | ${list('components')} |\n` +
+    `| Decisions | ${list('decisions')} |\n` +
+    (m
+      ? `| Mock | ${[pictures.join(', '), m.source, m.approved, m.by.trim()].join(' · ').replace(/\\/g, '\\\\').replace(/\|/g, '\\|')} |\n`
+      : '') +
+    `| Opened | ${data.opened} |\n` +
+    `| Verification | ${v ? [v.date, v.method, v.result, v.evidence].join(' · ').replace(/\\/g, '\\\\').replace(/\|/g, '\\|') : 'Pending'} |\n` +
+    `| Reviewed | ${data.reviewed} |\n\n</details>\n\n---\n\n`
+  );
+}
+// B-189-T03: a record's notes may be one file per note, <ID>/<YYYY-MM-DD>-<HHMM>-<slug>.md (UTC time; names without
+// one stay valid) in the notes folder beside the records folder (docs/work/notes), so parallel PRs that each add a
+// note never edit the same file.
+export const notesDir = (config) => `${dirname(config.records)}/notes`;
+const NOTE_FILE = /^(\d{4}-\d{2}-\d{2})-(?:(\d{4})-)?[a-z0-9]+(?:-[a-z0-9]+)*\.md$/;
+// Newest first: by day, then time (an untimed note after the timed ones of its day), then file name. A relative link
+// is rewritten from the note's folder to the record's, where the rendered notes stand.
+function noteFragments(root, config, id) {
+  const rel = `${notesDir(config)}/${id}`;
+  const folder = local(root, rel);
+  if (!existsSync(folder)) return [];
+  const recordFile = local(root, `${config.records}/${id}.md`);
+  return readdirSync(folder)
+    .filter((name) => !name.startsWith('.')) // .DS_Store and the like
+    .map((name) => {
+      const [, date, time = ''] = NOTE_FILE.exec(name) ?? [];
+      if (!isDay(date) || (time && (time.slice(0, 2) > '23' || time.slice(2) > '59')))
+        throw Error(`${rel}/${name}: a note file is named <YYYY-MM-DD>-<HHMM>-<lowercase-slug>.md`);
+      // B-195: every refusal names the note, so the backlog index can tie it to its record
+      if (!statSync(join(folder, name)).isFile()) throw Error(`${rel}/${name}: a notes folder holds no subfolder`);
+      const text = readFileSync(join(folder, name), 'utf8').trim();
+      if (!text) throw Error(`${rel}/${name}: the note is empty`);
+      if (/^\s*\|/m.test(text)) throw Error(`${rel}/${name}: a note holds no table`);
+      let moved;
+      try {
+        moved = relocateLinks(text, join(folder, name), recordFile);
+      } catch (e) {
+        throw Error(`${rel}/${name}: ${e.message}`);
+      }
+      return { date, key: `${date} ${time}`, name, text: moved.replace(/\s*\n\s*/g, ' ') };
+    })
+    .sort((a, b) => (a.key === b.key ? (a.name < b.name ? -1 : 1) : a.key < b.key ? 1 : -1));
+}
+// The record's own ## Notes paragraphs keep their order; each fragment goes before the first dated paragraph older
+// than it, the rest after them.
+function mergedNotes(inline, fragments) {
+  const out = [];
+  const rest = [...fragments];
+  for (const paragraph of inline ? inline.split(/\n\s*\n/) : []) {
+    const date = /^\**(\d{4}-\d{2}-\d{2})/.exec(paragraph)?.[1];
+    while (date && rest.length && rest[0].date > date) out.push(rest.shift());
+    out.push(paragraph.replace(/\s*\n\s*/g, ' '));
+  }
+  out.push(...rest);
+  return out.map((n) => (typeof n === 'string' ? n : `${n.date}: ${n.text}`)).join(' ');
+}
+// The Markdown form of an active record: its source file, or the rendering of its JSON form (F-125-T03).
+export function recordText(root, config, file, tasks) {
+  const id = file.slice(0, -3);
+  if (!existsSync(local(root, `${config.records}/${id}.json`)))
+    return readFileSync(local(root, config.records + '/' + file), 'utf8');
+  // Without plans (taskCatalog reading the record IDs) the steps are not loaded yet. With plans but without
+  // featurePlans, renderLedger refuses the "Next: from tasks." line this form renders.
+  return jsonRecord(
+    root,
+    config,
+    id,
+    (tasks ?? []).filter((t) => t.parent === id),
+  );
+}
+// F-125-T04: `work-items migrate`, once the records are files, converts each Markdown record to its JSON fields and
+// prose. Derived values (signal, status, size, the human-action cue, the Estimates line) are dropped; every other word
+// is kept, in a field or as a note, and a record whose conversion would lose one is refused. Nothing is written unless
+// every record converts.
+const RECORD_STATES = ['Open', 'Investigate', 'Implemented', 'Verified', 'Blocked'];
+// A list cell's entries: split at ", " outside links and code.
+function splitList(value) {
+  const out = [];
+  let depth = 0,
+    code = false,
+    start = 0;
+  for (let i = 0; i < value.length; i++) {
+    const c = value[i];
+    if (c === '`') code = !code;
+    else if (!code && (c === '[' || c === '(')) depth++;
+    else if (!code && (c === ']' || c === ')')) depth--;
+    else if (!code && depth === 0 && c === ',' && value[i + 1] === ' ') {
+      out.push(value.slice(start, i).trim());
+      start = i + 2;
+    }
+  }
+  out.push(value.slice(start).trim());
+  return out.filter(Boolean);
+}
+const wordsOf = (text) =>
+  new Set(
+    text
+      .toLowerCase()
+      .split(/[^\p{L}\p{N}]+/u)
+      .filter(Boolean),
+  );
+function markdownToJson(id, source, steps) {
+  const text = source.replace(/\r\n/g, '\n');
+  const fail = (why) => {
+    throw Error(`${id}: ${why}`);
+  };
+  const lines = text.split('\n');
+  if (lines[0] !== `### ${id}`) fail(`starts with "### ${id}"`);
+  const cell = (c) => c.trim().replace(/\\\|/g, '|');
+  let title = null,
+    summary = null,
+    human = null,
+    cue = 'No',
+    inDetails = false;
+  const prose = {},
+    fields = new Map(),
+    notes = [],
+    seen = [];
+  for (const line of lines.slice(1)) {
+    let m;
+    if (!line.trim() || line === '---' || /^\|\s*(?:\|\s*)+$/.test(line) || /^\|[\s:|-]+\|$/.test(line)) continue;
+    if (/^\| (?:Signal \| Priority \| Status \| Effort|Field \| Value) \|$/.test(line)) continue;
+    if (line === '<details>') inDetails = true;
+    else if (line === '</details>') inDetails = false;
+    else if (/^<summary>.*<\/summary>$/.test(line)) continue;
+    else if (title === null && (m = /^\*\*(.+)\*\*$/.exec(line))) title = m[1];
+    else if (summary === null && (m = /^\| \S+ \| \S+ (P[123]) \| (\w+) \| [^|]+ \|$/.exec(line)))
+      summary = { priority: m[1], status: m[2] };
+    else if ((m = /Human action required: ([^*]*)\*\*<br \/>(.*)$/.exec(line))) {
+      cue = m[1].trim();
+      human = m[2].trim();
+    } else if ((m = /^\| \*\*(Issue|Reproduce|Check)\*\* \| (.*) \|$/.exec(line))) prose[m[1]] = cell(m[2]);
+    else if ((m = /^\*\*Next action \/ closure evidence:\*\* (.*)$/.exec(line))) {
+      if (m[1].trim() !== '—') notes.push(m[1].trim());
+    } else if (/^\*\*Estimates:\*\*/.test(line)) continue;
+    else if (inDetails && (m = /^\| ([^|]+?) \| (.*) \|$/.exec(line))) {
+      if (fields.has(m[1].trim())) fail(`${m[1].trim()} appears twice`);
+      fields.set(m[1].trim(), cell(m[2]));
+    } else if (/^#/.test(line.trim())) fail(`a heading the conversion does not know: ${line.slice(0, 60)}`);
+    else if (/^\s*\|/.test(line)) fail(`a table row the conversion does not know: ${line.slice(0, 60)}`);
+    else notes.push(line.trim());
+    seen.push(line);
+  }
+  if (!title) fail('no **title** line');
+  if (!summary) fail('no summary row');
+  for (const name of ['Issue', 'Reproduce', 'Check']) if (!prose[name]) fail(`no ${name} row`);
+  if (summary.status === 'Closed') fail('Closed; close it with work-items close first');
+  // F-125-T04 review: the owner's part is derived from the steps, so a cue no open step backs would be lost.
+  if (cue !== 'No' && !steps.some((t) => t.status !== 'closed' && t.status !== 'verified' && t.effort?.ownerKind))
+    fail(
+      `Human action required: ${cue}, but no open step names effort.ownerKind; record the owner's part as a step first`,
+    );
+  if (!RECORD_STATES.includes(summary.status)) fail(`unknown status ${summary.status}`);
+  const next = human && human !== 'Next: from tasks.' ? human : null;
+  const data = { version: 1, id, kind: id.startsWith('B-') ? 'bug' : 'feature', title, priority: summary.priority };
+  for (const key of ['Opened', 'Reviewed']) {
+    if (!isDay(fields.get(key))) fail(`${key} is not a YYYY-MM-DD date`);
+    data[key.toLowerCase()] = fields.get(key);
+    fields.delete(key);
+  }
+  if (['Blocked', 'Investigate'].includes(summary.status)) {
+    const why = next?.replace(/^Next: /, '') || notes[0];
+    if (!why) fail(`${summary.status} without a reason in Next or the evidence line`);
+    data.hold = { state: summary.status, why };
+  } else if (next) notes.unshift(next);
+  for (const key of ['Components', 'Decisions']) {
+    const value = fields.get(key);
+    fields.delete(key);
+    if (value && value !== '—') data[key.toLowerCase()] = splitList(value);
+  }
+  const mock = fields.get('Mock');
+  fields.delete('Mock');
+  if (mock && mock !== '—') {
+    const [picture, source, approved, ...byRest] = mock.split(' · ');
+    const by = byRest.join(' · ').trim();
+    const list = picture?.split(', ') ?? [];
+    if (picture && source && isDay(approved) && by)
+      data.mock = { picture: list.length > 1 ? list : picture, source, approved, by };
+    else notes.push(`Mock: ${mock}`);
+  }
+  const verification = fields.get('Verification') ?? 'Pending';
+  fields.delete('Verification');
+  const parts = verification.split(' · ');
+  if (parts.length === 4 && isDay(parts[0]) && parts.every(Boolean))
+    data.verification = { date: parts[0], method: parts[1], result: parts[2], evidence: parts[3] };
+  else if (summary.status === 'Verified')
+    fail(`Verification "${verification}" is not date · method · result · evidence`);
+  else if (verification !== 'Pending') notes.push(`Verification: ${verification}`);
+  for (const [key, value] of fields) if (value !== '—') notes.push(`${key}: ${value}`);
+  const md =
+    `# ${id}\n\n## Issue\n\n${prose.Issue}\n\n## Reproduce\n\n${prose.Reproduce}\n\n## Check\n\n${prose.Check}\n` +
+    (notes.length ? `\n## Notes\n\n${notes.join('\n\n')}\n` : '');
+  // The diff check: every word a person wrote is in the JSON or the prose.
+  const derived = text
+    .replace(/^\| \S+ \| \S+ P[123] \| \w+ \| [^|]+ \|$/m, '')
+    .replace(/^\S* ?\*\*→ Human action required: [^*]*\*\*<br \/>(?:Next: from tasks\.)?/m, '')
+    .replace(/^\*\*Estimates:\*\*.*$/m, '')
+    .replace(/<summary>.*<\/summary>/, '');
+  const kept = wordsOf(JSON.stringify(data) + '\n' + md);
+  const labels = wordsOf(
+    'Signal Priority Status Effort Field Value Issue Reproduce Check Next action closure evidence ' +
+      'details Opened Reviewed Components Decisions Mock Verification Pending PR',
+  );
+  const lost = [...wordsOf(derived)].filter((w) => !kept.has(w) && !labels.has(w));
+  if (lost.length) fail(`the conversion would lose: ${lost.slice(0, 10).join(', ')}`);
+  const status =
+    data.hold?.state ??
+    (data.verification
+      ? 'Verified'
+      : steps.length && steps.every((t) => t.status !== 'planned' && t.status !== 'ready')
+        ? 'Implemented'
+        : 'Open');
+  return {
+    data,
+    md,
+    change: status === summary.status ? null : `${id}: ${summary.status} → ${status} (from its steps)`,
+  };
+}
+export function migrateRecords(root, config) {
+  if (!config.featurePlans) throw Error('Records as JSON need featurePlans: their Next line comes from the steps');
+  const dir = local(root, config.records);
+  const ids = readdirSync(dir)
+    .filter((f) => /^[BF]-\d{3}\.md$/.test(f) && !existsSync(join(dir, f.slice(0, -3) + '.json')))
+    .map((f) => f.slice(0, -3))
+    .sort();
+  const tasks = taskCatalog(root, config).tasks;
+  const out = ids.map((id) => ({
+    id,
+    ...markdownToJson(
+      id,
+      readFileSync(join(dir, id + '.md'), 'utf8'),
+      tasks.filter((t) => t.parent === id),
+    ),
+  }));
+  const sources = new Map(ids.map((id) => [id, readFileSync(join(dir, id + '.md'), 'utf8')]));
+  // The ledger is derived: rebuilt here, as close rebuilds it. If a write fails or the reader refuses a converted
+  // record, every record goes back to its Markdown form.
+  try {
+    for (const { id, data, md } of out) {
+      writeFileSync(join(dir, id + '.json'), JSON.stringify(data, null, 2) + '\n');
+      writeFileSync(join(dir, id + '.md'), md);
+    }
+    if (ids.length) writeFileSync(join(root, 'docs/BACKLOG.md'), renderLedger(root, config));
+  } catch (e) {
+    for (const [id, text] of sources) {
+      writeFileSync(join(dir, id + '.md'), text);
+      if (existsSync(join(dir, id + '.json'))) unlinkSync(join(dir, id + '.json'));
+    }
+    throw e;
+  }
+  return { converted: ids, status: out.map((r) => r.change).filter(Boolean) };
+}
 export function renderLedger(root, config, withPlans = true) {
   repositorySetting(config);
   const layout = readJSON(local(root, config.layout));
   if (layout.version !== 1 || !Array.isArray(layout.segments)) throw Error('Invalid ledger layout');
   const dir = local(root, config.records),
-    files = existsSync(dir) ? readdirSync(dir).sort() : [],
+    sources = existsSync(dir) ? readdirSync(dir).sort() : [],
+    files = sources.filter((f) => f.endsWith('.md')),
     seen = new Set();
-  for (const file of files) if (!/^[BF]-\d{3}\.md$/.test(file)) throw Error('Unknown record source: ' + file);
+  for (const file of sources)
+    if (!/^[BF]-\d{3}\.(?:md|json)$/.test(file)) throw Error('Unknown record source: ' + file);
+  for (const file of sources)
+    if (file.endsWith('.json') && !files.includes(file.slice(0, -5) + '.md'))
+      throw Error(`${file} needs its prose file ${file.slice(0, -5)}.md`);
   const referenceText =
     layout.segments
       .filter((s) => typeof s.text === 'string')
@@ -900,7 +1436,11 @@ export function renderLedger(root, config, withPlans = true) {
   const referenceIds = new Set(
     [...referenceText.matchAll(/\[([^\]]+)\]:/g)].map((m) => m[1].trim().replace(/\s+/g, ' ').toLowerCase()),
   );
-  const current = existsSync(join(root, 'docs/BACKLOG.md')) ? readFileSync(join(root, 'docs/BACKLOG.md'), 'utf8') : '';
+  // F-096-T04: a built view is never an input, so its recap block is not carried into the next build either.
+  const current =
+    !localViews(config) && existsSync(join(root, 'docs/BACKLOG.md'))
+      ? readFileSync(join(root, 'docs/BACKLOG.md'), 'utf8')
+      : '';
   const derived = current.match(recap)?.[0];
   const plannedTasks = withPlans && config.featurePlans ? taskCatalog(root, config).tasks : null;
   const wantsTotals = withPlans && layout.segments.some((s) => typeof s.text === 'string' && totalsBlock.test(s.text));
@@ -928,14 +1468,14 @@ export function renderLedger(root, config, withPlans = true) {
       const text = derived ? segment.text.replace(recap, derived) : segment.text;
       output += totals ? text.replace(totalsBlock, totals) : text;
     } else if (typeof segment.header === 'string') {
-      output += headerSegment(root, segment.header);
+      output += config.views === 'live' ? '' : headerSegment(root, segment.header, builtViews(config));
     } else if (['B', 'F', 'all'].includes(segment.records)) {
       // "all" lists bugs and features as one list in the ledger order (F-059); B and F keep separate groups.
       const groups = segment.records === 'all' ? ['B', 'F'] : [segment.records];
       if (groups.some((g) => seen.has(g))) throw Error('Duplicate record group');
       for (const g of groups) seen.add(g);
       for (const file of ordered.filter((f) => groups.includes(f[0]))) {
-        const text = readFileSync(local(root, config.records + '/' + file), 'utf8');
+        const text = recordText(root, config, file, stepsOf?.all ?? plannedTasks);
         if (
           !text.startsWith('### ' + file.slice(0, -3) + '\n') ||
           /^### [BF]-\d{3}$/m.test(text.slice(text.indexOf('\n') + 1))
@@ -945,10 +1485,16 @@ export function renderLedger(root, config, withPlans = true) {
           throw Error(`${file.slice(0, -3)}: "Next: from tasks." needs workItems.featurePlans`);
         const relocated = relocateLinks(
           plannedTasks
-            ? featurePlan(text, file.slice(0, -3), plannedTasks, config.repository, (link) =>
-                /^https:\/\//.test(link)
-                  ? link
-                  : relative(local(root, config.records), join(root, link)).replaceAll('\\', '/'),
+            ? featurePlan(
+                text,
+                file.slice(0, -3),
+                plannedTasks,
+                config.repository,
+                (link) =>
+                  /^https:\/\//.test(link)
+                    ? link
+                    : relative(local(root, config.records), join(root, link)).replaceAll('\\', '/'),
+                config.externalRepositories,
               )
             : text,
           local(root, config.records + '/' + file),
@@ -966,12 +1512,15 @@ export function renderLedger(root, config, withPlans = true) {
             })
           : relocated;
         const icon = id.startsWith('F-') ? '✨' : '🐞';
-        const relRecord =
-          (config.records.startsWith('docs/') ? config.records.slice(5) : '../' + config.records) + '/' + file;
+        const fromDocs = (p) => (p.startsWith('docs/') ? p.slice(5) : '../' + p);
+        const relRecord = fromDocs(config.records) + '/' + file;
+        // B-189-T03: the record's prose file does not hold its note fragments; the ledger links their folder too.
+        const notes = `${notesDir(config)}/${id}`;
         output += withPlans
           ? compactDetails(
               rendered.replace(`### ${id}\n`, `### <a id="${id.toLowerCase()}"></a>[${icon} ${id}](#top)\n`),
               relRecord,
+              existsSync(local(root, notes)) && fromDocs(notes) + '/',
             )
           : rendered;
       }
@@ -1038,6 +1587,8 @@ export function resource(value) {
   if (value.split('/').some((part) => part === '..' || part === '.')) throw Error('Invalid resource');
   return value;
 }
+// new.mjs writes it on every new step; it is only read, says nothing about the work and is never claimed (B-201)
+export const PLACEHOLDER_RESOURCE = 'AGENTS.md';
 export function overlaps(a, b) {
   resource(a);
   resource(b);
@@ -1104,6 +1655,14 @@ export function taskCatalog(root, config) {
       'prs',
       'review',
       'ownerLink',
+      'externalMet',
+      'runner',
+      'areas',
+      'category',
+      'marks',
+      'relates',
+      'notBefore',
+      'proposals', // F-137-T01: <path>.md#<anchor>, validated by check:backlog
     ];
     if (
       Object.keys(t).some((k) => !allowed.includes(k)) ||
@@ -1126,7 +1685,81 @@ export function taskCatalog(root, config) {
         new Set(t[k]).size !== t[k].length
       )
         throw Error('Invalid ' + k);
+    // F-095-T01: a prerequisite is a step of this repository or `<repo>:<STEP-ID>` of another; externalMet lists the
+    // external ones this step records as met (each must be one of its own external prerequisites).
+    if (t.dependsOn.some((d) => !TASK.test(d) && !EXTERNAL_STEP.test(d)))
+      throw Error('Invalid dependsOn entry (a step ID or <repo>:<STEP-ID>): ' + file);
+    if (
+      t.externalMet !== undefined &&
+      (!Array.isArray(t.externalMet) ||
+        !t.externalMet.length ||
+        new Set(t.externalMet).size !== t.externalMet.length ||
+        t.externalMet.some((d) => typeof d !== 'string' || !EXTERNAL_STEP.test(d) || !t.dependsOn.includes(d)))
+    )
+      throw Error('Invalid externalMet (external prerequisites of this step in dependsOn): ' + file);
     if (t.effort !== undefined) validateEffort(t.effort, t.status);
+    // F-113: who runs the step (owner, agent, night, codex, gemini or another short label), a data field read by the
+    // solution coordinator's lanes; absent means unknown.
+    if (
+      t.runner !== undefined &&
+      (typeof t.runner !== 'string' || t.runner.length > 40 || !/^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/.test(t.runner))
+    )
+      throw Error('Invalid runner (a lowercase kebab label of up to 40 characters): ' + file);
+    // F-114: project areas this step touches (several per step, lowercase kebab labels), data for grouping in the
+    // coordinator's work graph; absent means untagged.
+    if (
+      t.areas !== undefined &&
+      (!Array.isArray(t.areas) ||
+        !t.areas.length ||
+        t.areas.length > 16 ||
+        new Set(t.areas).size !== t.areas.length ||
+        t.areas.some((a) => typeof a !== 'string' || a.length > 40 || !/^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/.test(a)))
+    )
+      throw Error(
+        'Invalid areas (non-empty list of up to 16 unique lowercase kebab labels of up to 40 characters): ' + file,
+      );
+    if (
+      t.notBefore !== undefined &&
+      (typeof t.notBefore !== 'string' ||
+        !/^\d{4}-\d{2}-\d{2}$/.test(t.notBefore) ||
+        !Number.isFinite(Date.parse(t.notBefore)) ||
+        new Date(t.notBefore).toISOString().slice(0, 10) !== t.notBefore)
+    )
+      throw Error(`Invalid notBefore (a YYYY-MM-DD date): ${file}`);
+    // F-127-T01: what kind of work the step is (nerv docs/decisions/workshop-v2.md §1, owner decision 2026-12-02);
+    // optional until the project records with workItems.categoryRequired that its open steps carry one; verified and
+    // closed steps are history and keep what they had.
+    if (t.category !== undefined && !TASK_CATEGORIES.includes(t.category))
+      throw Error(`Invalid category (one of ${TASK_CATEGORIES.join(', ')}): ${file}`);
+    if (config.categoryRequired && t.category === undefined && !['verified', 'closed'].includes(t.status))
+      throw Error(`${t.id}: a step names its category (workItems.categoryRequired): ${file}`);
+    if (t.marks !== undefined && !validMarks(t.marks))
+      throw Error(
+        `Invalid marks ({ kind: one of ${MARK_KINDS.join(', ')}, label: one line, 120 characters at most }): ${file}`,
+      );
+    // F-129-T01: how this step relates to another that looks alike (check:overlap): overlaps, supersedes, contradicts or
+    // distinct, with why; the other step is one of this repository or <repo>:<STEP-ID>.
+    if (
+      t.relates !== undefined &&
+      (!Array.isArray(t.relates) ||
+        !t.relates.length ||
+        t.relates.length > 32 ||
+        t.relates.some(
+          (r) =>
+            !r ||
+            typeof r !== 'object' ||
+            Object.keys(r).some((k) => !['step', 'kind', 'why'].includes(k)) ||
+            typeof r.step !== 'string' ||
+            (!TASK.test(r.step) && !EXTERNAL_STEP.test(r.step)) ||
+            r.step === t.id ||
+            !RELATES_KINDS.includes(r.kind) ||
+            typeof r.why !== 'string' ||
+            !r.why.trim() ||
+            r.why.length > 500,
+        ) ||
+        new Set(t.relates.map((r) => r.step)).size !== t.relates.length)
+    )
+      throw Error(`Invalid relates (a list of { step, kind: ${RELATES_KINDS.join(' | ')}, why }): ${file}`);
     // F-066: the step's PRs (number and a short note) and its review, so a step PR never edits the record source.
     if (
       t.prs !== undefined &&
@@ -1181,6 +1814,7 @@ export function taskCatalog(root, config) {
     if (visiting.has(id)) throw Error('Task dependency cycle');
     visiting.add(id);
     for (const dep of byId.get(id).dependsOn) {
+      if (EXTERNAL_STEP.test(dep)) continue; // resolved by the solution coordinator, never here
       if (!byId.has(dep)) throw Error('Unknown task prerequisite');
       visit(dep);
     }
@@ -1200,7 +1834,7 @@ export function nextSteps(root, config, limit = 10) {
   const done = new Set(tasks.filter((t) => ['verified', 'closed'].includes(t.status)).map((t) => t.id));
   const rank = (t) => (order.includes(t.parent) ? order.indexOf(t.parent) : order.length);
   const ready = tasks
-    .filter((t) => ['planned', 'ready'].includes(t.status) && (t.dependsOn ?? []).every((d) => done.has(d)))
+    .filter((t) => ['planned', 'ready'].includes(t.status) && !notBeforeOf(t) && waitsOn(t).every((d) => done.has(d)))
     .sort((a, b) => rank(a) - rank(b) || a.id.localeCompare(b.id, 'en', { numeric: true }));
   const who = (t) => (t.effort?.ownerKind ? `owner (${t.effort.ownerKind})` : 'agent');
   const effort = (t) => t.effort?.estimate ?? (t.effort?.agentHours !== undefined ? `${t.effort.agentHours} h` : '?');
@@ -1213,13 +1847,212 @@ export function nextSteps(root, config, limit = 10) {
   return lines;
 }
 
+// F-096-T02: with workItems.views "built" a view git tracks, or would track, is refused.
+function assertViewUncommitted(root, views = 'built') {
+  const git = (...args) => spawnSync('git', ['-C', root, ...args], { encoding: 'utf8' });
+  if (git('rev-parse', '--is-inside-work-tree').status !== 0) return; // not in git: nothing to commit it to
+  if (git('ls-files', '--error-unmatch', '--', 'docs/BACKLOG.md').status === 0)
+    throw Error(`workItems.views is "${views}" but docs/BACKLOG.md is tracked by git: git rm --cached docs/BACKLOG.md`);
+  if (git('check-ignore', '-q', '--', 'docs/BACKLOG.md').status !== 0)
+    throw Error(`workItems.views is "${views}" but docs/BACKLOG.md is not ignored by git: add it to .gitignore`);
+}
+// B-162: a record or step this branch adds that the default branch gained since the branch started takes an ID
+// another branch already landed: refused, with the way on. Nothing to compare without git or the remote branch.
+// It assumes branches land as merge commits (the lander merges with --merge): after a squash merge, a branch started
+// from another unlanded branch would find that branch's records on main under new commits and be refused.
+function assertNewIdsFree(root, config) {
+  const git = (...args) => {
+    const r = spawnSync('git', ['-C', root, ...args], { encoding: 'utf8', maxBuffer: 256 * 1024 * 1024 }); // B-188
+    if (r.error?.code === 'ENOBUFS')
+      throw Error(`git ${args.join(' ')}: the output is over 256 MiB, too large to read`);
+    return r;
+  };
+  const stamp = readJSON(join(root, '.harness.json'));
+  const branch =
+    stamp.defaultBranch ??
+    (git('symbolic-ref', '--short', 'refs/remotes/origin/HEAD')
+      .stdout?.trim()
+      .replace(/^origin\//, '') ||
+      'main');
+  const base = `origin/${branch}`;
+  const start = git('merge-base', 'HEAD', base);
+  if (start.status !== 0) return;
+  const dirs = [config.records, config.tasks].filter(Boolean);
+  const added = git('diff', '--name-only', '--diff-filter=A', start.stdout.trim(), 'HEAD', '--', ...dirs)
+    .stdout.split('\n')
+    .filter(Boolean);
+  const taken = added.filter((f) => git('cat-file', '-e', `${base}:${f}`).status === 0);
+  if (taken.length)
+    throw Error(
+      `${[
+        ...new Set(
+          taken.map((f) =>
+            f
+              .split('/')
+              .pop()
+              .replace(/\.(md|json)$/, ''),
+          ),
+        ),
+      ].join(
+        ', ',
+      )}: already on ${base}, added there since this branch started; renumber to the next free ID (node tools/new.mjs takes it)`,
+    );
+  // B-167: another open PR that adds the same record or step file takes the same ID; the PR of the CI event (else the
+  // checked-out branch) is this one. A merge train (train/…) holds its members' records, so a train and its members
+  // are no clash. B-196: a PR stacked on another PR's branch carries that branch's records, so the PRs it stacks on
+  // (its base, that base's base) are no clash either; the base comes from the CI event, else from gh's list.
+  // gh lists modified files too.
+  // Nothing to compare when gh does not answer (a private repository's CI token without pull-requests: read).
+  if (!added.length) return;
+  let event;
+  try {
+    event = JSON.parse(readFileSync(process.env.GITHUB_EVENT_PATH, 'utf8')).pull_request;
+  } catch {
+    /* not a CI pull request run */
+  }
+  const current = event?.head?.ref ?? git('rev-parse', '--abbrev-ref', 'HEAD').stdout.trim();
+  if (current.startsWith('train/')) return;
+  const r = spawnSync(
+    'gh',
+    [
+      'pr',
+      'list',
+      '--state',
+      'open',
+      '--limit',
+      '200',
+      '--json',
+      'number,headRefName,baseRefName,isCrossRepository,files',
+    ],
+    {
+      cwd: root,
+      encoding: 'utf8',
+      timeout: 20_000,
+      maxBuffer: 64 * 1024 * 1024,
+    },
+  );
+  let prs;
+  try {
+    prs = JSON.parse(r.stdout);
+  } catch {
+    /* no answer */
+  }
+  if (r.status !== 0 || !Array.isArray(prs)) {
+    if (process.env.GITHUB_ACTIONS)
+      process.stderr.write('! work-items check could not list open PRs: their IDs were not compared.\n');
+    return;
+  }
+  const mine = new Set(added.map((f) => f.split('/').pop()));
+  const stackedOn = new Set();
+  // a branch name names a PR of this repository only (a fork's main is not ours); the chain ends at the default branch
+  const own = prs.filter((pr) => !pr.isCrossRepository);
+  let stackBase = event?.base?.ref ?? own.find((pr) => pr.headRefName === current)?.baseRefName;
+  for (
+    let pr;
+    stackBase !== branch && (pr = own.find((p) => p.headRefName === stackBase)) && !stackedOn.has(pr.number);
+    stackBase = pr.baseRefName
+  )
+    stackedOn.add(pr.number);
+  const clashes = prs
+    .filter(
+      (pr) =>
+        pr.number !== event?.number &&
+        (pr.isCrossRepository || pr.headRefName !== current) && // B-197: a fork's same-name branch
+        !pr.headRefName?.startsWith('train/') &&
+        !stackedOn.has(pr.number),
+    )
+    .map((pr) => ({
+      pr: pr.number,
+      ids: [
+        ...new Set(
+          (pr.files ?? [])
+            .map((f) =>
+              String(f.path ?? '')
+                .split('/')
+                .pop(),
+            )
+            .filter((name) => mine.has(name))
+            .map((name) => name.replace(/\.(md|json)$/, '')),
+        ),
+      ],
+    }))
+    .filter((c) => c.ids.length);
+  if (clashes.length)
+    throw Error(
+      clashes.map((c) => `${c.ids.join(', ')}: also added by open PR #${c.pr}`).join('; ') +
+        '; renumber to the next free ID (node tools/new.mjs takes it)',
+    );
+}
+// F-140-T01 (review): a coordinator below 13, or one reading a stamp below 13, takes an unset views as "committed" and
+// fails on a ledger the repository no longer commits; until the stamp names 13 the setting is written out.
+function assertViewsNamed(root) {
+  const stamp = readJSON(join(root, '.harness.json'));
+  if (stamp.workItems.views === undefined && Number(String(stamp.version).split('.')[0]) < 13)
+    throw Error(
+      `workItems.views is unset but .harness.json names ${stamp.version}: coordinators read that as committed views and fail on the ledger git ignores; set "views": "built" in workItems, or "views": "committed" with a viewsReason to keep committing the ledger, or reconcile, moving .harness.json's version to 13 or later, where unset means built`,
+    );
+}
+// F-096-T04: the readers of docs/BACKLOG.md (check-backlog, check-freshness, the dependency, queue and maintenance
+// checks, reconcile-draft) call these first. With built views the ledger is a build output: they read a fresh build,
+// never what an earlier build left on disk. Committed views: nothing changes (null, false).
+export function builtLedger(root = process.cwd()) {
+  const config = settings(root);
+  return config && localViews(config) ? renderLedger(root, config) : null;
+}
+export function buildView(root = process.cwd()) {
+  const ledger = builtLedger(root);
+  if (ledger === null) return false;
+  assertViewUncommitted(root, settings(root).views);
+  writeFileSync(join(root, 'docs/BACKLOG.md'), ledger);
+  return true;
+}
 export function checkWorkItems(root = process.cwd()) {
   const config = settings(root);
   if (!config) return { enabled: false };
-  const expected = renderLedger(root, config),
-    actual = readFileSync(join(root, 'docs/BACKLOG.md'), 'utf8');
-  if (normalizeLedger(expected) !== normalizeLedger(actual))
+  // B-164: once any record is JSON and prose, a Markdown record with no JSON file (from a branch cut before the
+  // migration) is refused: its status and effort would come from table rows the migration removed.
+  const sourceDir = local(root, config.records);
+  const sources = existsSync(sourceDir) ? readdirSync(sourceDir) : [];
+  if (sources.some((f) => /^[BF]-\d{3}\.json$/.test(f)))
+    for (const f of sources.filter((x) => /^[BF]-\d{3}\.md$/.test(x)))
+      if (!sources.includes(f.slice(0, -3) + '.json'))
+        throw Error(
+          `${f} has no ${f.slice(0, -3)}.json: the records are kept as JSON and prose; run work-items migrate (node tools/work-items.mjs migrate)`,
+        );
+  // B-189-T03: a notes folder belongs to an active record kept as JSON; the ledger shows no other's. One left by a PR
+  // that raced the record's close goes into the archive, which only grows (BACKLOG-RULES, closure).
+  const notesRel = notesDir(config);
+  for (const name of existsSync(local(root, notesRel)) ? readdirSync(local(root, notesRel)) : []) {
+    if (name.startsWith('.') || sources.includes(`${name}.json`)) continue;
+    const archiveDir = local(root, 'docs/archive');
+    const archive = (existsSync(archiveDir) ? readdirSync(archiveDir) : [])
+      .filter((f) => /^backlog-\d{4}\.md$/.test(f))
+      .sort()
+      .reverse()
+      // every heading form the archives use: "### F-001", words after the ID, an anchored and linked ID
+      .find((f) =>
+        new RegExp(`^#{2,4} (?:<a id="[^"]*"></a>)?\\[?(?:\\S+ )?${name}(?![\\w-])`, 'm').test(
+          readFileSync(join(archiveDir, f), 'utf8'),
+        ),
+      );
+    throw Error(
+      archive
+        ? `${notesRel}/${name}: ${name} was closed into docs/archive/${archive}: add each note to its entry there as a new dated line (the archive only grows); keep ${notesRel}/${name} and ask the owner what to do with it`
+        : `${notesRel}/${name}: ${name} is not an active record kept as JSON, and no docs/archive/backlog-<year>.md names it: keep the folder and ask the owner`,
+    );
+  }
+  const expected = renderLedger(root, config);
+  let actual = expected;
+  if (localViews(config)) {
+    // Checks run on the sources and a fresh build: what is on disk is replaced, never read.
+    assertViewsNamed(root);
+    assertViewUncommitted(root, config.views);
+    writeFileSync(join(root, 'docs/BACKLOG.md'), expected);
+  } else if (
+    normalizeLedger(expected) !== normalizeLedger((actual = readFileSync(join(root, 'docs/BACKLOG.md'), 'utf8')))
+  )
     throw Error('Backlog differs from record sources; run work-items build');
+  assertNewIdsFree(root, config);
   const catalog = taskCatalog(root, config);
   // B-043: a verified or closed step has no remaining work; hours left on it keep counting in the totals.
   const doneWithHours = catalog.tasks
@@ -1285,7 +2118,7 @@ export function checkWorkItems(root = process.cwd()) {
       (t) =>
         t.effort?.ownerKind &&
         !t.ownerLink &&
-        ((['planned', 'ready'].includes(t.status) && t.dependsOn.every((d) => settled.has(d))) ||
+        ((['planned', 'ready'].includes(t.status) && !notBeforeOf(t) && waitsOn(t).every((d) => settled.has(d))) ||
           (t.status === 'implemented' && (t.effort.ownerHours ?? 0) > 0)),
     )
     .map((t) => t.id);
@@ -1296,7 +2129,8 @@ export function checkWorkItems(root = process.cwd()) {
         !['verified', 'closed'].includes(t.status) &&
         (t.effort?.ownerHours ?? 0) > 0 &&
         !t.effort?.ownerKind &&
-        t.dependsOn.every((d) => settled.has(d)),
+        !notBeforeOf(t) &&
+        waitsOn(t).every((d) => settled.has(d)),
     )
     .map((t) => t.id);
   // F-073: one actor per step. An open step that asks for owner work and also has agent hours, or asks for both a
@@ -1310,7 +2144,13 @@ export function checkWorkItems(root = process.cwd()) {
     )
     .map((t) => t.id);
   const recordsDir = local(root, config.records);
-  const active = new Set(existsSync(recordsDir) ? readdirSync(recordsDir).map((f) => f.slice(0, -3)) : []);
+  const active = new Set(
+    existsSync(recordsDir)
+      ? readdirSync(recordsDir)
+          .filter((f) => f.endsWith('.md'))
+          .map((f) => f.slice(0, -3))
+      : [],
+  );
   const recordLevelDependencies = [...active].sort().flatMap((id) => {
     const row = /^\| *Depends on *\| *(.*?) *\|$/m.exec(readFileSync(join(recordsDir, id + '.md'), 'utf8'));
     return row
@@ -1326,7 +2166,7 @@ export function checkWorkItems(root = process.cwd()) {
   const stepsOf = new Map();
   for (const t of catalog.tasks) stepsOf.set(t.parent, [...(stepsOf.get(t.parent) ?? []), t]);
   const proseBlockers = [...active].sort().flatMap((id) => {
-    const text = readFileSync(join(recordsDir, id + '.md'), 'utf8');
+    const text = recordText(root, config, id + '.md', catalog.tasks);
     const next = /^\*\*Next action \/ closure evidence:\*\* *(.*)$/m.exec(text)?.[1] ?? '';
     // The newest entry, so history is not read as current: entries start with a date ("YYYY-MM-DD:", "**YYYY-MM-DD:**"
     // or "YYYY-MM-DD —"); the entry with the latest date counts, wherever it stands. Undated text counts whole.
@@ -1339,8 +2179,8 @@ export function checkWorkItems(root = process.cwd()) {
     const named = new Set();
     for (const sentence of `${newest} ${check}`.split(/(?<=[.;])\s+/))
       if (WAITING_WORDS.test(sentence) && !/\bno longer\b/i.test(sentence))
-        // A step ID (F-001-T02) names its record.
-        for (const m of sentence.matchAll(/\b([BF]-\d{3})(?:-T\d+)?\b/g))
+        // A step ID (F-001-T02) names its record; `repo:F-001` names another repository's record (F-095-T01).
+        for (const m of sentence.matchAll(/(?<![\w:-])([BF]-\d{3})(?:-T\d+)?\b/g))
           if (m[1] !== id && active.has(m[1])) named.add(m[1]);
     return [...named]
       .sort()
@@ -1400,7 +2240,12 @@ export async function closeRecord(
   if (!existsSync(recordFile)) throw Error(`No active record ${id} in ${config.records}`);
   const archiveRel = `docs/archive/backlog-${day.slice(0, 4)}.md`;
   const archiveFile = local(root, archiveRel);
-  let text = readFileSync(recordFile, 'utf8');
+  // F-125-T04: a record kept as JSON and prose is archived in its rendered Markdown form.
+  const jsonFile = local(root, `${config.records}/${id}.json`);
+  const asJson = existsSync(jsonFile);
+  let text = asJson
+    ? recordText(root, config, id + '.md', taskCatalog(root, config).tasks)
+    : readFileSync(recordFile, 'utf8');
   // Only a record whose cue says no human action is waiting may close (cues: No, Procedure, Decision, Both).
   // A reopened record closes again: the archive keeps every closed copy, it only grows.
   const cue = /^.*Human action required:.*$/m.exec(text)?.[0] ?? '';
@@ -1409,10 +2254,10 @@ export async function closeRecord(
   if (config.featurePlans && !existsSync(tasksDir))
     throw Error(`${id}: featurePlans is on but ${config.tasks} is missing`);
   // Git keeps no empty folder: a project without task files (featurePlans off) has no tasks folder on a fresh clone.
-  const steps = (existsSync(tasksDir) ? readdirSync(tasksDir) : [])
+  const allSteps = (existsSync(tasksDir) ? readdirSync(tasksDir) : [])
     .filter((f) => f.endsWith('.json'))
-    .map((f) => ({ file: join(tasksDir, f), task: readJSON(join(tasksDir, f)) }))
-    .filter(({ task }) => task.parent === id);
+    .map((f) => ({ file: join(tasksDir, f), task: readJSON(join(tasksDir, f)) }));
+  const steps = allSteps.filter(({ task }) => task.parent === id);
   const open = steps.filter(({ task }) => !CLOSE_READY.has(task.status)).map(({ task }) => task.id);
   if (open.length) throw Error(`${id} has steps that are not done: ${open.join(', ')}`);
 
@@ -1448,17 +2293,44 @@ export async function closeRecord(
   if (archive.includes('<!-- archive-recap:start -->') && existsSync(fileURLToPath(recapTool)))
     archive = (await import(recapTool.href)).archiveRecap(archive);
 
-  for (const { file, task } of steps) {
-    if (task.status === 'closed') continue;
+  // B-173: a maintenance outcome this record owned is now implemented; its target becomes the archive that holds it.
+  // Read and rewritten in memory before anything is written, so a bad receipt refuses the close and changes nothing.
+  const receiptFile = local(root, 'docs/agents/maintenance-review.json');
+  let receipt = existsSync(receiptFile) ? readJSON(receiptFile) : undefined;
+  const owned = (row) => row.disposition === 'backlog' && row.target === id;
+  if (Array.isArray(receipt?.outcomes) && receipt.outcomes.some(owned)) {
+    const done = `${id} ${closure.replace(/^Closed/, 'closed')}`;
+    receipt.outcomes = receipt.outcomes.map((row) =>
+      owned(row)
+        ? { ...row, disposition: 'implemented', target: archiveRel, evidence: `${String(row.evidence).trim()} ${done}` }
+        : row,
+    );
+  } else receipt = undefined;
+
+  // B-165: a step's ownerLink to the record page follows the record into the archive, closed steps included;
+  // B-171: so does a step of another record that links to it
+  const recordRel = `${config.records}/${id}.md`;
+  const ownerLink = (link) =>
+    typeof link === 'string' && link.split('#')[0] === recordRel ? `${archiveRel}#${id.toLowerCase()}` : link;
+  for (const { file, task } of allSteps) {
+    if (task.parent !== id || task.status === 'closed') {
+      if (ownerLink(task.ownerLink) !== task.ownerLink)
+        writeFileSync(file, JSON.stringify({ ...task, ownerLink: ownerLink(task.ownerLink) }, null, 2) + '\n');
+      continue;
+    }
     const e = { ...task.effort };
     for (const key of ['agentHours', 'ownerHours', 'days']) if (key in e) e[key] = 0;
     e.estimate = '0 remaining';
     e.basis = `${e.basis.trim()} Closed ${day}.`.slice(0, 2000);
-    writeFileSync(file, JSON.stringify({ ...task, status: 'closed', effort: e }, null, 2) + '\n');
+    const link = ownerLink(task.ownerLink); // undefined stays out of the JSON
+    writeFileSync(file, JSON.stringify({ ...task, ownerLink: link, status: 'closed', effort: e }, null, 2) + '\n');
   }
   // Steps first (a rerun skips closed ones), then the archive, then the active record; the ledger is derived.
   writeFileSync(archiveFile, archive);
   unlinkSync(recordFile);
+  if (asJson) unlinkSync(jsonFile);
+  rmSync(local(root, `${notesDir(config)}/${id}`), { recursive: true, force: true }); // B-189-T03: archived above
+  if (receipt) writeFileSync(receiptFile, JSON.stringify(receipt, null, 2) + '\n');
   try {
     writeFileSync(join(root, 'docs/BACKLOG.md'), renderLedger(root, config));
   } catch (e) {
@@ -1466,10 +2338,392 @@ export async function closeRecord(
   }
   return { id, archive: archiveRel, steps: steps.map(({ task }) => task.id), day };
 }
-if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+// F-127-T02: the one-time migration's proposal (nerv docs/decisions/workshop-v2.md §1, "Migration, once"): a category
+// for every step without one, open and closed alike (owner 2026-12-09), from what is there. A step two rules fit, or
+// none, is not guessed: its row says why, for an agent to propose and the owner to confirm. Never writes a step.
+const DOC_PATH = /(^|\/)docs?\/|\.md$/i;
+export function proposeCategories(tasks) {
+  return tasks
+    .filter((t) => t.category === undefined)
+    .map((t) => {
+      const fits = [];
+      if (t.runner === 'owner') fits.push(['owner-check', 'runner owner']);
+      else if (t.effort?.ownerKind) fits.push(['owner-check', `owner step (${t.effort.ownerKind})`]);
+      if (t.runner === 'night') fits.push(['night-run', 'runner night']);
+      const evaluation =
+        (t.capabilities ?? []).find((c) => /evaluat/i.test(c)) ??
+        /\b(evaluate|evaluation|campaign)\b/i.exec(t.title)?.[0];
+      if (evaluation) fits.push(['evaluation', `evaluation: ${evaluation}`]);
+      if (!fits.length) {
+        const res = (t.resources ?? []).filter((r) => r !== PLACEHOLDER_RESOURCE);
+        const links = res.filter((r) => /^https?:\/\//.test(r)),
+          docs = res.filter((r) => !links.includes(r) && DOC_PATH.test(r)),
+          code = res.filter((r) => !links.includes(r) && !DOC_PATH.test(r));
+        // the decision's docs rule is for a docs-only list; any source path makes it code (review of #498)
+        if (code.length) fits.push(['code', `source paths: ${code.join(', ')}`]);
+        else if (docs.length) fits.push(['docs', `documentation paths only: ${docs.join(', ')}`]);
+        else if (links.length) fits.push(['research', `links only: ${links.join(', ')}`]);
+      }
+      const reason =
+        fits.length === 1
+          ? fits[0][1]
+          : fits.length
+            ? `${fits.map((f) => f[0]).join(' and ')} both fit: propose one`
+            : 'nothing to go on (no runner, owner work, evaluation or resources): propose one';
+      return { id: t.id, status: t.status, category: fits.length === 1 ? fits[0][0] : null, reason };
+    });
+}
+// F-094: name the PR in its records before it exists, so opening a PR needs no follow-up commit. GitHub numbers
+// issues, pull requests and discussions from one sequence, so the next PR is usually the newest of the three plus one
+// (a transferred or deleted item can shift it). The records are edited and pushed with that number, then the PR is
+// opened; if the number was taken meanwhile, the records are renamed to the real one in a follow-up commit.
+const PR_PLACEHOLDER = /(?<!["“`'])\bthis PR\b(?!["”`'])/gi;
+const REPOSITORY = /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/;
+const prLinkText = (repository, number) => `[#${number}](https://github.com/${repository}/pull/${number})`;
+// `stale`: numbers an earlier run on this branch wrote but never opened; their links become the new one.
+// B-175: a record ID of a JSON record names every open step, so it needs `allSteps`; a step ID (F-164-T11) names that step.
+export function nameRecordPr(root, config, ids, number, repository, stale = [], { allSteps = false } = {}) {
+  if (!Number.isSafeInteger(number) || number < 1) throw Error('A PR number is a positive integer');
+  if (!repository || !REPOSITORY.test(repository)) throw Error('Repository is owner/name');
+  const link = prLinkText(repository, number);
+  const changed = [];
+  const pending = [];
+  const nameSteps = (steps) => {
+    for (const step of steps) {
+      const prs = (step.prs ?? []).filter((p) => p.pr === number || !stale.includes(p.pr));
+      if (!prs.some((p) => p.pr === number)) prs.push({ pr: number, note: 'recorded' });
+      if (JSON.stringify(prs) === JSON.stringify(step.prs ?? [])) continue;
+      const path = `${config.tasks}/${step.id}.json`;
+      const task = readJSON(local(root, path));
+      pending.push({ path, text: JSON.stringify({ ...task, prs }, null, 2) + '\n' });
+    }
+  };
+  for (const id of ids) {
+    const named = /^([BF]-\d{3})(-T\d{2,})?$/.exec(id);
+    if (!named) throw Error(`Name records as B-049 or F-091, or a step as F-091-T01, not ${id}`);
+    const [, recordId, stepSuffix] = named;
+    const file = local(root, `${config.records}/${recordId}.md`);
+    if (!existsSync(file)) throw Error(`No active record ${recordId} in ${config.records}`);
+    const isJson = existsSync(local(root, `${config.records}/${recordId}.json`));
+    if (stepSuffix) {
+      if (!isJson) throw Error(`${recordId} keeps no steps: name the record, not ${id}`);
+      const step = taskCatalog(root, config).tasks.find((t) => t.id === id);
+      if (!step) throw Error(`No step ${id} in ${config.tasks}`);
+      if (step.status === 'closed') throw Error(`${id} is closed: name an open step`);
+      nameSteps([step]);
+      continue;
+    }
+    // B-159: a record kept as JSON and prose has no PR / evidence row; its open steps name the PR in their prs
+    if (isJson) {
+      const steps = taskCatalog(root, config).tasks.filter((t) => t.parent === id && t.status !== 'closed');
+      if (!steps.length) throw Error(`${id}: no open step to name the PR in`);
+      if (!allSteps)
+        throw Error(
+          `${id} is kept as steps: name the step this PR implements (for example ${steps[0].id}), or pass --all-steps to name all ${steps.length} open step${steps.length === 1 ? '' : 's'} of ${id}`,
+        );
+      nameSteps(steps);
+      continue;
+    }
+    const before = readFileSync(file, 'utf8');
+    let text = before.replace(PR_PLACEHOLDER, () => link);
+    for (const old of stale) if (old !== number) text = text.split(prLinkText(repository, old)).join(link);
+    const row = /^\| PR \/ evidence \|\s*(.*?)\s*\|$/m.exec(text);
+    if (!row) throw Error(`${id}: no PR / evidence row`);
+    let value = row[1];
+    // A swapped stale link can leave the new one twice in the row: keep the first.
+    const parts = value.split('; ');
+    value = parts.filter((part, i) => part !== link || parts.indexOf(link) === i).join('; ');
+    if (!new RegExp(`#${number}\\b`).test(value)) value = value === '—' || value === '' ? link : `${value}; ${link}`;
+    text = text.replace(row[0], () => `| PR / evidence | ${value} |`);
+    if (text !== before) pending.push({ path: `${config.records}/${id}.md`, text });
+  }
+  // B-175: nothing is written until every ID passed, so a refused call leaves the tree as it was.
+  for (const { path, text } of pending) {
+    writeFileSync(local(root, path), text);
+    if (!changed.includes(path)) changed.push(path);
+  }
+  return { link, changed };
+}
+const run = (root, cmd, args) => {
+  const r = spawnSync(cmd, args, { cwd: root, encoding: 'utf8', maxBuffer: 256 * 1024 * 1024 }); // B-188-T02
+  if (r.error?.code === 'ENOBUFS') throw Error(`${cmd} ${args[0]}: the output is over 256 MiB, too large to read`);
+  if (r.status !== 0) throw Error(`${cmd} ${args[0]} failed: ${(r.stderr || r.stdout || '').trim()}`);
+  return r.stdout.trim();
+};
+// F-096-T03: the built views are published on the backlog-views branch (owner decision 2026-11-25, option A). Each
+// publication is the checked-out commit's tree plus the built ledger, so the ledger's relative links resolve there, and
+// a child of the previous publication: the push is a fast-forward of refs/heads/backlog-views and nothing else.
+export const VIEWS_BRANCH = 'backlog-views';
+// F-100: with publishHooks, `ledger` is the file `publish --prepare` wrote in the read-only job; publishing never runs
+// a hook, so without a prepared ledger it refuses rather than publish what the hooks would have added.
+export function publishViews(
+  root,
+  config,
+  { remote = 'origin', git = (args, env) => runEnv(root, args, env), ledger } = {},
+) {
+  if (!builtViews(config)) throw Error('Publish only when workItems.views is "built"');
+  if (ledger === undefined && publishHooks(config).length)
+    throw Error(
+      'workItems.publishHooks is set: run publish --prepare in a read-only job, then publish --ledger=<the prepared file>; publish never runs a hook',
+    );
+  if (ledger !== undefined && (typeof ledger !== 'string' || !ledger.trim()))
+    throw Error('The prepared ledger is empty');
+  assertViewUncommitted(root);
+  if (git(['status', '--porcelain']))
+    throw Error('Publish from a clean checkout: uncommitted changes would be left out');
+  const source = git(['rev-parse', 'HEAD']);
+  writeFileSync(join(root, 'docs/BACKLOG.md'), ledger ?? renderLedger(root, config));
+  const ref = `refs/remotes/${remote}/${VIEWS_BRANCH}`;
+  const listed = git(['ls-remote', remote, `refs/heads/${VIEWS_BRANCH}`]); // the exact ref, not a name suffix
+  if (listed) git(['fetch', '--quiet', remote, `+refs/heads/${VIEWS_BRANCH}:${ref}`]);
+  const parent = listed ? git(['rev-parse', ref]) : '';
+  // A rerun of an older main run would move the views back: skip a source the last publication already descends from.
+  const last = parent && /^Backlog views for ([0-9a-f]{40})$/m.exec(git(['log', '-1', '--format=%B', parent]))?.[1];
+  if (
+    last &&
+    last !== source &&
+    spawnSync('git', ['-C', root, 'merge-base', '--is-ancestor', source, last]).status === 0
+  )
+    return { published: false, commit: parent, source, reason: `${source} is older than the published ${last}` };
+  // A private index: the working tree and the real index stay as they are.
+  const index = { GIT_INDEX_FILE: join(git(['rev-parse', '--absolute-git-dir']), 'backlog-views.index') };
+  git(['read-tree', source], index);
+  const blob = git(['hash-object', '-w', '--', 'docs/BACKLOG.md']);
+  git(['update-index', '--add', '--cacheinfo', `100644,${blob},docs/BACKLOG.md`], index);
+  const tree = git(['write-tree'], index);
+  if (parent && git(['rev-parse', `${parent}^{tree}`]) === tree) return { published: false, commit: parent, source };
+  const commit = git([
+    'commit-tree',
+    tree,
+    ...(parent ? ['-p', parent] : []),
+    '-m',
+    `Backlog views for ${source}\n\nBuilt by work-items publish from ${source}; do not edit this branch.`,
+  ]);
+  git(['push', '--quiet', remote, `${commit}:refs/heads/${VIEWS_BRANCH}`]);
+  return { published: true, commit, source };
+}
+// F-100: the read-only half of publishing. It writes the built ledger, runs each publish hook on it in order, and
+// refuses a hook that fails, runs over ten minutes, commits, or adds or changes a tracked, unignored or new ignored
+// path (a change inside an already ignored directory is not seen; only the ledger leaves the job), or that turns the
+// ledger into a symlink.
+export function prepareViews(root, config, { git = (args) => runEnv(root, args) } = {}) {
+  if (!builtViews(config)) throw Error('Prepare only when workItems.views is "built"');
+  assertViewUncommitted(root);
+  if (git(['status', '--porcelain']))
+    throw Error('Prepare from a clean checkout: uncommitted changes would be left out');
+  const file = join(root, 'docs/BACKLOG.md');
+  writeFileSync(file, renderLedger(root, config));
+  const hooks = publishHooks(config);
+  const state = () => [git(['rev-parse', 'HEAD']), git(['status', '--porcelain', '--ignored'])].join('\n');
+  const before = state();
+  let output = '';
+  for (const argv of hooks) {
+    const name = `node ${argv.join(' ')}`;
+    const script = local(root, argv[0]);
+    if (!existsSync(script) || !statSync(script).isFile())
+      throw Error(`Publish hook ${name}: ${argv[0]} is not a file`);
+    const r = spawnSync(process.execPath, argv, {
+      cwd: root,
+      encoding: 'utf8',
+      shell: false,
+      timeout: 10 * 60 * 1000,
+      maxBuffer: 16 * 1024 * 1024,
+    });
+    output += (r.stdout ?? '') + (r.stderr ?? '');
+    if (r.status !== 0)
+      throw Error(
+        `Publish hook ${name} failed (${r.error?.message ?? `exit ${r.status ?? r.signal}`}): ${output.trim()}`,
+      );
+  }
+  const changed = git(['status', '--porcelain']);
+  if (changed || state() !== before)
+    throw Error(
+      `A publish hook committed or changed a path other than docs/BACKLOG.md, which is all a hook may write:\n${changed || git(['status', '--porcelain', '--ignored'])}`,
+    );
+  if (lstatSync(file).isSymbolicLink()) throw Error('A publish hook made docs/BACKLOG.md a symlink');
+  assertViewUncommitted(root);
+  return { ledger: readFileSync(file, 'utf8'), hooks: hooks.length, output };
+}
+const runEnv = (root, args, env = {}) => {
+  const r = spawnSync('git', args, {
+    cwd: root,
+    encoding: 'utf8',
+    env: { ...process.env, ...env },
+    maxBuffer: 256 * 1024 * 1024, // B-188-T02
+  });
+  if (r.error?.code === 'ENOBUFS') throw Error(`git ${args[0]}: the output is over 256 MiB, too large to read`);
+  if (r.status !== 0) throw Error(`git ${args[0]} failed: ${(r.stderr || r.stdout || '').trim()}`);
+  return r.stdout.trim();
+};
+const NEWEST = 'first:1,orderBy:{field:CREATED_AT,direction:DESC}';
+const NEXT_NUMBER_QUERY = `query($o:String!,$n:String!){repository(owner:$o,name:$n){issues(${NEWEST}){nodes{number}} pullRequests(${NEWEST}){nodes{number}} discussions(${NEWEST}){nodes{number}}}}`;
+export function nextNumber(root, repository, gh = (args) => run(root, 'gh', args)) {
+  if (!REPOSITORY.test(repository ?? '')) throw Error('Repository is owner/name');
+  const [owner, name] = repository.split('/');
+  // -f sends raw strings: -F would turn an all-digit name into a number and read "@file".
+  const data = JSON.parse(
+    gh(['api', 'graphql', '-f', `query=${NEXT_NUMBER_QUERY}`, '-f', `o=${owner}`, '-f', `n=${name}`]),
+  );
+  const repo = data?.data?.repository;
+  if (!repo) throw Error(`Cannot read ${repository} from GitHub`);
+  const numbers = ['issues', 'pullRequests', 'discussions'].map((k) => repo[k]?.nodes?.[0]?.number ?? 0);
+  return Math.max(...numbers) + 1;
+}
+// Options that change which repository or branch the PR opens from, or that print no PR URL, are refused.
+// Short flags may be clustered after gh's boolean ones (-d draft, -f fill): -dw, -fdR.
+const FOREIGN_PR_OPTION = /^(--head|--repo|--web|--dry-run)(=|$)|^-[df]*[wRH]/;
+export async function openPr(
+  root,
+  config,
+  ids,
+  ghArgs,
+  {
+    gh = (args) => run(root, 'gh', args),
+    git = (args) => run(root, 'git', args),
+    env = process.env,
+    trailers: given = [],
+    allSteps = false,
+  } = {},
+) {
+  // B-053: the commits this makes end with the project's attribution lines: --trailer, else HARNESS_COMMIT_TRAILER
+  // (one per line), else the Co-Authored-By trailers of the branch's newest commit. Checked before anything is written.
+  const explicit = [...given, ...String(env.HARNESS_COMMIT_TRAILER ?? '').split('\n')]
+    .map((line) => line.trim())
+    .filter(Boolean);
+  const bad = explicit.find((line) => !/^[A-Za-z][A-Za-z0-9-]*: \S.*$/.test(line));
+  if (bad !== undefined) throw Error(`Not a commit trailer ("Key: value"): ${bad}`);
+  if (!ids.length)
+    throw Error(
+      'Name the records this PR touches: work-items.mjs pr F-091[,B-049] or F-091-T01 -- <gh pr create options>',
+    );
+  const foreign = ghArgs.find((a) => FOREIGN_PR_OPTION.test(a));
+  if (foreign)
+    throw Error(`The PR opens from the current branch and repository, with its URL printed: drop ${foreign}`);
+  if (env.GH_REPO) throw Error('Unset GH_REPO: the PR opens in this checkout’s repository');
+  const view = JSON.parse(
+    gh(['repo', 'view', ...(config.repository ? [config.repository] : []), '--json', 'nameWithOwner,defaultBranchRef']),
+  );
+  const repository = config.repository ?? view.nameWithOwner;
+  const defaultBranch = view.defaultBranchRef?.name;
+  if (!REPOSITORY.test(repository ?? '') || !defaultBranch)
+    throw Error('Cannot read the repository and its default branch');
+  const branch = git(['rev-parse', '--abbrev-ref', 'HEAD']);
+  if (branch === 'HEAD' || branch === defaultBranch) throw Error(`Open a PR from a work branch, not ${branch}`);
+  if (git(['status', '--porcelain']))
+    throw Error('Commit or set aside your changes first: the helper commits only the records');
+  const open = JSON.parse(gh(['pr', 'list', '--head', branch, '--state', 'open', '--json', 'number']) || '[]');
+  if (open.length) throw Error(`${branch} already has PR #${open[0].number}: name that number in the records instead`);
+  // A rerun after gh pr create failed: this branch's earlier "name PR #N" commits wrote numbers no PR took.
+  git(['fetch', '--quiet', 'origin', defaultBranch]);
+  const subjects = git(['log', '--format=%s', `origin/${defaultBranch}..HEAD`]);
+  const stale = [...subjects.matchAll(/^docs\([^)]*\): name PR #(\d+)$/gm)].map((m) => Number(m[1]));
+  const label = ids.join(', ');
+  const trailers = explicit.length
+    ? explicit
+    : git(['log', '-1', '--format=%(trailers:key=Co-Authored-By,unfold)'])
+        .split('\n')
+        .map((line) => line.trim())
+        .filter(Boolean);
+  const commit = (paths, message) => {
+    writeFileSync(join(root, 'docs/BACKLOG.md'), renderLedger(root, config));
+    if (!git(['status', '--porcelain'])) return false;
+    git(['add', '--', ...paths, ...(localViews(config) ? [] : ['docs/BACKLOG.md'])]);
+    git(['commit', '-m', trailers.length ? `${message}\n\n${trailers.join('\n')}` : message]);
+    return true;
+  };
+  const predicted = nextNumber(root, repository, gh);
+  const { changed } = nameRecordPr(root, config, ids, predicted, repository, stale, { allSteps });
+  commit(changed, `docs(${label}): name PR #${predicted}`);
+  git(['push', '-u', 'origin', branch]);
+  const url = gh(['pr', 'create', '--head', branch, ...ghArgs])
+    .split('\n')
+    .at(-1)
+    .trim();
+  const actual = Number(/\/pull\/(\d+)\s*$/.exec(url)?.[1]);
+  if (!actual) throw Error(`The PR may have opened, but its number is not in gh's output (${url}): check the records`);
+  if (actual === predicted) return { number: actual, url, predicted, followUp: false, trailers: trailers.length };
+  // Something took the predicted number: rename it in the records and push once more.
+  const renamed = nameRecordPr(root, config, ids, actual, repository, [predicted], { allSteps }).changed;
+  if (commit(renamed, `docs(${label}): the PR is #${actual}, not #${predicted}`)) git(['push']);
+  return { number: actual, url, predicted, followUp: true, trailers: trailers.length };
+}
+const isMain = () => {
+  try {
+    return realpathSync(fileURLToPath(import.meta.url)) === realpathSync(process.argv[1] ?? '');
+  } catch {
+    return false;
+  }
+};
+if (isMain()) {
   try {
     const [command, ...extra] = process.argv.slice(2);
-    if (command === 'close') {
+    if (command === 'pr') {
+      const root = process.cwd(),
+        config = settings(root);
+      if (!config) throw Error('Work items not adopted');
+      const dash = extra.indexOf('--');
+      const before = dash < 0 ? extra : extra.slice(0, dash);
+      if (before.includes('--trailer')) throw Error('Write --trailer="Key: value", with "=" (review of B-053)');
+      const trailers = before.filter((a) => a.startsWith('--trailer=')).map((a) => a.slice('--trailer='.length));
+      const allSteps = before.includes('--all-steps');
+      const ids = before
+        .filter((a) => !a.startsWith('--trailer=') && a !== '--all-steps')
+        .flatMap((a) => a.split(','))
+        .filter(Boolean);
+      const done = await openPr(root, config, ids, dash < 0 ? [] : extra.slice(dash + 1), { trailers, allSteps });
+      console.log(
+        done.followUp
+          ? `Opened ${done.url}. #${done.predicted} was taken meanwhile: the records now name #${done.number} in a follow-up commit.`
+          : `Opened ${done.url}; the records already name #${done.number}: no follow-up commit.`,
+      );
+      if (!done.trailers)
+        console.warn(
+          '! Its commits carry no trailer: the branch tip has no Co-Authored-By line; pass --trailer="Key: value" or set HARNESS_COMMIT_TRAILER if the project asks for one.',
+        );
+    } else if (command === 'publish') {
+      const root = process.cwd(),
+        config = settings(root);
+      if (!config) throw Error('Work items not adopted');
+      const prepare = extra.length === 1 && extra[0] === '--prepare';
+      const from = extra.length === 1 ? /^--ledger=(.+)$/s.exec(extra[0])?.[1] : undefined;
+      if (extra.length && !prepare && !from) throw Error('Use work-items.mjs publish [--prepare | --ledger=<file>]');
+      if (prepare) {
+        const done = prepareViews(root, config);
+        if (done.output) process.stdout.write(done.output);
+        console.log(
+          `Built docs/BACKLOG.md${done.hooks ? ` and ran ${done.hooks} publish hook(s) on it` : ''}: publish it with publish --ledger=<file>.`,
+        );
+      } else {
+        let ledger;
+        if (from) {
+          if (!statSync(from).isFile() || statSync(from).size > 16 * 1024 * 1024)
+            throw Error('--ledger names a file of at most 16 MiB');
+          ledger = readFileSync(from, 'utf8');
+        }
+        const done = publishViews(root, config, { ledger });
+        console.log(
+          done.published
+            ? `Published the views of ${done.source} on ${VIEWS_BRANCH} (${done.commit}).`
+            : done.reason
+              ? `Not published: ${done.reason}.`
+              : `The views of ${done.source} are already on ${VIEWS_BRANCH}: nothing to publish.`,
+        );
+      }
+    } else if (command === 'categories') {
+      const root = process.cwd(),
+        config = settings(root);
+      if (!config) throw Error('Work items not adopted');
+      const out = /^--out=(.+)$/.exec(extra[0] ?? '--out=category-proposal.md')?.[1];
+      if (!out || extra.length > 1) throw Error('Use work-items.mjs categories [--out=<file>]');
+      const rows = proposeCategories(taskCatalog(root, config).tasks);
+      writeFileSync(
+        local(root, out),
+        `# Category proposal\n\nGenerated ${localDate(Date.now())} by \`work-items.mjs categories\` (F-127-T02). The steps are not changed: set each step's \`category\` from this list in the migration PR; a row without one needs an agent's proposal and the owner's confirmation.\n\n| Step | Status | Proposed | Reason |\n|---|---|---|---|\n${rows.map((r) => `| ${r.id} | ${r.status} | ${r.category ?? '—'} | ${r.reason.replace(/\\/g, '\\\\').replace(/\|/g, '\\|')} |`).join('\n')}\n`,
+      );
+      console.log(
+        `Wrote ${out}: ${rows.length} step(s) without a category, ${rows.filter((r) => !r.category).length} to decide.`,
+      );
+    } else if (command === 'close') {
       const root = process.cwd(),
         config = settings(root);
       if (!config) throw Error('Work items not adopted');
@@ -1492,12 +2746,18 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
         !['migrate', 'build', 'check', 'tasks', 'calibrate', 'next'].includes(command)
       )
         throw Error(
-          'Use work-items.mjs migrate|build|check|tasks|calibrate|next [--limit=N] | close <ID> --evidence=… [--release=vX.Y.Z]',
+          'Use work-items.mjs migrate|build|check|tasks|calibrate|next [--limit=N] | categories [--out=<file>] | close <ID> --evidence=… [--release=vX.Y.Z] | pr <ID>[,<ID>] [--all-steps] [--trailer="Key: value"] -- <gh pr create options> | publish [--prepare | --ledger=<file>]',
         );
       const root = process.cwd(),
         config = settings(root);
       if (!config) {
         console.log('Work items not adopted');
+      } else if (command === 'migrate' && existsSync(local(root, config.records))) {
+        // F-125-T04: the ledger is already records: convert each Markdown record to JSON and prose.
+        const done = migrateRecords(root, config);
+        console.log(
+          `Converted ${done.converted.length} record(s) to JSON and prose${done.status.length ? '; status now from the steps:\n' + done.status.join('\n') : ''}`,
+        );
       } else if (command === 'migrate')
         console.log('Migrated ' + migrateLedger(root, config) + ' records without changing the ledger');
       else if (command === 'next') console.log(nextSteps(root, config, limit ? Number(limit) : undefined).join('\n'));

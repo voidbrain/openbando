@@ -2,15 +2,15 @@
 
 All applicable rules are binding from the start. An index can reduce repeated navigation, but never defers reading relevant instructions or makes ownership, evidence, privacy or safety optional.
 
-Moved to [rule review](rule-review.md): "Measure actual friction", "Agent-behaviour checks", "Periodic rule consolidation".
+Moved to [rule review](rule-review.md): "Measure actual friction", "Periodic rule consolidation"; "Agent-behaviour checks" now in [behaviour checks](behaviour-checks.md).
 
 ## In short
 
 Moved from AGENTS.md in 3.3.0, unchanged in substance; AGENTS keeps the trigger.
 
-All applicable rules must be known and followed from the start; shorter indexes never defer requirements. Use this guidance for read-only preview, mandatory timed adoption/reconciliation and input-bound review evidence. Run `node tools/maintenance.mjs check` at session start and in CI; failures require current reviewed outcomes before proceeding. At audits, repeated procedural conflicts or significant workflow changes, consolidate redundant rules with requirement/owner/exception traceability. Never remove a safeguard just because it is old or rarely triggered. Record unresolved findings on their owning outcomes; no automatic expiry or telemetry.
+All applicable rules must be known and followed from the start; shorter indexes never defer requirements. Use this guidance for read-only preview, mandatory timed adoption and harness reconciliation and input-bound review evidence. Run `node tools/maintenance.mjs check` at session start and in CI; failures require current reviewed outcomes before proceeding. At audits, repeated procedural conflicts or significant workflow changes, consolidate redundant rules with requirement/owner/exception traceability. Never remove a safeguard just because it is old or rarely triggered. Record unresolved findings on their owning outcomes; no automatic expiry or telemetry.
 
-Maintenance findings drive justified rule/tool/skill improvements through tested, owned PRs or an explicit no-change/backlog outcome, never unattended policy rewriting. Daily CI checks freshness between sessions. Coverage is separate from quality: test changed behavior and risky joins, preserve static/security checks, use optional main-baseline non-regression, never demand a percentage increase on every PR.
+Maintenance findings drive justified rule/tool/skill improvements through tested, owned PRs or an explicit no-change/backlog outcome, never unattended policy rewriting. An improvement the owner has to decide is an open entry of a ` ```proposals ` block in the record that owns it ([records](../backlog/records.md), "Proposals"). Daily CI checks freshness between sessions. Coverage is separate from quality: test changed behavior and risky joins, preserve static/security checks, use optional main-baseline non-regression, never demand a percentage increase on every PR.
 
 ## Required enforcement
 
@@ -27,7 +27,7 @@ node tools/reconcile-preview.mjs --template=/path/to/project-harness --to=v2.2.2
 node tools/reconcile-preview.mjs --template=/path/to/project-harness --to=v2.2.2 --json
 ```
 
-Select an actually published release tag (the examples use v2.2.2), not an untagged prepared version. Run from the applied project through its copied script. It reads the project stamp and release-tag content, lists copy updates, local/conflicting differences, missing sources/base tags and adapted-file review, and shows marked project rules plus required checks. It never fetches, writes, merges or applies. Verify the remote release under APPLY first; a local tag alone is not proof of publication. Dirty template state is reported. All project-specific content must survive adaptation, including unmarked rules: marker extraction cannot prove semantic preservation. Missing ancestry requires manual review rather than a guessed common base. Fork conflict classification is conservative; existing check-harness three-way merge remains a separate explicit operation.
+Select an actually published release tag (the examples use v2.2.2), not an untagged prepared version. Run from the applied project through its copied script. It reads the project stamp and release-tag content, lists copy updates, local/conflicting differences, missing sources/base tags, adapted-file review and files a release adds to a template copied list that the stamp does not map yet (`new-in-template-review`) and copies the release gives only to a stack the project does not have (`other-stack-remove-review`: delete them, drop them from `copied` and remove links to them), and shows marked project rules plus required checks. It never fetches, writes, merges or applies. Verify the remote release under APPLY first; a local tag alone is not proof of publication. Dirty template state is reported. All project-specific content must survive adaptation, including unmarked rules: marker extraction cannot prove semantic preservation. Missing ancestry requires manual review rather than a guessed common base. Fork conflict classification is conservative; existing check-harness three-way merge remains a separate explicit operation.
 
 Review the plan and record unresolved conflicts on the owning outcome before editing. Re-run it when source/target revisions change. A preview does not authorize edits, waive checks or establish that a rule is correct.
 
@@ -39,4 +39,4 @@ Projects may adopt `coverage.enforce: true` with a justified `coverage.drop` tol
 
 ## Periodic reviews
 
-Opt in via `reviews.<name>.days` in `.harness.json` (for example `token`, `architecture`, or `skills`, plus optional `dir` and `doc`) so `check:freshness` warns when `<YYYY-MM-DD>.md` in `docs/reviews/<name>/` (or `docs/reviews/<YYYY-MM-DD>-<name>.md`) is missing or stale.
+Every periodic procedure the project runs, its own pages included, is declared this way (the template's own reviews stay opt-in), so it comes due; `check:freshness` names a project page under `docs/agents/` that states a run interval without a declaration (F-131). Opt in via `reviews.<name>.days` in `.harness.json` (for example `token`, `architecture`, or `skills`, plus optional `dir` and `doc`) so `check:freshness` warns when `<YYYY-MM-DD>.md` in `docs/reviews/<name>/` (or `docs/reviews/<YYYY-MM-DD>-<name>.md`) is missing or stale.

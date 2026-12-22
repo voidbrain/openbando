@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "B-018",
+  "kind": "bug",
+  "title": "Hidden-origin GPS projection distorts flight paths",
+  "priority": "P1",
+  "opened": "2026-10-27",
+  "reviewed": "2026-10-31"
+}

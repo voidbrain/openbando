@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "id": "B-063-T01",
+  "parent": "B-063",
+  "title": "Bump the lockfile and the Pages workflow actions; write the first token and skills reviews",
+  "goal": "Bump the lockfile and the Pages workflow actions; write the first token and skills reviews",
+  "status": "closed",
+  "acceptance": [
+    "After the PR merges: npm audit 0, the five Dependabot alerts read fixed, #313-#318 close, the Pages deploy on main passes with the new actions, docs/reviews/token and docs/reviews/skills hold a 2026-12-13 report.",
+    "2026-12-13, implemented in #322: npm audit 0; docs/reviews/token/2026-12-13.md and docs/reviews/skills/2026-12-13.md written."
+  ],
+  "dependsOn": [],
+  "resources": [
+    "AGENTS.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0 remaining",
+    "basis": "Estimated 2026-12-13 at agent speed. Not a measurement. Closed 2026-12-14.",
+    "reviewed": "2026-12-13",
+    "agentHours": 0
+  },
+  "category": "code",
+  "prs": [],
+  "areas": [
+    "maintenance"
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "F-061-T01",
+  "parent": "F-061",
+  "title": "Owner reads the creation dates and rotates the AI key and the proxy token",
+  "goal": "Owner reads the creation dates and rotates the AI key and the proxy token",
+  "status": "planned",
+  "acceptance": [
+    "Owner, copy and paste; no value is ever pasted into chat or Git. 1) Creation dates, no secret shown: on the AI provider's API keys page (for OpenAI: https://platform.openai.com/api-keys) read the Created date of the key the proxy uses; on the proxy host's control panel, read when OPENBANDO_AI_KEY and OPENBANDO_AI_TOKEN were last changed, if it shows it. Expected: one date for the key, and one or \"not shown\" for the token",
+    "2) New AI key: create one at the provider, set OPENBANDO_AI_KEY to it on the proxy host, then delete the old key at the provider. Expected: the provider lists only the new key for the proxy",
+    "3) New proxy token: run `openssl rand -hex 24` on your computer; set OPENBANDO_AI_TOKEN to the printed value on the proxy host, and in the app open AI assistant, \"Server / home PC\", and put the same value in token. Expected: 48 hexadecimal characters printed once",
+    "4) Check: `curl -s -o /dev/null -w '%{http_code}\\n' -X POST -H 'Authorization: Bearer not-the-token' https://YOUR-DOMAIN/ai-proxy.php` (YOUR-DOMAIN is the proxy host). Expected: 401; then ask the app's assistant \"aggiungi due finestre sul lato nord\" and get an answer with commands",
+    "5) Paste in chat: `F-061-T01 done: OpenBando AI key and proxy token rotated on <YYYY-MM-DD>`, or `F-061-T01: not rotated, key created <date>, token <date or unknown>`, or `F-061-T01: no proxy deployed`. Expected result: an agent records the dates in F-061 (F-061-T02) and moves the next reminder (F-061-T03) to 90 days after them; with no proxy deployed, the record says so and the reminder waits for a deployment"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "docs/work/records/F-061.md"
+  ],
+  "capabilities": [
+    "evidence-review"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "The rotation is the owner's; an agent never reads or prints the credential"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0.25 h owner",
+    "basis": "Estimated 2026-12-13: an owner procedure on the machine that holds the credential. Not a measurement.",
+    "reviewed": "2026-12-13",
+    "agentHours": 0,
+    "ownerHours": 0.25,
+    "ownerKind": "procedure"
+  },
+  "category": "owner-check",
+  "prs": [
+    {
+      "pr": 324,
+      "note": "2026-12-13 gap review proposals 7, 16"
+    }
+  ],
+  "areas": [
+    "maintenance"
+  ],
+  "ownerLink": "docs/work/records/F-061.md"
+}

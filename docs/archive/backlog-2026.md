@@ -4,6 +4,20 @@ Closed records, moved from the [active backlog](../BACKLOG.md) with their full h
 
 One file per year; records follow their closing date, under a heading per day.
 
+<!-- archive-recap:start -->
+## Weekly closure recaps
+
+Closed records in this archive, grouped by closing date (Monday–Sunday). Links open the first section for that week; current status stays in the active backlog.
+
+| Closing week | Features closed | Bugs closed |
+|---|---:|---:|
+| [2026-12-21 – 2026-12-27](#archive-week-2026-12-21) | 1 | 0 |
+| [2026-12-14 – 2026-12-20](#archive-week-2026-12-14) | 5 | 1 |
+| [2026-11-23 – 2026-11-29](#archive-week-2026-11-23) | 6 | 5 |
+| [2026-11-02 – 2026-11-08](#archive-week-2026-11-02) | 1 | 5 |
+| [2026-10-26 – 2026-11-01](#archive-week-2026-10-26) | 27 | 24 |
+<!-- archive-recap:end -->
+
 ## Closed 27–29 October 2026, before the record layout
 
 | ID | Item | Closure evidence | PR |
@@ -107,6 +121,7 @@ Closed after inspecting every job in [run 40708072276](https://github.com/voidbr
 |:---: |---|---|---|---|---|---|---|---|---|---|
 | 🔵 | F-016 | ◻️ P3 | Closed | Indigo/purple interface chrome trial | Dark blue/purple panels, buttons, fields and overlays replace green chrome; lime active controls and existing semantic/data/tool colours retained. Accepted by the user on 28 October; retained as the current palette. Closed after all #144 CI jobs passed. | [#144](https://github.com/voidbrain/openbando/pull/144) | 2026-10-28 | Documentation + contrast checks · 2026-10-28 · semantic/tool tokens unchanged; text, dim, warning and danger >=4.5:1 on opaque surfaces, active buttons 12.49:1; Browser/accessibility · 2026-10-28 · all jobs passed in [#144 CI](https://github.com/voidbrain/openbando/actions/runs/40730326801); Human · 2026-10-28 · “nice, keep new colors” accepted | 2026-10-28 | **No**<br />No action remains. |
 
+<a id="archive-week-2026-10-26"></a>
 ## Closed 2026-10-28
 
 ### B-021
@@ -272,6 +287,10 @@ Closed after reading every job of [#159 CI](https://github.com/voidbrain/openban
 | Reviewed | 2026-10-28 |
 
 </details>
+
+## Closed 2026-10-29, continued
+
+Correction 2026-11-27 (B-060): this heading was added afterwards. Without it the harness and maintenance table below, whose four 🔵 rows are changes, not records, read as part of F-020 above, so the live index (`tools/backlog-index.mjs`, harness 10.25.0) refused this archive ("openbando:F-020: unsupported multiple/missing summary rows"). Archive lines never change: the heading only ends F-020 before the table. Everything below it still closed on 29 October.
 
 **Harness and maintenance — closed 29 October**
 
@@ -1309,6 +1328,7 @@ Closed after reading every job of the listed runs with `npm run ci:status`.
 
 ---
 
+<a id="archive-week-2026-11-02"></a>
 ## Closed 2026-11-04
 
 ### B-041
@@ -1515,6 +1535,7 @@ Closed after reading every job of the listed runs with `npm run ci:status`.
 
 ---
 
+<a id="archive-week-2026-11-23"></a>
 ## Closed 2026-11-23
 
 ### B-052
@@ -1718,6 +1739,442 @@ Closed after reading every job of the listed runs with `npm run ci:status`.
 | Opened | 2026-11-24 |
 | Verification | CI · 2026-11-24 · #285 check, e2e (1)–(4), race-browser, CodeQL green; work:close · 2026-11-24 · this closure without a tasks folder |
 | Reviewed | 2026-11-24 |
+
+</details>
+
+---
+
+## Closed 2026-11-26
+
+### F-054
+
+**Skip: bricks (openbando keeps its own design system)**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-11-26: owner decision 2026-11-26, records only; PR #297, green CI.
+
+| | |
+|---|---|
+| **Issue** | The solution's shared-assets rule (coordinator DOMAINS.md, "Shared assets" and "Recorded skips") asks a project that does not use a shared asset to record the skip with its reason. openbando has its own design system ([design-system](../design-system/README.md): tokens and component guides) and had neither a bricks adoption record nor a recorded skip (cross-project audit 2026-11-26, proposal 14). |
+| **Reproduce** | `design-system/` exists; no record mentions bricks. |
+| **Check** | `Skip: bricks, own design system` is recorded with its reason. |
+
+<details>
+<summary>Next action, estimates and PR history</summary>
+
+**Next action / closure evidence:** Closed 2026-11-26: owner decision 2026-11-26, records only; PR #297, green CI. 2026-11-26: **Skip: bricks.** Reason: openbando has its own design system (`design-system/`: tokens, component guides, the mascot and the racing look) that the app and its guides are built on, and bricks adds components only on real demand, with no openbando demand. The owner accepted all 17 cross-project audit proposals in chat on 2026-11-26 ("accept all 17 proposals"); this is proposal 14, the recommended skip. If openbando later wants bricks, it opens an adoption record and bricks gets an openbando inventory then. The coordinator lists whole-project skips in DOMAINS.md "Recorded skips" (its own change). PR [#297](https://github.com/voidbrain/openbando/pull/297).
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | [#297](https://github.com/voidbrain/openbando/pull/297) |
+| Opened | 2026-11-26 |
+| Verification | Decision recorded 2026-11-26; no code |
+| Reviewed | 2026-11-26 |
+
+</details>
+
+---
+
+## Closed 2026-11-27
+
+### B-050
+
+**Investigate delayed AI replies against a changed editor draft**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P2 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-11-27: #295 merged at d02f0b3, CI 45790352219 green (check, e2e 1–4, race-browser).
+
+| | |
+|---|---|
+| **Issue** | `AiService.send` built the prompt from the draft at the time of asking but ran the answer's commands on the current draft: an answer arriving after another bando was opened, or after an edit, changed that bando or overwrote the edit. Reproduced 2026-11-26. |
+| **Reproduce** | Hold an AI completion, switch or edit the bando, then release the deferred reply in a service test. |
+| **Check** | A stale reply cannot modify another bando or silently overwrite intervening edits; unchanged-draft responses still apply through undo. |
+
+<details>
+<summary>Next action, estimates and PR history</summary>
+
+**Next action / closure evidence:** Closed 2026-11-27: #295 merged at d02f0b3, CI 45790352219 green (check, e2e 1–4, race-browser). 2026-11-26 (B-050-T01): reproduced. `ai.service.spec.ts` holds the model's answer, opens another bando or renames the building by hand, then releases it: before the fix the answer renamed the other bando's building and overwrote the hand rename (2 of 3 cases failed, committed first). Cause: no check that the draft was still the one the question was asked about. Fix: `send` applies nothing when `editor.draft()` is no longer the draft it read (every edit and every load sets a new draft), and the chat says so; an unchanged draft still applies as one undo step. Next: close after the PR merges on green CI.
+
+Earlier: Write the deferred-completion regression to confirm or refute the stale-response hypothesis; fix only if reproduced. Source review · 2026-10-31 · async boundary identified; reproduction and fix not established
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | [#276](https://github.com/voidbrain/openbando/pull/276); [Full audit](../audits/2026-10-31-full-openbando.md); [#295](https://github.com/voidbrain/openbando/pull/295) |
+| Opened | 2026-10-31 |
+| Verification | Unit/integration · 2026-11-27 · Test: src/app/services/ai.service.spec.ts passed in #295 CI 45790352219 |
+| Reviewed | 2026-11-27 |
+
+</details>
+
+---
+
+### B-051
+
+**Investigate an Auto-sync result after changing its video/log pair**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P2 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-11-27: #296 merged at 87e96f2, CI 45793007572 green (check, e2e 1–4, race-browser).
+
+| | |
+|---|---|
+| **Issue** | Auto-sync scanned the flight and video it started with, but `applySync` stored the offset under the pair selected when the scan ended: choosing another flight during the scan synced that flight with the old result. Reproduced 2026-11-26. |
+| **Reproduce** | Hold an Auto-sync scan, load a different video or select another flight, then release the scan. |
+| **Check** | Old work cannot store an offset or diagnostics on the new pair; cancellation cleans decoding resources and busy state. |
+
+<details>
+<summary>Next action, estimates and PR history</summary>
+
+**Next action / closure evidence:** Closed 2026-11-27: #296 merged at 87e96f2, CI 45793007572 green (check, e2e 1–4, race-browser). 2026-11-26 (B-051-T01): reproduced in the browser. `e2e/autosync-pair.e2e.ts` starts Auto-sync on the demo flight and video, loads another flight while it scans and waits for the scan to end: before the fix the offset was stored as `abando-sync:demo.mp4:…|other.csv` (committed first, failing). Cause: nothing tied the scan to its pair. Fix: a new video or flight (`VideoService.restoreSync`) stops the scan in progress; the stopped scan stores nothing, shows no result, says so in a toast, and its decoding video is paused and released and `busy` cleared. The showcase Auto-sync case still finds −0.68 s. Next: close after the PR merges on green CI.
+
+Earlier: Add a deferred-scan service/browser test to confirm or refute stale pair application; keep separate from the fixed saved-offset leak B-047. Source review · 2026-10-31 · async boundary identified; reproduction and fix not established
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | [#276](https://github.com/voidbrain/openbando/pull/276); [Full audit](../audits/2026-10-31-full-openbando.md); [#296](https://github.com/voidbrain/openbando/pull/296) |
+| Opened | 2026-10-31 |
+| Verification | Browser/accessibility · 2026-11-27 · Test: e2e/autosync-pair.e2e.ts passed in #296 CI 45793007572 |
+| Reviewed | 2026-11-27 |
+
+</details>
+
+---
+
+### B-059
+
+**Playwright specs and Angular specs are type-checked in CI**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P2 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-11-27: #298 merged at 1787292, CI 45797342863 green (check, e2e 1–4, race-browser).
+
+| | |
+|---|---|
+| **Issue** | The 23 Playwright specs and their helpers (`e2e/contrast.ts` among them) were in no `tsconfig`, and the Angular spec files were outside the CI type check (it ran `tsconfig.app.json`, which excludes `*.spec.ts`). Playwright and Vitest strip types without checking them, so a wrong call in a test ran unchecked. Found by the coordinator's dormant-checks sweep, 2026-11-26 (T4, T5; proposals 5 and 9). |
+| **Reproduce** | On `main` `87e96f2`: `.github/workflows/ci.yml` Type check runs `tsconfig.app.json` and three tool folders only; no `tsconfig` names `e2e/`. |
+| **Check** | CI's Type check also runs `tsc -p tsconfig.spec.json --noEmit` and `tsc -p tsconfig.e2e.json` (new, like bricks' `tsconfig.e2e.json`); both pass on the branch. Both found no error when added (2026-11-26), so no test changed. |
+
+<details>
+<summary>Next action, estimates and PR history</summary>
+
+**Next action / closure evidence:** Closed 2026-11-27: #298 merged at 1787292, CI 45797342863 green (check, e2e 1–4, race-browser). 2026-11-26: owner accepted every fix of the dormant-checks sweep in chat ("Accept all fixes"). B-059-T01 implemented: `tsconfig.e2e.json` (27 files: specs, recordings, helpers, `playwright.config.ts`) and the spec config added to the CI type check; both pass with no error. Closes when the PR merges on green CI.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | [#298](https://github.com/voidbrain/openbando/pull/298) |
+| Opened | 2026-11-26 |
+| Verification | Unit/integration · 2026-11-27 · No test: CI type-check configuration gap, verified by Type check step in #298 CI 45797342863 |
+| Reviewed | 2026-11-27 |
+
+</details>
+
+---
+
+### B-060
+
+**The live index refuses the 2026 archive at F-020**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-11-27: #305 merged on green CI (main 9390745, CI 45967377381); the coordinator's index build on main (harness v10.25.3 tools) reports 0 problem rows, 90 records.
+
+| | |
+|---|---|
+| **Issue** | The coordinator's live index refused `docs/archive/backlog-2026.md` with "openbando:F-020: unsupported multiple/missing summary rows": the harness and maintenance table after F-020 (four 🔵 change rows, closed 29 October) has no heading of its own, so readers took it as part of F-020. |
+| **Reproduce** | On `main` `45bf5b2`: `node ~/Projects/coordinator/tools/backlog-index.mjs build --db /tmp/ob.sqlite --repo openbando --source .` then `dump --db /tmp/ob.sqlite`: one problem row, the message above. |
+| **Check** | The same build on the committed fix, with `solution.mjs` from harness v10.25.1 (project-harness:B-131: an archive's legacy tables before the record layout no longer fail the whole file), reports no problem row (`"problems": []`). Archive lines unchanged: the fix only adds a `## Closed 2026-10-29, continued` heading and a dated correction note before the table. |
+
+<details>
+<summary>Next action, estimates and PR history</summary>
+
+**Next action / closure evidence:** Closed 2026-11-27: #305 merged on green CI (main 9390745, CI 45967377381); the coordinator's index build on main (harness v10.25.3 tools) reports 0 problem rows, 90 records. 2026-11-27: B-060-T01 implemented. No test file: an archive data fix, checked by the index build above (one problem row before, none after, run on the committed branch); the coordinator's own fix of the same kind was coordinator#121. With the coordinator's 10.25.0 tool the F-020 problem goes and the next one shows: "unheaded IDs have no supported record headings" (the 27–29 October legacy tables, which this repository's closure rules keep as they are); that is the reader's, fixed in project-harness:B-131 (v10.25.1). Closes when the PR merges on green CI and the build reports no problem row.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | [#305](https://github.com/voidbrain/openbando/pull/305); owner request 2026-11-27 (chat "yep") |
+| Opened | 2026-11-27 |
+| Verification | Index build · 2026-11-27 · node ~/Projects/coordinator/tools/backlog-index.mjs build on main 9390745: problems [] (one before the fix) |
+| Reviewed | 2026-11-27 |
+
+</details>
+
+---
+
+<a id="archive-week-2026-12-14"></a>
+## Closed 2026-12-14
+
+### F-062
+
+**Reconcile to 🦺 Harness 13.2.0**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P2 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-14: PR #325 merged, green CI; check-harness matches v13.2.0.
+
+| | |
+|---|---|
+| **Issue** | Harness v13.2.0 (2026-12-14) changes copied tools (backlog-index tar from a file, merged-worktree warning, record-number clashes, work-items refusals) and three adapted backlog pages; this repository is on 13.1.1 |
+| **Reproduce** | node tools/check-harness.mjs lists the copied files to update and the adapted pages to reconcile |
+| **Check** | check-harness matches v13.2.0; CI's work-items check step has GH_TOKEN; checks and CI green |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-14: PR #325 merged, green CI; check-harness matches v13.2.0. 2026-12-13: opened; first step F-062-T01.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-13 |
+| Verification | Pending |
+| Reviewed | 2026-12-13 |
+
+</details>
+
+---
+
+### F-063
+
+**Reconcile Harness v14.0.0 (archive check in CI)**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P2 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-14: PR #326 merged, green CI; check-harness matches v14.0.0.
+
+| | |
+|---|---|
+| **Issue** | Harness v14.0.0 (2026-12-14, with 13.2.1) is a major: check:tooling fails while a project carrying tools/archive-recap.mjs has no check:archive-recap CI step; the archive check refuses interleaved record blocks; copied tools changed and adapted pages gain the UI-library bullet and UI families. This repository is on 13.2.0 |
+| **Reproduce** | node tools/check-harness.mjs lists the copied files to update and the adapted pages to reconcile |
+| **Check** | check-harness matches v14.0.0; CI runs check:archive-recap; checks and CI green |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-14: PR #326 merged, green CI; check-harness matches v14.0.0. 2026-12-14: opened; first step F-063-T01.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-14 |
+| Verification | Pending |
+| Reviewed | 2026-12-14 |
+
+</details>
+
+---
+
+### F-066
+
+**Reconcile Harness 14.1.0 -> 14.2.0**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-14: PR #330 merged, green CI; check-harness matches v14.2.0.
+
+| | |
+|---|---|
+| **Issue** | Harness v14.2.0 (2026-12-14) is a minor: the copied docs/agents/skills.md gains "Adopted external skills" (modern-web-guidance pinned to 1.0.4, telemetry off) and tools/behaviour.mjs a grader fix. This repository is on 14.1.0 |
+| **Reproduce** | node tools/check-harness.mjs lists the copied files to update |
+| **Check** | check-harness --strict matches v14.2.0; checks and CI green |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-14: PR #330 merged, green CI; check-harness matches v14.2.0. 2026-12-14: opened; first step F-066-T01.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-14 |
+| Verification | Pending |
+| Reviewed | 2026-12-14 |
+
+</details>
+
+---
+
+### F-067
+
+**Reconcile Harness 14.2.0 -> 14.2.1**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-14: PR #332 merged, green CI; check-harness matches v14.2.1.
+
+| | |
+|---|---|
+| **Issue** | Harness v14.2.1 (2026-12-14) is a patch: the copied tools/work-items.mjs makes work:pr refuse a record ID of a JSON record unless --all-steps (B-175; a wrong call named 56 steps in one PR), tools/verification.mjs gains a JSDoc block, docs/agents/pull-requests.md names the step form. This repository is on 14.2.0 |
+| **Reproduce** | node tools/check-harness.mjs lists the copied files to update |
+| **Check** | check-harness --strict matches v14.2.1; checks and CI green |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-14: PR #332 merged, green CI; check-harness matches v14.2.1. 2026-12-14: opened; first step F-067-T01.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-14 |
+| Verification | Pending |
+| Reviewed | 2026-12-14 |
+
+</details>
+
+---
+
+### F-024
+
+**Take-off pad indoors, on an upper floor or on a flat roof**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟡 Medium |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-14: PR #331 merged, green CI; e2e case fails without the fix.
+
+| | |
+|---|---|
+| **Issue** | Take-off pad indoors, on an upper floor or on a flat roof. |
+| **Reproduce** | Hide a building roof while indoors; move the take-off pad onto its flat roof. |
+| **Check** | The roof becomes visible again and the pad stands visibly at the correct height; older ground pads still work. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-14: PR #331 merged, green CI; e2e case fails without the fix. Next: the owner flies from a roof on the live site and confirms the roof and the pad show (F-024-T01 built 2026-12-14: choosing "roof" in the pad's "stands on" menu leaves the indoor view and turns the roofs back on in 2D and 3D). The owner 2026-10-31, on the live site: the pad indoors with the roof hidden; moved onto the roof, the view still shows the indoors, and the pad moves but cannot be seen. The roof should appear when the pad stands on it. Next: a pad set on the roof turns the hidden roof back on (or draws the pad over it), with a browser case. Restored 2026-10-30: this record was set Implemented in #225 and put back to Open by a later backlog conflict resolution (the agent's merge helper; fixed). Requested 2026-10-29: the take-off pad (F-021) can stand inside a building on any floor, or on a flat roof; other roofs and more complex cases only on request. Plan: an optional take-off level in the spec (absent = ground, old bandos unchanged), set from the editor (Indoors on a floor, or the pad's menu "on the roof" for a flat roof), the pad and the drone drawn and started at that height, the ground under it not levelled for it. Closes with unit cases (height per level and roof, old specs) and a browser case placing it on a floor and a roof. Done 2026-10-30 ([#225](https://github.com/voidbrain/openbando/pull/225), every check green): `SiteSpec.takeoffOn` (`{ building, level }`, absent = ground, older bandos unchanged); `core/takeoff-place.ts`: `standingLevels` (upper floors, a flat roof; none for open shells or deep ruins) is the one source for the inspector's "stands on" menu, `takeoffHeight` and the model's standing surfaces; the collider's `groundAt` returns a floor or flat roof under the drone, so it rests, takes off and lands there; a roof stands `ROOF_CLEARANCE` (0.15 m, the collider margin) above its box, or every move from the pad would be a collision; the pad and the start marker are drawn at that height and the simulator starts there; in the 2D plan the take-off pad is now drawn over the buildings (it could not be picked inside one). Covered by `takeoff-place.spec.ts` (choices and heights, a vanished floor falls back to the ground, old specs, a drone resting on a roof stays clear of it and takes off) and `takeoff-pad.e2e.ts` (the menu offers ground / floor L1 / roof, the export keeps it). Not done: holes in floors (a stairwell) still count as floor; a drone flying up from below still passes through upper slabs (they are not solid); dragging the pad in 3D (F-035, since done in [#231](https://github.com/voidbrain/openbando/pull/231)). Verification: Unit/integration · 2026-10-30 · `takeoff-place.spec.ts` passed ([#225 CI](https://github.com/voidbrain/openbando/actions/runs/40977633280)); Browser/accessibility · 2026-12-14 · `takeoff-pad.e2e.ts` "the take-off pad can stand on a flat roof" (indoors, pad on floor L1, then on the roof: indoor view left, roofs shown, pad visible) passed locally and fails without the fix; CI · Pending; Human · Pending · flying from a roof on the live site (2026-10-31 the owner: on the roof the pad is not visible, the roof stays hidden; fixed in F-024-T01) PR / evidence: [#225](https://github.com/voidbrain/openbando/pull/225); [#331](https://github.com/voidbrain/openbando/pull/331) (F-024-T01, started by a NERV API job); request 2026-10-29
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-10-29 |
+| Verification | Pending |
+| Reviewed | 2026-10-31 |
+
+</details>
+
+---
+
+### B-063
+
+**Maintenance of 2026-12-13: Dependabot alerts and PRs, first token and skills reviews**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-14: PR #322 merged, green CI; npm audit 0, no open Dependabot alerts, Pages deploy on main passes.
+
+| | |
+|---|---|
+| **Issue** | The coordinator's health on 2026-12-13 reads for OpenBando: security-alerts due (Dependabot #12 minimatch < 11.0.10, #13-#15 cross-spawn < 7.1.1, #18 css-what < 8.1.0; dev, transitive), dependency-currency due (Dependabot PRs #313 setup-node, #314 checkout, #315 deploy-pages, #316 configure-pages, #317 upload-pages-artifact, #318 minimatch) and the token and skills reviews never run (reviews.token and reviews.skills set at 30 days). |
+| **Reproduce** | gh api repos/voidbrain/openbando/dependabot/alerts?state=open; gh pr list -R voidbrain/openbando --author app/dependabot; npm run check:freshness |
+| **Check** | After the PR merges: npm audit 0, the five Dependabot alerts read fixed, #313-#318 close, the Pages deploy on main passes with the new actions, docs/reviews/token and docs/reviews/skills hold a 2026-12-13 report. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-14: PR #322 merged, green CI; npm audit 0, no open Dependabot alerts, Pages deploy on main passes. 2026-12-13: opened; B-063-T01 implemented in [#322](https://github.com/voidbrain/openbando/pull/322): lockfile and Pages workflow actions bumped (supersedes #313-#318), npm audit 0; first token and skills reviews, no change proposed. The Pages deploy on main is checked after the merge.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-13 |
+| Verification | Pending |
+| Reviewed | 2026-12-13 |
+
+</details>
+
+---
+
+<a id="archive-week-2026-12-21"></a>
+## Closed 2026-12-21
+
+### F-055
+
+**Turn on the dormant procedure settings: reviews, coverage enforcement, work usage, behaviour runner**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-21: F-055-T01 and T02 verified in #298 (CI 45797342863); F-055-T03 done in #322 (CI 49168206882): docs/reviews/token/2026-12-13.md and docs/reviews/skills/2026-12-13.md; closing sweep #343, 2026-12-21.
+
+| | |
+|---|---|
+| **Issue** | The 2026-11-26 dormant-checks sweep (coordinator `docs/audits/2026-11-26-dormant-checks.md`, rows S1, S2, S3, S5) found no periodic reviews (`reviews` unset), coverage regressions that only warn (`coverage.enforce: false`), work-usage measurement off and no `behaviour.runner`. |
+| **Reproduce** | `.harness.json` on `main` `87e96f2`: no `reviews`, `coverage.enforce: false`, no `workUsage`, no `behaviour`. |
+| **Check** | `.harness.json` sets `reviews` (token, architecture, skills at 30 days), `coverage.enforce: true`, `workUsage.enabled: true` and `behaviour.runner`; the first architecture review with its outside-landscape comparison is in `docs/reviews/architecture/2026-11-26.md`; CI passes with enforcement on (or a real coverage drop is fixed or recorded). First token and skills reviews: F-055-T03. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-21: F-055-T01 and T02 verified in #298 (CI 45797342863); F-055-T03 done in #322 (CI 49168206882): docs/reviews/token/2026-12-13.md and docs/reviews/skills/2026-12-13.md; closing sweep #343, 2026-12-21. Next: F-055-T03, the first token and skills reviews. 2026-11-27: [#298](https://github.com/voidbrain/openbando/pull/298) merged on green CI (run 45797342863: check with coverage enforced, e2e 1–4, race-browser green); F-055-T01 and F-055-T02 verified and closed. Next: F-055-T03. 2026-11-26: owner decisions in chat: "Accept all fixes", "coverage enforcement all", "work-usage all", and "ok" to the behaviour runner (Claude Code, `claude -p`). F-055-T01 (settings; AGENTS.md coverage line updated) and F-055-T02 (first architecture review) implemented. No behaviour campaign was run (each run costs agent time; it runs on demand). `tools/work-usage.mjs` and `tools/behaviour.mjs` are not in this repository yet: they arrive with the reconcile that adds the scripts a copied procedure names (project-harness, sweep proposal 11); until then usage is unmeasured, not zero. Next: F-055-T03. Verification: Unit/integration · 2026-11-27 · F-055-T01 and F-055-T02 verified in #298 CI 45797342863 (coverage enforced, architecture review current); Documentation · Pending (F-055-T03) PR / evidence: [#298](https://github.com/voidbrain/openbando/pull/298) (CI 45797342863 green)
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-11-26 |
+| Verification | Pending |
+| Reviewed | 2026-11-27 |
 
 </details>
 

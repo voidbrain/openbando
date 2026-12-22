@@ -4,7 +4,7 @@
 // Usage: npm run reconcile:draft   (needs git; gh for CI results; reads, never writes)
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, posix } from 'node:path';
 
 const root = process.cwd();
 const run = (cmd, args) => {
@@ -34,9 +34,19 @@ const stamp = JSON.parse(read('.harness.json') || '{}');
 const branch =
   stamp.defaultBranch ?? git('symbolic-ref', '--short', 'refs/remotes/origin/HEAD')?.replace(/^origin\//, '') ?? 'main';
 const tip = git('rev-parse', '--verify', '--quiet', `origin/${branch}`) ? `origin/${branch}` : branch;
-const header = read('docs/BACKLOG.md')
-  .split('\n')
-  .find((l) => l.startsWith('Current work ledger'));
+// F-123-T02: with workItems.views "live" there is no header and so no range to draft from.
+if (stamp.workItems?.enabled && stamp.workItems.views === 'live') {
+  console.log(
+    'workItems.views is "live": there is no header to reconcile. npm run check:freshness matches each recently merged PR to its step and flags failed CI and commits without a PR; record a reviewed exception in docs/archive/reconciliation-<year>.md.',
+  );
+  process.exit(0);
+}
+// F-096-T04: with workItems.views "built" the header comes from a fresh build, in memory (this tool never writes).
+const ledger =
+  stamp.workItems?.enabled && (stamp.workItems.views ?? 'built') === 'built' // F-140-T01: unset means built
+    ? (await import('./work-items.mjs')).builtLedger(root)
+    : read('docs/BACKLOG.md');
+const header = ledger.split('\n').find((l) => l.startsWith('Current work ledger'));
 const sha = header?.match(/against [^\s`]+ `([0-9a-f]{7,40})`/)?.[1];
 if (!sha || git('cat-file', '-e', `${sha}^{commit}`) === null) {
   console.error(`The backlog header names no ${branch} commit in this checkout ("against ${branch} \`<sha>\`").`);
@@ -50,13 +60,22 @@ const own = git('remote', 'get-url', 'origin')
 const escape = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 // What lines name a PR: this repository's PR URL, or a bare "#N" (not "other/repo#N", never a longer number), with the
 // record ID that owns the line. Without a known origin any /pull/N counts.
+// B-144: a step file names its PRs in its "prs" field ({ "pr": N }), not as #N.
+const stepPRs = (text) => {
+  try {
+    const prs = JSON.parse(text).prs;
+    return Array.isArray(prs) ? prs.map((p) => p?.pr) : [];
+  } catch {
+    return [];
+  }
+};
 function namers(sources, number) {
   const url = /^[\w.-]+\/[\w.-]+$/.test(own ?? '') ? `github\\.com/${escape(own)}/pull/${number}` : `/pull/${number}`;
   const pattern = new RegExp(`(?:${url}|(?<![\\w/.-])#${number})(?!\\d)`);
   const ids = new Set();
   for (const { text, id } of sources) {
     if (id) {
-      if (pattern.test(text)) ids.add(id);
+      if (pattern.test(text) || stepPRs(text).includes(Number(number))) ids.add(id);
       continue;
     }
     let current = null;
@@ -85,11 +104,16 @@ function verdict(rollup) {
   return 'green';
 }
 
+const notes = posix.join(posix.dirname(stamp.workItems?.records ?? 'docs/work/records'), 'notes');
 const sources = [
   ...list('docs/work/records', /^[BF]-\d{3}\.md$/).map((f) => ({
     id: f.slice(0, 5),
     text: read(`docs/work/records/${f}`),
   })),
+  // B-189-T03: a record's note fragments, in the notes folder beside workItems.records
+  ...list(notes, /^[BF]-\d{3,}$/).flatMap((id) =>
+    list(`${notes}/${id}`, /\.md$/).map((f) => ({ id, text: read(`${notes}/${id}/${f}`) })),
+  ),
   ...list('docs/work/tasks', /^[BF]-\d{3}-T\d+\.json$/).map((f) => ({
     id: f.slice(0, 5),
     text: read(`docs/work/tasks/${f}`),

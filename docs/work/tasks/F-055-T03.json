@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "F-055-T03",
+  "parent": "F-055",
+  "title": "First token and skills reviews",
+  "goal": "docs/reviews/token/<date>.md and docs/reviews/skills/<date>.md",
+  "status": "closed",
+  "acceptance": [
+    "Token review per rule-review \"Periodic token review\"",
+    "Skills review per skills \"Skill discovery review\"",
+    "2026-12-21, closed (closing sweep, 2026-12-21 Coordinator gap review): the first token and skills reviews are docs/reviews/token/2026-12-13.md and docs/reviews/skills/2026-12-13.md, added in #322 (B-063, merged 2026-12-13 on green CI, run 49168206882); check:freshness reports neither review missing"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "docs/reviews/**"
+  ],
+  "capabilities": [
+    "research"
+  ],
+  "privacy": "Neutral invented fixtures only; no personal data, credentials or private reports in Git.",
+  "validation": [
+    "npm run check:freshness shows neither review missing"
+  ],
+  "escalation": [
+    "A material scope or effort increase goes to the owner"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "1 h agent",
+    "basis": "Two short reviews like those of nerv and gauntlet-protocol. Estimate, not a measurement. No actual: closed by the 2026-12-21 sweep, which cannot tell when the step started.",
+    "reviewed": "2026-12-21",
+    "agentHours": 0,
+    "ownerHours": 0,
+    "baselineAgentHours": 1,
+    "estimateAgentHours": 1,
+    "days": 0,
+    "baselineDays": 0
+  },
+  "category": "docs",
+  "areas": [
+    "maintenance"
+  ],
+  "prs": [
+    {
+      "pr": 343,
+      "note": "closing sweep 2026-12-21"
+    }
+  ]
+}

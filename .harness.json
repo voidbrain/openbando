@@ -1,9 +1,9 @@
 {
   "template": {
-    "path": "~/Projects/project-harness",
+    "path": "../project-harness",
     "repo": "https://github.com/voidbrain/project-harness"
   },
-  "version": "10.8.1",
+  "version": "14.11.0",
   "stacks": [
     "core",
     "angular"
@@ -43,6 +43,7 @@
     "docs/agents/change-impact.md": "core/docs/agents/change-impact.md",
     "docs/agents/coverage-guide.md": "core/docs/agents/coverage-guide.md",
     "docs/agents/rule-review.md": "core/docs/agents/rule-review.md",
+    "docs/agents/behaviour-checks.md": "core/docs/agents/behaviour-checks.md",
     "docs/agents/audit-findings.md": "core/docs/agents/audit-findings.md",
     "docs/agents/architecture-review.md": "core/docs/agents/architecture-review.md",
     "docs/agents/task-context.md": "core/docs/agents/task-context.md",
@@ -53,7 +54,32 @@
     "docs/agents/mcp-commands.md": "core/docs/agents/mcp-commands.md",
     "docs/agents/claims.md": "core/docs/agents/claims.md",
     "tools/work-items.mjs": "core/tools/work-items.mjs",
-    "docs/agents/skills-discovery.md": "core/docs/agents/skills-discovery.md"
+    "docs/agents/skills-discovery.md": "core/docs/agents/skills-discovery.md",
+    ".github/dependabot.yml": "core/.github/dependabot.yml",
+    "tools/check-conflict-markers.mjs": "core/tools/check-conflict-markers.mjs",
+    "tools/check-pr-record.mjs": "core/tools/check-pr-record.mjs",
+    "tools/install-deps.mjs": "core/tools/install-deps.mjs",
+    "tools/check-source-sizes.mjs": "core/tools/check-source-sizes.mjs",
+    "tools/test-timing-reporter.mjs": "core/tools/test-timing-reporter.mjs",
+    "tools/dependency-audit.mjs": "core/tools/dependency-audit.mjs",
+    "tools/new.mjs": "core/tools/new.mjs",
+    "tools/overlap.mjs": "core/tools/overlap.mjs",
+    "tools/lcov-summary.mjs": "core/tools/lcov-summary.mjs",
+    "tools/quiet-reporter.mjs": "core/tools/quiet-reporter.mjs",
+    "tools/archive-recap.mjs": "core/tools/archive-recap.mjs",
+    "tools/guard.mjs": "core/tools/guard.mjs",
+    "tools/behaviour.mjs": "core/tools/behaviour.mjs",
+    "tools/browser-coverage.mjs": "core/tools/browser-coverage.mjs",
+    "tools/backlog-dependencies.mjs": "core/tools/backlog-dependencies.mjs",
+    "tools/backlog-queue.mjs": "core/tools/backlog-queue.mjs",
+    "tools/task-claims.mjs": "core/tools/task-claims.mjs",
+    "tools/axe-routes.mjs": "angular/tools/axe-routes.mjs",
+    ".github/workflows/backlog-views.yml": "core/.github/workflows/backlog-views.yml",
+    "docs/agents/parallel-work-landing.md": "core/docs/agents/parallel-work-landing.md",
+    "docs/agents/parallel-work-queues.md": "core/docs/agents/parallel-work-queues.md",
+    "docs/agents/audit-outputs.md": "core/docs/agents/audit-outputs.md",
+    "tools/worktree-sweep.mjs": "core/tools/worktree-sweep.mjs",
+    "docs/agents/parallel-work-tasks.md": "core/docs/agents/parallel-work-tasks.md"
   },
   "forked": {},
   "adapted": {
@@ -84,7 +110,9 @@
     "docs/agents/pull-requests.md": "core/docs/agents/pull-requests.md",
     "docs/agents/angular.md": "angular/docs/agents/angular.md",
     "docs/backlog/human-action.md": "core/docs/backlog/human-action.md",
-    "docs/backlog/ledger-header.md": "core/docs/backlog/ledger-header.md"
+    "docs/backlog/ledger-header.md": "core/docs/backlog/ledger-header.md",
+    "docs/backlog/step-fields.md": "core/docs/backlog/step-fields.md",
+    "docs/backlog/records-json.md": "core/docs/backlog/records-json.md"
   },
   "ciStatus": {
     "workflow": "CI",
@@ -105,7 +133,7 @@
       ]
     ]
   },
-  "note": "OpenBando is the reference implementation extracted into the harness. Reconciled 2026-10-31 from the recorded 2.0.1 source commit 9c3abc6d0758feb445b00f82953e0a4fb2c663b1 to published v2.2.2 (0764a362d3c81d828ff6f1bf936e3a2782f19339). The former 2.0.1 stamp had no published tag; its recorded source commit was used for the comparison. Optional integration metadata/guides adopted without installing servers or skills; no solution role selected. ESLint config was a stale adapted entry with no file or lint script and is intentionally not adopted; check:conventions remains the existing checker. Reconciled next to published v3.1.1 (7a81b930c5cbd689b8db9d4c74f9dd42ec1e7031): required input-bound maintenance evidence and scheduled checks; optional scope-aware audit enforcement stays off until a full product baseline is reviewed; coverage remains warning-only. Project rules, product acceptance and existing impact/coupling mappings preserved. Reconciled 2026-11-23 from v3.1.1 to published v10.3.0, then v10.3.1 for the check-rules CodeQL fix (F-048): AGENTS split into safety rules plus procedures (docs/agents/, docs/backlog/, angular.md); completion percentages removed, human-action cues name their kind, Other changes archived; action SHAs pinned and SBOM added. Not adopted: work-items/source-owned records, task claims, work usage, push guard, archive recaps, quiet reporter, browser coverage, solution refresh, CI on push to main, reviews.skills. Prettier/ESLint (5.0.0, check:tooling) follow in F-049. Reconciled 2026-11-24 to v10.5.0 (and v10.4.0): AGENTS rebuilt on the lean template, always-loaded rules 3,454 tokens within the 3,500 budget; landing-queue guides copied. Reconciled 2026-11-24 to v10.6.1 (copied friction, rule-review, skills) and v10.7.0 (closure.md: work:close paragraph, conditional on source-owned records). Reconciled 2026-11-24 to v10.8.1 (procedure child files; work:close works without a tasks folder).",
+  "note": "OpenBando is the reference implementation extracted into the harness. Reconciled 2026-10-31 from the recorded 2.0.1 source commit 9c3abc6d0758feb445b00f82953e0a4fb2c663b1 to published v2.2.2 (0764a362d3c81d828ff6f1bf936e3a2782f19339). The former 2.0.1 stamp had no published tag; its recorded source commit was used for the comparison. Optional integration metadata/guides adopted without installing servers or skills; no solution role selected. ESLint config was a stale adapted entry with no file or lint script and is intentionally not adopted; check:conventions remains the existing checker. Reconciled next to published v3.1.1 (7a81b930c5cbd689b8db9d4c74f9dd42ec1e7031): required input-bound maintenance evidence and scheduled checks; optional scope-aware audit enforcement stays off until a full product baseline is reviewed; coverage remains warning-only. Project rules, product acceptance and existing impact/coupling mappings preserved. Reconciled 2026-11-23 from v3.1.1 to published v10.3.0, then v10.3.1 for the check-rules CodeQL fix (F-048): AGENTS split into safety rules plus procedures (docs/agents/, docs/backlog/, angular.md); completion percentages removed, human-action cues name their kind, Other changes archived; action SHAs pinned and SBOM added. Not adopted: work-items/source-owned records, task claims, work usage, push guard, archive recaps, quiet reporter, browser coverage, solution refresh, CI on push to main, reviews.skills. Prettier/ESLint (5.0.0, check:tooling) follow in F-049. Reconciled 2026-11-24 to v10.5.0 (and v10.4.0): AGENTS rebuilt on the lean template, always-loaded rules 3,454 tokens within the 3,500 budget; landing-queue guides copied. Reconciled 2026-11-24 to v10.6.1 (copied friction, rule-review, skills) and v10.7.0 (closure.md: work:close paragraph, conditional on source-owned records). Reconciled 2026-11-24 to v10.8.1 (procedure child files; work:close works without a tasks folder). Reconciled 2026-11-26 to v10.21.3: copied tools and guides; adapted ci.yml (work-items check before the maintenance check, built-views steps inert), ordering, review, pull-requests, angular and the work:pr script. Built views (workItems.views) not adopted; publishHooks and solution coordinator files not applicable. Open records gained hour-estimated steps in docs/work/tasks.",
   "impact": [
     {
       "id": "lockfile",
@@ -520,7 +548,7 @@
       "src/app/ui/"
     ],
     "drop": 2,
-    "enforce": false
+    "enforce": true
   },
   "integrations": {
     "schemaVersion": 1,
@@ -536,6 +564,7 @@
       "docs/agents/areas.md",
       "docs/agents/maintenance.md",
       "docs/agents/audit.md",
+      "docs/agents/audit-outputs.md",
       "design-system/README.md",
       "tools/check-harness.mjs",
       "tools/check-freshness.mjs",
@@ -547,6 +576,7 @@
       "docs/agents/pull-requests.md",
       "docs/agents/session-start.md",
       "docs/backlog/records.md",
+      "docs/backlog/records-json.md",
       "docs/backlog/review.md",
       "docs/backlog/closure.md",
       "docs/backlog/documentation.md",
@@ -592,10 +622,34 @@
   },
   "workItems": {
     "enabled": true,
-    "featurePlans": false,
+    "featurePlans": true,
+    "order": "queue",
     "layout": "docs/work/layout.json",
     "records": "docs/work/records",
     "tasks": "docs/work/tasks",
-    "profiles": "docs/agents/model-profiles.json"
+    "profiles": "docs/agents/model-profiles.json",
+    "estimation": {
+      "since": "2026-12-10"
+    },
+    "categoryRequired": true
+  },
+  "workUsage": {
+    "enabled": true,
+    "pauseGapMinutes": 15
+  },
+  "behaviour": {
+    "times": 3,
+    "runner": "claude -p --permission-mode acceptEdits --allowedTools \"Bash(git:*)\" \"Bash(npm:*)\" \"Bash(node:*)\" -- \"$(cat \"$HARNESS_TASK_FILE\")\""
+  },
+  "reviews": {
+    "token": {
+      "days": 30
+    },
+    "architecture": {
+      "days": 30
+    },
+    "skills": {
+      "days": 30
+    }
   }
 }

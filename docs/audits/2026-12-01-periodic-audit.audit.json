@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "kind": "full",
+  "reviewed": "2026-12-01T08:37:00.000Z",
+  "baseline": "e6064d6857d7871a6d51e3a5462caccfa5aba64e",
+  "report": "docs/audits/2026-12-01-periodic-audit.md",
+  "areas": {
+    "code": {
+      "result": "checked",
+      "evidence": "check:conventions (189 files, no unused exports), lint, format:check, check:tooling, all 4 tsc projects and ng build pass with zero errors.",
+      "limits": "Playwright browser shards verified on PR #307 CI and re-run on this PR's CI."
+    },
+    "logic": {
+      "result": "checked",
+      "evidence": "89 Vitest spec files pass; check:i18n (853 texts, 0 missing) and check:contrast (53 pairs AA 4.5:1) pass.",
+      "limits": "Unit tests and CI headless browser shards; real-device/visual checks tracked separately."
+    },
+    "tests": {
+      "result": "checked",
+      "evidence": "Full ng test suite (89 spec files) passes locally; CI enforces coverage, e2e (1)-(4), race-browser and CodeQL.",
+      "limits": "No live external geocoder/map calls."
+    },
+    "documentation": {
+      "result": "checked",
+      "evidence": "Checked AGENTS, design-system/README, BACKLOG-RULES, reconciliation-2026 and adapted docs/backlog/steps.md.",
+      "limits": "Media clip updates tracked under F-031."
+    },
+    "harness": {
+      "result": "checked",
+      "evidence": "Reconciled v10.24.2 -> v10.26.0; check-harness --strict, check:rules, check:rule-load, check:maintenance, check:integrations and check:audits pass.",
+      "limits": "Token and skills reviews tracked under F-055-T03; behaviour runner not invoked."
+    },
+    "security": {
+      "result": "checked",
+      "evidence": "Privacy rules and neutral test coordinates verified; no secrets committed; CodeQL required check intact.",
+      "limits": "Static inspection locally; CodeQL runs in PR CI."
+    },
+    "delivery": {
+      "result": "checked",
+      "evidence": "PRs #304-#307 verified merged on green CI (check, e2e 1-4, race-browser); production bundle builds cleanly.",
+      "limits": "GitHub Pages deploy runs on merge to main."
+    },
+    "backlog": {
+      "result": "checked",
+      "evidence": "check:work and check:backlog pass; PRs #304-#307 (incl. B-060 closure) reconciled in docs/archive/reconciliation-2026.md.",
+      "limits": "Open PR #290 (F-053) and owner checks remain tracked in their records."
+    }
+  }
+}

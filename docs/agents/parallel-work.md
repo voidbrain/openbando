@@ -6,23 +6,33 @@ Moved to [shared claims](claims.md): "Shared claims".
 
 ## Records, tasks and source ownership
 
-Keep one stable B-/F- outcome per defect or feature. Split large work into explicit tasks named `F-001-T01` (or `B-001-T01`), each with one goal, acceptance, dependencies, affected resources, validation, privacy and escalation conditions. A bug's reproduction, fix and acceptance tasks retain the original bug identity; its committed failing regression and independent-review requirements still apply. Completing tasks does not close their parent without the parent's full acceptance.
+Moved to [records and tasks](parallel-work-tasks.md): "Records, tasks and source ownership" (F-148).
 
-After adoption, `docs/work/records/ID.md` owns each active record; `docs/work/layout.json` owns the ledger introduction and section layout. `docs/BACKLOG.md` is the generated current-status view, preserving stable headings/links and the existing backlog checker. Edit record sources, not their generated copies. Local Markdown links are relative to each source file and are relocated when rendered into the ledger; migration verifies the exact round trip before writing. Titled/multiline/angle/escaped/parenthesized local destinations and reference usages (including shortcuts whose definitions occur elsewhere in the ledger) outside literal code are unsupported and require explicit migration review; the tool rejects them before creating sources rather than silently breaking navigation. The recap generator retains ownership of its marked derived block. Existing archives remain dated evidence, unchanged by migration. New records sort by ID within their B/F group; claim the named `contract:backlog-ids` resource before allocating IDs. Layout/roadmap/shared contracts need separately declared resource ownership too.
+## Free the lane's disk
 
-`node tools/work-items.mjs migrate` splits a supported ledger without changing its bytes and refuses existing destinations or unsupported grouping. Review the exact result before adoption. `build` regenerates the view; `check` validates source/view equality, task dependencies and model-profile structure. Run the existing backlog, dependency, queue, roadmap and archive checks too. Their status and acceptance rules remain authoritative. Adding a task creates no automatic queue priority or permission.
+Every worktree holds its own install (one `node_modules` per worktree: [landing queue](parallel-work-landing.md)) and often build output beside it. On 2026-12-15 about twenty idle lanes, 0.4–1.5 GB each, filled a 926 GB disk and stopped every agent mid-commit (F-147). So an agent removes its worktree's installs and build output (`node_modules`, `dist`, `.angular/cache` and the like) once its work is committed and pushed, and removes the worktree itself once its branch is merged (the lander does that for the PRs it lands). A fix after review reinstalls with `npm run deps:install`, quick from the npm cache. The primary checkout and a worktree another session is using keep theirs.
 
-Store one JSON file per task in the configured tasks directory. Fields: `version: 1`, `id`, `parent`, `title`, `goal`, `status` (`planned`, `ready`, `implemented`, `verified`, `closed`), string arrays `acceptance`, `dependsOn`, `resources`, `capabilities`, `validation`, `escalation`, and a `privacy` string. Optional `suggestedProfile` names an existing model profile. Validation strings describe reviewed checks; the tool does not execute them. A task becomes ready only after its scope, prerequisites and parent/human cues have been reviewed. Known source paths and `directory/**` scopes are resources; `contract:name` and `generated:name` identify shared boundaries/outputs. Unknown scope is a reason to serialize work, not assume independence.
+`npm run worktree:sweep` (`tools/worktree-sweep.mjs`, F-147-T02) lists every worktree of the repository with the size of its installs and build output and says what it would do; with `-- --apply` it frees them in each worktree that is clean, pushed, idle for 30 minutes (`--idle N`) and no process uses (its working folder or an open file is inside), and removes a worktree whose branch is merged (on origin, with commits of its own, all on the default branch; never a detached worktree). It never touches the primary checkout, a locked, dirty or unpushed worktree, or one a process uses, and checks the processes again just before it acts.
+
+The install (`npm run deps:install`) refuses to start below `disk.minFreeGB` of free disk (`.harness.json`, default 10 GB), and a project runs `node tools/worktree-sweep.mjs --check-disk` before other heavy work (full tests, browser runs, builds); `check:freshness` lists the other worktrees holding installs (the sweep gives their sizes) (F-147-T03).
+
+The lane or lander that closes a queue batch ([queues and handover](parallel-work-queues.md), "Batches") then runs `node tools/worktree-sweep.mjs --apply` in each repository the batch touched, and a nightly run does the same in every repository of the solution, one checkout after another (the [solution profile](solution-profile.md) lists them); the sweep's own rules decide what it frees or removes (F-151). This is the one bounded exception to "deleting what it did not create" (AGENTS.md): the sweep may remove worktrees other sessions created, only one that is clean, pushed, idle, unused and merged with commits of its own, never the primary checkout or a detached worktree.
 
 ## Landing queue
 
-Parallel agents build in parallel; they land one at a time. Landing several PRs at once multiplies work: each merge puts every other open PR in conflict on the generated views, each update restarts its CI, and the runners and the shared machine fill up, so timing-sensitive tests fail that pass alone (observed 2026-11-23: up to 12 queued CI runs, about N×(N−1)/2 extra runs for N PRs, and failures that passed when rerun alone).
+Moved to [landing queue](parallel-work-landing.md): "Landing queue" (F-133).
 
-- **Agents stop at ready.** An agent builds in its own worktree, runs the fast checks and the tests of what it changed, pushes, opens its PR with its evidence and marks it ready. It does not merge it, rerun CI on it or update it from `main` while it waits.
-- **One lander.** One session (or the project's landing script) takes ready PRs in order: updates the next one from `main`, regenerates the generated views (resolving their conflicts by regenerating from all accepted sources, never by keeping one side), runs the slow checks the project requires (full tests, evaluations), lets CI run, reruns a known flake once, and merges when every check passed. Then the next one.
-- **At most two PRs in CI.** The one being merged and the next one warming up. Order is the order PRs became ready, unless the owner reorders it.
-- **One heavy local run per machine.** Full test suites and evaluations that share one machine run one at a time (a lock file names the holder); fast checks may run in parallel.
-- **A real failure goes back.** A failure that is not a known flake takes the PR out of the queue and back to its owner with the failing output; the queue goes on with the next one. A flake that recurs gets its own bug record.
+## Batches
+
+Moved to [queues and handover](parallel-work-queues.md): "Batches" (F-133).
+
+## Where a queue lives
+
+Moved to [queues and handover](parallel-work-queues.md): "Where a queue lives" (F-133).
+
+## Handover
+
+Moved to [queues and handover](parallel-work-queues.md): "Handover" (F-133).
 
 ## Model suitability and delegation
 

@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "id": "B-009-T01",
+  "parent": "B-009",
+  "title": "Agent runs the simulator and selected-flight replay check",
+  "goal": "Run the B-009 check on the live site and reply pass or the failing step",
+  "status": "closed",
+  "acceptance": [
+    "The owner replies pass, or names the failing step and what was seen",
+    "Owner 2026-12-04 in a 𖣂 nerv session (\"revaluate human steps, convert to agent where possible\"): the agent runs this check itself (browser automation with screenshots, the CLI, logs or CI on this Mac, the dev stack or the base) and records the evidence; a part only a person or a physical device can show goes back to the owner as a new step",
+    "2026-12-16, implemented on branch queue/x2o-1216 (queue X2O): the agent ran the check on the live site (v1.340, https://voidbrain.github.io/openbando/) with Playwright in headless Chrome, scripts and screenshots outside Git. Pass. (1) A bando with trees round the pad, Fly → Simulator: HUD \"0 km/h 0.1 m Disarmed\", the drone on the pad. (2) Arm + record, throttle up and pitch forward: at about 37 km/h and 17 m the drone hit a tree, the simulator disarmed itself (\"Disarmed\", motors off, the drone fell to 0.1 m) and saved the log (19 points). Finding: the \"Crash — motors off\" toast is replaced in the same frame by \"Disarmed · log saved (19 pts)\", so the pilot never reads that it crashed: B-064. (3) The demo flight (guide-demo/flight.csv) with its video (flight.mp4) loaded and played: the replay ran from 0:00 to 0:08.1 in 8 s and video time minus replay time stayed within 0.05 s of the start offset (samples 0, 0.01, 0.03, 0.03, 0.04, 0.05, -0.04, -0.02). Not checked: a real radio controller (keyboard input was used) and a flight recorded by the owner.",
+    "2026-12-21, closed (closing sweep): the agent's live-site check (evidence above) passed every part of B-009's Check (start on the pad, a crash stops it, the replay keeps step with its video); #336 merged 2026-12-16 on green CI (PR run 49776531164, merge-train run 49779222204, no retries); the toast finding is B-064. Not part of the Check: a real radio controller. B-009-T02 records the result and closes the record"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "docs/work/records/B-009.md"
+  ],
+  "capabilities": [
+    "owner-check"
+  ],
+  "privacy": "The owner's reply is recorded without coordinates, addresses or private flight data",
+  "validation": [
+    "Evidence (screenshot, command output or log) in the record"
+  ],
+  "escalation": [
+    "A failure reopens the record with a failing case before any fix"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0.5 h agent",
+    "basis": "Re-estimated 2026-12-04 at agent speed: owner check became agent work. Not a measurement. No actual: closed by the 2026-12-21 sweep, which cannot tell when the step started.",
+    "reviewed": "2026-12-21",
+    "agentHours": 0,
+    "baselineAgentHours": 0.5,
+    "estimateAgentHours": 0.5
+  },
+  "category": "docs",
+  "areas": [
+    "replay"
+  ],
+  "prs": [
+    {
+      "pr": 336,
+      "note": "recorded"
+    },
+    {
+      "pr": 343,
+      "note": "closing sweep 2026-12-21"
+    }
+  ]
+}

@@ -1,22 +1,30 @@
 // Is the backlog behind the default branch, are merged branches left over, does this branch change harness files or files
 // the impact map names, do declared evaluation dependencies have pending cases, is the last audit too old, and is the harness template newer? Prints what to do first (AGENTS: session start). Ordinary reminders are warnings; required maintenance and invalid/enforced audit evidence fail.
 // --github formats reminders for GitHub Actions.
-import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, realpathSync, statSync } from 'node:fs';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { couplingsTouched, describe, plan } from './impact-map.mjs';
+import { join } from 'node:path';
+import { architectureProblems, architectureTouched, couplingsTouched, describe, plan } from './impact-map.mjs';
 
 const github = process.argv.includes('--github');
 // Quiet by default: findings, then one line for the maintenance evidence; --verbose prints its full JSON.
 const verbose = process.argv.includes('--verbose');
+// B-188: a long history passes Node's 1 MiB default; a read that still overflows fails, never reads as missing
 const git = (...args) => {
   try {
-    return execFileSync('git', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
-  } catch {
+    return execFileSync('git', args, {
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+      maxBuffer: 256 * 1024 * 1024,
+    }).trim();
+  } catch (e) {
+    if (e.code === 'ENOBUFS') throw Error(`git ${args.join(' ')}: the output is over 256 MiB, too large to read`);
     return null;
   }
 };
 const notes = [],
+  errors = [],
   infos = [];
 const warn = (text) => notes.push(text);
 let stamp = {};
@@ -44,15 +52,154 @@ const branch =
 const tip = git('rev-parse', '--verify', '--quiet', `origin/${branch}`) ? `origin/${branch}` : branch;
 if (tip === branch) warn(`No origin/${branch}: comparing with the local ${branch}, which may be behind GitHub.`);
 
+// B-188: a merged-PR or run list passes Node's 1 MiB default; an overflow fails, never reads as "no PRs"
+const gh = (...args) => {
+  try {
+    return (
+      execFileSync('gh', args, {
+        encoding: 'utf8',
+        stdio: ['ignore', 'pipe', 'ignore'],
+        timeout: 15_000,
+        maxBuffer: 256 * 1024 * 1024,
+      }).trim() || null
+    );
+  } catch (e) {
+    if (e.code === 'ENOBUFS') throw Error(`gh ${args.join(' ')}: the output is over 256 MiB, too large to read`);
+    return null;
+  }
+};
 // 1. the backlog header names the default-branch commit it was last reconciled against
 const backlog = new URL('../docs/BACKLOG.md', import.meta.url);
-const header = existsSync(backlog)
-  ? readFileSync(backlog, 'utf8')
-      .split('\n')
-      .find((l) => l.startsWith('Current work ledger'))
-  : undefined;
+// F-123-T02: with workItems.views "live" there is no header: a merged PR is matched to the step that names it
+const live = stamp.workItems?.enabled && stamp.workItems.views === 'live';
+// F-096-T04: with workItems.views "built" the header is read from a fresh build, never from an earlier one on disk.
+// Session start never stops on it: a source or git-ignore problem is reported and the other findings still follow.
+if (stamp.workItems?.enabled && (stamp.workItems.views ?? 'built') === 'built')
+  // F-140-T01: unset means built
+  try {
+    (await import('./work-items.mjs')).buildView(fileURLToPath(new URL('..', import.meta.url)));
+  } catch (e) {
+    warn(
+      `Could not build the backlog view (workItems.views "built"): ${e.message}. The header below is read from what is on disk.`,
+    );
+  }
+const header = live
+  ? undefined
+  : existsSync(backlog)
+    ? readFileSync(backlog, 'utf8')
+        .split('\n')
+        .find((l) => l.startsWith('Current work ledger'))
+    : undefined;
 const sha = header?.match(/against [^\s`]+ `([0-9a-f]{7,40})`/)?.[1];
-if (!sha)
+if (live && git('rev-parse', '--is-shallow-repository') === 'true')
+  warn(
+    `Shallow clone: the PRs merged in the last ${limit(stamp.freshness?.days, 14)} day(s) cannot be read; fetch the full history (git fetch --unshallow).`,
+  );
+else if (live) {
+  // Merged PRs of the last freshness.days days (default 14) on the default branch's first-parent line. A PR that
+  // only records evidence (records, steps, archive, audits) is exempt. The reconciliation log records a failed check
+  // or a commit without a PR once reviewed, as the built path's reconciliation does.
+  const days = limit(stamp.freshness?.days, 14);
+  infos.push(
+    `Live views read the last ${days} day(s) of history (freshness.days): a finding older than that is not reported.`,
+  );
+  const now = process.env.FRESHNESS_TODAY ? Date.parse(process.env.FRESHNESS_TODAY) : Date.now();
+  const since = Math.floor((now - days * 86_400_000) / 1000);
+  const dir = (k, fallback) => fileURLToPath(new URL(`../${stamp.workItems[k] ?? fallback}/`, import.meta.url));
+  const files = (d) => (existsSync(d) ? readdirSync(d).map((f) => join(d, f)) : []);
+  const steps = files(dir('tasks', 'docs/work/tasks'))
+    .filter((f) => f.endsWith('.json'))
+    .flatMap((f) => {
+      try {
+        return [JSON.parse(readFileSync(f, 'utf8'))];
+      } catch {
+        return [];
+      }
+    });
+  const archive = files(fileURLToPath(new URL('../docs/archive/', import.meta.url))).filter((f) => f.endsWith('.md'));
+  const log = archive
+    .filter((f) => /reconciliation-\d{4}\.md$/.test(f))
+    .map((f) => readFileSync(f, 'utf8'))
+    .join('\n');
+  // B-189-T03: a record's note fragments (docs/work/notes/<ID>/*.md, beside the records folder) name PRs as its prose does
+  const notes = files(join(dir('records', 'docs/work/records'), '..', 'notes'))
+    .filter((d) => statSync(d).isDirectory())
+    .flatMap(files);
+  const recordText = [...files(dir('records', 'docs/work/records')), ...notes, ...archive]
+    .map((f) => readFileSync(f, 'utf8'))
+    .join('\n');
+  const names = (text, pr) => new RegExp(`(?<![\\w/])#${pr}\\b|/pull/${pr}\\b`).test(text);
+  // a merged PR that only changes records or steps is exempt; a commit with no PR is exempt only when it records
+  // evidence (backlog, archive, audits), as under built views: a step closed by a direct push is due
+  const touched = (merge) => git('diff', '--name-only', `${merge}^1`, merge)?.split('\n').filter(Boolean) ?? ['?'];
+  const evidenceOnly = (merge, folders) =>
+    touched(merge).every((f) => new RegExp(`^docs/(BACKLOG\\.md|archive/|audits/${folders})`).test(f));
+  const merged = [],
+    commits = [];
+  for (const line of git('log', '--first-parent', '--format=%H %ct %s', tip)?.split('\n').filter(Boolean) ?? []) {
+    const [hash, time] = line.split(' ');
+    if (Number(time) < since) break;
+    // the root commit creates the repository: no PR could have reviewed it
+    if (git('rev-parse', '--verify', '--quiet', `${hash}^1`) === null) continue;
+    const pr =
+      line.match(/^\S+ \d+ Merge pull request #(\d+)/)?.[1] ??
+      line.match(/\(#(\d+)\)$/)?.[1] ??
+      gh('api', `repos/{owner}/{repo}/commits/${hash}/pulls`, '--jq', '.[0].number // empty');
+    if (!pr) {
+      if (!evidenceOnly(hash, '') && !log.includes(hash.slice(0, 7))) commits.push(hash.slice(0, 7));
+      continue;
+    }
+    if (evidenceOnly(hash, '|work/')) continue;
+    merged.push(pr);
+    const naming = steps.filter((t) => (t.prs ?? []).some((p) => String(p.pr) === pr));
+    const open = naming.filter((t) => ['planned', 'ready'].includes(t.status)).map((t) => t.id);
+    if (open.length)
+      warn(
+        `Merged #${pr} names open step ${open.join(', ')}: mark ${open.length > 1 ? 'each' : 'it'} implemented, or record why it stays open.`,
+      );
+    else if (!naming.length && !names(recordText, pr))
+      warn(`Merged #${pr} is named by no step or record: name it in the step it implements.`);
+  }
+  // each merged PR's CI, in one gh call; a failed one is due until the reconciliation log names it
+  const date = new Date(since * 1000).toISOString().slice(0, 10);
+  const listed = gh(
+    'pr',
+    'list',
+    '--state',
+    'merged',
+    '--base',
+    branch,
+    '--search',
+    `merged:>=${date}`,
+    '--limit',
+    '500',
+    '--json',
+    'number,statusCheckRollup',
+  );
+  const failed = new Set(
+    (listed ? JSON.parse(listed) : [])
+      .filter((p) =>
+        (p.statusCheckRollup ?? []).some((c) =>
+          ['FAILURE', 'CANCELLED', 'TIMED_OUT', 'ACTION_REQUIRED', 'ERROR', 'STARTUP_FAILURE'].includes(
+            String(c.conclusion || c.state || '').toUpperCase(),
+          ),
+        ),
+      )
+      .map((p) => String(p.number)),
+  );
+  for (const pr of merged.filter((p) => failed.has(p) && !names(log, p)))
+    warn(
+      `Merged #${pr} failed CI: read it (npm run ci:status -- ${pr}), then record the outcome in docs/archive/reconciliation-<year>.md.`,
+    );
+  if (!listed && merged.length)
+    infos.push(
+      'The CI of the merged PRs could not be read (gh unavailable): read it with npm run ci:status -- <number>.',
+    );
+  if (commits.length)
+    warn(
+      `${commits.length} commit(s) with no PR found (${commits.join(', ')}): review them (git show <hash>), then record the review in docs/archive/reconciliation-<year>.md.`,
+    );
+} else if (!sha)
   warn(`The backlog header names no ${branch} commit ("against ${branch} \`<sha>\`"): reconcile it against ${branch}.`);
 else if (git('cat-file', '-e', `${sha}^{commit}`) === null)
   warn(
@@ -68,16 +215,6 @@ else {
   // every commit on the branch's first-parent line changed the default branch, whatever its message says: a merge
   // commit ("Merge pull request #N"), a squash merge ("Title (#N)"), or a rebase merge or direct push with no number,
   // which gh looks up when it can; a commit no PR is found for is listed by its hash
-  const gh = (...args) => {
-    try {
-      return (
-        execFileSync('gh', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], timeout: 15_000 }).trim() ||
-        null
-      );
-    } catch {
-      return null;
-    }
-  };
   const landed =
     git('log', '--first-parent', '--format=%H %ct %s', `${sha}..${tip}`)?.split('\n').filter(Boolean) ?? [];
   const prs = new Set(),
@@ -118,6 +255,27 @@ if (merged.length)
   warn(
     `Merged branches are still on the remote (${merged.join(', ')}): delete them (git push origin --delete <branch>) and their local branches and worktrees.`,
   );
+// B-163: worktrees (never the primary one) with nothing uncommitted whose branch is merged into the default branch,
+// not on its first-parent line (a fresh worktree from main is), or whose upstream is gone from origin. Removing a
+// worktree keeps its branch, so no commit is lost.
+const mainLine = new Set(git('rev-list', '--first-parent', tip)?.split('\n') ?? []);
+const leftTrees = (git('worktree', 'list', '--porcelain') ?? '')
+  .split('\n\n')
+  .slice(1)
+  .map((entry) => Object.fromEntries(entry.split('\n').map((l) => [l.split(' ')[0], l.slice(l.indexOf(' ') + 1)])))
+  .filter((w) => w.branch && w.HEAD && !('prunable' in w))
+  .filter((w) => {
+    // gone from origin with every commit still on a remote branch: nothing unpushed (a squash-merged branch is not)
+    const gone =
+      git('for-each-ref', '--format=%(upstream:track)', w.branch) === '[gone]' &&
+      git('rev-list', '--max-count=1', w.HEAD, '--not', '--remotes') === '';
+    const merged = !mainLine.has(w.HEAD) && git('merge-base', '--is-ancestor', w.HEAD, tip) !== null;
+    return (gone || merged) && git('-C', w.worktree, 'status', '--porcelain') === '';
+  });
+if (leftTrees.length)
+  warn(
+    `Worktrees of merged or deleted branches, with nothing uncommitted: ${leftTrees.map((w) => `${w.worktree} (${w.branch.replace(/^refs\/heads\//, '')})`).join(', ')}: remove them (git worktree remove <path>, then git branch -d <branch>; ignored files such as node_modules go with the worktree).`,
+  );
 
 // 3. what this branch changes, against the default branch (committed or not): harness files and the impact map
 const base = git('merge-base', tip, 'HEAD');
@@ -147,7 +305,7 @@ const kind = (f) =>
 const touched = isTemplate ? [] : changed.filter((f) => kind(f));
 if (touched.length)
   warn(
-    `This branch changes harness files: ${touched.map((f) => `${f} (${kind(f)})`).join(', ')}. Decide for each change: this project only (its content, a setting, a line marked <!-- project -->, an override) or every project (the template first). If unsure, ask before going on (AGENTS, "Changing a harness file"). Before it merges, the change gets a review in a fresh context (backlog rules, "Independent review").`,
+    `This branch changes harness files: ${touched.map((f) => `${f} (${kind(f)})`).join(', ')}. Decide for each change: this project only (its content, a setting, a line marked <!-- project -->, an override) or every project (the template first). If unsure, ask before going on (AGENTS, "Changing a harness file"). Before it merges, the change gets a review in a fresh context (pull requests, "Independent review").`,
   );
 
 // 3b. the impact map (tools/impact-map.mjs): the rows this branch sets off, directly or because a row they follow runs
@@ -158,6 +316,20 @@ for (const { coupling: c, files } of couplingsTouched(stamp.couplings, changed))
   warn(
     `Coupled value "${c.value}": ${files.join(', ')} changed; it also lives in ${(c.places ?? []).map((p) => `${p.file}${p.what ? ` (${p.what})` : ''}`).join(', ')}: keep them equal${c.kept ? ` (kept by ${c.kept})` : ' (nothing keeps them equal)'}.`,
   );
+
+// the architecture sections a changed boundary file feeds (.harness.json "architecture"): the exact section, not only the
+// broad row; a generated one is left to its generator; an entry without file, heading or boundary is named (F-156-T02)
+for (const p of architectureProblems(stamp.architecture)) warn(`${p}.`);
+for (const { section: s, files } of architectureTouched(stamp.architecture, changed)) {
+  const shown = `${files.slice(0, 3).join(', ')}${files.length > 3 ? ` (+${files.length - 3})` : ''}`;
+  warn(
+    `Architecture section "${s.heading}" (${s.file}): ${shown} changed; ${
+      s.generated?.command
+        ? `generated: run ${s.generated.command}${s.generated.checked ? ` (checked by ${s.generated.checked})` : ' (nothing checks it)'}`
+        : 'reconcile that section with the change, or record why it stands'
+    }.`,
+  );
+}
 
 // 3c. evaluation dependencies (.harness.json "evaluations"): each names a project-owned command that exits 0 when every
 // case of the dependency's pinned test content has a covering run, and 1 listing the pending cases otherwise. Reported
@@ -231,7 +403,31 @@ if (
   }
 }
 
-// 3d. empty backlog and roadmap (F-082)
+// 3d. dates that have come (F-126-T01): the ledger never reads the clock, so an open step whose notBefore is today or
+// earlier still reads as waiting there until notBefore is removed.
+if (stamp.workItems?.enabled) {
+  const tasksDir = fileURLToPath(new URL(`../${stamp.workItems.tasks ?? 'docs/work/tasks'}/`, import.meta.url));
+  const at = process.env.FRESHNESS_TODAY ? Date.parse(process.env.FRESHNESS_TODAY) : Date.now();
+  const today = Number.isFinite(at) ? new Date(at).toISOString().slice(0, 10) : null;
+  for (const f of today && existsSync(tasksDir)
+    ? readdirSync(tasksDir)
+        .filter((f) => f.endsWith('.json'))
+        .sort()
+    : []) {
+    let t;
+    try {
+      t = JSON.parse(readFileSync(join(tasksDir, f), 'utf8'));
+    } catch {
+      continue; // check:work reports an unreadable step
+    }
+    if (['planned', 'ready'].includes(t?.status) && typeof t.notBefore === 'string' && t.notBefore <= today)
+      warn(
+        `The date of ${t.id} has come (notBefore ${t.notBefore}): remove notBefore so the ledger offers it, then rebuild the views.`,
+      );
+  }
+}
+
+// 3e. empty backlog and no area (F-082, F-107-T05)
 function hasOpenBacklogRecord(markdown) {
   const sections = markdown.split(/^### /m).slice(1);
   for (const section of sections) {
@@ -279,17 +475,42 @@ function hasOpenRoadmapMilestone(markdown) {
 }
 
 {
-  const backlogText = existsSync(backlog) ? readFileSync(backlog, 'utf8') : '';
+  // F-107-T05: projects plan by area (docs/areas.json); a roadmap is read only under the legacy workQueue.roadmap setting.
+  // F-123-T02: with live views the record sources are the backlog
+  const recordsDir = fileURLToPath(new URL(`../${stamp.workItems?.records ?? 'docs/work/records'}/`, import.meta.url));
+  const backlogText = live
+    ? existsSync(recordsDir)
+      ? readdirSync(recordsDir)
+          // F-125-T03: a record kept as JSON is active until work:close archives it, so it counts as open.
+          .map((f) => (f.endsWith('.json') ? `### ${f.slice(0, -5)}\n` : readFileSync(join(recordsDir, f), 'utf8')))
+          .join('\n')
+      : ''
+    : existsSync(backlog)
+      ? readFileSync(backlog, 'utf8')
+      : '';
   const roadmapRel =
-    typeof stamp.workQueue?.roadmap === 'string' && stamp.workQueue.roadmap
-      ? stamp.workQueue.roadmap
-      : 'docs/ROADMAP.md';
-  const roadmapUrl = new URL(`../${roadmapRel}`, import.meta.url);
-  const roadmapText = existsSync(roadmapUrl) ? readFileSync(roadmapUrl, 'utf8') : '';
-  if (!hasOpenBacklogRecord(backlogText) && !hasOpenRoadmapMilestone(roadmapText))
-    warn(
-      `🤔 Owner decision: no backlog record and no roadmap milestone is open (or ${roadmapRel} is missing); agree on the next milestone with the owner before creating planned records (docs/backlog/feature-plans.md).`,
-    );
+    typeof stamp.workQueue?.roadmap === 'string' && stamp.workQueue.roadmap ? stamp.workQueue.roadmap : '';
+  if (!hasOpenBacklogRecord(backlogText))
+    if (roadmapRel) {
+      const roadmapUrl = new URL(`../${roadmapRel}`, import.meta.url);
+      const roadmapText = existsSync(roadmapUrl) ? readFileSync(roadmapUrl, 'utf8') : '';
+      if (!hasOpenRoadmapMilestone(roadmapText))
+        warn(
+          `🤔 Owner decision: no backlog record and no roadmap milestone is open (or ${roadmapRel} is missing); agree on the next milestone with the owner before creating planned records (docs/backlog/feature-plans.md).`,
+        );
+    } else {
+      const areasUrl = new URL('../docs/areas.json', import.meta.url);
+      let areas;
+      try {
+        areas = existsSync(areasUrl) ? (JSON.parse(readFileSync(areasUrl, 'utf8')).areas ?? []) : [];
+      } catch {
+        areas = [];
+      }
+      if (!Array.isArray(areas) || !areas.length)
+        warn(
+          '🤔 Owner decision: no backlog record is open and docs/areas.json lists no area (or is missing or unreadable); agree on the next area with the owner before creating planned records (docs/backlog/feature-plans.md).',
+        );
+    }
 }
 
 // 4. audit coverage per declared area (legacy date-only fallback)
@@ -302,10 +523,14 @@ if (existsSync(auditHelper)) {
     last = status.lastFull?.reviewed.slice(0, 10);
     days = last ? Math.floor((Date.now() - Date.parse(last)) / 86400000) : Infinity;
     if (status.due.length) {
-      warn(
-        `Audit areas due (${status.days}-day interval): ${status.due.join(', ')}. Last complete full report: ${status.lastFull?.report ?? 'unknown'}; scoped/blocked reviews refresh no unrelated area.`,
-      );
-      if (stamp.audit?.enforce) process.exitCode = 1;
+      const due = `Audit areas due (${status.days}-day interval): ${status.due.join(', ')}. Last complete full report: ${status.lastFull?.report ?? 'unknown'}; scoped/blocked reviews refresh no unrelated area.`;
+      if (stamp.audit?.enforce) {
+        // B-146: an enforced due audit fails the check, so it names itself as the error.
+        const text = `${due} audit.enforce is on, so this check fails until a full audit covers them: write docs/audits/<date>.md with npm run new -- audit (docs/agents/audit.md), then npm run check:audits.`;
+        console.error(github ? `::error title=Audit due::${text}` : `✗ ${text}`);
+        errors.push(text);
+        process.exitCode = 1;
+      } else warn(due);
     }
   } catch (e) {
     warn(`Audit evidence invalid: ${e.message}`);
@@ -399,12 +624,138 @@ if (stamp.reviews !== undefined) {
   }
 }
 
+// 4c. F-131-T01: a project's own procedure page that names a run interval is declared in reviews.<name>.doc, so it
+// comes due like the other reviews. Pages copied from the template are skipped (their reviews are opt-in settings);
+// a page that only mentions an interval says so with `<!-- harness: not a periodic procedure -->`.
+{
+  const agentsDir = new URL('../docs/agents/', import.meta.url);
+  if (existsSync(agentsDir)) {
+    const fromTemplate = new Set(
+      ['copied', 'forked', 'adapted'].flatMap((k) => {
+        const v = stamp[k];
+        return Array.isArray(v) ? v : v && typeof v === 'object' ? Object.keys(v) : [];
+      }),
+    );
+    const declared = new Set(
+      stamp.reviews && typeof stamp.reviews === 'object' && !Array.isArray(stamp.reviews)
+        ? Object.values(stamp.reviews).flatMap((c) => (c && typeof c.doc === 'string' ? [c.doc] : []))
+        : [],
+    );
+    const interval =
+      /\bevery \d+ days?\b|\b\d+[- ]day (?:review|run|check|audit|cadence)\b|\bevery (?:day|week|month)\b|\b(?:runs?|run it|once a) (?:daily|weekly|monthly|day|week|month)\b/i;
+    for (const entry of readdirSync(agentsDir, { withFileTypes: true })) {
+      if (!entry.isFile() || !entry.name.endsWith('.md')) continue;
+      const path = `docs/agents/${entry.name}`;
+      if (fromTemplate.has(path) || declared.has(path)) continue;
+      const text = readFileSync(new URL(entry.name, agentsDir), 'utf8');
+      if (text.includes('<!-- harness: not a periodic procedure -->') || !interval.test(text)) continue;
+      warn(
+        `${path} names a run interval but no reviews.<name> in .harness.json has "doc": "${path}": declare it ({ "days": N, "doc": "${path}" }) so it comes due (docs/agents/maintenance.md, periodic reviews), or mark the page <!-- harness: not a periodic procedure -->.`,
+      );
+    }
+  }
+}
+
+// 4d. F-139-T04: hand-built UI goes down at every reconcile. A project with docs/ui-baseline.json (check:conventions)
+// records each reconcile in conventions.uiReconciled { version, total, previous?, reason? }: the stamped version, the
+// baseline's total then and the previous reconcile's (none at the first). It fails until the stamped version is
+// recorded, while the baseline is above the recorded total, and when the total did not go down and is not zero, until
+// the owner accepts a reason (docs/apply/reconcile.md). Lowering the baseline between reconciles keeps it valid.
+if (existsSync(new URL('../docs/ui-baseline.json', import.meta.url))) {
+  let total;
+  try {
+    total = JSON.parse(readFileSync(new URL('../docs/ui-baseline.json', import.meta.url), 'utf8')).total;
+  } catch {
+    // named below
+  }
+  const ui = stamp.conventions?.uiReconciled;
+  const text = !Number.isInteger(total)
+    ? 'docs/ui-baseline.json has no total: run node tools/check-conventions.mjs --baseline.'
+    : ui?.version !== stamp.version ||
+        !Number.isInteger(ui?.total) ||
+        total > ui.total ||
+        (ui.previous !== undefined && !Number.isInteger(ui.previous))
+      ? `record this reconcile's hand-built UI in conventions.uiReconciled in .harness.json: { "version": "${stamp.version}", "total": ${total}, "previous": <the last reconcile's total; none at the first> } (docs/apply/reconcile.md).`
+      : ui.previous !== undefined && ui.total > 0 && ui.total >= ui.previous && !String(ui.reason ?? '').trim()
+        ? `hand-built UI did not go down at the ${stamp.version} reconcile (${ui.total}, previous ${ui.previous}): lower it, or add the reason the owner accepted as conventions.uiReconciled.reason.`
+        : null;
+  if (text) {
+    console.error(github ? `::error title=Hand-built UI::${text}` : `✗ ${text}`);
+    errors.push(text);
+    process.exitCode = 1;
+  }
+}
+
+// 4e. F-146-T01: workflows that run on the default branch after a merge or on a schedule (mainWorkflows in
+// .harness.json, file names). Listed when the last finished run there is red, or when none ran in the last day.
+const mainWorkflows = stamp.mainWorkflows;
+const mainListValid = Array.isArray(mainWorkflows) && mainWorkflows.every((w) => typeof w === 'string' && w.trim());
+if (mainWorkflows !== undefined && !mainListValid)
+  warn('mainWorkflows in .harness.json must be a list of workflow file names; ignored.');
+if (mainListValid) {
+  const now = new Date(process.env.FRESHNESS_TODAY ?? Date.now());
+  for (const workflow of mainWorkflows) {
+    const listed = gh(
+      'run',
+      'list',
+      '--workflow',
+      workflow,
+      '--branch',
+      branch,
+      '--limit',
+      '20',
+      '--json',
+      'status,conclusion,createdAt,url',
+    );
+    if (listed === null) {
+      warn(
+        `${workflow}'s runs on ${branch} could not be read (gh unavailable or no such workflow): check the name in mainWorkflows, then npm run ci:status.`,
+      );
+      continue;
+    }
+    const runs = JSON.parse(listed);
+    const done = runs.find((r) => r.status === 'completed');
+    if (done && !['success', 'skipped', 'neutral'].includes(done.conclusion))
+      warn(
+        `${workflow}'s last run on ${branch} failed (${done.createdAt}): read ${done.url}, then fix it or record why.`,
+      );
+    if (!runs.length || now - new Date(runs[0].createdAt) > 86_400_000)
+      warn(
+        `${workflow} has no run on ${branch} in the last day (last: ${runs[0]?.createdAt ?? 'none'}): check its trigger and its runs (gh run list --workflow ${workflow}).`,
+      );
+  }
+}
+
+// 4f. F-147-T03: the other worktrees that hold installs or build output (tools/worktree-sweep.mjs, when copied): idle
+// lanes filled a disk on 2026-12-15. The primary checkout and the one this runs in are not counted; no du here (it
+// took 11 s on 94 worktrees): the sweep gives the sizes.
+const sweepTool = new URL('./worktree-sweep.mjs', import.meta.url);
+if (existsSync(sweepTool))
+  try {
+    const { list } = await import(sweepTool);
+    const here = realpathSync(git('rev-parse', '--show-toplevel') ?? '.');
+    const held = list('.', { sizes: false }).filter((w) => !w.primary && w.path !== here && w.installs.length);
+    if (held.length)
+      warn(
+        `${held.length} other worktree(s) hold installs or build output: ${held.map((w) => w.path).join(', ')}. Their sizes, and freeing the idle ones: npm run worktree:sweep (a dry run), then npm run worktree:sweep -- --apply.`,
+      );
+  } catch (e) {
+    warn(`Worktree installs could not be listed: ${e.message}`);
+  }
+
 for (const i of infos) console.log(i);
-if (!notes.length && !infos.length)
-  console.log(`Fresh: backlog reconciled against current ${branch}; last audit ${last} (${days} day(s) ago).`);
+if (!notes.length && !infos.length && !errors.length)
+  console.log(
+    live
+      ? `Fresh: every PR merged lately names its step; last audit ${last} (${days} day(s) ago).`
+      : `Fresh: backlog reconciled against current ${branch}; last audit ${last} (${days} day(s) ago).`,
+  );
 for (const n of notes) console.log(github ? `::warning title=Backlog freshness::${n}` : `! ${n}`);
-if (notes.length && !verbose)
-  console.log(`Freshness: ${notes.length} finding(s) above; act on each (--verbose also prints the maintenance JSON).`);
+// B-146: the enforced audit error counts as a finding, so the summary never says Fresh beside it.
+if ((notes.length || errors.length) && !verbose)
+  console.log(
+    `Freshness: ${notes.length + errors.length} finding(s) above; act on each (--verbose also prints the maintenance JSON).`,
+  );
 
 // 5. the harness template this project was applied from (tools/check-harness.mjs; skipped without a local template)
 const harness = fileURLToPath(new URL('./check-harness.mjs', import.meta.url));
@@ -430,11 +781,8 @@ if (stamp.maintenance?.enabled || Number(String(stamp.version ?? '0').split('.')
         console.log(
           r.enabled === false
             ? 'Maintenance evidence: not enabled.'
-            : `Maintenance evidence: current, reviewed ${String(r.reviewed).slice(0, 10)}; ${r.outcomes?.length ?? 0} outcome(s), ${r.candidates?.length ?? 0} candidate(s).`,
+            : `Maintenance evidence: current, reviewed ${String(r.reviewed).slice(0, 10)}; ${r.outcomes?.length ?? 0} outcome(s).`,
         );
-        // a candidate asks for action, so each is named in full (F-077: quiet never hides what needs doing)
-        for (const c of r.candidates ?? [])
-          console.log(`! Maintenance candidate (${c.operation}, ${c.kind}): ${c.reason}`);
       }
     } catch (e) {
       if (e.stdout) process.stdout.write(e.stdout);

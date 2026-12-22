@@ -2,7 +2,13 @@
 
 Dated reconciliation entries and archived `Other changes` entries moved from `docs/BACKLOG.md`.
 
+## Archived Other changes (moved from BACKLOG.md on 2026-11-26)
+
+2026-11-26: harness reconciled from v10.8.1 to v10.21.3 in [#292](https://github.com/voidbrain/openbando/pull/292): copied tools and guides updated, the ledger check runs before the maintenance check in CI, `work:pr` added; built views not adopted. Every open record now has steps with agent and owner hours (`docs/work/tasks/`, 54.25 h agent, 9 h owner, estimated from scope with no calibration samples) whose owner steps link their section of [owner checks](owner-checks.md) (#291, merged on green CI, run 45720672388). F-039 unblocked: its upstream shipped in harness v3.3.0. #289 (F-053 route (a)) merged on green CI (run 45361085649).
+
 ## Archived Other changes (moved from BACKLOG.md on 2026-11-23)
+
+2026-11-24: [#288](https://github.com/voidbrain/openbando/pull/288) (F-053 route (b)) merged on green CI (run 45355936112). F-053's trial finished with route (a), COLMAP; the record waits on the owner's decision.
 
 2026-11-24: #284 (harness v10.7.0) merged on green CI. Backlog records moved to source files in [#285](https://github.com/voidbrain/openbando/pull/285) (F-052): `docs/BACKLOG.md` is now generated.
 
@@ -68,4 +74,36 @@ Completed documentation and backlog changes, with PR links and verification evid
 
 2026-11-24: [#287](https://github.com/voidbrain/openbando/pull/287) (F-053 proposal) merged on green CI (run 45352748147). F-053's first trial route (telemetry poses and in-browser depth) measured: fast, not traceable; the record names the next route.
 
-2026-11-24: [#288](https://github.com/voidbrain/openbando/pull/288) (F-053 route (b)) merged on green CI (run 45355936112). F-053's trial finished with route (a), COLMAP; the record waits on the owner's decision.
+## 2026-11-27 — main `1c7ef9b`
+
+PRs #293–#303 merged on green CI. Closed B-050 (#295), B-051 (#296), F-054 (#297), B-059 (#298) and F-055-T01/T02 (#298); B-045 (#294) awaits owner check; F-056 (#299) and F-057 (#300, #303) planned; #293, #301, #302 harness reconciles (no record).
+
+## 2026-12-01 — main `e6064d6`
+
+PRs #304–#307 merged on green CI (#304 reconcile; #305/#306 B-060 fix and close; #307 relative template path). Reconciling `project-harness v10.26.0` (from v10.24.2) and adding the 2026-12-01 periodic full audit.
+
+## 2026-12-03 — harness v10.27.0
+
+PR [#309](https://github.com/voidbrain/openbando/pull/309) reconciles `project-harness` to v10.27.0 (from v10.26.0: optional step `areas` field in work-items/parallel-work/steps). One-time owner exception (🚦 Coordinator:F-035-T01): reconciled although the harness backlog is not empty; 10.27.1 and 11.0.0 skipped.
+
+## 2026-12-03 — areas (🚦 Coordinator:F-035-T03)
+
+PR [#310](https://github.com/voidbrain/openbando/pull/310) adds `docs/areas.json` (this project's ordered area list) and tags every open step with its record's area. Owner decision 2026-12-03; the owner confirms the lists in 🚦 Coordinator:F-035-T04.
+
+## 2026-12-14 — step categories (🦺 Harness:F-127-T03)
+
+[#329](https://github.com/voidbrain/openbando/pull/329), records only: every step names its category, from `work-items.mjs categories` and the owner's answer of 2026-12-14 (only the rows without a proposal named); `workItems.categoryRequired: true` records the project as migrated. 49 open steps: 27 code, 13 owner-check, 9 docs. 7 verified and closed steps: 4 code, 2 docs, 1 owner-check.
+
+## 2026-12-14 — main `8792119`
+
+Closing sweep, records only ([#333](https://github.com/voidbrain/openbando/pull/333)): PRs #304–#332 merged on green CI. Closed B-063, F-024, F-062, F-063, F-066, F-067 and steps F-065-T01, F-058-T03. Kept implemented: F-058-T01 (no PR named).
+
+## 2026-12-16 — merge train #337
+
+Merge train #337: #336, #335, merged together from main and tested by one CI run; each PR keeps its own merge commit and its own record names.
+
+## 2026-12-21 — main `e695a49`
+
+Closing sweep and full audit, records only ([#343](https://github.com/voidbrain/openbando/pull/343)): PRs #304–#338 merged on green CI (ci:status 2026-12-21; #304–#332 already reconciled by #333, #334 closed F-058-T01, #335/#336 by train #337, #338 closed F-097-T01). B-009-T01 and B-028-T01 closed on the agent's live-site evidence (#336); B-009-T02 and B-028-T02 (record the result, close) stay planned. Full audit [2026-12-21](../audits/2026-12-21-full.md): F-098 opened (Harness 14.9.0 reconcile, rule-load budgets); clips and films stay with F-031-T01; B-061-T01, F-058-T02, F-058-T04 and F-059-T01 given an area. The overdue audit had failed the scheduled maintenance run since 2026-12-17 and the Pages deploy of #338.
+
+From the 2026-12-21 Coordinator gap review, checked in the same PR: F-055-T03 was done in #322 (token and skills reviews of 2026-12-13), closed, and F-055 archived; B-062-T01 and F-058-T02 record their met harness prerequisites in `externalMet` (B-142 in v13.2.0; F-139-T04 in v14.1.0, F-140-T01 in v13.0.0), and F-058-T02 now waits on Bricks:F-062-T01 for the UI baseline. Harness stays on 14.2.2 in this pass (F-098).

@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "F-059",
+  "kind": "feature",
+  "title": "Replace app-panel with 🧱 Bricks' bx-floating-panel",
+  "priority": "P3",
+  "opened": "2026-12-13",
+  "reviewed": "2026-12-13"
+}
