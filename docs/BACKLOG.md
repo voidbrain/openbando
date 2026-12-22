@@ -591,6 +591,47 @@ Current work ledger, reviewed 22 December 2026 against main `573e68d` (#343, mer
 
 ---
 
+### <a id="b-076"></a>[🐞 B-076](#top)
+
+**Six design tokens are used but never declared, so their styles have no effect**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔹 P3 | 🟢 Small | 0.5 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: B-076-T01 — Declare the six tokens and check that every used token is declared (Planned).
+
+| | |
+|---|---|
+| **Issue** | Six tokens of design-system/tokens.json are read with var() in the app, declared nowhere and without a fallback: --space-4, --space-8, --radius-box, --radius-control, --shadow-box and --danger-text. Those gaps, paddings, corners, a shadow and the colour of a selected measure are lost |
+| **Reproduce** | grep -rnE 'var\\(--(space-4\|space-8\|radius-box\|radius-control\|shadow-box\|danger-text)' src finds uses in studio-panel.ts, fly-panel.ts, site-view.ts, features-panel.ts and bando-editor.html; src/styles.scss declares none of them. Read from the source, not looked at in a browser |
+| **Check** | Every var() in src names a declared token or has a fallback, a check fails on a new one, and a before and after picture of the five places is in the PR |
+
+**Steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="b-076-t01"></a>B-076-T01 — Declare the six tokens and check that every used token is declared | — | 0 h | 0.5 h | Planned | maintenance | PR #362 recorded |
+| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0.5 h | 0 of 1 completed | | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/B-076.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: B-076-T01: PR #362 recorded. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-22 |
+| Verification | Pending |
+| Reviewed | 2026-12-22 |
+
+</details>
+
+---
+
 ### <a id="b-071"></a>[🐞 B-071](#top)
 
 **The push guard is not installed in the owner's clone**
@@ -1389,7 +1430,7 @@ Current work ledger, reviewed 22 December 2026 against main `573e68d` (#343, mer
 |---|---|---|---|---|---|:---:|:---:|:---:|
 | 🔴 Open | 🔹 P3 | 🟣 Very large | 11.5 h agent + 0.5 h owner | [F-059-T01](#f-059-t01) | — | 🤖 | ⏳ 🧑‍🔧 | — |
 
-💻 **→** Next: F-060-T01 — Map OpenBando's hand-built parts and tokens to Bricks (Ready).
+💻 **→** Next: F-060-T01 — Map OpenBando's hand-built parts and tokens to Bricks (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -1399,15 +1440,15 @@ Current work ledger, reviewed 22 December 2026 against main `573e68d` (#343, mer
 
 **Feature steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | Who |
-|---|---|---|---|---|---|---|---|---|:---:|
-| 🟢 Small | <a id="f-060-t01"></a>F-060-T01 — Map OpenBando's hand-built parts and tokens to Bricks | — | 0 h | 1 h | Ready | — | [F-060-T02](#f-060-t02) | maintenance | 🤖 |
-| 🟡 Medium | <a id="f-060-t02"></a>F-060-T02 — OpenBando's look on Bricks tokens | — | 0 h | 3 h | Planned | [F-060-T01](#f-060-t01) | [F-060-T03](#f-060-t03) | maintenance | ⏳ 🤖 |
-| 🟡 Medium | <a id="f-060-t03"></a>F-060-T03 — Buttons and icon buttons move to Bricks | — | 0 h | 3 h | Planned | [F-060-T02](#f-060-t02), [F-059-T01](#f-059-t01) | [F-060-T04](#f-060-t04) | maintenance | ⏳ 🤖 |
-| 🟡 Medium | <a id="f-060-t04"></a>F-060-T04 — Inputs, selects, toggles and checkboxes move to Bricks | — | 0 h | 3 h | Planned | [F-060-T03](#f-060-t03) | [F-060-T05](#f-060-t05) | maintenance | ⏳ 🤖 |
-| 🟡 Medium | <a id="f-060-t05"></a>F-060-T05 — Tabs and toasts move to Bricks | — | 0 h | 1.5 h | Planned | [F-060-T04](#f-060-t04) | [F-060-T06](#f-060-t06) | maintenance | ⏳ 🤖 |
-| 🟢 Small | <a id="f-060-t06"></a>F-060-T06 — Owner: the app looks and works as before | — | 0 h | 0 h agent + 0.5 h owner | Planned | [F-060-T05](#f-060-t05) | — | maintenance | ⏳ 🧑‍🔧 |
-| 🟣 Very large | **Total** | — | 0 h (0 of 6 steps recorded) | 11.5 h agent + 0.5 h owner | 0 of 6 completed | | | | |
+| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | Who | PRs |
+|---|---|---|---|---|---|---|---|---|:---:|---|
+| 🟢 Small | <a id="f-060-t01"></a>F-060-T01 — Map OpenBando's hand-built parts and tokens to Bricks | — | 0 h | 1 h | Implemented; verification pending | — | [F-060-T02](#f-060-t02) | maintenance | 🤖 | PR #362 opened by NERV |
+| 🟡 Medium | <a id="f-060-t02"></a>F-060-T02 — OpenBando's look on Bricks tokens | — | 0 h | 3 h | Planned | [F-060-T01](#f-060-t01) | [F-060-T03](#f-060-t03) | maintenance | ⏳ 🤖 | — |
+| 🟡 Medium | <a id="f-060-t03"></a>F-060-T03 — Buttons and icon buttons move to Bricks | — | 0 h | 3 h | Planned | [F-060-T02](#f-060-t02), [F-059-T01](#f-059-t01) | [F-060-T04](#f-060-t04) | maintenance | ⏳ 🤖 | — |
+| 🟡 Medium | <a id="f-060-t04"></a>F-060-T04 — Inputs, selects, toggles and checkboxes move to Bricks | — | 0 h | 3 h | Planned | [F-060-T03](#f-060-t03) | [F-060-T05](#f-060-t05) | maintenance | ⏳ 🤖 | — |
+| 🟡 Medium | <a id="f-060-t05"></a>F-060-T05 — Tabs and toasts move to Bricks | — | 0 h | 1.5 h | Planned | [F-060-T04](#f-060-t04) | [F-060-T06](#f-060-t06) | maintenance | ⏳ 🤖 | — |
+| 🟢 Small | <a id="f-060-t06"></a>F-060-T06 — Owner: the app looks and works as before | — | 0 h | 0 h agent + 0.5 h owner | Planned | [F-060-T05](#f-060-t05) | — | maintenance | ⏳ 🧑‍🔧 | — |
+| 🟣 Very large | **Total** | — | 0 h (0 of 6 steps recorded) | 11.5 h agent + 0.5 h owner | 0 of 6 completed | | | | | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -1416,7 +1457,7 @@ Current work ledger, reviewed 22 December 2026 against main `573e68d` (#343, mer
 
 | Field | Value |
 |---|---|
-| PR / evidence | — |
+| PR / evidence | Steps: F-060-T01: PR #362 opened by NERV. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-13 |
