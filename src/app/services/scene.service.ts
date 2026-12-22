@@ -28,6 +28,7 @@ import { FlightService } from './flight.service';
 import { FrameLoopService, FrameOrder } from './frame-loop.service';
 import { PlaybackService } from './playback.service';
 import { positionAt } from '../core/flight/flight';
+import { solidStretches, type SolidStretch } from '../core/flight/solid-stretches';
 import { addPin, type MomentPin } from '../core/flight/moment-pins';
 import { AdjustGizmo } from '../three/adjust-gizmo';
 import { formatClock } from '../core/math';
@@ -65,6 +66,8 @@ export interface PickSurface {
  * (roof, model scale, paths, north), places the main camera and every floating view each frame, runs the x-ray and
  * renders. Other services and components never touch three.js directly.
  */
+/** The path is checked against the model's solids once it has stopped changing for this long. */
+const SOLIDS_IDLE_MS = 300;
 /** How long the main view stays in a look-around after the last drag or wheel before it hands back to the chase camera. */
 const LOOK_AROUND_IDLE_MS = 2500;
 
@@ -112,6 +115,10 @@ export class SceneService {
    * instead of editing through the full-page scene behind it.
    */
   readonly pickSurface: WritableSignal<PickSurface | null> = signal(null);
+  /** Where the active flight's path passes through a solid of the model (F-041): moments for Adjust position. */
+  readonly inSolids = signal<readonly SolidStretch[]>([]);
+  /** Bumps when the site model is swapped. */
+  private readonly siteRevision = signal(0);
   private xray: XRay | null = null;
   private resizeHandler: (() => void) | null = null;
   private stopTasks: (() => void)[] = [];
@@ -179,6 +186,21 @@ export class SceneService {
     });
   }
 
+  /** Keep {@link inSolids} in step with the path, its pins and the model; while the drone is being adjusted it stays put. */
+  private readonly watchSolids = effect((onCleanup) => {
+    this.flightStore.revision();
+    this.flightStore.activeId();
+    this.siteRevision();
+    this.calibration.modelScale();
+    this.view.roofHidden();
+    if (!this.ready() || this.adjusting()) return;
+    const timer = setTimeout(() => {
+      const f = this.flights.active;
+      this.inSolids.set(f && !f.live && this.host ? solidStretches(f, this.host.site.collider) : []);
+    }, SOLIDS_IDLE_MS);
+    onCleanup(() => clearTimeout(timer));
+  });
+
   /** Create the renderer inside `container` and start rendering. Safe to call once per page. */
   attach(container: HTMLElement): void {
     if (this.host) return;
@@ -221,6 +243,7 @@ export class SceneService {
       this.xray.enabled = this.view.xray();
     }
     this.sim.world = site.collider;
+    this.siteRevision.update((n) => n + 1);
     site.setGroundStyle(untracked(() => this.view.satGround()) ? 'satellite' : 'natural');
     const t = takeoffSpot();
     this.sim.reposition(t.x, t.z, t.y ?? 0);
@@ -408,6 +431,13 @@ export class SceneService {
       'Drag the arrows (or a square) to where the drone is at this moment; arrows nudge, Shift+↑↓ up and down. Enter keeps it, Esc puts it back.',
       6000,
     );
+  }
+
+  /** Go to a moment of the replay with Adjust position on (F-041). */
+  adjustAt(t: number): void {
+    this.endAdjust(false);
+    this.playback.seekTo(t);
+    this.startAdjust();
   }
 
   private adjustTo(p: THREE.Vector3): void {

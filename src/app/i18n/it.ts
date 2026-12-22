@@ -280,6 +280,11 @@ export const IT: Readonly<Record<string, string>> = {
   'Adjust position: arrows on the replay drone in the 3D view; drag it to where it is at this moment, height included':
     'Regola la posizione: frecce sul drone del replay nella vista 3D; trascinalo dove si trova in questo momento, altezza compresa',
   'Done adjusting': 'Fine regolazione',
+  'Inside a solid': 'Dentro un solido',
+  'Moments inside a solid': 'Momenti dentro un solido',
+  'Adjust the position at {0}': 'Regola la posizione a {0}',
+  'The path goes through a solid here: go to this moment and move the drone to where it was':
+    'Qui il percorso attraversa un solido: vai a questo momento e sposta il drone dove si trovava',
   'Done: keep the drone where you put it (Enter); Esc puts it back':
     "Fatto: il drone resta dove l'hai messo (Invio); Esc lo rimette com'era",
   'Drag the arrows (or a square) to where the drone is at this moment; arrows nudge, Shift+↑↓ up and down. Enter keeps it, Esc puts it back.':

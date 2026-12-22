@@ -1,5 +1,5 @@
 import { Component, computed, inject, signal } from '@angular/core';
-import { wrapDeg } from '../../core/math';
+import { formatClock, wrapDeg } from '../../core/math';
 import { latLonText, parseLatLon, siteFromLatLon } from '../../core/geo';
 import { SiteService } from '../../services/site.service';
 import { ToastService } from '../../services/toast.service';
@@ -95,6 +95,14 @@ import { Panel } from '../panel/panel';
             </div>
           </div>
         </div>
+        @if (scene.inSolids().length) {
+          <div class="solids small" role="group" aria-label="Moments inside a solid">
+            <span class="dim">Inside a solid</span>
+            @for (s of scene.inSolids(); track s.from) {
+              <button class="btn" (click)="scene.adjustAt(s.at)" title="The path goes through a solid here: go to this moment and move the drone to where it was" [attr.aria-label]="adjustLabel(s.at)">{{ clock(s.at) }}</button>
+            }
+          </div>
+        }
         <div class="dim small">{{ caption() }}</div>
       </div>
     </app-panel>
@@ -108,6 +116,13 @@ import { Panel } from '../panel/panel';
       display: flex;
       gap: 6px;
       min-height: 80px;
+    }
+    .solids {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      white-space: nowrap;
     }
     .canvas {
       flex: 1;
@@ -234,6 +249,8 @@ export class PathPanel {
       this.site.active().privacy !== 'hidden' &&
       !(this.site.active().origin.lat === 0 && this.site.active().origin.lon === 0),
   );
+  protected readonly clock = formatClock;
+  protected readonly adjustLabel = (t: number): string => `Adjust the position at ${formatClock(t)}`;
   protected readonly hasFlight = signal(false);
   /** How many pins at moments the active flight has (B-017). */
   protected readonly pins = signal(0);
