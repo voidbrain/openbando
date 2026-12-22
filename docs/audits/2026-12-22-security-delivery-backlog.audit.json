@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "kind": "scoped",
+  "reviewed": "2026-12-22T10:09:43.000Z",
+  "baseline": "573e68d23938cc6211afc9173cb3403fb963f9c0",
+  "report": "docs/audits/2026-12-22-security-delivery-backlog.md",
+  "areas": {
+    "security": {
+      "result": "checked",
+      "evidence": "No key found, for the common key formats; no tracked image or video holds a GPS position; the three place-hidden examples have origin 0, 0 and no map area; the demo log sits at the neutral 1°N 1°E; the published site serves the same files as the tree. Bridge run with simulated data, `shareCopy` run on an invented bando. 0 open code-scanning, Dependabot and secret-scanning alerts; actions pinned by commit; workflow token read-only by default; `deps:audit` clean; race relay tests 3/3",
+      "limits": "Proxies read, not run; whether one is deployed is not known. Bridge not tried from a real browser. The key search covers known formats only. Guide clips: one of 14 watched"
+    },
+    "delivery": {
+      "result": "checked",
+      "evidence": "Runs on `main` read: Pages deploy of #343 green (`50793676331`), so finding 1 of the previous audit is cleared; scheduled Maintenance freshness failed again (`50871646139`), on the maintenance receipt this time. Logs of the failed `check` jobs of the open PRs read",
+      "limits": "The next deploy was not seen; it runs the same gate"
+    },
+    "backlog": {
+      "result": "checked",
+      "evidence": "`check:work`, `check:backlog`, `check:dependencies`, `check:queue`, `check:overlap`; every open step's status and dependencies listed; the records of the open PRs and about ten others read; B-009 and B-028 closed on their recorded evidence; F-053's note corrected",
+      "limits": "The other records were checked by the tools only; F-041 is still over the record budget"
+    }
+  },
+  "findings": [
+    {
+      "id": "audit-2026-12-22-1",
+      "text": "Confirmed defect: A hidden export keeps the bando's name in the file and in the file name. The search and Alt+click name a bando from the map: a street or building, or the clicked coordinates when the lookup fails (B-065 (P1))",
+      "evidence": "docs/work/records/B-065.md"
+    },
+    {
+      "id": "audit-2026-12-22-2",
+      "text": "Confirmed defect: The telemetry bridge accepts a WebSocket from any page's Origin and sends the live position. A compiled copy of it is tracked (B-067 (P2))",
+      "evidence": "docs/work/records/B-067.md"
+    },
+    {
+      "id": "audit-2026-12-22-3",
+      "text": "Owner decision: A repository maintenance choice belongs to the owner, who has the options (B-066 (P2))",
+      "evidence": "docs/work/records/B-066.md"
+    },
+    {
+      "id": "audit-2026-12-22-4",
+      "text": "Confirmed by reading, impact depends on a deployment: The map-data proxy never deletes a cached area, has no request limit and accepts a request without an Origin (B-068 (P3))",
+      "evidence": "docs/work/records/B-068.md"
+    },
+    {
+      "id": "audit-2026-12-22-5",
+      "text": "Confirmed, delivery: The maintenance receipt of 2026-12-14 expired on 2026-12-21 at 15:16 UTC, so `check:maintenance` fails on every PR and would stop the next Pages deploy. A new receipt needs a timed harness reconciliation from the last seven days (`maintenance.requireMeasurement`); the newest is of 2026-12-10. The harness update provides one (F-098-T01)",
+      "evidence": "https://github.com/voidbrain/openbando/actions/runs/50871646139"
+    },
+    {
+      "id": "audit-2026-12-22-6",
+      "text": "Context: In `ci.yml` the audit and maintenance gates come before lint, unit tests and build in the same job. When one is overdue, a PR's code is never tested by CI and only the browser jobs run: this happened to the four coding PRs of 2026-12-21. A green browser run does not stand in for them (Report only: order set with F-098-T01 or F-099)",
+      "evidence": "https://github.com/voidbrain/openbando/actions/runs/50778861546"
+    },
+    {
+      "id": "audit-2026-12-22-7",
+      "text": "Clue: A hidden copy also keeps the model's bearing and its real ground heights. Someone with public elevation data might match the ground to a place. Not tried; the ground is carried on purpose so that flights fit (Report only)",
+      "evidence": "src/app/core/share.ts"
+    },
+    {
+      "id": "audit-2026-12-22-8",
+      "text": "Context: The map, elevation and building services receive the area a pilot looks at, as any map does. Whether the app tells the pilot was not checked (Report only; the Alt+click lookup is in B-065-T01)",
+      "evidence": "src/app/services/geo.service.ts"
+    }
+  ]
+}

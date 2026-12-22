@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "id": "B-066-T01",
+  "parent": "B-066",
+  "title": "Owner makes the maintenance choice described in the owner's own note",
+  "goal": "Owner makes the maintenance choice described in the owner's own note",
+  "status": "planned",
+  "acceptance": [
+    "The owner answers with one of the options of the note; the answer and its date are recorded here, without its details",
+    "If the answer asks for work, a step is opened for it once the owner has approved that work"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "docs/work/records/B-066.md"
+  ],
+  "capabilities": [
+    "owner-check"
+  ],
+  "privacy": "The options and their reasons stay with the owner; only the answer and its date are written here",
+  "validation": [
+    "The owner's dated reply in the record"
+  ],
+  "escalation": [
+    "Any work that follows needs the owner's explicit approval first"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0.25 h owner",
+    "basis": "One choice between two written options. Estimated 2026-12-22. Not a measurement.",
+    "reviewed": "2026-12-22",
+    "agentHours": 0,
+    "ownerHours": 0.25,
+    "ownerKind": "decision"
+  },
+  "category": "owner-check",
+  "prs": [
+    {
+      "pr": 349,
+      "note": "recorded"
+    }
+  ],
+  "areas": [
+    "maintenance"
+  ],
+  "ownerLink": "docs/work/records/B-066.md"
+}
