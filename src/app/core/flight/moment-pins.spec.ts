@@ -45,4 +45,23 @@ describe('pins at moments of a flight (B-017)', () => {
     expect(pinOffset(pins, 20).dy).toBeCloseTo(-4, 9);
     expect(sanitizePins([{ t: 1, dx: 0, dz: 0, dy: -999 }])[0]!.dy).toBe(-200);
   });
+
+  it('a height pin holds past later pins saved without a height (F-040-T01)', () => {
+    // marked moments pinned across the ground only (B-017, before heights), then the height corrected at 28 s
+    const marked = [
+      { t: 27.6, dx: -13.7, dz: 4.2 },
+      { t: 29, dx: -13, dz: 4 },
+      { t: 35, dx: -12, dz: 3 },
+    ];
+    let pins = addPin(marked, 28, { x: 0, y: 6, z: 0 }, { x: 0, y: 2, z: 0 }); // 4 m lower
+    expect(pinOffset(pins, 28).dy).toBeCloseTo(-4, 9);
+    // about a metre later, and past the next marked moments, the height stays where it was set
+    expect(pinOffset(pins, 28.5).dy).toBeCloseTo(-4, 9);
+    expect(pinOffset(pins, 29).dy).toBeCloseTo(-4, 9);
+    expect(pinOffset(pins, 40).dy).toBeCloseTo(-4, 9);
+    expect(pinOffset(pins, 14).dy).toBeCloseTo(-2, 9); // still blended up from the take-off
+    // a pin that puts the height back where the log had it holds that too, saved and read back
+    pins = addPin(pins, 50, { x: 0, y: 2, z: 0 }, { x: 0, y: 6, z: 0 });
+    expect(pinOffset(sanitizePins(JSON.parse(JSON.stringify(pins))), 60).dy).toBeCloseTo(0, 9);
+  });
 });

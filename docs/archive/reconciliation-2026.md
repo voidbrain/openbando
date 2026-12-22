@@ -111,3 +111,7 @@ From the 2026-12-21 Coordinator gap review, checked in the same PR: F-055-T03 wa
 ## 2026-12-22 — main `573e68d`
 
 PR #343 merged on green CI. Scoped audit of security, delivery and backlog ([report](../audits/2026-12-22-security-delivery-backlog.md)): B-065 to B-068 opened, B-009 and B-028 closed, F-053's note corrected. The maintenance receipt expired on 2026-12-21; F-098-T01 (#347) renewed it. Records PR: [#350](https://github.com/voidbrain/openbando/pull/350).
+
+## 2026-12-22 — merge train #351
+
+Merge train #351: #342, #339, #341, merged together from main and tested by one CI run; each PR keeps its own merge commit and its own record names.
