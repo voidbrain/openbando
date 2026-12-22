@@ -22,9 +22,18 @@ export interface DrawLine {
 }
 export type { SitePick } from './site-pick';
 
+/** A right click in the view: where on the screen, and what is under it (a measure, an element, or the ground point). */
+export interface SiteContext {
+  clientX: number;
+  clientY: number;
+  measure: number | null;
+  pick: SitePick | null;
+  point: { x: number; z: number } | null;
+}
+
 /**
  * The whole bando in 3D inside the editor: the same model the main view builds, with a mouse-orbit camera.
- * Drag = orbit, right-drag / Shift-drag = pan, wheel = zoom, click = select. With a drawing tool active, left-drag
+ * Drag = orbit, right-drag / Shift-drag = pan, wheel = zoom, click = select, right click = context menu. With a drawing tool active, left-drag
  * works on the ground instead (see {@link mode}). Rebuild with {@link show} whenever the spec changes.
  */
 export class SiteViewRenderer {
@@ -69,8 +78,21 @@ export class SiteViewRenderer {
   handlesEnabled = false;
   onTransform: (phase: 'down' | 'move' | 'up', handle: BuildingHandle, x: number, z: number) => void = () => undefined;
   onMeasurePick: (index: number, label: boolean) => void = () => undefined;
-  /** `pad`: the press is on the take-off pad; it drags the pad once the pointer moves, a plain click selects it. */
-  private press: { x: number; y: number; moved: boolean; ground: boolean; pad?: BuildingHandle } | null = null;
+  onContext: (c: SiteContext) => void = () => undefined;
+  /**
+   * `pad`: the press is on the take-off pad; it drags the pad once the pointer moves, a plain click selects it.
+   * `menu`: the browser asked for the context menu during the press; it opens on release, unless the press moved the view.
+   */
+  private press: {
+    x: number;
+    y: number;
+    moved: boolean;
+    ground: boolean;
+    pad?: BuildingHandle;
+    menu?: boolean;
+  } | null = null;
+  /** The last press moved the view: a context menu asked for after it (Windows) stays closed. */
+  private moved = false;
   /** The meshes of the take-off pad and the start marker. */
   private pads: THREE.Object3D[] = [];
 
@@ -195,6 +217,8 @@ export class SiteViewRenderer {
       this.press = null;
       this.drag = null;
       if (!p) return;
+      this.moved = p.moved;
+      if (p.menu && !p.moved && e.type === 'pointerup') return this.openContext(e);
       if (p.ground) {
         const g = this.groundPoint(e);
         if (g) this.onGround('up', g.x, g.z);
@@ -207,7 +231,12 @@ export class SiteViewRenderer {
     };
     on('pointerup', release);
     on('pointercancel', release);
-    on('contextmenu', (e) => e.preventDefault());
+    // macOS and Linux ask on the press, Windows after the release
+    on('contextmenu', (e) => {
+      e.preventDefault();
+      if (this.press) this.press.menu = true;
+      else if (!this.moved) this.openContext(e);
+    });
     on(
       'wheel',
       (e) => {
@@ -391,6 +420,16 @@ export class SiteViewRenderer {
     if (grid) return rayGround(grid, this.ray.ray.origin, this.ray.ray.direction);
     const p = new THREE.Vector3();
     return this.ray.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), p) ? { x: p.x, z: p.z } : null;
+  }
+
+  private openContext(e: { clientX: number; clientY: number }): void {
+    this.onContext({
+      clientX: e.clientX,
+      clientY: e.clientY,
+      measure: this.measureAt(e)?.index ?? null,
+      pick: this.pickAt(e),
+      point: this.groundPoint(e),
+    });
   }
 
   /** What is under the pointer: a building / structure / fence by the tag on its meshes, a tree by distance on the ground. */

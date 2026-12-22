@@ -62,12 +62,12 @@ test('a right click in the 3D view opens the plan menu of what is under it', asy
   test.setTimeout(180_000);
   const canvas = await open3d(page);
   const box = (await canvas.boundingBox())!;
-  const right = { x: box.x + box.width * 0.5, y: box.y + box.height * 0.88 }; // open ground in front of the building
+  const ground = { x: box.x + box.width * 0.5, y: box.y + box.height * 0.88 }; // open ground in front of the building
   const menu = page.locator('app-bando-editor .ctx');
 
   // the ground: its actions work at the point clicked
   await expect(async () => {
-    await page.mouse.click(right.x, right.y, { button: 'right' });
+    await page.mouse.click(ground.x, ground.y, { button: 'right' });
     await expect(menu.locator('.head')).toHaveText('Ground', { timeout: 1000 });
   }).toPass({ timeout: 30_000 });
   await menu.getByRole('button', { name: 'Move the take-off pad here', exact: true }).click();
@@ -79,10 +79,26 @@ test('a right click in the 3D view opens the plan menu of what is under it', asy
   await expect(menu.getByRole('button', { name: 'Edit indoors', exact: true })).toBeVisible();
 
   // a right drag still moves the view, without a menu
-  await page.mouse.move(right.x, right.y);
+  await page.mouse.move(ground.x, ground.y);
   await page.mouse.down({ button: 'right' });
-  await page.mouse.move(right.x + 60, right.y - 20, { steps: 4 });
+  await page.mouse.move(ground.x + 60, ground.y - 20, { steps: 4 });
   await page.mouse.up({ button: 'right' });
+  await expect(menu).toHaveCount(0);
+
+  // Windows asks for the menu after the release: it opens after a click, not after a drag
+  const middle = { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+  const ask = (): Promise<void> =>
+    canvas.evaluate((el, at) => {
+      el.dispatchEvent(
+        new MouseEvent('contextmenu', { clientX: at.x, clientY: at.y, button: 2, bubbles: true, cancelable: true }),
+      );
+    }, middle);
+  await ask();
+  await expect(menu).toHaveCount(0);
+  await page.mouse.click(middle.x, middle.y);
+  await ask();
+  await expect(menu.locator('.head')).toHaveText('Shed');
+  await page.mouse.click(ground.x, ground.y);
   await expect(menu).toHaveCount(0);
 
   await page.locator('[data-tour="view-2d"]').click();

@@ -1602,6 +1602,7 @@
         [flights]="flightList()"
         [speedMax]="flights.speedMax"
         (picked)="onPick3d($event)"
+        (contexted)="onContext3d($event)"
         (ground)="onGround3d($event)"
         [groundStyle]="terrain.groundStyle()"
         [cursor]="terrain.cursor3d()"
