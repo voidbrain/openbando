@@ -107,6 +107,10 @@ jobs:
         # the generator, a block or the script that is not rebuilt shows up here
         run: npm run examples && git diff --exit-code -- library/bandos public/library
 
+      - name: Gauntlet pack matches the assistant's prompt and is valid (F-057)
+        # tools/gauntlet/build-pack.ts writes the pack from core/ai-prompt.ts; the pinned gauntlet-protocol validates it. No model runs
+        run: npm run check:gauntlet && git diff --exit-code -- evals/gauntlet
+
       - name: Impact map page matches the rows
         # tools/impact-map.mjs (harness) writes docs/agents/impact-map.md from .harness.json
         run: node tools/impact-map.mjs && git diff --exit-code -- docs/agents/impact-map.md
@@ -195,7 +199,7 @@ jobs:
 
       - name: Type check
         if: steps.plan.outputs.records_only != 'true'
-        run: npx tsc -p tsconfig.app.json --noEmit --noUnusedLocals --noUnusedParameters && npx tsc -p tools/examples/tsconfig.json && npx tsc -p tools/i18n/tsconfig.json && npx tsc -p tools/racing/tsconfig.json && npx tsc -p tsconfig.spec.json --noEmit && npx tsc -p tsconfig.e2e.json
+        run: npx tsc -p tsconfig.app.json --noEmit --noUnusedLocals --noUnusedParameters && npx tsc -p tools/examples/tsconfig.json && npx tsc -p tools/i18n/tsconfig.json && npx tsc -p tools/gauntlet/tsconfig.json && npx tsc -p tools/racing/tsconfig.json && npx tsc -p tsconfig.spec.json --noEmit && npx tsc -p tsconfig.e2e.json
 
       - name: Build
         if: steps.plan.outputs.records_only != 'true'
