@@ -70,11 +70,11 @@ import { BandoEditor } from './bando-editor';
                 <button class="btn" (click)="rename(b.id, b.name)">Rename</button>
                 <button class="btn" (click)="duplicate(b.id)">Duplicate</button>
                 @if (b.privacy === 'hidden') {
-                  <button class="btn" (click)="exportOne(b.id, 'hidden')" title="Save it as a file to share; its place stays hidden">Export</button>
+                  <button class="btn" (click)="exportOne(b.id, 'hidden')" title="Save it as a file to share; its place stays hidden, and the bando and its parts get plain names">Export</button>
                 } @else {
                   <span class="grp">
                     <button class="btn" (click)="exportOne(b.id, 'exact')" title="Save it as a file to share, with its place">Export</button>
-                    <button class="btn" (click)="exportOne(b.id, 'hidden')" title="Save a copy to share without its place: no map, no map names, no GPS landmarks">Export hidden</button>
+                    <button class="btn" (click)="exportOne(b.id, 'hidden')" title="Save a copy to share without its place: no map, no GPS landmarks; the bando and its parts get plain names, yours too">Export hidden</button>
                   </span>
                 }
                 <button class="btn danger" (click)="remove(b.id, b.name)">Delete</button>

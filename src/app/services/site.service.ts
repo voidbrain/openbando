@@ -200,12 +200,12 @@ export class SiteService {
     if (key && !getTerrainBase(key)) await this.elevation.ensure(spec);
     const copy = shareCopy(spec, privacy, key ? getTerrainBase(key) : null);
     const slug =
-      spec.name
+      copy.name
         .toLowerCase()
         .replace(/[^a-z0-9]+/g, '-')
         .replace(/^-|-$/g, '') || 'bando';
     return {
-      name: `${slug}${copy.privacy ? '-hidden' : ''}.bando.json`,
+      name: `${slug}.bando.json`,
       text: JSON.stringify(copy),
       ground: !!copy.terrain?.base?.data,
       hidden: !!copy.privacy,
