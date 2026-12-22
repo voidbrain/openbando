@@ -69,6 +69,16 @@ Two devices with real GPS telemetry at the same bando; background in [racing](ra
 
 Message to send: `F-009: two-device timing, GPS loss, relay rejoin and crowded paths pass` (or the step that failed).
 
+## F-021 take-off pad dragged in 3D
+
+On the live site, in a desktop browser, open **Bandos** and press **Edit** on **Bando Villetta**. Its greenhouse stands above the ground:
+
+1. Click **3D**, press on the take-off pad (or the start marker) itself and drag it. Expected: there is no blue box to look for; the pad follows the pointer while you drag, not only when you let go.
+2. Drag it onto the greenhouse and let go. Expected: the pad is visible there.
+3. Press Undo once per drag. Expected: each press takes back one whole drag.
+
+Message to send: `F-021: pad preview, drag and greenhouse pass` (or the step that failed).
+
 ## F-025 Fly checklist rework (decision)
 
 Open the live site's **Fly** panel and its checklist. Decide what it should do differently. Message to send, filled in:
