@@ -31,7 +31,12 @@
     "agentHours": 1
   },
   "category": "research",
-  "prs": [],
+  "prs": [
+    {
+      "pr": 362,
+      "note": "opened by NERV"
+    }
+  ],
   "areas": [
     "maintenance"
   ]
