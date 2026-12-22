@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "id": "B-072-T01",
+  "parent": "B-072",
+  "title": "Enter on a focused button only presses it",
+  "goal": "Enter on a focused button only presses it",
+  "status": "implemented",
+  "acceptance": [
+    "Enter on a focused button only presses it; Enter elsewhere still arms the simulator"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "src/app/services/shortcuts.service.ts",
+    "src/app/services/shortcuts.service.spec.ts",
+    "e2e/inside-solid.e2e.ts"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0.25 h agent remaining",
+    "basis": "Estimated 2026-12-22 at agent speed. Not a measurement. Implemented 2026-12-22; review and CI remain.",
+    "reviewed": "2026-12-22",
+    "agentHours": 0.25,
+    "baselineAgentHours": 0.5,
+    "estimateAgentHours": 0.5
+  },
+  "category": "code",
+  "prs": [
+    {
+      "pr": 361,
+      "note": "fix"
+    }
+  ],
+  "areas": [
+    "flying"
+  ]
+}

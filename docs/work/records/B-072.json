@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "B-072",
+  "kind": "bug",
+  "title": "Enter on a button also arms the simulator",
+  "priority": "P2",
+  "opened": "2026-12-22",
+  "reviewed": "2026-12-22"
+}
