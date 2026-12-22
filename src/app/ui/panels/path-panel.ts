@@ -46,8 +46,18 @@ import { Panel } from '../panel/panel';
           </div>
         }
         <div class="body">
-          <div class="keep canvas" (pointerdown)="down($event)" (pointermove)="move($event)" (pointerup)="up()" (pointercancel)="up()" (wheel)="wheel($event)">
-            <app-canvas panel="path" [draw]="draw" />
+          <div class="main">
+            <div class="keep canvas" (pointerdown)="down($event)" (pointermove)="move($event)" (pointerup)="up()" (pointercancel)="up()" (wheel)="wheel($event)">
+              <app-canvas panel="path" [draw]="draw" />
+            </div>
+            @if (scene.inSolids().length) {
+              <div class="solids small" role="group" aria-label="Moments inside a solid">
+                <span class="dim">Inside a solid</span>
+                @for (s of scene.inSolids(); track s.from) {
+                  <button class="btn" (click)="scene.adjustAt(s.at)" title="The path goes through a solid here: go to this moment and move the drone to where it was" [attr.aria-label]="adjustLabel(s.at)">{{ clock(s.at) }}</button>
+                }
+              </div>
+            }
           </div>
           <div class="side">
             <div class="pins">
@@ -95,14 +105,6 @@ import { Panel } from '../panel/panel';
             </div>
           </div>
         </div>
-        @if (scene.inSolids().length) {
-          <div class="solids small" role="group" aria-label="Moments inside a solid">
-            <span class="dim">Inside a solid</span>
-            @for (s of scene.inSolids(); track s.from) {
-              <button class="btn" (click)="scene.adjustAt(s.at)" title="The path goes through a solid here: go to this moment and move the drone to where it was" [attr.aria-label]="adjustLabel(s.at)">{{ clock(s.at) }}</button>
-            }
-          </div>
-        }
         <div class="dim small">{{ caption() }}</div>
       </div>
     </app-panel>
@@ -116,6 +118,13 @@ import { Panel } from '../panel/panel';
       display: flex;
       gap: 6px;
       min-height: 80px;
+    }
+    /* the moments sit under the drawing, not under the pins column: the knob keeps its room */
+    .main {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
     }
     .solids {
       display: flex;
