@@ -32,10 +32,13 @@ high confidence (the app's measured `DEMO_OFFSET` is −0.69 s).
 
 ```bash
 OUT=/path/outside/the/repo
-npx esbuild tools/prototypes/video-cloud/colmap.ts --bundle --platform=node --format=esm --outfile=$OUT/colmap.mjs
-tools/prototypes/video-cloud/colmap.sh . $OUT                       # the demo flight
-tools/prototypes/video-cloud/colmap.sh . $OUT video.mp4 log.csv     # another flight; [fps] [offset] optional
+tools/prototypes/video-cloud/colmap.sh . $OUT/demo                          # the demo flight
+tools/prototypes/video-cloud/colmap.sh . $OUT/survey video.mp4 log.csv     # another flight; [fps] [offset] optional
 ```
+
+Run `npm ci` in the repository first. Use one work folder per video: the script keeps the frames for a second run, and
+stops, changing nothing, when the folder holds frames of another video or another rate. Its test, on a Mac:
+`node --test tools/prototypes/video-cloud/colmap.test.mjs`.
 
 ## Results on the demo flight (2026-11-24, M3 Pro)
 
