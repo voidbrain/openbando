@@ -53,9 +53,23 @@ export function takeoffChoices(spec: SiteSpec, p: Vec2 = spec.droneStart): Takeo
     : [];
 }
 
-/** How high above the ground the pad stands (0 on the ground, or when its floor or roof is no longer there). */
+/**
+ * Standing height on a raised greenhouse's platform, 0 for any other building. The platform is solid from the ground up:
+ * it is the ground there, and a pad left under it could not be seen (F-021).
+ */
+export function platformHeight(b: BuildingSpec): number {
+  const top = b.frame ? (b.levels[0]?.baseY ?? 0) : 0;
+  return top > 0 ? top + ROOF_CLEARANCE : 0;
+}
+
+/** How high above the ground the pad stands: its floor or roof while that is there, else the ground or a platform on it. */
 export function takeoffHeight(spec: SiteSpec): number {
   const on = spec.takeoffOn;
-  if (!on) return 0;
-  return takeoffChoices(spec).find((c) => c.building === on.building && c.level === on.level)?.height ?? 0;
+  const chosen = on && takeoffChoices(spec).find((c) => c.building === on.building && c.level === on.level);
+  if (chosen) return chosen.height;
+  const { x, z } = spec.droneStart;
+  return Math.max(
+    0,
+    ...spec.buildings.filter((b) => platformHeight(b) && insidePolygon(siteOutline(b), x, z)).map(platformHeight),
+  );
 }
