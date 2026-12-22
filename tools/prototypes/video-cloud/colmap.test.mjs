@@ -21,10 +21,10 @@ function setup(t) {
   tool('colmap', 'case $1 in mapper) mkdir -p sparse/0;; model_aligner) exit 1;; esac');
   for (const v of ['a', 'b']) fs.writeFileSync(path.join(dir, `${v}.mp4`), `video ${v}`);
   const work = path.join(dir, 'work');
-  const run = (video, fps = '6') => {
+  const run = (video, fps = '6', offset = '-0.69') => {
     const r = spawnSync(
       path.join(repo, 'tools/prototypes/video-cloud/colmap.sh'),
-      [repo, work, path.join(dir, video), log, fps, '-0.69'],
+      [repo, work, path.join(dir, video), log, fps, offset],
       { encoding: 'utf8', env: { ...process.env, PATH: `${bin}:${process.env.PATH}` } },
     );
     return { status: r.status, out: r.stdout + r.stderr };
@@ -63,4 +63,27 @@ test('refuses frames it has no record of: an older run, or one that stopped half
   assert.notEqual(status, 0);
   assert.match(out, /another work folder/);
   assert.equal(fs.readFileSync(path.join(work, 'images/f0001.jpg'), 'utf8'), 'unknown');
+});
+
+test("leaves every file of a folder that is not its own, such as the owner's COLMAP project", (t) => {
+  const { work, run } = setup(t);
+  const own = ['sparse/0/points3D.bin', 'aligned/0.log', 'db.db', 'refs.txt', 'merged-points3D.txt', 'frames.txt', '.hidden'];
+  for (const file of own) {
+    fs.mkdirSync(path.dirname(path.join(work, file)), { recursive: true });
+    fs.writeFileSync(path.join(work, file), `mine: ${file}`);
+    const { status, out } = run('a.mp4');
+    assert.notEqual(status, 0, file);
+    assert.match(out, /another work folder/, file);
+    const left = fs.readdirSync(work, { recursive: true }).filter((f) => fs.statSync(path.join(work, f)).isFile());
+    assert.deepEqual(left, [file]); // nothing deleted, nothing added
+    assert.equal(fs.readFileSync(path.join(work, file), 'utf8'), `mine: ${file}`);
+    fs.rmSync(work, { recursive: true });
+  }
+});
+
+test('runs again in its own folder after a run that stopped once the frames were done', (t) => {
+  const { work, run } = setup(t);
+  assert.notEqual(run('a.mp4', '6', '').status, 0); // no offset given, and the text video has nothing to sync
+  assert.ok(fs.existsSync(path.join(work, 'frames.txt')));
+  assert.match(run('a.mp4').out, /4 of 4 frames have a position/);
 });
