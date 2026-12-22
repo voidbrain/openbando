@@ -11,6 +11,7 @@ Closed records in this archive, grouped by closing date (Monday–Sunday). Links
 
 | Closing week | Features closed | Bugs closed |
 |---|---:|---:|
+| [2026-12-21 – 2026-12-27](#archive-week-2026-12-21) | 1 | 0 |
 | [2026-12-14 – 2026-12-20](#archive-week-2026-12-14) | 5 | 1 |
 | [2026-11-23 – 2026-11-29](#archive-week-2026-11-23) | 6 | 5 |
 | [2026-11-02 – 2026-11-08](#archive-week-2026-11-02) | 1 | 5 |
@@ -2135,6 +2136,45 @@ Earlier: Add a deferred-scan service/browser test to confirm or refute stale pai
 | Opened | 2026-12-13 |
 | Verification | Pending |
 | Reviewed | 2026-12-13 |
+
+</details>
+
+---
+
+<a id="archive-week-2026-12-21"></a>
+## Closed 2026-12-21
+
+### F-055
+
+**Turn on the dormant procedure settings: reviews, coverage enforcement, work usage, behaviour runner**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-21: F-055-T01 and T02 verified in #298 (CI 45797342863); F-055-T03 done in #322 (CI 49168206882): docs/reviews/token/2026-12-13.md and docs/reviews/skills/2026-12-13.md; closing sweep #343, 2026-12-21.
+
+| | |
+|---|---|
+| **Issue** | The 2026-11-26 dormant-checks sweep (coordinator `docs/audits/2026-11-26-dormant-checks.md`, rows S1, S2, S3, S5) found no periodic reviews (`reviews` unset), coverage regressions that only warn (`coverage.enforce: false`), work-usage measurement off and no `behaviour.runner`. |
+| **Reproduce** | `.harness.json` on `main` `87e96f2`: no `reviews`, `coverage.enforce: false`, no `workUsage`, no `behaviour`. |
+| **Check** | `.harness.json` sets `reviews` (token, architecture, skills at 30 days), `coverage.enforce: true`, `workUsage.enabled: true` and `behaviour.runner`; the first architecture review with its outside-landscape comparison is in `docs/reviews/architecture/2026-11-26.md`; CI passes with enforcement on (or a real coverage drop is fixed or recorded). First token and skills reviews: F-055-T03. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-21: F-055-T01 and T02 verified in #298 (CI 45797342863); F-055-T03 done in #322 (CI 49168206882): docs/reviews/token/2026-12-13.md and docs/reviews/skills/2026-12-13.md; closing sweep #343, 2026-12-21. Next: F-055-T03, the first token and skills reviews. 2026-11-27: [#298](https://github.com/voidbrain/openbando/pull/298) merged on green CI (run 45797342863: check with coverage enforced, e2e 1–4, race-browser green); F-055-T01 and F-055-T02 verified and closed. Next: F-055-T03. 2026-11-26: owner decisions in chat: "Accept all fixes", "coverage enforcement all", "work-usage all", and "ok" to the behaviour runner (Claude Code, `claude -p`). F-055-T01 (settings; AGENTS.md coverage line updated) and F-055-T02 (first architecture review) implemented. No behaviour campaign was run (each run costs agent time; it runs on demand). `tools/work-usage.mjs` and `tools/behaviour.mjs` are not in this repository yet: they arrive with the reconcile that adds the scripts a copied procedure names (project-harness, sweep proposal 11); until then usage is unmeasured, not zero. Next: F-055-T03. Verification: Unit/integration · 2026-11-27 · F-055-T01 and F-055-T02 verified in #298 CI 45797342863 (coverage enforced, architecture review current); Documentation · Pending (F-055-T03) PR / evidence: [#298](https://github.com/voidbrain/openbando/pull/298) (CI 45797342863 green)
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-11-26 |
+| Verification | Pending |
+| Reviewed | 2026-11-27 |
 
 </details>
 

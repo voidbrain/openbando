@@ -1,4 +1,8 @@
 {
+  "allow": [
+    { "name": "Pt", "file": "src/app/core/footprint.ts", "reason": "Still declared in more than one file: B-061-T01 keeps one and registers it as an entity; remove this entry then." },
+    { "name": "Vec3", "file": "src/app/core/math3d.ts", "reason": "Still declared in more than one file: B-061-T01 keeps one and registers it as an entity; remove this entry then." }
+  ],
   "version": 1,
   "read": "2026-12-10 at openbando 856cefb by grep over src/app/core; a first pass, not exhaustive (F-058-T01); held by check:conventions. Not registered yet: the point type Pt is declared in elements.ts, footprint.ts, measure.ts and scatter.ts, and Vec in math3d.ts and shapes.ts (F-058 notes)",
   "entities": [
@@ -21,6 +25,378 @@
       "proposal": "Keep: the one block model.",
       "file": "src/app/core/blocks.ts",
       "names": ["BlockSpec", "BlockRef", "BlockKind", "BlockParam"]
+    },
+    {
+      "id": "site-spec",
+      "what": "The bando's spec, the source of truth: the site and its buildings, structures, ground and place",
+      "file": "src/app/core/site-spec.ts",
+      "names": ["BuildingSpec", "SiteSpec", "StructureKind", "ZoneSpec", "Vec2", "LevelSpec", "WallOpening", "StructureSpec", "TreeSpec", "WallSpec", "ColumnSpec", "RoadKind", "RoadSpec", "SurfaceKind", "UndergroundSpec", "WaterSpec", "SurfaceSpec", "LocationInfo"]
+    },
+    {
+      "id": "facade-pattern",
+      "what": "A façade pattern repeated along a wall",
+      "file": "src/app/core/modules.ts",
+      "names": ["FacadePattern"]
+    },
+    {
+      "id": "footprint-rect",
+      "what": "An axis-aligned rectangle of a building footprint",
+      "file": "src/app/core/footprint.ts",
+      "names": ["Rect"]
+    },
+    {
+      "id": "ai-command",
+      "what": "An editor command the assistant can pick",
+      "file": "src/app/core/ai-commands.ts",
+      "names": ["AiCommand"]
+    },
+    {
+      "id": "shape",
+      "what": "A primitive of a 'shapes' structure",
+      "file": "src/app/core/shapes.ts",
+      "names": ["ShapeSpec"]
+    },
+    {
+      "id": "quaternion",
+      "what": "A rotation with its maths",
+      "file": "src/app/core/math3d.ts",
+      "names": ["Quat"]
+    },
+    {
+      "id": "sync-features",
+      "what": "What the video and log alignment plot needs",
+      "file": "src/app/core/sync/matcher.ts",
+      "names": ["SyncFeatures"]
+    },
+    {
+      "id": "video-sample",
+      "what": "One analysed pair of video frames",
+      "file": "src/app/core/sync/features.ts",
+      "names": ["VideoSample"]
+    },
+    {
+      "id": "terrain",
+      "what": "The site's ground heights and their grid",
+      "file": "src/app/core/terrain.ts",
+      "names": ["TerrainSpec", "HeightGrid"]
+    },
+    {
+      "id": "site-ground",
+      "what": "The height grid with where each building and the take-off pad stand",
+      "file": "src/app/core/site-ground.ts",
+      "names": ["SiteGround"]
+    },
+    {
+      "id": "moment-pin",
+      "what": "A pin at a moment of a flight that corrects GPS drift",
+      "file": "src/app/core/flight/moment-pins.ts",
+      "names": ["MomentPin"]
+    },
+    {
+      "id": "collision",
+      "what": "What the drone can bump into: boxes, tree cylinders and the world that tests them",
+      "file": "src/app/core/sim/collider.ts",
+      "names": ["SolidBox", "TreeCylinder", "CollisionWorld"]
+    },
+    {
+      "id": "drone-state",
+      "what": "The simulated drone's position, speed and attitude",
+      "file": "src/app/core/sim/drone-physics.ts",
+      "names": ["DroneState"]
+    },
+    {
+      "id": "fence-material",
+      "what": "What a free-standing wall or fence is made of",
+      "file": "src/app/core/fences.ts",
+      "names": ["FenceMaterial"]
+    },
+    {
+      "id": "example-bando",
+      "what": "An example bando published with the app",
+      "file": "src/app/core/examples.ts",
+      "names": ["ExampleBando"]
+    },
+    {
+      "id": "language",
+      "what": "The interface language",
+      "file": "src/app/core/i18n.ts",
+      "names": ["Lang"]
+    },
+    {
+      "id": "privacy",
+      "what": "Whether a shared bando keeps its exact place or hides it",
+      "file": "src/app/core/share.ts",
+      "names": ["Privacy"]
+    },
+    {
+      "id": "site-editor",
+      "what": "The editor's draft of the spec with its undo and redo steps",
+      "file": "src/app/core/site-editor.ts",
+      "names": ["SiteEditor"]
+    },
+    {
+      "id": "tour-snippet",
+      "what": "One guide step of the tour",
+      "file": "src/app/core/tour.ts",
+      "names": ["Snippet"]
+    },
+    {
+      "id": "opening-segment",
+      "what": "A door or window as a segment on a wall",
+      "file": "src/app/core/openings.ts",
+      "names": ["OpenSeg"]
+    },
+    {
+      "id": "measure-segment",
+      "what": "A measured segment on the plan",
+      "file": "src/app/core/measure.ts",
+      "names": ["Seg"]
+    },
+    {
+      "id": "library-store",
+      "what": "The browser's library storage (IndexedDB, mirrored in memory)",
+      "file": "src/app/services/library-store.service.ts",
+      "names": ["LibraryStore"]
+    },
+    {
+      "id": "site-library",
+      "what": "The saved bandos",
+      "file": "src/app/services/site-library.service.ts",
+      "names": ["SiteLibraryService"]
+    },
+    {
+      "id": "block-library",
+      "what": "The pilot's own blocks and the cached online catalogue",
+      "file": "src/app/services/block-library.service.ts",
+      "names": ["BlockLibraryService"]
+    },
+    {
+      "id": "storage",
+      "what": "localStorage with JSON, tolerant of errors",
+      "file": "src/app/services/storage.service.ts",
+      "names": ["StorageService"]
+    },
+    {
+      "id": "toast",
+      "what": "The one transient message",
+      "file": "src/app/services/toast.service.ts",
+      "names": ["ToastService"]
+    },
+    {
+      "id": "translation",
+      "what": "Applies the interface language to the page",
+      "file": "src/app/services/i18n.service.ts",
+      "names": ["I18nService"]
+    },
+    {
+      "id": "panel-placer",
+      "what": "Opens and places the panels for a job",
+      "file": "src/app/services/panel-placer.service.ts",
+      "names": ["PanelPlacer"]
+    },
+    {
+      "id": "tour-player",
+      "what": "Plays the guided tour on the real interface",
+      "file": "src/app/services/tour.service.ts",
+      "names": ["TourService"]
+    },
+    {
+      "id": "mascot-progress",
+      "what": "How much of the mascot animation was shown",
+      "file": "src/app/services/mascot-progress.service.ts",
+      "names": ["MascotProgressService"]
+    },
+    {
+      "id": "flight-loader",
+      "what": "The loaded flights, prepared for the current calibration",
+      "file": "src/app/services/flight.service.ts",
+      "names": ["FlightService"]
+    },
+    {
+      "id": "live-link",
+      "what": "Live telemetry that grows a flight",
+      "file": "src/app/services/live-link.service.ts",
+      "names": ["LiveLinkService"]
+    },
+    {
+      "id": "alignment-position",
+      "what": "Which end of the flight can be aligned now",
+      "file": "src/app/services/alignment-position.service.ts",
+      "names": ["AlignmentPositionService"]
+    },
+    {
+      "id": "playback",
+      "what": "The replay clock and transport",
+      "file": "src/app/services/playback.service.ts",
+      "names": ["PlaybackService"]
+    },
+    {
+      "id": "video",
+      "what": "The flight video in sync with the replay",
+      "file": "src/app/services/video.service.ts",
+      "names": ["VideoService"]
+    },
+    {
+      "id": "frame-loop",
+      "what": "The one animation frame loop",
+      "file": "src/app/services/frame-loop.service.ts",
+      "names": ["FrameLoopService"]
+    },
+    {
+      "id": "pilot-input",
+      "what": "Keyboard, gamepad and radio as one pilot input",
+      "file": "src/app/services/radio.service.ts",
+      "names": ["RadioService"]
+    },
+    {
+      "id": "simulator",
+      "what": "The flight simulator's state and steps",
+      "file": "src/app/services/simulator.service.ts",
+      "names": ["SimulatorService"]
+    },
+    {
+      "id": "race-control",
+      "what": "The race tracks in use and the race clock",
+      "file": "src/app/services/race.service.ts",
+      "names": ["RaceService"]
+    },
+    {
+      "id": "active-site",
+      "what": "The active site: generated, loaded, saved and edited",
+      "file": "src/app/services/site.service.ts",
+      "names": ["SiteService"]
+    },
+    {
+      "id": "elevation",
+      "what": "Downloads and caches the real ground heights of a bando",
+      "file": "src/app/services/elevation.service.ts",
+      "names": ["ElevationService"]
+    },
+    {
+      "id": "map-data",
+      "what": "Place search and building footprints from open data",
+      "file": "src/app/services/geo.service.ts",
+      "names": ["GeoService"]
+    },
+    {
+      "id": "scene",
+      "what": "The 3D scene the app draws",
+      "file": "src/app/services/scene.service.ts",
+      "names": ["SceneService"]
+    },
+    {
+      "id": "studio",
+      "what": "The Bandos workflow: pick, create or edit",
+      "file": "src/app/services/studio.service.ts",
+      "names": ["StudioService"]
+    },
+    {
+      "id": "assistant",
+      "what": "The in-browser assistant",
+      "file": "src/app/services/ai.service.ts",
+      "names": ["AiService"]
+    },
+    {
+      "id": "download",
+      "what": "Saves a file for the pilot",
+      "file": "src/app/services/download.service.ts",
+      "names": ["DownloadService"]
+    },
+    {
+      "id": "site-model",
+      "what": "The site's 3D model and how its ground is drawn",
+      "file": "src/app/three/site-model.ts",
+      "names": ["SiteModel", "GroundStyle"]
+    },
+    {
+      "id": "orbit-state",
+      "what": "The orbit and top camera's state",
+      "file": "src/app/three/camera-rig.ts",
+      "names": ["OrbitState"]
+    },
+    {
+      "id": "drone-rig",
+      "what": "Which drone the camera follows, and both drones' positions",
+      "file": "src/app/three/drone-rig.ts",
+      "names": ["RigContext"]
+    },
+    {
+      "id": "site-pick",
+      "what": "What a click in the 3D editor picked",
+      "file": "src/app/three/site-pick.ts",
+      "names": ["SitePick"]
+    },
+    {
+      "id": "path-renderer",
+      "what": "The flight paths in the 3D scene",
+      "file": "src/app/three/path-renderer.ts",
+      "names": ["PathRenderer"]
+    },
+    {
+      "id": "measure-view",
+      "what": "A measured segment as drawn in 3D",
+      "file": "src/app/three/measure-view.ts",
+      "names": ["MeasureViewItem"]
+    },
+    {
+      "id": "building-handle",
+      "what": "A drag handle of a building in 3D",
+      "file": "src/app/three/building-handles.ts",
+      "names": ["BuildingHandle"]
+    },
+    {
+      "id": "preview-target",
+      "what": "What the inspector's 3D preview shows",
+      "file": "src/app/three/element-preview.ts",
+      "names": ["PreviewTarget"]
+    },
+    {
+      "id": "panel-id",
+      "what": "Every floating panel's identity",
+      "file": "src/app/ui/panel-defs.ts",
+      "names": ["PanelId"]
+    },
+    {
+      "id": "panel",
+      "what": "The floating panel component",
+      "file": "src/app/ui/panel/panel.ts",
+      "names": ["Panel"]
+    },
+    {
+      "id": "canvas-widget",
+      "what": "The canvas a panel draws on",
+      "file": "src/app/ui/panel/canvas-widget.ts",
+      "names": ["CanvasWidget"]
+    },
+    {
+      "id": "float-box",
+      "what": "The editor's floating box component",
+      "file": "src/app/ui/float-box.ts",
+      "names": ["FloatBox"]
+    },
+    {
+      "id": "tool-icon",
+      "what": "The drawn icon of a tool",
+      "file": "src/app/ui/studio/tool-icon.ts",
+      "names": ["ToolIcon"]
+    },
+    {
+      "id": "camera-compass",
+      "what": "The north indicator over a 3D view",
+      "file": "src/app/ui/widgets/camera-compass.ts",
+      "names": ["CameraCompass"]
+    },
+    {
+      "id": "pick-option",
+      "what": "One choice of a pick menu",
+      "file": "src/app/ui/studio/pick-menu.ts",
+      "names": ["PickOption"]
+    },
+    {
+      "id": "editor-tools",
+      "what": "The editor as its tool controllers see it, and the drag in progress",
+      "file": "src/app/ui/studio/editor/editor-host.ts",
+      "names": ["Drag", "EditorHost"]
     },
     {
       "id": "race",
