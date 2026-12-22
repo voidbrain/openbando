@@ -2,13 +2,13 @@
   "version": 1,
   "id": "F-100-T01",
   "parent": "F-100",
-  "title": "Copy the changed files from v14.12.0, reconcile the adapted ones and move the stamp",
-  "goal": "Copy the changed files from v14.12.0, reconcile the adapted ones and move the stamp",
+  "title": "Copy the changed files from v14.13.0, reconcile the adapted ones and move the stamp",
+  "goal": "Copy the changed files from v14.13.0, reconcile the adapted ones and move the stamp",
   "status": "implemented",
   "acceptance": [
-    "check-harness --strict matches v14.12.0: every copied file byte-identical with the tag, adapted files carry the template diff with every project line kept; checks and CI green.",
+    "check-harness --strict matches v14.13.0: every copied file byte-identical with the tag, adapted files carry the template diff with every project line kept; checks and CI green.",
     "2026-12-22, prepared before the tag from the release PR project-harness#684: 17 copied files, three new ones, five adapted files and the CI step; checked against the tag before the PR opens",
-    "2026-12-22, implemented: compared with the tag v14.12.0 after merging main with #345: every copied file is byte-identical and check-harness --strict passes. Open: CI and the independent review"
+    "2026-12-22, implemented: straight from 14.11.0 to 14.13.0, compared with the tag v14.13.0 after merging main with #356, #357 and #358: every copied file is byte-identical and check-harness --strict passes; #357's and #358's CI steps kept, on every PR. Open: CI and the review of the difference from 6dc0c7e0"
   ],
   "dependsOn": [],
   "resources": [
