@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "reviewed": "2026-12-22T17:28:45.866Z",
+  "reviewed": "2026-12-22T18:20:20.804Z",
   "policy": "bbcee169337c26dac3af0542af1082135546a3a8f9e43505203a9da3b38d64b5",
   "inputs": {
-    "AGENTS.md": "ca772aff2fdae4cc86f57988db38c8a087d01d21745a3158c76557850d0fae50",
+    "AGENTS.md": "60e4dedea4a4f0721222196528ad7d80a53621977127056fb30fe183322d37cc",
     "design-system/README.md": "f020e9fb7f023cd5734c33e538d04c089c3c5ca773af3a749ad1f9c78962d367",
     "docs/BACKLOG-RULES.md": "39fec5caaa975617116abc02641c4e655bd4f7cce8ff13e32a6b10bdf938fb1b",
     "docs/agents/adding-things.md": "36acde3c36530665aa9e113dea0ef4b1a6b190c0c7a65c630084f60c796fc06b",
@@ -26,23 +26,23 @@
     "docs/agents/e2e.md": "cf9d1e0f358d5efc09eb942178b7445bd04862ca038f628432cdf400b9dbb73d",
     "docs/agents/maintenance.md": "79aa7907fb54f3ef001b8a823dd9fadc560f32c6d6a686aa4b02c25a3b7928d4",
     "docs/agents/pull-requests.md": "563be81c38b00f48e283dc12b189dad09386a200473863a5f139c81b3ae85e6d",
-    "docs/agents/session-start.md": "cba9eee1330fb3fe50179e76fb38fd86e2cd6a72ea03c86b49bb0466ef9782cb",
-    "docs/backlog/closure.md": "91533c951f3f60a87ebd0b134f8b4aea0cf52abdbd80059bbaeac7674bc28cf2",
+    "docs/agents/session-start.md": "f84501e99403663e2afdd6efe9f36ac83db4212d11901221b4ad7afda900d7ee",
+    "docs/backlog/closure.md": "599c888c19b7d826adac48c36ba104b834a763f18c15ab36fae22b36e664184f",
     "docs/backlog/documentation.md": "ae2b1c03929cd19cd62c478567fc0371715ed713bac904dcc03a1df5b743db3c",
     "docs/backlog/human-action.md": "b260512f54a80f0cda65e7b3ff9a45d3b8005de8653071d62b285bd57637c68a",
     "docs/backlog/ledger-header.md": "4a3186cfe396b2c9694feb7f366256fa4f162a5bfc6adff0919b37c519ab9961",
-    "docs/backlog/records-json.md": "9db5d91ba58bbcac78fd43990f5c67a3ef12c80236c7a961f22b8b214495a826",
-    "docs/backlog/records.md": "66cdcfda62b818f6d099a3e57cf62656c36c11db2b56ff6875d98cc151c0ba78",
+    "docs/backlog/records-json.md": "f79f01c2e89c77b070495526ae2474d48d9a1a428d77daff675a77be05df3919",
+    "docs/backlog/records.md": "8e68353a29a46980b22f7f1b0cf23fdcc09ad49bde8c8b7a6d85a6f071529ca3",
     "docs/backlog/review.md": "e6727f19b5872dfe3278e6e948433cc15100d5f2f3e72e7c9d335455465c8759",
     "tools/check-audits.mjs": "58c5c9ae5ecb9a52f1163da3c0a4cf35f65ce94b0c572ff66ebd28a4cf36f397",
-    "tools/check-freshness.mjs": "6d3216ea4a712e0de133c482a85bae9f7a46c8c6ba5f0b5a68fdff582b2d6969",
+    "tools/check-freshness.mjs": "cf7d5fe913e6ec565518deb5ebb354aa12e6e79cfc5874807385d698d8d49bc9",
     "tools/check-harness.mjs": "661f6c0d2ce1205f8ffb63261875acb0b8c5b9e0795bdcb337d72e6ddd00e158",
     "tools/check-rules.mjs": "78bbe906bfe93a3d00bd7c5e9b078d660002ef9b5aa579f26eb2f6c3507f994e",
     "tools/check-tooling.mjs": "be37994f5775b5de3ef7914ccb056a296cb2c02907db337a164a41b8e0ce2792",
     "tools/coverage-table.mjs": "469144d2a9b86aeda7eb0c443d275252999be99603b289d67999825f61fabc8e",
     "tools/friction.mjs": "9fc02400105e8fcccf315dba6de9fb31fe77ef1668321441e970506adfcfd8b4",
     "tools/maintenance.mjs": "fdbb2688e42004cfc45a21f739a4f437b8e8b90c898fc24f9e212f220342019d",
-    "tools/work-items.mjs": "9559daa4cb37bbe6f267b173d4e95c416071ebb21980d5dea92b7795ef94b18a"
+    "tools/work-items.mjs": "b741e3a951421702a3dffa37074dd0e4dc336c275152b1a98aba3c7f150e82bb"
   },
   "measurements": {
     "samples": 4,
@@ -97,6 +97,12 @@
     }
   },
   "outcomes": [
+    {
+      "kind": "rule",
+      "disposition": "implemented",
+      "target": "AGENTS.md",
+      "evidence": "F-100-T01 and F-099-T01: Harness 14.11.0 to 14.13.0; copied tools and pages byte for byte, seven adapted files with the template diff, every project line kept; the records level of the verification planner is on and CI runs its step. One AGENTS.md line changed (the sweep may remove a finished coding job’s detached worktree); no other requirement added or removed. 14.13.0 adds to AGENTS.md that the optional guard's adapter refuses an install in a shared primary checkout (B-218), and to the backlog pages a landing history on a step (F-155-T06) and when its fields may be written"
+    },
     {
       "kind": "tool",
       "disposition": "implemented",
