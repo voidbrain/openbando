@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "id": "B-064-T02",
+  "parent": "B-064",
+  "title": "See the crash message on screen in a browser",
+  "goal": "Crash the simulator drone in the app and read the message the pilot sees",
+  "status": "closed",
+  "acceptance": [
+    "In a browser on main's code, a simulator drone that crashes while recording shows 'Crash — motors off · log saved (N pts)', and nothing replaces it in the same moment"
+  ],
+  "dependsOn": [
+    "B-064-T01"
+  ],
+  "resources": [
+    "docs/work/records/B-064.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0 remaining",
+    "basis": "Estimated 2026-12-22 at agent speed. Not a measurement. Closed 2026-12-22: the message was read on screen in a browser (record, 2026-12-22).",
+    "reviewed": "2026-12-22",
+    "agentHours": 0,
+    "baselineAgentHours": 0.25,
+    "estimateAgentHours": 0.25
+  },
+  "category": "code",
+  "prs": [],
+  "areas": [
+    "flying"
+  ]
+}

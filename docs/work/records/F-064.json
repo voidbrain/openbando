@@ -1,9 +1,0 @@
-{
-  "version": 1,
-  "id": "F-064",
-  "kind": "feature",
-  "title": "Export a site model for simulators: mesh plus scale and origin",
-  "priority": "P3",
-  "opened": "2026-12-14",
-  "reviewed": "2026-12-14"
-}

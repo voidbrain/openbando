@@ -8,7 +8,8 @@
   "acceptance": [
     "`docs/security/threats.md` has one row per applicable LLM top 10 risk: what reaches the model, a tool or a key, the control, the test that proves it or the gap record (a real record id) that owns the fix",
     "Every gap opens or cites a record with an owner; the checker passes in CI",
-    "No secret values or personal data in the page"
+    "No secret values or personal data in the page",
+    "A record of another repository is always written `repo:ID` (`coordinator:F-016`): without the colon the checker reads the ID as this repository's"
   ],
   "dependsOn": [
     "F-056-T01"

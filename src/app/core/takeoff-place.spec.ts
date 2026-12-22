@@ -56,6 +56,20 @@ describe('the take-off pad on a floor or a flat roof', () => {
     expect(sanitizeSpec({ ...site(), takeoffOn: { building: 'h', level: 0 } })!.takeoffOn).toBeUndefined(); // level 0 is the ground
   });
 
+  it('stands on the platform of a raised greenhouse, clear of its collider, and on the ground beside it (F-021)', () => {
+    const s = site();
+    const g = s.buildings[0]!;
+    g.frame = 'greenhouse';
+    g.levels = [level(0.35, 'none')];
+    expect(takeoffHeight(s)).toBeCloseTo(0.35 + ROOF_CLEARANCE, 6);
+    expect(takeoffChoices(s)).toEqual([]); // the platform is its ground: nothing to choose
+    s.droneStart = { x: 40, z: 40 };
+    expect(takeoffHeight(s)).toBe(0);
+    s.droneStart = { x: 1, z: 1 };
+    g.levels = [level(0, 'none')];
+    expect(takeoffHeight(s)).toBe(0);
+  });
+
   it('a drone resting on a flat roof stays there, unharmed, and can take off', () => {
     const top = 9.3; // the roof box: from the wall top (9) to 0.3 above it
     const pts = [
