@@ -184,27 +184,27 @@ export class SceneService {
         this.view.setCameraView('orbit');
       });
     });
+    // keep inSolids in step with the path, its pins and the model; only while the Path panel shows it.
+    effect((onCleanup) => {
+      this.flightStore.revision();
+      this.flightStore.activeId();
+      this.siteRevision();
+      this.calibration.modelScale();
+      this.view.roofHidden();
+      this.adjusting();
+      if (!this.ready() || !this.pathShown()) return;
+      const timer = setTimeout(() => {
+        if (this.adjust && this.adjust.pins !== this.adjust.before) return; // it stays put while the drone is moved
+        const f = this.flights.active;
+        this.inSolids.set(f && !f.live && this.host ? solidStretches(f, this.host.site.collider) : []);
+      }, SOLIDS_IDLE_MS);
+      onCleanup(() => clearTimeout(timer));
+    });
   }
 
   private readonly pathShown = computed(() => {
     const { visible, minimized } = this.layout.panels().path;
     return visible && !minimized;
-  });
-  /** Keep {@link inSolids} in step with the path, its pins and the model; only while the Path panel shows it. */
-  private readonly watchSolids = effect((onCleanup) => {
-    this.flightStore.revision();
-    this.flightStore.activeId();
-    this.siteRevision();
-    this.calibration.modelScale();
-    this.view.roofHidden();
-    this.adjusting();
-    if (!this.ready() || !this.pathShown()) return;
-    const timer = setTimeout(() => {
-      if (this.adjust && this.adjust.pins !== this.adjust.before) return; // it stays put while the drone is moved
-      const f = this.flights.active;
-      this.inSolids.set(f && !f.live && this.host ? solidStretches(f, this.host.site.collider) : []);
-    }, SOLIDS_IDLE_MS);
-    onCleanup(() => clearTimeout(timer));
   });
 
   /** Create the renderer inside `container` and start rendering. Safe to call once per page. */
