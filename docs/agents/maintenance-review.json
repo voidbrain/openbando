@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "reviewed": "2026-12-22T21:14:42.687Z",
+  "reviewed": "2026-12-22T21:18:56.533Z",
   "policy": "bbcee169337c26dac3af0542af1082135546a3a8f9e43505203a9da3b38d64b5",
   "inputs": {
     "AGENTS.md": "93a103a35ca8a1986cca5777d5fabb8db6acc6d67eb3153d20b786ac89e362ec",
@@ -161,7 +161,7 @@
       "kind": "rule",
       "disposition": "implemented",
       "target": "AGENTS.md",
-      "evidence": "2026-12-22 (F-060-T01, #362): one row in the area-notes table and one line in docs/agents/areas.md link the new page docs/agents/areas/bricks.md (hand-built parts and tokens, their counts, their Bricks parts, six requests). No rule added, changed or removed; the row says when to read it, so it loads only for work on Bricks. Checked: every count in the page against node tools/bricks-counts.mjs, every named part against Bricks' source at 0.40.0; check:rules passes. The other inputs are as reviewed in F-042-T01."
+      "evidence": "2026-12-22 (F-060-T01, #362): one row in the area-notes table and one line in docs/agents/areas.md link the new page docs/agents/areas/bricks.md (hand-built parts and tokens, their counts, their Bricks parts, eight requests). No rule added, changed or removed; the row says when to read it, so it loads only for work on Bricks. Checked: every count in the page against node tools/bricks-counts.mjs, every named part against Bricks' source at 0.40.0; check:rules passes. The other inputs are as reviewed in F-042-T01."
     }
   ]
 }

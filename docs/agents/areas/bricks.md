@@ -91,7 +91,7 @@ Searched in Bricks' records, steps and inventories on 2026-12-22. None of these 
 | R5 | `bx-floating-panel`: the host reads and sets place and size after load (Reset UI and the guides move panels; the size is remembered), and can dock it | panels 19, float boxes 4 | Bricks:F-056 has the part. Bricks:F-056-T05 (`bx-dock`) is a column of panels, not this |
 | R6 | `bx-menu`: a heading, a separator, a danger item and a shadow token | the right-click menu | Bricks:F-006-T28 plans a busy item, not these |
 | R7 | A compact size for `bx-input`, `bx-select` and `bx-checkbox`, as `bx-button` has: they are 36 px (checkbox 32) with 14 px text, ours 12 px text with 3 px padding | 87 inputs, 16 selects, 30 checkboxes | no |
-| R8 | Tokens for a button's fill, its hover, and the danger button's fill, border and text; or OpenBando accepts the new look (the owner sees it in F-060-T06) | 189 text buttons | no |
+| R8 | Tokens for a button's fill, its hover, and the danger button's fill, border and text. OpenBando keeps its look; a new one needs the owner's yes | 189 text buttons | no |
 
 ## What stays OpenBando's
 
