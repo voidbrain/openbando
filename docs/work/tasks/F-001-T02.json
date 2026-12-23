@@ -40,5 +40,11 @@
   "category": "docs",
   "areas": [
     "editor"
+  ],
+  "prs": [
+    {
+      "pr": 373,
+      "note": "agent check, evidence"
+    }
   ]
 }
