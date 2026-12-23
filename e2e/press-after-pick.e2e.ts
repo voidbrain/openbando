@@ -37,7 +37,7 @@ const yard = {
   ],
 };
 
-async function openEditor(page: Page): Promise<void> {
+async function openEditor(page: Page, site: object = yard): Promise<void> {
   await page.addInitScript(() => localStorage.setItem('openbando-welcome', JSON.stringify({ completed: true })));
   await page.goto('/');
   await page.locator('app-welcome-panel footer').getByRole('button', { name: 'Open the bandos', exact: true }).click();
@@ -45,7 +45,7 @@ async function openEditor(page: Page): Promise<void> {
   await studio
     .locator('input[type=file]')
     .first()
-    .setInputFiles({ name: 'yard.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(yard)) });
+    .setInputFiles({ name: 'yard.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(site)) });
   await studio
     .locator('.card')
     .filter({ hasText: yard.name })
@@ -126,4 +126,25 @@ test('a press in the 3D view right after Measure is picked sets the first point'
   const second = at(0.7);
   await page.mouse.click(second.x, second.y);
   await expect(page.getByRole('group', { name: 'Measures' }).getByRole('button').first()).toHaveCount(1);
+});
+
+test('typing and ticking still work when the editor cannot be drawn, and the error is logged', async ({ page }) => {
+  test.setTimeout(180_000);
+  const logged: string[] = [];
+  page.on('console', (m) => {
+    if (m.type() === 'error') logged.push(m.text());
+  });
+  // an inner wall written as { a, c } instead of a pair of points: the app opens the file, drawing it throws
+  const [building] = yard.buildings;
+  const partitions = [{ a: { x: 2, z: 2 }, c: { x: 6, z: 2 } }];
+  const levels = building!.levels.map((l) => ({ ...l, partitions }));
+  await openEditor(page, { ...yard, buildings: [{ ...building!, levels }] });
+  const name = page.locator('[data-tour="inspector"]').getByLabel('name', { exact: true });
+  await name.press('End');
+  logged.length = 0;
+  await page.keyboard.type('XYZ');
+  await expect(name).toHaveValue(/XYZ/);
+  expect(logged.join('\n')).toContain('TypeError');
+  await debug(page).click();
+  await expect(debug(page)).toBeChecked();
 });
