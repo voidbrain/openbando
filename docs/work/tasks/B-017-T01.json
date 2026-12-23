@@ -2,11 +2,12 @@
   "version": 1,
   "id": "B-017-T01",
   "parent": "B-017",
-  "title": "Owner pins the demo flight at three moments and compares with the video",
+  "title": "Owner pins the demo flight at three moments, corrects one height, and compares with the video",
   "goal": "Run the B-017 check on the live site and reply pass or the failing step",
   "status": "planned",
   "acceptance": [
-    "The owner replies pass, or names the failing step and what was seen"
+    "The owner replies pass, or names the failing step and what was seen",
+    "2026-12-23 (owner-step check): one sitting with F-040-T03, because both need the same private demo flight and video: do both sections of docs/owner-checks.md, \"B-017 Villetta replay pinned to the video\" and \"F-040 a corrected height holds\""
   ],
   "dependsOn": [],
   "resources": [
@@ -24,11 +25,11 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "0.5 h owner",
-    "basis": "Three pins and one replay on the live site. Estimated 2026-11-26 from the record's scope at the harness 10.21.3 reconcile; no calibration samples exist yet (first hour estimates here). Estimate, not a measurement.",
-    "reviewed": "2026-11-26",
+    "estimate": "0.25 h owner",
+    "basis": "Three pins and one replay on the live site. Estimated 2026-11-26 from the record's scope at the harness 10.21.3 reconcile; no calibration samples exist yet (first hour estimates here). Estimate, not a measurement. 2026-12-23: covers the joined checks. Not a measurement.",
+    "reviewed": "2026-12-23",
     "agentHours": 0,
-    "ownerHours": 0.5,
+    "ownerHours": 0.25,
     "ownerKind": "procedure"
   },
   "category": "owner-check",

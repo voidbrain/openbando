@@ -41,6 +41,8 @@ Message to send: `B-028: map, matches list and Generate behave as written` (or t
 
 ## F-001 Cut and Wing on diagonal basements
 
+Since 2026-12-23 an agent runs these steps (F-001-T01); nothing is asked of you.
+
 In the editor:
 
 1. Pick a building with a diagonal basement outline, switch to **Indoors −1**, and use **Cut** and **Wing** on a diagonal edge. Expected: both edits apply along the diagonal, and the 3D floor-height preview follows.
@@ -71,6 +73,8 @@ Message to send: `F-009: two-device timing, GPS loss, relay rejoin and crowded p
 
 ## F-021 take-off pad dragged in 3D
 
+Since 2026-12-23 an agent runs these steps (F-021-T02); nothing is asked of you.
+
 On the live site, in a desktop browser, open **Bandos** and press **Edit** on **Bando Villetta**. Its greenhouse stands above the ground:
 
 1. Click **3D**, press on the take-off pad (or the start marker) itself and drag it. Expected: there is no blue box to look for; the pad follows the pointer while you drag, not only when you let go.
@@ -99,7 +103,7 @@ Message to send: `F-026: A` (or `B`, or `C`).
 
 ## F-031 re-record guide clips and Welcome films
 
-On a machine with the GPU and ffmpeg, in a checkout of `main`:
+An agent makes the recordings (F-031-T01), on a machine with the GPU and ffmpeg, in a checkout of `main`:
 
 ```bash
 npm ci
@@ -108,9 +112,11 @@ npm run films
 npm run check:media
 ```
 
-Expected: both recordings finish; `check:media` reports the clips and films current. Watch the new clips and films. Expected: they show the current app (the new palette included).
+Expected: both recordings finish; `check:media` reports the clips and films current.
 
-Message to send: `F-031: clips and films re-recorded and reviewed` (or the clip that looks wrong).
+Your part (F-031-T03): watch the new clips and films in the pull request the agent names. Expected: they show the current app (the new palette included).
+
+Message to send: `F-031: clips and films look right` (or the clip that looks wrong).
 
 ## B-045 stuck video after a timeline click
 
@@ -128,6 +134,8 @@ The browser runs in CI did not reproduce it (Chromium and WebKit, 2026-11-26), s
 Message to send: `B-045: not reproduced in <browser version>` or `B-045: stuck in <browser version> after <quick/slow> clicks, <paused/playing>, console: <the printed line>`.
 
 ## F-040 a corrected height holds
+
+Do it in the same sitting as [B-017](#b-017-villetta-replay-pinned-to-the-video): same flight, same video.
 
 On the live site, open Villetta with the demo flight and its video:
 

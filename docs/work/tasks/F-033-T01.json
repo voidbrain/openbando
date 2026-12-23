@@ -2,11 +2,12 @@
   "version": 1,
   "id": "F-033-T01",
   "parent": "F-033",
-  "title": "Owner reads the impact map page and says what is missing or wrong",
+  "title": "Agent compares the impact map with the code and lists what is missing",
   "goal": "Read docs/agents/impact-map.md and reply with what is missing or wrong, or that it is complete",
   "status": "planned",
   "acceptance": [
-    "The owner's reply is recorded with its date"
+    "The owner's reply is recorded with its date",
+    "2026-12-23 (owner-step check): the page is a list of facts about the code, so an agent can check it: each row against the files it names, and the three examples of 2026-10-29 (a mascot animation and the films, a film that records an example bando, a theme colour)"
   ],
   "dependsOn": [],
   "resources": [
@@ -24,15 +25,12 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "0.5 h owner",
-    "basis": "Reading one generated page. Estimated 2026-11-26 from the record's scope at the harness 10.21.3 reconcile; no calibration samples exist yet (first hour estimates here). Estimate, not a measurement.",
-    "reviewed": "2026-11-26",
-    "agentHours": 0,
-    "ownerHours": 0.5,
-    "ownerKind": "procedure"
+    "estimate": "0.5 h agent",
+    "basis": "Reading one generated page. Estimated 2026-11-26 from the record's scope at the harness 10.21.3 reconcile; no calibration samples exist yet (first hour estimates here). Estimate, not a measurement. 2026-12-23: owner step turned into agent work, estimated. Not a measurement.",
+    "reviewed": "2026-12-23",
+    "agentHours": 0.5
   },
-  "category": "owner-check",
-  "ownerLink": "docs/agents/impact-map.md",
+  "category": "docs",
   "areas": [
     "maintenance"
   ]

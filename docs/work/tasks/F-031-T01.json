@@ -2,11 +2,12 @@
   "version": 1,
   "id": "F-031-T01",
   "parent": "F-031",
-  "title": "Owner re-records the guide clips and Welcome films and watches them",
+  "title": "Agent re-records the guide clips and Welcome films",
   "goal": "Run npm run clips and npm run films on the GPU machine and say whether they look right",
   "status": "planned",
   "acceptance": [
-    "Both recordings finish; check:media reports them current; the owner says they look right"
+    "Both recordings finish; check:media reports them current; the owner says they look right",
+    "2026-12-23 (owner-step check): recording is agent work on the Mac (npm run clips, npm run films, npm run check:media); watching them is the owner's and is now F-031-T03"
   ],
   "dependsOn": [],
   "resources": [
@@ -24,15 +25,12 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "1 h owner",
-    "basis": "Two browser recordings and a viewing; the machine needs Playwright's browser. Estimated 2026-11-26 from the record's scope at the harness 10.21.3 reconcile; no calibration samples exist yet (first hour estimates here). Estimate, not a measurement.",
-    "reviewed": "2026-11-26",
-    "agentHours": 0,
-    "ownerHours": 1,
-    "ownerKind": "procedure"
+    "estimate": "1 h agent",
+    "basis": "Two browser recordings and a viewing; the machine needs Playwright's browser. Estimated 2026-11-26 from the record's scope at the harness 10.21.3 reconcile; no calibration samples exist yet (first hour estimates here). Estimate, not a measurement. 2026-12-23: owner step turned into agent work, estimated. Not a measurement.",
+    "reviewed": "2026-12-23",
+    "agentHours": 1
   },
-  "category": "owner-check",
-  "ownerLink": "docs/owner-checks.md#f-031-re-record-guide-clips-and-welcome-films",
+  "category": "code",
   "areas": [
     "replay"
   ]
