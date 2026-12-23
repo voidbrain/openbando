@@ -1,5 +1,9 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
 
+/** The 3D view moves to what was just selected in its next frame: a click before that lands in the old picture (B-077). */
+const nextFrame = (page: Page) =>
+  page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
+
 /** Opens an invented yard in the editor's 3D view: a building in the middle, its take-off pad behind it. */
 async function open3d(page: Page, floor: Record<string, unknown> = {}): Promise<Locator> {
   await page.addInitScript(() => localStorage.setItem('openbando-welcome', JSON.stringify({ completed: true })));
@@ -55,6 +59,25 @@ async function open3d(page: Page, floor: Record<string, unknown> = {}): Promise<
   await page.locator('[data-tour="view-3d"]').click();
   const canvas = page.locator('app-site-view canvas');
   await expect(canvas).toBeVisible();
+  // Until the building is drawn a right click counts as open ground, and the view is then framed differently (B-077).
+  // The canvas shows a drag cursor over the handles of the selected building, which come with the drawing.
+  await expect
+    .poll(
+      () =>
+        canvas.evaluate((el: HTMLCanvasElement) => {
+          const r = el.getBoundingClientRect();
+          for (let y = r.height / 4; y < r.height * 0.75; y += 4)
+            for (let x = r.width / 4; x < r.width * 0.75; x += 4) {
+              const at = { clientX: r.left + x, clientY: r.top + y, bubbles: true };
+              el.dispatchEvent(new PointerEvent('pointermove', at));
+              if (el.style.cursor === 'grab') return true;
+            }
+          return false;
+        }),
+      { timeout: 30_000 },
+    )
+    .toBe(true);
+  await nextFrame(page);
   return canvas;
 }
 
@@ -164,6 +187,7 @@ test('a right click on a column opens the column menu after its row and then the
   await menu.getByRole('button', { name: /^Select its row/ }).click();
   await page.mouse.click(roof.x, roof.y);
   await expect(menu).toHaveCount(0);
+  await nextFrame(page);
   await page.mouse.click(other.x, other.y, { button: 'right' });
   await expect(menu.locator('.head')).toHaveText('Column');
   // its Delete takes the column, not the building
