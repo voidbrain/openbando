@@ -19,7 +19,7 @@ Area notes for OpenBando ([index](../areas.md)). Read before you change this are
   there: block parameters, Library groups and sizes, `sanitizeBlock` and `core/catalog.spec.ts` checking every block.
 - Presentation and sharing: camera bookmarks, cinematic camera paths, saved scenes (panel layout + camera + time),
   shareable packages (bando + flight + video), video overlays, a guided first flight in the simulator. Already there:
-  the welcome tour, MP4 render, hidden / rounded exports, example releases.
+  the welcome tour, MP4 render, hidden exports, example releases.
 - Roadmap: (1) stabilize: done in large part (storage failures reported, undo restores the selection, the AI proxy fails
   closed, deploy runs every check); PR #124 passed all browser shards after the elapsed-time guide fix; keep future failures in the backlog. (2) Validate core behaviour: a
   regression matrix of the example bandos (load, build, collide, export / import round trip) on top of

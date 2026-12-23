@@ -10,7 +10,7 @@ Area notes for OpenBando ([index](../areas.md)). Read before you change this are
 
 - Maintenance: the shared [guide](../maintenance.md) owns timing, local measurement privacy, input-bound receipts and rule consolidation. Copy helpers from the published tag; metadata/hash checks do not prove semantic review. Daily CI only reports; no unattended repair loop or extra installed service.
 - Audits: the shared [procedure](../audit.md) owns required areas, dated report/manifest and findings classification. Preserve old reports; declare a scoped reconciliation honestly. The 31 October full product baseline is recorded separately from harness adoption; it is not a condition on the reusable harness release or proof that product bugs are fixed.
-- Quality: OpenBando keeps aggregate coverage warning-only. Prefer meaningful regression/interaction tests and existing strict types, translations, contrast, browser and security checks. Changing enforcement/tolerance is an explicit policy decision, not part of routine baseline refresh.
+- Quality: Prefer meaningful regression/interaction tests and existing strict types, translations, contrast, browser and security checks. Changing enforcement/tolerance is an explicit policy decision, not part of routine baseline refresh.
 
 ### Full audit corrections (31 October 2026)
 

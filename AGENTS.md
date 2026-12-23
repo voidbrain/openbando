@@ -56,7 +56,6 @@ npm run code:map -- <path>     # exports with line ranges: read those lines, not
 - Write the least code the agreed outcome needs: no unrequested features, options or configuration, no abstraction with one use, no handling for cases that cannot occur.
 - A refactor keeps behaviour: the same tests, unchanged, pass before and after. New input validation comes with tests for the invalid input.
 - A lint rule is disabled only on its line, with the reason after `--`; the copied harness tools and `tools/prototypes/` are not linted. <!-- project -->
-- A panel removed means its store, helpers and tests go too. <!-- project -->
 - Coverage: OpenBando sets `coverage.enforce: true` (owner, 2026-11-26), so a folder that drops more than `coverage.drop` points fails CI; the [coverage guide](docs/agents/coverage-guide.md) says how the page in `docs/agents/coverage.md` is read and refreshed. <!-- project -->
 
 ### Changing a harness file
