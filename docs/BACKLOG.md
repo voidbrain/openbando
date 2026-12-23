@@ -97,6 +97,47 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 ---
 
+### <a id="b-080"></a>[🐞 B-080](#top)
+
+**Agent rules describe the project as it is on main**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🟡 Implemented | 🔶 P2 | 🟢 Small | 0.25 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: B-080-T01 — Agent rules describe the project as it is on main (Implemented; verification pending).
+
+| | |
+|---|---|
+| **Issue** | The harness notes say coverage only warns, but CI enforces it; the future notes list rounded exports, an option that is gone; three rules are written twice. |
+| **Reproduce** | Read the lines named in the Issue at the commit before this fix, against the files, scripts, records and GitHub settings they describe (prompt audit, 2026-12-23). |
+| **Check** | Both lines match .harness.json and src/app/core/site-spec.ts; each of the three rules stands once. |
+
+**Steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="b-080-t01"></a>B-080-T01 — Agent rules describe the project as it is on main | — | 0 h | 0.25 h | Implemented; verification pending | maintenance | PR #371 recorded |
+| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0.25 h | 0 of 1 completed | | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/B-080.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: B-080-T01: PR #371 recorded. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-23 |
+| Verification | Pending |
+| Reviewed | 2026-12-23 |
+
+</details>
+
+---
+
 ### <a id="b-017"></a>[🐞 B-017](#top)
 
 **Villetta replay misalignment with video**
