@@ -4,14 +4,15 @@
   "parent": "B-075",
   "title": "Find why the debug readout is missing after a floor click",
   "goal": "Find why the debug readout is missing after a floor click",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "The cause is named, and the test passes 10 times in a row with its assertions and timeouts unchanged"
   ],
   "dependsOn": [],
   "resources": [
-    "e2e/editor-regressions.e2e.ts",
-    "src/app/ui/studio/bando-editor.ts"
+    "e2e/press-after-pick.e2e.ts",
+    "src/app/ui/studio/bando-editor.ts",
+    "docs/work/records/B-075.md"
   ],
   "capabilities": [
     "bounded-edit"
@@ -25,10 +26,12 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "0.5 h agent",
+    "estimate": "0 remaining",
     "basis": "Estimated 2026-12-22 at agent speed. Not a measurement.",
     "reviewed": "2026-12-22",
-    "agentHours": 0.5
+    "agentHours": 0,
+    "baselineAgentHours": 0.5,
+    "estimateAgentHours": 0.5
   },
   "category": "code",
   "prs": [

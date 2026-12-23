@@ -1,6 +1,7 @@
 import { indoorFloorHeight } from '../../three/indoor-view';
 import type { BuildingHandle } from '../../three/building-handles';
 import {
+  ChangeDetectorRef,
   Component,
   DestroyRef,
   ElementRef,
@@ -205,7 +206,14 @@ const FENCE_ICON: Record<FenceMaterial, string> = {
     BlocksBox,
     CameraCompass,
   ],
-  host: { class: 'be' },
+  host: {
+    class: 'be',
+    // A tool or mode just picked must be in the page before the next press, which goes to what the page shows: without
+    // this a press faster than the redraw is lost or reaches the element below (B-075).
+    '(click)': 'changes.detectChanges()',
+    '(change)': 'changes.detectChanges()',
+    '(keydown)': 'changes.detectChanges()',
+  },
   templateUrl: './bando-editor.html',
   styleUrl: './bando-editor.scss',
 })
@@ -240,6 +248,7 @@ export class BandoEditor {
   private readonly blockLib = inject(BlockLibraryService);
   protected readonly ed = this.site.editor;
   private readonly destroyRef = inject(DestroyRef);
+  protected readonly changes = inject(ChangeDetectorRef);
   private readonly mapEl = viewChild.required<ElementRef<HTMLElement>>('el');
   private readonly wrapEl = viewChild.required<ElementRef<HTMLElement>>('wrap');
   private readonly workEl = viewChild.required<ElementRef<HTMLElement>>('work');
