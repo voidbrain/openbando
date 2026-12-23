@@ -191,7 +191,8 @@ export function normalizeCommands(raw: unknown): { cmds: AiCommand[]; errors: st
     }
     for (const [k, lo, hi] of [
       ['width', 0.4, 20],
-      ['height', 0.3, 6],
+      // a door or a window; a structure (a chimney, a crane) may be far taller
+      ['height', 0.3, op === 'add_structure' ? 300 : 6],
       ['sill', 0, 5],
       ['size', 0.5, 200],
       ['depth', 0.5, 200],
