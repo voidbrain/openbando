@@ -152,6 +152,14 @@ describe('ai commands: structures, openings state, columns, conversion', () => {
     expect(s.structures!.some((x) => x.kind === 'container')).toBe(false);
   });
 
+  it('gives a structure the height asked for, up to its own limit; a door keeps the range of openings (B-078)', () => {
+    const height = (o: Record<string, unknown>) => normalizeCommands([o]).cmds[0]!.height;
+    expect(height({ op: 'add_structure', structure: 'silo', height: 12 })).toBe(12);
+    expect(height({ op: 'add_structure', structure: 'chimney', height: 5000 })).toBe(300);
+    expect(height({ op: 'add_structure', structure: 'ramp', height: -1 })).toBe(0.3);
+    expect(height({ op: 'add_door', side: 'south', height: 12 })).toBe(6);
+  });
+
   it('closes only the windows on a wall, then opens everything', () => {
     const s = site();
     runCommands(

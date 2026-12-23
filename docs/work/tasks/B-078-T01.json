@@ -4,7 +4,7 @@
   "parent": "B-078",
   "title": "Give a structure's height its own range",
   "goal": "Give a structure's height its own range",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "A structure gets the height asked for, within a range that fits structures; doors and windows keep theirs; a test covers both"
   ],
@@ -26,15 +26,21 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "0.5 h agent",
+    "estimate": "0 remaining",
     "basis": "Estimated 2026-12-22 at agent speed. Not a measurement.",
     "reviewed": "2026-12-22",
-    "agentHours": 0.5
+    "agentHours": 0,
+    "baselineAgentHours": 0.5,
+    "estimateAgentHours": 0.5
   },
   "category": "code",
   "prs": [
     {
       "pr": 365,
+      "note": "recorded"
+    },
+    {
+      "pr": 374,
       "note": "recorded"
     }
   ],
