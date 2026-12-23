@@ -1269,9 +1269,9 @@ Current work ledger, reviewed 22 December 2026 against main `573e68d` (#343, mer
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0 h | — | — | — | — | — |
+| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0.5 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: all steps closed; verify and close the record.
+💻 **→** Next: F-100-T02 — Harness 14.13.0 to 14.14.0: cleaning up worktrees loses no commit (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -1281,9 +1281,10 @@ Current work ledger, reviewed 22 December 2026 against main `573e68d` (#343, mer
 
 **Feature steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | PRs |
-|---|---|---|---|---|---|---|
-| — | **Total** | — | 0 h (0 of 1 steps recorded) | 0 h | 1 of 1 completed | |
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="f-100-t02"></a>F-100-T02 — Harness 14.13.0 to 14.14.0: cleaning up worktrees loses no commit | — | 0 h | 0.5 h | Implemented; verification pending | maintenance | PR #368 recorded |
+| 🟢 Small | **Total** | — | 0 h (0 of 2 steps recorded) | 0.5 h | 1 of 2 completed | | |
 
 <details><summary>Done steps (1)</summary>
 
@@ -1300,7 +1301,7 @@ Current work ledger, reviewed 22 December 2026 against main `573e68d` (#343, mer
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-100-T01: PR #355 recorded; PR #366 derived closing 2026-12-23. — |
+| PR / evidence | Steps: F-100-T01: PR #355 recorded; PR #366 derived closing 2026-12-23 · F-100-T02: PR #368 recorded. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-22 |

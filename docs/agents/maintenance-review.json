@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "reviewed": "2026-12-22T21:45:49.471Z",
+  "reviewed": "2026-12-23T06:14:05.674Z",
   "policy": "bbcee169337c26dac3af0542af1082135546a3a8f9e43505203a9da3b38d64b5",
   "inputs": {
     "AGENTS.md": "93a103a35ca8a1986cca5777d5fabb8db6acc6d67eb3153d20b786ac89e362ec",
@@ -26,23 +26,23 @@
     "docs/agents/e2e.md": "cf9d1e0f358d5efc09eb942178b7445bd04862ca038f628432cdf400b9dbb73d",
     "docs/agents/maintenance.md": "79aa7907fb54f3ef001b8a823dd9fadc560f32c6d6a686aa4b02c25a3b7928d4",
     "docs/agents/pull-requests.md": "563be81c38b00f48e283dc12b189dad09386a200473863a5f139c81b3ae85e6d",
-    "docs/agents/session-start.md": "f84501e99403663e2afdd6efe9f36ac83db4212d11901221b4ad7afda900d7ee",
-    "docs/backlog/closure.md": "599c888c19b7d826adac48c36ba104b834a763f18c15ab36fae22b36e664184f",
+    "docs/agents/session-start.md": "2a1e5b4d7dfdae762b37ef5ab9e59de860113a6ffcce30a543a893b9263a6dcb",
+    "docs/backlog/closure.md": "7a19aa252ad1b982e95ca30c2082440d5bdabbf5141dbb0bb377c4c4e1525dc4",
     "docs/backlog/documentation.md": "ae2b1c03929cd19cd62c478567fc0371715ed713bac904dcc03a1df5b743db3c",
     "docs/backlog/human-action.md": "b260512f54a80f0cda65e7b3ff9a45d3b8005de8653071d62b285bd57637c68a",
-    "docs/backlog/ledger-header.md": "4a3186cfe396b2c9694feb7f366256fa4f162a5bfc6adff0919b37c519ab9961",
-    "docs/backlog/records-json.md": "f79f01c2e89c77b070495526ae2474d48d9a1a428d77daff675a77be05df3919",
-    "docs/backlog/records.md": "8e68353a29a46980b22f7f1b0cf23fdcc09ad49bde8c8b7a6d85a6f071529ca3",
+    "docs/backlog/ledger-header.md": "e876991e9f7c4d87f99338094586a506dd6162b5935e85e4606663f3ef441104",
+    "docs/backlog/records-json.md": "06780ff765f43a3bf986966bdfdb6e351186ec842471471546601f335d4d90f9",
+    "docs/backlog/records.md": "2591be1e9736392fea131a94f4805eb2a76e71bbef6b26de15082a8d47cfa616",
     "docs/backlog/review.md": "e6727f19b5872dfe3278e6e948433cc15100d5f2f3e72e7c9d335455465c8759",
     "tools/check-audits.mjs": "58c5c9ae5ecb9a52f1163da3c0a4cf35f65ce94b0c572ff66ebd28a4cf36f397",
-    "tools/check-freshness.mjs": "cf7d5fe913e6ec565518deb5ebb354aa12e6e79cfc5874807385d698d8d49bc9",
+    "tools/check-freshness.mjs": "78227214516ee229813cccedb7d4655316a4ffd294317266f7c45cf0cfb6c07d",
     "tools/check-harness.mjs": "661f6c0d2ce1205f8ffb63261875acb0b8c5b9e0795bdcb337d72e6ddd00e158",
     "tools/check-rules.mjs": "78bbe906bfe93a3d00bd7c5e9b078d660002ef9b5aa579f26eb2f6c3507f994e",
     "tools/check-tooling.mjs": "be37994f5775b5de3ef7914ccb056a296cb2c02907db337a164a41b8e0ce2792",
     "tools/coverage-table.mjs": "469144d2a9b86aeda7eb0c443d275252999be99603b289d67999825f61fabc8e",
     "tools/friction.mjs": "9fc02400105e8fcccf315dba6de9fb31fe77ef1668321441e970506adfcfd8b4",
     "tools/maintenance.mjs": "fdbb2688e42004cfc45a21f739a4f437b8e8b90c898fc24f9e212f220342019d",
-    "tools/work-items.mjs": "b741e3a951421702a3dffa37074dd0e4dc336c275152b1a98aba3c7f150e82bb"
+    "tools/work-items.mjs": "34c7e301148fd1cf11f4edef81fb124683ac742fdcc118dc694c2bd8cdb7bee5"
   },
   "measurements": {
     "samples": 4,
@@ -168,6 +168,12 @@
       "disposition": "implemented",
       "target": ".github/workflows/ci.yml",
       "evidence": "2026-12-22 (F-057-T01): one CI step builds the assistant's evaluation pack and validates it with the pinned gauntlet-protocol 0.12.0; a changed prompt with the old pack made its comparison fail, the unchanged one passed. One impact-map row and one line in docs/agents/adding-things.md name the command. No rule added, changed or removed. The other inputs are as reviewed in F-060-T01."
+    },
+    {
+      "kind": "tool",
+      "disposition": "implemented",
+      "target": "tools/worktree-sweep.mjs",
+      "evidence": "F-100-T02: Harness 14.13.0 -> 14.14.0. 11 copied files byte for byte from the tag (sweep and lander keep a worktree whose own log alone names a commit; the lander writes landings into the steps); 5 adapted pages reconciled; no project rule changes."
     }
   ]
 }
