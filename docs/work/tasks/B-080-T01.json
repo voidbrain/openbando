@@ -4,10 +4,11 @@
   "parent": "B-080",
   "title": "Agent rules describe the project as it is on main",
   "goal": "Agent rules describe the project as it is on main",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "Both lines match .harness.json and src/app/core/site-spec.ts; each of the three rules stands once.",
-    "2026-12-23, implemented: each changed line was checked against the files, scripts, records or GitHub setting it describes, on main of this day; words only, no rule loosened."
+    "2026-12-23, implemented: each changed line was checked against the files, scripts, records or GitHub setting it describes, on main of this day; words only, no rule loosened.",
+    "2026-12-24, closed (derived closing, F-034-T02): #371 merged 2026-12-23, on green CI; validation automated"
   ],
   "dependsOn": [],
   "resources": [
@@ -37,7 +38,7 @@
     "estimate": "0.25 h agent",
     "basis": "Estimated 2026-12-23 at agent speed. Not a measurement.",
     "reviewed": "2026-12-23",
-    "agentHours": 0.25
+    "agentHours": 0
   },
   "category": "docs",
   "prs": [

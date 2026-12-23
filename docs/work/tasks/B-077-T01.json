@@ -4,9 +4,10 @@
   "parent": "B-077",
   "title": "Let the column case click only in a drawn, recentred view",
   "goal": "Let the column case click only in a drawn, recentred view",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
-    "The case passes 20 times in a row, alone and under load, with its assertions and timeouts unchanged"
+    "The case passes 20 times in a row, alone and under load, with its assertions and timeouts unchanged",
+    "2026-12-24, closed (derived closing, F-034-T02): #375 merged 2026-12-23, on green CI; validation automated"
   ],
   "dependsOn": [],
   "resources": [
