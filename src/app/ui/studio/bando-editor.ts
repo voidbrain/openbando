@@ -5,6 +5,7 @@ import {
   Component,
   DestroyRef,
   ElementRef,
+  ErrorHandler,
   afterNextRender,
   afterRenderEffect,
   computed,
@@ -210,9 +211,9 @@ const FENCE_ICON: Record<FenceMaterial, string> = {
     class: 'be',
     // A tool or mode just picked must be in the page before the next press, which goes to what the page shows: without
     // this a press faster than the redraw is lost or reaches the element below (B-075).
-    '(click)': 'changes.detectChanges()',
-    '(change)': 'changes.detectChanges()',
-    '(keydown)': 'changes.detectChanges()',
+    '(click)': 'redraw()',
+    '(change)': 'redraw()',
+    '(keydown)': 'redraw()',
   },
   templateUrl: './bando-editor.html',
   styleUrl: './bando-editor.scss',
@@ -248,7 +249,8 @@ export class BandoEditor {
   private readonly blockLib = inject(BlockLibraryService);
   protected readonly ed = this.site.editor;
   private readonly destroyRef = inject(DestroyRef);
-  protected readonly changes = inject(ChangeDetectorRef);
+  private readonly changes = inject(ChangeDetectorRef);
+  private readonly errors = inject(ErrorHandler);
   private readonly mapEl = viewChild.required<ElementRef<HTMLElement>>('el');
   private readonly wrapEl = viewChild.required<ElementRef<HTMLElement>>('wrap');
   private readonly workEl = viewChild.required<ElementRef<HTMLElement>>('work');
@@ -1968,6 +1970,15 @@ export class BandoEditor {
   protected redo(): void {
     this.ed.redo();
     this.applyNow();
+  }
+
+  /** Draws a pick at once. An error thrown out of the listener would cancel the letter typed or the box ticked. */
+  protected redraw(): void {
+    try {
+      this.changes.detectChanges();
+    } catch (e) {
+      this.errors.handleError(e);
+    }
   }
 
   protected applyNow(): void {
