@@ -4,10 +4,11 @@
   "parent": "B-065",
   "title": "Drop the bando's name from every hidden export and its file name",
   "goal": "Drop the bando's name from every hidden export and its file name",
-  "status": "planned",
+  "status": "closed",
   "acceptance": [
     "No hidden export carries the bando's name or a pair of coordinates, in the file or the file name: the shared copy, the simulator log (#348) and the 3D export (#342). A name the pilot typed goes too, because saved bandos do not say where a name came from; bandos saved before the fix are covered; each test fails before its fix",
-    "An independent review of #348 and #342 is posted before they merge (P1)"
+    "An independent review of #348 and #342 is posted before they merge (P1)",
+    "2026-12-23, closed (closing sweep): #348 and #342 merged on green CI after security and design reviews (APPROVE), each with tests failing without the fix"
   ],
   "dependsOn": [],
   "resources": [
@@ -30,10 +31,10 @@
   ],
   "effort": {
     "size": "medium",
-    "estimate": "1.5 h agent",
+    "estimate": "0 remaining",
     "basis": "Estimated 2026-12-22 at agent speed. Not a measurement.",
     "reviewed": "2026-12-22",
-    "agentHours": 1.5
+    "agentHours": 0
   },
   "category": "code",
   "prs": [

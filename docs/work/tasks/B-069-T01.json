@@ -4,9 +4,10 @@
   "parent": "B-069",
   "title": "Wait for the redrawn plan in two browser tests",
   "goal": "Wait for the redrawn plan in two browser tests",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
-    "Each test waits for what it reads (the pad under the click, the four basement knobs), with every tolerance unchanged, and passes 10 times in a row in one browser"
+    "Each test waits for what it reads (the pad under the click, the four basement knobs), with every tolerance unchanged, and passes 10 times in a row in one browser",
+    "2026-12-23, closed (closing sweep): #353 merged on green CI after review (APPROVE); each test passed 10 of 10 (PR #353)"
   ],
   "dependsOn": [],
   "resources": [
@@ -26,10 +27,10 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "0.25 h agent",
+    "estimate": "0 remaining",
     "basis": "Estimated 2026-12-22 at agent speed. Not a measurement.",
     "reviewed": "2026-12-22",
-    "agentHours": 0.25
+    "agentHours": 0
   },
   "category": "code",
   "prs": [
