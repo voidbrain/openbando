@@ -4,10 +4,11 @@
   "parent": "F-060",
   "title": "Map OpenBando's hand-built parts and tokens to Bricks",
   "goal": "Map OpenBando's hand-built parts and tokens to Bricks",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "A table in docs/agents/areas/bricks.md, linked from AGENTS.md area notes: each hand-built part (buttons, icon buttons, inputs, selects, toggles, checkboxes, tabs, toasts, panels) and each design-system token group, with where it lives, its count, and the Bricks part or token that replaces it, or the Bricks request to open where none fits (the racing look and the mascot stay OpenBando's)",
-    "The counts read by one command written in the page, so later steps show them going down"
+    "The counts read by one command written in the page, so later steps show them going down",
+    "2026-12-22, closed: #362 merged on green CI (run 51172856951); the table names a Bricks part or a request in every row, and `node tools/bricks-counts.mjs` prints the counts"
   ],
   "dependsOn": [],
   "resources": [
@@ -32,7 +33,7 @@
     "estimate": "1 h agent",
     "basis": "Estimated 2026-12-13 at agent speed. Not a measurement.",
     "reviewed": "2026-12-13",
-    "agentHours": 1
+    "agentHours": 0
   },
   "category": "research",
   "prs": [
