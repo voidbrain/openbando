@@ -126,4 +126,4 @@ Merge train #359: #356, #357, #358, merged together from main and tested by one 
 
 ## 2026-12-23 — main `39a8ad4`
 
-Closing sweep, records only: PRs #290, #340, #344, #345, #347, #348, #350–#355 and #359–#368 merged on green CI. Closed B-069, B-070, B-072, B-079, F-042, F-097, F-100 and the steps of B-065-T01, F-041, F-057-T02 and F-098-T01.
+Closing sweep #369, records only: PRs #290, #340, #344, #345, #347, #348, #350–#355 and #359–#368 merged on green CI. Closed B-069, B-070, B-072, B-079, F-042, F-097, F-100 and the steps of B-065-T01, F-041, F-057-T02 and F-098-T01.

@@ -49,6 +49,10 @@
     {
       "pr": 342,
       "note": "fix: 3D export"
+    },
+    {
+      "pr": 369,
+      "note": "closing sweep 2026-12-23"
     }
   ],
   "areas": [

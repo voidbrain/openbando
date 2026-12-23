@@ -47,6 +47,10 @@
     {
       "pr": 363,
       "note": "implements"
+    },
+    {
+      "pr": 369,
+      "note": "closing sweep 2026-12-23"
     }
   ]
 }
