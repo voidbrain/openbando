@@ -563,9 +563,9 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟢 Small | 0.5 h | — | — | 🤖 | — | — |
+| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: B-078-T01 — Give a structure's height its own range (Planned).
+💻 **→** Next: B-078-T01 — Give a structure's height its own range (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -577,8 +577,8 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
 |---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="b-078-t01"></a>B-078-T01 — Give a structure's height its own range | — | 0 h | 0.5 h | Planned | editor | PR #365 recorded |
-| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0.5 h | 0 of 1 completed | | |
+| 🟢 Small | <a id="b-078-t01"></a>B-078-T01 — Give a structure's height its own range | 0.5 h | 0 h | 0 h | Implemented; verification pending | editor | PR #365 recorded; PR #374 recorded |
+| 🟢 Small | **Total** | 0.5 h | 0 h (0 of 1 steps recorded) | 0 h | 0 of 1 completed | | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -587,7 +587,7 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: B-078-T01: PR #365 recorded. — |
+| PR / evidence | Steps: B-078-T01: PR #365 recorded; PR #374 recorded. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-22 |
