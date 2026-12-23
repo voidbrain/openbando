@@ -673,6 +673,47 @@ Current work ledger, reviewed 22 December 2026 against main `573e68d` (#343, mer
 
 ---
 
+### <a id="b-079"></a>[🐞 B-079](#top)
+
+**README matches the 3D context menu, the backlog cues, the harness and the solution**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0.25 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: B-079-T01 — README matches the 3D context menu, the backlog cues, the harness and the solution (Implemented; verification pending).
+
+| | |
+|---|---|
+| **Issue** | README.md says the 3D context menu is still to come (F-042-T01 built it), links a missing angular-cli-ghpages repository, keeps a pending mascot check that was accepted (docs/mascot/README.md says the same), describes backlog cues that no longer exist, names harness v3.1.1, says no MCP server and no coordinator are configured, and describes a Vite override package.json no longer has. |
+| **Reproduce** | Read README.md beside the code, npm and the step records on origin/main (2026-12-23); compare with .mcp.json, package.json, docs/backlog/human-action.md and docs/archive/backlog-2026.md. |
+| **Check** | None of these sentences is left; every link in the changed lines answers. |
+
+**Steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="b-079-t01"></a>B-079-T01 — README matches the 3D context menu, the backlog cues, the harness and the solution | — | 0 h | 0.25 h | Implemented; verification pending | maintenance | PR #367 recorded |
+| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0.25 h | 0 of 1 completed | | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/B-079.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: B-079-T01: PR #367 recorded. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-22 |
+| Verification | Pending |
+| Reviewed | 2026-12-22 |
+
+</details>
+
+---
+
 ### <a id="b-071"></a>[🐞 B-071](#top)
 
 **The push guard is not installed in the owner's clone**

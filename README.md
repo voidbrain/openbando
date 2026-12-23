@@ -35,7 +35,7 @@ stay in the browser (IndexedDB); videos and logs are read from your disk and nev
      voids (water on the ground floor), columns (duplicate, row, fill the floor), stairs and ramps (with the stairwell cut in the
      floor above). While placing, a ghost shows where the thing will go, on a grid in the building's own axes, with guides to
      other columns (same line, equal spacing, rhythm) and distances to walls and neighbours. Only the tools that make sense
-     are shown: outdoor tools while outdoors, floor tools while editing a floor. Every tool has its own visible palette button, grouped in two-column sections. A right click on the 2D plan offers actions for the element or ground under the pointer; the equivalent 3D context menu remains F-042. 2D / 3D switch (3D: click to select, draw and place on the ground, roofs on / off), compass, chained measures with angle arcs (select, move, delete), the flight path with start / end markers,
+     are shown: outdoor tools while outdoors, floor tools while editing a floor. Every tool has its own visible palette button, grouped in two-column sections. A right click on the plan or in the editor's 3D view offers actions for the element or ground under the pointer. 2D / 3D switch (3D: click to select, draw and place on the ground, roofs on / off), compass, chained measures with angle arcs (select, move, delete), the flight path with start / end markers,
      flight-path start / end pins and pins at moments (to correct GPS drift where the video shows the drone), floating inspector with a 3D preview of the selection.
 - **Vegetation**: the Trees tools place broadleaf, conifer, hedge and bramble with a click or a brush; the lasso fills an area. Each hedge or bramble remains an editable living wall, and one undo removes a whole brush stroke.
 - **Terrain**: the real ground (AWS Terrain Tiles) under every bando, sculpted by holding the mouse (left raises, right
@@ -166,7 +166,7 @@ The site will be available at `https://<username>.github.io/<repo>/`.
 ### Alternative: deploy from your machine
 
 A `deploy` target backed by
-[`angular-cli-ghpages`](https://github.com/angular/angular-cli-ghpages) is
+[`angular-cli-ghpages`](https://github.com/angular-schule/angular-cli-ghpages) is
 already configured in `angular.json`. To use it locally:
 
 ```bash
@@ -221,7 +221,7 @@ Ruin at 60% or an open shell removes the roof. Choosing a roof shape explicitly 
 
 Racing can colour trails by speed while drones and pilot-name labels retain each pilot's identity colour. Disable **Colour trails by speed** for solid pilot-coloured trails.
 
-The mascot loop now includes the cross-legged confused keyframe and starts with the drone invisible, then introduces it on the ground before takeoff. Sources and timing are in [the character guide](docs/mascot/README.md). Browser visual verification of these changes is pending; local Chromium installation failed.
+The mascot loop now includes the cross-legged confused keyframe and starts with the drone invisible, then introduces it on the ground before takeoff. Sources and timing are in [the character guide](docs/mascot/README.md).
 
 The main 3D view and the editor’s 3D view show a fixed north compass that follows the camera. X-ray fades obstructions for the active followed drone and for surfaces immediately in front of the camera, rather than tracking an inactive parked drone while orbiting.
 
@@ -245,9 +245,7 @@ The main compass appears with a nonblank model and stays hidden while Welcome is
 
 The Welcome showcase plays each introductory card film and the complete demo flight before returning to Welcome. It restores an overview rather than following the old replay; loaded logs remain available. Shared contrast checks (`npm run check:contrast`) complement browser axe checks of page text and representative hover/focus states.
 
-The backlog shows **→ Human action required** first below each compact item summary, followed by **Next action**; PR/date/verification history remains expandable.
-
-Backlog human-action cues use 🧑 Yes for human input and 💻 No for agent-owned work; neither replaces the item status.
+Each backlog record shows its human-action line right under its summary table, then its next action; how to read the cues is in the [human action rules](docs/backlog/human-action.md).
 
 After a completed Welcome showcase, Open the bandos becomes the primary Welcome action. Fly on a saved bando opens the model and telemetry workspace (excluding Live link) and the Fly checklist; it does not arm the simulator. Loading a log or video exposes its matching panel. Views can close and reopen from the bottom menu; Flights opens below Video. Video decoding shows loading/error feedback instead of an unexplained black frame.
 
@@ -261,24 +259,22 @@ Bandos → Examples shows each description from the info control beside its titl
 
 ## Harness and capability assessment
 
-OpenBando follows [project-harness v3.1.1](https://github.com/voidbrain/project-harness/tree/v3.1.1), recorded in `.harness.json`. Read [AGENTS](AGENTS.md), [area notes](docs/agents/areas.md) and [backlog rules](docs/BACKLOG-RULES.md). Setup and relevant workflow changes assess the code, existing tools and useful gaps; routine steps belong in the procedure, while unresolved outcomes belong in the backlog.
+OpenBando follows [project-harness](https://github.com/voidbrain/project-harness), at the release recorded in [`.harness.json`](.harness.json). Read [AGENTS](AGENTS.md), [area notes](docs/agents/areas.md) and [backlog rules](docs/BACKLOG-RULES.md). Setup and relevant workflow changes assess the code, existing tools and useful gaps; routine steps belong in the procedure, while unresolved outcomes belong in the backlog.
 
 ### MCP recommendations
 
-`npm run check:integrations` validates optional metadata; `npm run mcp:recommend` prints saved selections and stack candidates. No servers are selected or installed by this reconciliation. This session already has GitHub connector access; browser behaviour is checked by the existing Playwright CI. See [MCP guidance](docs/agents/mcp.md) before selecting, configuring or installing another tool. Metadata/config output does not establish a live connection.
+`npm run check:integrations` validates optional metadata; `npm run mcp:recommend` prints saved selections and stack candidates. [`.mcp.json`](.mcp.json) names the MCP servers the project uses (the Angular CLI's); browser behaviour is checked by the Playwright tests in CI. See [MCP guidance](docs/agents/mcp.md) before selecting, configuring or installing another tool. Metadata/config output does not establish a live connection.
 
 ### Solution profiles
 
-OpenBando remains an independent repository. [Solution profile guidance](docs/agents/solution-profile.md) is available, but no coordinator, component role, manifest or dashboard has been configured. That requires an actual multi-repository requirement and its own authorized adoption.
+OpenBando is an independent repository and one component of the voidbrain solution: the [coordinator](https://github.com/voidbrain/coordinator) lists it in its `.solution.json`. How that works: [solution profile guidance](docs/agents/solution-profile.md).
 
 ### Shared skills
 
-The optional [apply-harness entry point](https://github.com/voidbrain/project-harness/blob/v3.1.1/skills/apply-harness/SKILL.md) delegates to the template procedure. No personal/client installation is required or performed; see [skill guidance](docs/agents/skills.md).
+The optional [apply-harness entry point](https://github.com/voidbrain/project-harness/blob/main/skills/apply-harness/SKILL.md) delegates to the template procedure. No personal/client installation is required or performed; see [skill guidance](docs/agents/skills.md).
 
 ### Maintenance and dated audits
 
 The [maintenance procedure](docs/agents/maintenance.md) requires timed reconciliation and a current reviewed receipt bound to the governing files. PR checks and a daily read-only workflow validate it; they do not repair code or rewrite rules unattended. Raw numeric observations stay ignored locally. `reconcile:preview` lists proposed changes before writes, without applying them.
 
 Follow the [audit procedure](docs/agents/audit.md) for dated reports and full/scoped manifests with evidence, limits, findings and owned follow-up. Existing reports remain unchanged. A recent harness-only review does not certify all product areas; the [full baseline review](docs/audits/2026-10-31-full-openbando.md) records product findings separately from harness adoption. Coverage stays warning-only: test changed behavior and risky joins, without requiring every PR to raise a global percentage.
-
-The audit pins the Angular builder’s transitive Vite to 8.3.5 via an npm override to remove known development-server advisories. Keep the lockfile reproducible; reassess the override when a compatible builder patch supplies that version without unrelated peer-dependency changes.
