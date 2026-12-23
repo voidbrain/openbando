@@ -103,9 +103,9 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔶 P2 | 🟢 Small | 0.25 h agent + 0.5 h owner | — | — | ⏳ | 🧑‍🔧 | — |
+| 🔴 Open | 🔶 P2 | 🟢 Small | 0.25 h agent + 0.25 h owner | — | [F-040-T03](#f-040-t03) | ⏳ | 🧑‍🔧 | — |
 
-🧑 **→** Next: [🧑‍🔧](owner-checks.md#b-017-villetta-replay-pinned-to-the-video) B-017-T01 — Owner pins the demo flight at three moments and compares with the video (Planned).
+🧑 **→** Next: [🧑‍🔧](owner-checks.md#b-017-villetta-replay-pinned-to-the-video) B-017-T01 — Owner pins the demo flight at three moments, corrects one height, and compares with the video (Planned).
 
 | | |
 |---|---|
@@ -115,11 +115,11 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 **Steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | Who |
-|---|---|---|---|---|---|---|---|---|:---:|
-| 🟢 Small | <a id="b-017-t01"></a>B-017-T01 — Owner pins the demo flight at three moments and compares with the video | — | 0 h | 0 h agent + 0.5 h owner | Planned | — | [B-017-T02](#b-017-t02) | replay | [🧑‍🔧](owner-checks.md#b-017-villetta-replay-pinned-to-the-video) |
-| 🟢 Small | <a id="b-017-t02"></a>B-017-T02 — Record the B-017 result and close or reopen | 0.25 h | 0 h | 0.25 h | Planned | [B-017-T01](#b-017-t01) | — | replay | ⏳ 🤖 |
-| 🟢 Small | **Total** | 0.25 h (1 of 2 steps) | 0 h (0 of 2 steps recorded) | 0.25 h agent + 0.5 h owner | 0 of 2 completed | | | | |
+| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | Who | PRs |
+|---|---|---|---|---|---|---|---|---|:---:|---|
+| 🟢 Small | <a id="b-017-t01"></a>B-017-T01 — Owner pins the demo flight at three moments, corrects one height, and compares with the video | — | 0 h | 0 h agent + 0.25 h owner | Planned | — | [B-017-T02](#b-017-t02), [F-040-T03](#f-040-t03) | replay | [🧑‍🔧](owner-checks.md#b-017-villetta-replay-pinned-to-the-video) | PR #370 recorded |
+| 🟢 Small | <a id="b-017-t02"></a>B-017-T02 — Record the B-017 result and close or reopen | 0.25 h | 0 h | 0.25 h | Planned | [B-017-T01](#b-017-t01) | — | replay | ⏳ 🤖 | — |
+| 🟢 Small | **Total** | 0.25 h (1 of 2 steps) | 0 h (0 of 2 steps recorded) | 0.25 h agent + 0.25 h owner | 0 of 2 completed | | | | | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -128,7 +128,7 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 | Field | Value |
 |---|---|
-| PR / evidence | — |
+| PR / evidence | Steps: B-017-T01: PR #370 recorded. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-10-27 |
@@ -600,6 +600,48 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 ## Features and limitations
 
+### <a id="f-001"></a>[✨ F-001](#top)
+
+**Cut/Wing for diagonal basement outlines**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔶 P2 | 🟢 Small | 0.75 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: F-001-T01 — Agent checks Cut and Wing on a diagonal basement, then save and import (Planned).
+
+| | |
+|---|---|
+| **Issue** | Cut and Wing on diagonal basement outlines. |
+| **Reproduce** | Editor: a building with a diagonal basement, Indoors −1, Cut and Wing; save, export, import. [Owner checks](owner-checks.md#f-001-cut-and-wing-on-diagonal-basements). |
+| **Check** | The edits work and the outline survives saving and importing. |
+
+**Feature steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
+|---|---|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="f-001-t01"></a>F-001-T01 — Agent checks Cut and Wing on a diagonal basement, then save and import | — | 0 h | 0.5 h | Planned | — | [F-001-T02](#f-001-t02) | editor | PR #370 recorded |
+| 🟢 Small | <a id="f-001-t02"></a>F-001-T02 — Record the F-001 result and close or reopen | 0.25 h | 0 h | 0.25 h | Planned | [F-001-T01](#f-001-t01) | — | editor | — |
+| 🟢 Small | **Total** | 0.25 h (1 of 2 steps) | 0 h (0 of 2 steps recorded) | 0.75 h | 0 of 2 completed | | | | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/F-001.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: F-001-T01: PR #370 recorded. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-10-27 |
+| Verification | Pending |
+| Reviewed | 2026-10-31 |
+
+</details>
+
+---
+
 ### <a id="f-065"></a>[✨ F-065](#top)
 
 **Reconcile Harness v14.1.0 (hand-built UI baseline)**
@@ -698,13 +740,55 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 ---
 
+### <a id="f-033"></a>[✨ F-033](#top)
+
+**Full impact map: chains, content, couplings, outside the repository, as a readable page**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔶 P2 | 🟡 Medium | 1.5 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: F-033-T01 — Agent compares the impact map with the code and lists what is missing (Planned).
+
+| | |
+|---|---|
+| **Issue** | The impact map is meant to list everything that follows a change. |
+| **Reproduce** | docs/agents/impact-map.md. |
+| **Check** | Say what is missing or wrong. |
+
+**Feature steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
+|---|---|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="f-033-t01"></a>F-033-T01 — Agent compares the impact map with the code and lists what is missing | — | 0 h | 0.5 h | Planned | — | [F-033-T02](#f-033-t02) | maintenance | PR #370 recorded |
+| 🟢 Small | <a id="f-033-t02"></a>F-033-T02 — Apply the owner's impact map corrections | 1 h | 0 h | 1 h | Planned | [F-033-T01](#f-033-t01) | — | maintenance | — |
+| 🟡 Medium | **Total** | 1 h (1 of 2 steps) | 0 h (0 of 2 steps recorded) | 1.5 h | 0 of 2 completed | | | | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/F-033.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: F-033-T01: PR #370 recorded. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-10-29 |
+| Verification | Pending |
+| Reviewed | 2026-10-31 |
+
+</details>
+
+---
+
 ### <a id="f-040"></a>[✨ F-040](#top)
 
 **Adjust the replay drone's position in 3D, height included**
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔶 P2 | 🟡 Medium | 3 h agent + 0.25 h owner | — | — | 🤖 | 🧑‍🔧 | — |
+| 🔴 Open | 🔶 P2 | 🟡 Medium | 3.25 h | [B-017-T01](#b-017-t01) | — | 🤖 | — | — |
 
 💻 **→** Next: F-040-T02 — Adjust position in the editor's 3D view (Planned).
 
@@ -716,11 +800,11 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 **Feature steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas | Who | PRs |
-|---|---|---|---|---|---|---|:---:|---|
-| 🟡 Medium | <a id="f-040-t02"></a>F-040-T02 — Adjust position in the editor's 3D view | — | 0 h | 3 h | Planned | replay | 🤖 | — |
-| 🟢 Small | <a id="f-040-t03"></a>F-040-T03 — Owner checks on the demo flight that a corrected height holds past 0:28 | — | 0 h | 0 h agent + 0.25 h owner | Planned | replay | [🧑‍🔧](owner-checks.md#f-040-a-corrected-height-holds) | — |
-| 🟡 Medium | **Total** | 3 h (1 of 3 steps) | 0 h (0 of 3 steps recorded) | 3 h agent + 0.25 h owner | 1 of 3 completed | | | |
+| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
+|---|---|---|---|---|---|---|---|---|---|
+| 🟡 Medium | <a id="f-040-t02"></a>F-040-T02 — Adjust position in the editor's 3D view | — | 0 h | 3 h | Planned | — | — | replay | — |
+| 🟢 Small | <a id="f-040-t03"></a>F-040-T03 — Record from the demo flight sitting: a corrected height holds past 0:28 | — | 0 h | 0.25 h | Planned | [B-017-T01](#b-017-t01) | — | replay | PR #370 recorded |
+| 🟡 Medium | **Total** | 3 h (1 of 3 steps) | 0 h (0 of 3 steps recorded) | 3.25 h | 1 of 3 completed | | | | |
 
 <details><summary>Done steps (1)</summary>
 
@@ -737,7 +821,7 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-040-T01: PR #341 opened by NERV; PR #354 derived closing 2026-12-22. — |
+| PR / evidence | Steps: F-040-T01: PR #341 opened by NERV; PR #354 derived closing 2026-12-22 · F-040-T03: PR #370 recorded. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-10-30 |
@@ -799,48 +883,6 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 ---
 
-### <a id="f-001"></a>[✨ F-001](#top)
-
-**Cut/Wing for diagonal basement outlines**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔶 P2 | 🟢 Small | 0.25 h agent + 0.5 h owner | — | — | ⏳ | 🧑‍🔧 | — |
-
-🧑 **→** Next: [🧑‍🔧](owner-checks.md#f-001-cut-and-wing-on-diagonal-basements) F-001-T01 — Owner checks Cut and Wing on a diagonal basement, then save and import (Planned).
-
-| | |
-|---|---|
-| **Issue** | Cut and Wing on diagonal basement outlines. |
-| **Reproduce** | Editor: a building with a diagonal basement, Indoors −1, Cut and Wing; save, export, import. [Owner checks](owner-checks.md#f-001-cut-and-wing-on-diagonal-basements). |
-| **Check** | The edits work and the outline survives saving and importing. |
-
-**Feature steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | Who |
-|---|---|---|---|---|---|---|---|---|:---:|
-| 🟢 Small | <a id="f-001-t01"></a>F-001-T01 — Owner checks Cut and Wing on a diagonal basement, then save and import | — | 0 h | 0 h agent + 0.5 h owner | Planned | — | [F-001-T02](#f-001-t02) | editor | [🧑‍🔧](owner-checks.md#f-001-cut-and-wing-on-diagonal-basements) |
-| 🟢 Small | <a id="f-001-t02"></a>F-001-T02 — Record the F-001 result and close or reopen | 0.25 h | 0 h | 0.25 h | Planned | [F-001-T01](#f-001-t01) | — | editor | ⏳ 🤖 |
-| 🟢 Small | **Total** | 0.25 h (1 of 2 steps) | 0 h (0 of 2 steps recorded) | 0.25 h agent + 0.5 h owner | 0 of 2 completed | | | | |
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/F-001.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-10-27 |
-| Verification | Pending |
-| Reviewed | 2026-10-31 |
-
-</details>
-
----
-
 ### <a id="f-009"></a>[✨ F-009](#top)
 
 **Racing on real devices**
@@ -876,48 +918,6 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 | Components | — |
 | Decisions | — |
 | Opened | 2026-10-27 |
-| Verification | Pending |
-| Reviewed | 2026-10-31 |
-
-</details>
-
----
-
-### <a id="f-033"></a>[✨ F-033](#top)
-
-**Full impact map: chains, content, couplings, outside the repository, as a readable page**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔶 P2 | 🟢 Small | 1 h agent + 0.5 h owner | — | — | ⏳ | 🧑‍🔧 | — |
-
-🧑 **→** Next: [🧑‍🔧](agents/impact-map.md) F-033-T01 — Owner reads the impact map page and says what is missing or wrong (Planned).
-
-| | |
-|---|---|
-| **Issue** | The impact map is meant to list everything that follows a change. |
-| **Reproduce** | docs/agents/impact-map.md. |
-| **Check** | Say what is missing or wrong. |
-
-**Feature steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | Who |
-|---|---|---|---|---|---|---|---|---|:---:|
-| 🟢 Small | <a id="f-033-t01"></a>F-033-T01 — Owner reads the impact map page and says what is missing or wrong | — | 0 h | 0 h agent + 0.5 h owner | Planned | — | [F-033-T02](#f-033-t02) | maintenance | [🧑‍🔧](agents/impact-map.md) |
-| 🟢 Small | <a id="f-033-t02"></a>F-033-T02 — Apply the owner's impact map corrections | 1 h | 0 h | 1 h | Planned | [F-033-T01](#f-033-t01) | — | maintenance | ⏳ 🤖 |
-| 🟢 Small | **Total** | 1 h (1 of 2 steps) | 0 h (0 of 2 steps recorded) | 1 h agent + 0.5 h owner | 0 of 2 completed | | | | |
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/F-033.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-10-29 |
 | Verification | Pending |
 | Reviewed | 2026-10-31 |
 
@@ -1012,6 +1012,98 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 | Opened | 2026-12-13 |
 | Verification | Pending |
 | Reviewed | 2026-12-13 |
+
+</details>
+
+---
+
+### <a id="f-021"></a>[✨ F-021](#top)
+
+**Move the take-off pad in the editor**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔹 P3 | 🟢 Small | 0.5 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: F-021-T02 — Agent checks the three take-off pad fixes on the live site (Planned).
+
+| | |
+|---|---|
+| **Issue** | Move the take-off pad in the editor. |
+| **Reproduce** | Select and drag the take-off pad slab in editor 3D, including onto the raised greenhouse. |
+| **Check** | The slab itself drags with live preview, remains visible on drop, and moves in one undo step. |
+
+**Feature steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="f-021-t02"></a>F-021-T02 — Agent checks the three take-off pad fixes on the live site | — | 0 h | 0.5 h | Planned | editor | PR #360 recorded; PR #370 recorded |
+| 🟢 Small | **Total** | 4 h (1 of 2 steps) | 0 h (0 of 2 steps recorded) | 0.5 h | 1 of 2 completed | | |
+
+<details><summary>Done steps (1)</summary>
+
+| Effort | Step | Estimate | Actual | Status | PRs |
+|---|---|---|---|---|---|
+| — | <a id="f-021-t01"></a>F-021-T01 — Three take-off pad drag fixes: live 3D preview, drag the pad itself, pad on a raised building | 4 h | 0 h | Completed | PR #356 three drag fixes; PR #360 closed |
+
+</details>
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/F-021.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: F-021-T01: PR #356 three drag fixes; PR #360 closed · F-021-T02: PR #360 recorded; PR #370 recorded. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-10-29 |
+| Verification | Pending |
+| Reviewed | 2026-10-31 |
+
+</details>
+
+---
+
+### <a id="f-031"></a>[✨ F-031](#top)
+
+**Clips and films say when their sources changed since recording**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔹 P3 | 🟡 Medium | 1.25 h agent + 0.25 h owner | — | — | 🤖 | ⏳ 🧑‍🔧 | — |
+
+💻 **→** Next: F-031-T01 — Agent re-records the guide clips and Welcome films (Planned).
+
+| | |
+|---|---|
+| **Issue** | The guide clips and Welcome films are older than the code they show. |
+| **Reproduce** | A machine with the GPU and ffmpeg: npm run clips, npm run films. [Owner checks](owner-checks.md#f-031-re-record-guide-clips-and-welcome-films). |
+| **Check** | Watch the new recordings; check:media then reports them current. |
+
+**Feature steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | Who | PRs |
+|---|---|---|---|---|---|---|---|---|:---:|---|
+| 🟢 Small | <a id="f-031-t01"></a>F-031-T01 — Agent re-records the guide clips and Welcome films | — | 0 h | 1 h | Planned | — | [F-031-T02](#f-031-t02), [F-031-T03](#f-031-t03) | replay | 🤖 | PR #370 recorded |
+| 🟢 Small | <a id="f-031-t03"></a>F-031-T03 — Owner watches the new guide clips and Welcome films | — | 0 h | 0 h agent + 0.25 h owner | Planned | [F-031-T01](#f-031-t01) | [F-031-T02](#f-031-t02) | replay | ⏳ 🧑‍🔧 | PR #370 recorded |
+| 🟢 Small | <a id="f-031-t02"></a>F-031-T02 — Commit the recordings and close F-031 | 0.25 h | 0 h | 0.25 h | Planned | [F-031-T01](#f-031-t01), [F-031-T03](#f-031-t03) | — | replay | ⏳ 🤖 | PR #370 recorded |
+| 🟡 Medium | **Total** | 0.25 h (1 of 3 steps) | 0 h (0 of 3 steps recorded) | 1.25 h agent + 0.25 h owner | 0 of 3 completed | | | | | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/F-031.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: F-031-T01: PR #370 recorded · F-031-T02: PR #370 recorded · F-031-T03: PR #370 recorded. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-10-29 |
+| Verification | Pending |
+| Reviewed | 2026-10-31 |
 
 </details>
 
@@ -1245,97 +1337,6 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 | Opened | 2026-12-13 |
 | Verification | Pending |
 | Reviewed | 2026-12-13 |
-
-</details>
-
----
-
-### <a id="f-021"></a>[✨ F-021](#top)
-
-**Move the take-off pad in the editor**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟢 Small | 0.25 h owner | — | — | — | 🧑‍🔧 | — |
-
-🧑 **→** Next: [🧑‍🔧](owner-checks.md#f-021-take-off-pad-dragged-in-3d) F-021-T02 — Owner checks the three take-off pad fixes on the live site (Planned).
-
-| | |
-|---|---|
-| **Issue** | Move the take-off pad in the editor. |
-| **Reproduce** | Select and drag the take-off pad slab in editor 3D, including onto the raised greenhouse. |
-| **Check** | The slab itself drags with live preview, remains visible on drop, and moves in one undo step. |
-
-**Feature steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas | Who | PRs |
-|---|---|---|---|---|---|---|:---:|---|
-| 🟢 Small | <a id="f-021-t02"></a>F-021-T02 — Owner checks the three take-off pad fixes on the live site | — | 0 h | 0 h agent + 0.25 h owner | Planned | editor | [🧑‍🔧](owner-checks.md#f-021-take-off-pad-dragged-in-3d) | PR #360 recorded |
-| 🟢 Small | **Total** | 4 h (1 of 2 steps) | 0 h (0 of 2 steps recorded) | 0.25 h owner | 1 of 2 completed | | | |
-
-<details><summary>Done steps (1)</summary>
-
-| Effort | Step | Estimate | Actual | Status | PRs |
-|---|---|---|---|---|---|
-| — | <a id="f-021-t01"></a>F-021-T01 — Three take-off pad drag fixes: live 3D preview, drag the pad itself, pad on a raised building | 4 h | 0 h | Completed | PR #356 three drag fixes; PR #360 closed |
-
-</details>
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/F-021.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: F-021-T01: PR #356 three drag fixes; PR #360 closed · F-021-T02: PR #360 recorded. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-10-29 |
-| Verification | Pending |
-| Reviewed | 2026-10-31 |
-
-</details>
-
----
-
-### <a id="f-031"></a>[✨ F-031](#top)
-
-**Clips and films say when their sources changed since recording**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟢 Small | 0.25 h agent + 1 h owner | — | — | ⏳ | 🧑‍🔧 | — |
-
-🧑 **→** Next: [🧑‍🔧](owner-checks.md#f-031-re-record-guide-clips-and-welcome-films) F-031-T01 — Owner re-records the guide clips and Welcome films and watches them (Planned).
-
-| | |
-|---|---|
-| **Issue** | The guide clips and Welcome films are older than the code they show. |
-| **Reproduce** | A machine with the GPU and ffmpeg: npm run clips, npm run films. [Owner checks](owner-checks.md#f-031-re-record-guide-clips-and-welcome-films). |
-| **Check** | Watch the new recordings; check:media then reports them current. |
-
-**Feature steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | Who |
-|---|---|---|---|---|---|---|---|---|:---:|
-| 🟢 Small | <a id="f-031-t01"></a>F-031-T01 — Owner re-records the guide clips and Welcome films and watches them | — | 0 h | 0 h agent + 1 h owner | Planned | — | [F-031-T02](#f-031-t02) | replay | [🧑‍🔧](owner-checks.md#f-031-re-record-guide-clips-and-welcome-films) |
-| 🟢 Small | <a id="f-031-t02"></a>F-031-T02 — Commit the recordings and close F-031 | 0.25 h | 0 h | 0.25 h | Planned | [F-031-T01](#f-031-t01) | — | replay | ⏳ 🤖 |
-| 🟢 Small | **Total** | 0.25 h (1 of 2 steps) | 0 h (0 of 2 steps recorded) | 0.25 h agent + 1 h owner | 0 of 2 completed | | | | |
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/F-031.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-10-29 |
-| Verification | Pending |
-| Reviewed | 2026-10-31 |
 
 </details>
 

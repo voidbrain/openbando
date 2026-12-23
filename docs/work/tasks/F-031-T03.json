@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "id": "F-031-T03",
+  "parent": "F-031",
+  "title": "Owner watches the new guide clips and Welcome films",
+  "goal": "The recordings show the current app and look right",
+  "status": "planned",
+  "acceptance": [
+    "Owner watches the recordings of F-031-T01, linked in its pull request, and answers 'F-031: clips and films look right' or names the clip that looks wrong"
+  ],
+  "dependsOn": [
+    "F-031-T01"
+  ],
+  "resources": [
+    "AGENTS.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0.25 h owner",
+    "basis": "Estimated 2026-12-23 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-23",
+    "agentHours": 0,
+    "ownerHours": 0.25,
+    "ownerKind": "procedure"
+  },
+  "category": "owner-check",
+  "prs": [
+    {
+      "pr": 370,
+      "note": "recorded"
+    }
+  ],
+  "areas": [
+    "replay"
+  ],
+  "ownerLink": "docs/owner-checks.md#f-031-re-record-guide-clips-and-welcome-films"
+}
