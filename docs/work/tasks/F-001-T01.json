@@ -33,5 +33,11 @@
   "category": "evaluation",
   "areas": [
     "editor"
+  ],
+  "prs": [
+    {
+      "pr": 370,
+      "note": "recorded"
+    }
   ]
 }

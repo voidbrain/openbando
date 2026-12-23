@@ -33,5 +33,11 @@
   "category": "docs",
   "areas": [
     "maintenance"
+  ],
+  "prs": [
+    {
+      "pr": 370,
+      "note": "recorded"
+    }
   ]
 }

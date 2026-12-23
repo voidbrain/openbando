@@ -36,5 +36,11 @@
   "ownerLink": "docs/owner-checks.md#b-017-villetta-replay-pinned-to-the-video",
   "areas": [
     "replay"
+  ],
+  "prs": [
+    {
+      "pr": 370,
+      "note": "recorded"
+    }
   ]
 }

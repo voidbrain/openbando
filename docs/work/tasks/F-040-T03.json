@@ -36,5 +36,11 @@
   "category": "docs",
   "areas": [
     "replay"
+  ],
+  "prs": [
+    {
+      "pr": 370,
+      "note": "recorded"
+    }
   ]
 }

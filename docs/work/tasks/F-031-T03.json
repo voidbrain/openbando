@@ -34,7 +34,12 @@
     "ownerKind": "procedure"
   },
   "category": "owner-check",
-  "prs": [],
+  "prs": [
+    {
+      "pr": 370,
+      "note": "recorded"
+    }
+  ],
   "areas": [
     "replay"
   ],
