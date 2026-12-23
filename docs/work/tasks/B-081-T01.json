@@ -7,7 +7,8 @@
   "status": "planned",
   "acceptance": [
     "In three full runs in a row no part takes more than 1.5 times the shortest one, and the four parts together still run every test once.",
-    "2026-12-23, a check fails when a test file belongs to no part or to two; the tests and their time limits stay as they are"
+    "2026-12-23, a check fails when a test file belongs to no part or to two; the tests and their time limits stay as they are",
+    "2026-12-23, the jobs e2e (1) to e2e (4) keep their names, because GitHub requires them before a merge"
   ],
   "dependsOn": [],
   "resources": [
