@@ -1,23 +1,23 @@
 {
   "schemaVersion": 1,
-  "reviewed": "2026-12-23T06:14:05.674Z",
+  "reviewed": "2026-12-23T09:18:21.645Z",
   "policy": "bbcee169337c26dac3af0542af1082135546a3a8f9e43505203a9da3b38d64b5",
   "inputs": {
-    "AGENTS.md": "93a103a35ca8a1986cca5777d5fabb8db6acc6d67eb3153d20b786ac89e362ec",
+    "AGENTS.md": "ce49f11fbba1335de8fbe0f93355b3f91b3b0df4945b4015e14b814f4d681b09",
     "design-system/README.md": "f020e9fb7f023cd5734c33e538d04c089c3c5ca773af3a749ad1f9c78962d367",
     "docs/BACKLOG-RULES.md": "39fec5caaa975617116abc02641c4e655bd4f7cce8ff13e32a6b10bdf938fb1b",
     "docs/agents/adding-things.md": "88d2ab653effa75d5c9be58c8fc277cfd2b7ce18680d980619ead4b0b6f0d8c2",
     "docs/agents/angular.md": "915e7f90734cdea344c8a8ab98f8cd7527cd25480ecde5fb77b357388cc9de82",
     "docs/agents/areas.md": "c501cb638a47c8cacf35feb18bd18dc56ede08fe773a51b81850c83a6b878ec2",
     "docs/agents/areas/buildings.md": "8564f89d44a9ca54d47678dafe3adc4772848936537a0359647c5bde60c2e856",
-    "docs/agents/areas/editor-geometry.md": "239de69c8fa55c16e48b3733f3fd6754a2ab8d74671bad0a7b01c76f6923a3fc",
+    "docs/agents/areas/editor-geometry.md": "9ba42f0532e47f2011ba5fac4df0a4ab03718cd7fd295014e7d0e0c2a6740d6f",
     "docs/agents/areas/editor-library.md": "de05bf2a3eb355c35dee6d23e722ab96b0dfc228281baa23b21d8e716dc090bd",
     "docs/agents/areas/editor.md": "e4e87aa42f7897b807d44ef32f4798827270030a13e71fcbce589b98b32cb246",
     "docs/agents/areas/flights.md": "89f1986c748960ca3652f62b778eda1685b759f65f4d1c7ae7d99962d158eb38",
-    "docs/agents/areas/harness.md": "cc6efc514a070df75e7f7f7d52c2c578dfaff78ec331deddb54d5866fc6c04d4",
+    "docs/agents/areas/harness.md": "a2f6236079337840ee27c7f57802a7efc0dc9359a140005ae2a376c9acbf4c2a",
     "docs/agents/areas/languages.md": "3a98ef9574cc79aed940e4eec6e5b04bcefb73732e69d8eb6a8e54645ed83fa9",
     "docs/agents/areas/panels.md": "04b0749646a7d05c5a011b11152c735fc9c3837d8aacb4499ffa85729a54b8bb",
-    "docs/agents/areas/sharing.md": "2e19d35cced2b64267593c93e2d06d0d2097828f1401e9688ac996dabb168e93",
+    "docs/agents/areas/sharing.md": "48d289082a5056ed23ab0cab64aa0e5db03e4e08a398ef051b995e5d7972cc56",
     "docs/agents/areas/terrain.md": "11c57030c0e1b015e36a2cd1f75abdd5548f7702996f6f5a304793b64f859bf8",
     "docs/agents/areas/ui-chrome.md": "cb901371da976d9f2a3678d233dd273c5c557be3481ee4ff37c503b665df3d5e",
     "docs/agents/areas/welcome.md": "776dccf506de28490a762f91ca583c64abf9a37441ab1115bdc16e5089ba6992",
@@ -97,6 +97,12 @@
     }
   },
   "outcomes": [
+    {
+      "kind": "rule",
+      "disposition": "implemented",
+      "target": "AGENTS.md",
+      "evidence": "B-080-T01 (2026-12-23): the project line on removed panels is gone because the shared rule on replacing a feature already covers its state, helpers and tests; no other rule changed in AGENTS.md."
+    },
     {
       "kind": "rule",
       "disposition": "implemented",
