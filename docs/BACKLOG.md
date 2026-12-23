@@ -688,9 +688,9 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔶 P2 | 🟢 Small | 0.75 h | — | — | 🤖 | — | — |
+| 🟡 Implemented | 🔶 P2 | 🟢 Small | 0 h | — | — | — | — | — |
 
-💻 **→** Next: F-001-T01 — Agent checks Cut and Wing on a diagonal basement, then save and import (Planned).
+💻 **→** Next: all steps closed; verify and close the record.
 
 | | |
 |---|---|
@@ -700,20 +700,27 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 **Feature steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
-|---|---|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-001-t01"></a>F-001-T01 — Agent checks Cut and Wing on a diagonal basement, then save and import | — | 0 h | 0.5 h | Planned | — | [F-001-T02](#f-001-t02) | editor | PR #370 recorded |
-| 🟢 Small | <a id="f-001-t02"></a>F-001-T02 — Record the F-001 result and close or reopen | 0.25 h | 0 h | 0.25 h | Planned | [F-001-T01](#f-001-t01) | — | editor | — |
-| 🟢 Small | **Total** | 0.25 h (1 of 2 steps) | 0 h (0 of 2 steps recorded) | 0.75 h | 0 of 2 completed | | | | |
+| Effort | Step | Estimate | Actual | Remaining | Status | PRs |
+|---|---|---|---|---|---|---|
+| — | **Total** | 0.25 h (1 of 2 steps) | 0 h (0 of 2 steps recorded) | 0 h | 2 of 2 completed | |
+
+<details><summary>Done steps (2)</summary>
+
+| Effort | Step | Estimate | Actual | Status | PRs |
+|---|---|---|---|---|---|
+| — | <a id="f-001-t01"></a>F-001-T01 — Agent checks Cut and Wing on a diagonal basement, then save and import | — | 0 h | Completed | PR #370 recorded; PR #373 agent check, evidence |
+| — | <a id="f-001-t02"></a>F-001-T02 — Record the F-001 result and close or reopen | 0.25 h | 0 h | Completed | PR #373 agent check, evidence |
+
+</details>
 
 <details>
 <summary>Next action, estimates and evidence</summary>
 
-[Full notes & evidence](work/records/F-001.md)
+[Full notes & evidence](work/records/F-001.md) · [Notes](work/notes/F-001/)
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-001-T01: PR #370 recorded. — |
+| PR / evidence | Steps: F-001-T01: PR #370 recorded; PR #373 agent check, evidence · F-001-T02: PR #373 agent check, evidence. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-10-27 |
@@ -1105,9 +1112,9 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟢 Small | 0.5 h | — | — | 🤖 | — | — |
+| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0 h | — | — | — | — | — |
 
-💻 **→** Next: F-021-T02 — Agent checks the three take-off pad fixes on the live site (Planned).
+💻 **→** Next: all steps closed; verify and close the record.
 
 | | |
 |---|---|
@@ -1117,27 +1124,27 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 **Feature steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
-|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-021-t02"></a>F-021-T02 — Agent checks the three take-off pad fixes on the live site | — | 0 h | 0.5 h | Planned | editor | PR #360 recorded; PR #370 recorded |
-| 🟢 Small | **Total** | 4 h (1 of 2 steps) | 0 h (0 of 2 steps recorded) | 0.5 h | 1 of 2 completed | | |
+| Effort | Step | Estimate | Actual | Remaining | Status | PRs |
+|---|---|---|---|---|---|---|
+| — | **Total** | 4 h (1 of 2 steps) | 0 h (0 of 2 steps recorded) | 0 h | 2 of 2 completed | |
 
-<details><summary>Done steps (1)</summary>
+<details><summary>Done steps (2)</summary>
 
 | Effort | Step | Estimate | Actual | Status | PRs |
 |---|---|---|---|---|---|
 | — | <a id="f-021-t01"></a>F-021-T01 — Three take-off pad drag fixes: live 3D preview, drag the pad itself, pad on a raised building | 4 h | 0 h | Completed | PR #356 three drag fixes; PR #360 closed |
+| — | <a id="f-021-t02"></a>F-021-T02 — Agent checks the three take-off pad fixes on the live site | — | 0 h | Completed | PR #360 recorded; PR #370 recorded; PR #373 agent check, evidence |
 
 </details>
 
 <details>
 <summary>Next action, estimates and evidence</summary>
 
-[Full notes & evidence](work/records/F-021.md)
+[Full notes & evidence](work/records/F-021.md) · [Notes](work/notes/F-021/)
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-021-T01: PR #356 three drag fixes; PR #360 closed · F-021-T02: PR #360 recorded; PR #370 recorded. — |
+| PR / evidence | Steps: F-021-T01: PR #356 three drag fixes; PR #360 closed · F-021-T02: PR #360 recorded; PR #370 recorded; PR #373 agent check, evidence. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-10-29 |

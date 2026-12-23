@@ -4,10 +4,11 @@
   "parent": "F-001",
   "title": "Agent checks Cut and Wing on a diagonal basement, then save and import",
   "goal": "Run the F-001 check in the editor and reply pass or the failing step",
-  "status": "planned",
+  "status": "closed",
   "acceptance": [
     "The owner replies pass, or names the failing step and what was seen",
-    "2026-12-23 (owner-step check): the steps on the linked page need no person, no private flight and no device: an agent runs docs/owner-checks.md, \"F-001 Cut and Wing on diagonal basements\", in headless Chrome with an invented building, with pictures"
+    "2026-12-23 (owner-step check): the steps on the linked page need no person, no private flight and no device: an agent runs docs/owner-checks.md, \"F-001 Cut and Wing on diagonal basements\", in headless Chrome with an invented building, with pictures",
+    "2026-12-23, passed: Cut and Wing follow the diagonal, the 3D preview follows, and the outline is the same after export and import (docs/acceptance/editor-checks-2026-12-23.md)"
   ],
   "dependsOn": [],
   "resources": [
@@ -28,7 +29,7 @@
     "estimate": "0.5 h agent",
     "basis": "Two editor checks and a save/import round trip. Estimated 2026-11-26 from the record's scope at the harness 10.21.3 reconcile; no calibration samples exist yet (first hour estimates here). Estimate, not a measurement. 2026-12-23: owner step turned into agent work, estimated. Not a measurement.",
     "reviewed": "2026-12-23",
-    "agentHours": 0.5
+    "agentHours": 0
   },
   "category": "evaluation",
   "areas": [
@@ -38,6 +39,10 @@
     {
       "pr": 370,
       "note": "recorded"
+    },
+    {
+      "pr": 373,
+      "note": "agent check, evidence"
     }
   ]
 }
