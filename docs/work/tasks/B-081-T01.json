@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "id": "B-081-T01",
+  "parent": "B-081",
+  "title": "Share the browser tests over the four parts by their time",
+  "goal": "Share the browser tests over the four parts by their time",
+  "status": "planned",
+  "acceptance": [
+    "In three full runs in a row no part takes more than 1.5 times the shortest one, and the four parts together still run every test once.",
+    "2026-12-23, a check fails when a test file belongs to no part or to two; the tests and their time limits stay as they are",
+    "2026-12-23, the jobs e2e (1) to e2e (4) keep their names, because GitHub requires them before a merge"
+  ],
+  "dependsOn": [],
+  "resources": [
+    ".github/workflows/ci.yml",
+    "AGENTS.md",
+    "playwright.config.ts"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "1 h agent",
+    "basis": "Estimated 2026-12-23 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-23",
+    "agentHours": 1
+  },
+  "category": "code",
+  "prs": [
+    {
+      "pr": 372,
+      "note": "recorded"
+    }
+  ],
+  "areas": [
+    "maintenance"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "B-081",
+  "kind": "bug",
+  "title": "One of the four browser test parts takes two to three times as long as the others",
+  "priority": "P3",
+  "opened": "2026-12-23",
+  "reviewed": "2026-12-23"
+}

@@ -363,7 +363,7 @@
       ],
       "then": "when coverage changes on purpose (code removed, tests added), refresh the coverage table and its baseline",
       "run": "npm run coverage",
-      "checked": "CI (warns when a folder drops more than 2 points)"
+      "checked": "CI (fails when a folder drops more than 2 points)"
     },
     {
       "id": "work-records",
