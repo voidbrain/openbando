@@ -41,7 +41,7 @@ Message to send: `B-028: map, matches list and Generate behave as written` (or t
 
 ## F-001 Cut and Wing on diagonal basements
 
-Since 2026-12-23 an agent runs these steps (F-001-T01); nothing is asked of you.
+Passed 2026-12-23, by an agent on the live site (F-001-T01, [evidence](acceptance/editor-checks-2026-12-23.md)); nothing is asked of you.
 
 In the editor:
 
@@ -73,7 +73,7 @@ Message to send: `F-009: two-device timing, GPS loss, relay rejoin and crowded p
 
 ## F-021 take-off pad dragged in 3D
 
-Since 2026-12-23 an agent runs these steps (F-021-T02); nothing is asked of you.
+Passed 2026-12-23, by an agent on the live site (F-021-T02, [evidence](acceptance/editor-checks-2026-12-23.md)); nothing is asked of you.
 
 On the live site, in a desktop browser, open **Bandos** and press **Edit** on **Bando Villetta**. Its greenhouse stands above the ground:
 
