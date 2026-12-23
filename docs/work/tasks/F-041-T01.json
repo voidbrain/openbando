@@ -4,9 +4,10 @@
   "parent": "F-041",
   "title": "Collision detector for a replay: moments inside a solid, one click to fix",
   "goal": "Detect the moments where the replay passes through a solid and offer a one-click fix by hand",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
-    "Unit tests on the detector; a browser case lists a known collision and fixes it"
+    "Unit tests on the detector; a browser case lists a known collision and fixes it",
+    "2026-12-23, closed (closing sweep): #361 merged on green CI after review (APPROVE); detector unit tests and the browser case"
   ],
   "dependsOn": [],
   "resources": [
@@ -31,10 +32,10 @@
   ],
   "effort": {
     "size": "medium",
-    "estimate": "0.25 h agent remaining",
+    "estimate": "0 remaining",
     "basis": "Step 1 of the owner's 2026-10-30 plan; geometry queries exist. Guess. Estimated 2026-11-26 from the record's scope at the harness 10.21.3 reconcile; no calibration samples exist yet (first hour estimates here). Estimate, not a measurement. Implemented 2026-12-22; review and CI remain.",
     "reviewed": "2026-12-22",
-    "agentHours": 0.25,
+    "agentHours": 0,
     "ownerHours": 0,
     "baselineAgentHours": 4,
     "estimateAgentHours": 4
@@ -47,6 +48,10 @@
     {
       "pr": 361,
       "note": "detector and list"
+    },
+    {
+      "pr": 369,
+      "note": "closing sweep 2026-12-23"
     }
   ]
 }

@@ -11,7 +11,7 @@ Closed records in this archive, grouped by closing date (Monday–Sunday). Links
 
 | Closing week | Features closed | Bugs closed |
 |---|---:|---:|
-| [2026-12-21 – 2026-12-27](#archive-week-2026-12-21) | 2 | 4 |
+| [2026-12-21 – 2026-12-27](#archive-week-2026-12-21) | 6 | 8 |
 | [2026-12-14 – 2026-12-20](#archive-week-2026-12-14) | 5 | 1 |
 | [2026-11-23 – 2026-11-29](#archive-week-2026-11-23) | 6 | 5 |
 | [2026-11-02 – 2026-11-08](#archive-week-2026-11-02) | 1 | 5 |
@@ -2356,6 +2356,296 @@ Earlier: Add a deferred-scan service/browser test to confirm or refute stale pai
 | Decisions | — |
 | Opened | 2026-12-22 |
 | Verification | Unit + Security review · 2026-12-22 · tools/elrs-bridge.test.mjs (failing first) and the reviewer's own probe: a foreign, missing or lookalike Origin gets 403 and no position. A real receiver not tried; follow-ups in B-070 |
+| Reviewed | 2026-12-22 |
+
+</details>
+
+---
+
+## Closed 2026-12-23
+
+### B-069
+
+**Two browser tests read the plan before it has redrawn**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-23: #353 merged on green CI.
+
+| | |
+|---|---|
+| **Issue** | Two browser tests read the plan once, right after a click, and sometimes before Angular has redrawn it. `e2e/takeoff-pad.e2e.ts` ("the take-off pad can be selected, dragged and moved from the ground menu") then finds the pad at its old spot, 20.09 px away where 6 are allowed. `e2e/basement-vertices-3d.e2e.ts` reads no knobs at all after the switch back to 2D, and its check that the outline changed passes on that empty text. The product is right: the pad stands exactly under the click on the next redraw, about 28 ms later. Either failure can stop any PR |
+| **Reproduce** | On main's code, one browser, 2026-12-22: the first test with `--repeat-each=3` failed 1 of 3, the second with `--repeat-each=5` failed 3 of 5 |
+| **Check** | Each test waits for what it reads (the pad under the click, the four knobs), with every tolerance unchanged, and passes 10 times in a row in one browser |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-23: #353 merged on green CI. 2026-12-22: B-069-T01 implemented; both tests passed 10 of 10 locally in Chrome with one worker. CI pending. Remark: a user sees no jump. In the logged run the pad stayed at its old spot for about 28 ms after the menu click, then stood at the new one in a single redraw, with no position between. Nothing to fix in the product.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-22 |
+| Verification | Pending |
+| Reviewed | 2026-12-22 |
+
+</details>
+
+---
+
+### B-070
+
+**The simulated telemetry stops after about 9.5 seconds**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-23: #360 merged on green CI.
+
+| | |
+|---|---|
+| **Issue** | tools/elrs_bridge.py --simulate sends the heading (0 to 360 degrees) as the yaw of a CRSF attitude frame, a signed 16-bit number of radians x 10000. Above about 188 degrees it does not fit, struct.pack fails and the simulation thread ends. The page stays connected with no new data |
+| **Reproduce** | Run python tools/elrs_bridge.py --simulate, connect the page and wait 10 seconds: the drone stops and the terminal shows a struct.error |
+| **Check** | The simulated flight keeps sending through full turns and for hours; a real heading above 188 degrees reads right; --origin with a trailing slash says what to write; sharing.md names the Origin check |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-23: #360 merged on green CI. 2026-12-22: opened; first step B-070-T01. 2026-12-22: B-070-T01, found by the security review of B-067-T01. The simulated yaw is wrapped to -180..180 before it is encoded. The simulated battery voltage would have ended the thread the same way after about 100 minutes, below 0 V; it now stops falling at 19.8 V. A test runs three simulated hours on a fake clock. Real telemetry was not affected: only the simulator encodes frames, the GPS heading is an unsigned number up to 360 degrees and reads right (tested at 270), and the page takes its heading from the GPS, not from the yaw. A sender that puts a 0 to 360 yaw in the signed field would show a wrong `yaw`; the page does not use that value. Same step, follow-ups to B-067-T01: a refused page on the local network (a private IPv4 address) gets the bridge's own command line with its `--origin` added, ready to copy; an outside site never gets one. An `--origin` with a path or a trailing slash prints what to write instead. Not tried: Windows, a real receiver.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-22 |
+| Verification | Pending |
+| Reviewed | 2026-12-22 |
+
+</details>
+
+---
+
+### B-072
+
+**Enter on a button also arms the simulator**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P2 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-23: #361 merged on green CI.
+
+| | |
+|---|---|
+| **Issue** | ShortcutsService arms or disarms the simulator on every Enter outside a text field, so Enter on a focused button does both: it presses the button and arms the simulator. The next one disarms it and adds a simulator flight, which becomes the active flight in place of the pilot's own (found on Adjust position and on the moments inside a solid, review of #361) |
+| **Reproduce** | Load a flight, move the focus to Adjust position with Tab, press Enter, finish, and press Enter on it again: the toast says Armed, then Sim flight 1 is the active flight |
+| **Check** | Enter on a focused button only presses it; Enter elsewhere still arms the simulator |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-23: #361 merged on green CI. 2026-12-22: opened; first step B-072-T01. 2026-12-22: B-072-T01 implemented with F-041-T01. A unit test failed first; `e2e/inside-solid.e2e.ts` presses Enter on two buttons and finds no simulator flight. The same holds for fold-out headings, links and `role=button`. In Chrome a clicked button keeps the focus, so Enter right after a click presses it again instead of arming.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-22 |
+| Verification | Pending |
+| Reviewed | 2026-12-22 |
+
+</details>
+
+---
+
+### B-079
+
+**README matches the 3D context menu, the backlog cues, the harness and the solution**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-23: #367 merged on green CI.
+
+| | |
+|---|---|
+| **Issue** | README.md says the 3D context menu is still to come (F-042-T01 built it), links a missing angular-cli-ghpages repository, keeps a pending mascot check that was accepted (docs/mascot/README.md says the same), describes backlog cues that no longer exist, names harness v3.1.1, says no MCP server and no coordinator are configured, and describes a Vite override package.json no longer has. |
+| **Reproduce** | Read README.md beside the code, npm and the step records on origin/main (2026-12-23); compare with .mcp.json, package.json, docs/backlog/human-action.md and docs/archive/backlog-2026.md. |
+| **Check** | None of these sentences is left; every link in the changed lines answers. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-23: #367 merged on green CI. 2026-12-22: opened; first step B-079-T01.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-22 |
+| Verification | Pending |
+| Reviewed | 2026-12-22 |
+
+</details>
+
+---
+
+### F-042
+
+**Right-click in the editor's 3D view: the same context menu as on the plan**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-23: #363 merged on green CI.
+
+| | |
+|---|---|
+| **Issue** | Right-click in the editor's 3D view: the same context menu as on the plan. |
+| **Reproduce** | Editor 3D view: right-click a building, another element and empty ground. |
+| **Check** | The same contextual actions as the plan open for the picked element or ground point. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-23: #363 merged on green CI. 2026-12-22: F-042-T01 implemented. A right click in the 3D view that does not move the view opens the plan's menu for the measure, element or ground point under it; a right drag still pans. As on the plan, the element is selected first, a selected group of columns stays selected, sculpting has no menu and a right click ends a measure in progress. macOS and Linux ask for the menu on the press, Windows after the release: `e2e/context-menu-3d.e2e.ts` covers both orders. The menu follows what is under the pointer, not the earlier selection, and a drawing gesture that a Ctrl + click started on a Mac ends before the menu opens (both found in review, each with a failing case first). Not tried: a real Windows machine, a long press on a phone. Known limits: until the model is rebuilt after a delete, a pick by index (tree, fence, road, column) can name the element that took the deleted one's place; and, from reading the code only, a right click on one of several selected columns in the basement probably keeps just that one selected. The owner 2026-10-31: a right-click on the ground (on every element) in 3D does nothing; it could open the contextual menu as in 2D. Next: reuse the plan's menu with the 3D pick (`userData.pick`, the ground point), a browser case for a building and the ground. PR / evidence: [#268](https://github.com/voidbrain/openbando/pull/268) (recorded); Request 2026-10-31
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-10-31 |
+| Verification | Pending |
+| Reviewed | 2026-10-31 |
+
+</details>
+
+---
+
+### F-097
+
+**Reconcile Harness 14.2.1 -> 14.2.2**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-23: its step is closed, CI green.
+
+| | |
+|---|---|
+| **Issue** | Harness v14.2.2 (2026-12-14) is a patch, released at agent speed: the copied tools/merge-when-green.mjs regenerates the archive recap in a merge train (B-177, which broke Bricks train #384) and, in an Angular project, tools/check-conventions.mjs skips files git ignores (B-176). This repository is on 14.2.1 |
+| **Reproduce** | node tools/check-harness.mjs lists the copied files to update |
+| **Check** | check-harness --strict matches v14.2.2; checks and CI green |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-23: its step is closed, CI green. 2026-12-14: opened; first step F-097-T01.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-14 |
+| Verification | Pending |
+| Reviewed | 2026-12-14 |
+
+</details>
+
+---
+
+### F-100
+
+**Reconcile 🦺 Harness 14.11.0 to 14.13.0**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-23: #368 merged on green CI.
+
+| | |
+|---|---|
+| **Issue** | 🦺 Harness 14.13.0 is prepared: a safer lander and sweep, records-only PRs that skip the heavy CI steps, and a check:freshness that knows an old checkout. OpenBando is on 14.11.0. |
+| **Reproduce** | Once v14.13.0 is tagged, npm run check:freshness lists the template files changed since v14.11.0. |
+| **Check** | check-harness --strict matches v14.13.0: every copied file byte-identical with the tag, adapted files carry the template diff with every project line kept; checks and CI green. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-23: #368 merged on green CI. 2026-12-22: opened; first step F-100-T01.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-22 |
+| Verification | Pending |
+| Reviewed | 2026-12-22 |
+
+</details>
+
+---
+
+### F-099
+
+**A PR that changes only records skips the heavy CI steps**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-23: #368 and #369 CI runs, one of each kind.
+
+| | |
+|---|---|
+| **Issue** | CI runs every step on every PR (53 min, 6 jobs, median of eight runs on 2026-12-22), also when only records changed: the verification planner is off here. Owner 2026-12-22 in chat, about running only the tests a change needs: "shouldnt have been already ??", then "on on all". |
+| **Reproduce** | Open a PR that changes only docs/work/**: every test step runs. |
+| **Check** | A records-only PR skips the heavy steps, says so in the job summary and still reports every check under its own name; any other change, a train, a push to main and a failed plan run everything. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-23: #368 and #369 CI runs, one of each kind. 2026-12-22: opened; first step F-099-T01.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-22 |
+| Verification | Pending |
 | Reviewed | 2026-12-22 |
 
 </details>

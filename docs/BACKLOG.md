@@ -2,51 +2,9 @@
 
 Full review: 31 October 2026 against main `3f7b844` (#275); its CI 41245176140 and CodeQL passed. [Full audit](audits/2026-10-31-full-openbando.md) records current findings and limits.
 
-Current work ledger, reviewed 22 December 2026 against main `573e68d` (#343, merged on green CI; [full audit 2026-12-21](audits/2026-12-21-full.md), [security, delivery and backlog audit 2026-12-22](audits/2026-12-22-security-delivery-backlog.md)). [Rules](BACKLOG-RULES.md) · [Archive](archive/backlog-2026.md) · [Reading the records](#how-to-use-this-file).
+Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing sweep #369, PRs to #368 green; [full audit 2026-12-21](audits/2026-12-21-full.md), [security, delivery and backlog audit 2026-12-22](audits/2026-12-22-security-delivery-backlog.md)). [Rules](BACKLOG-RULES.md) · [Archive](archive/backlog-2026.md) · [Reading the records](#how-to-use-this-file).
 
 ## Bugs and reliability
-
-### <a id="b-065"></a>[🐞 B-065](#top)
-
-**A hidden export keeps the bando's name, which can be the street address or the clicked coordinates**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔺 P1 | 🟡 Medium | 1.5 h agent + 0.25 h owner | — | — | 🤖 | — | 🤔 |
-
-💻 **→** Next: B-065-T01 — Drop the bando's name from every hidden export and its file name (Planned).
-
-| | |
-|---|---|
-| **Issue** | Export hidden (and any export of a hidden bando) keeps the bando's own name in the JSON and in the file name. The name often comes from the map: the search fills it with the first part of the geocoder's label (a street, a building), and Alt+click on the 3D scene names the bando with the reverse-geocoded address or, when that lookup fails, with the clicked latitude and longitude. The button promises a copy without its place: no map, no map names, no GPS landmarks |
-| **Reproduce** | shareCopy (src/app/core/share.ts) on a spec whose name is a geocoder label, privacy hidden: the copy's name is unchanged (run 2026-12-22 on 573e68d); SiteService.exportShared builds the file name from spec.name; the names come from bando-editor.ts pick2 and SiteService.generateFromPoint |
-| **Check** | No hidden export carries the bando's name or a pair of coordinates, in the file or the file name, also for bandos saved before the fix; each test fails before its fix. The owner's answer on Alt+click (B-065-T02) is recorded |
-
-**Steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas | Who | PRs |
-|---|---|---|---|---|---|---|:---:|---|
-| 🟡 Medium | <a id="b-065-t01"></a>B-065-T01 — Drop the bando's name from every hidden export and its file name | — | 0 h | 1.5 h | Planned | editor | 🤖 | PR #350 recorded; PR #348 fix: shared copy and simulator log; PR #342 fix: 3D export |
-| 🟢 Small | <a id="b-065-t02"></a>B-065-T02 — Owner decides whether Alt+click may send the clicked coordinates to the geocoder | — | 0 h | 0 h agent + 0.25 h owner | Planned | editor | [🤔](work/records/B-065.md) | PR #350 recorded |
-| 🟡 Medium | **Total** | — | 0 h (0 of 2 steps recorded) | 1.5 h agent + 0.25 h owner | 0 of 2 completed | | | |
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/B-065.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: B-065-T01: PR #350 recorded; PR #348 fix: shared copy and simulator log; PR #342 fix: 3D export · B-065-T02: PR #350 recorded. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-12-22 |
-| Verification | Pending |
-| Reviewed | 2026-12-22 |
-
-</details>
-
----
 
 ### <a id="b-018"></a>[🐞 B-018](#top)
 
@@ -90,44 +48,45 @@ Current work ledger, reviewed 22 December 2026 against main `573e68d` (#343, mer
 
 ---
 
-### <a id="b-072"></a>[🐞 B-072](#top)
+### <a id="b-065"></a>[🐞 B-065](#top)
 
-**Enter on a button also arms the simulator**
+**A hidden export keeps the bando's name, which can be the street address or the clicked coordinates**
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔶 P2 | 🟢 Small | 0 h | — | — | — | — | — |
+| 🔴 Open | 🔺 P1 | 🟢 Small | 0.25 h owner | — | — | — | — | 🤔 |
 
-💻 **→** Next: all steps closed; verify and close the record.
+🧑 **→** Next: [🤔](work/records/B-065.md) B-065-T02 — Owner decides whether Alt+click may send the clicked coordinates to the geocoder (Planned).
 
 | | |
 |---|---|
-| **Issue** | ShortcutsService arms or disarms the simulator on every Enter outside a text field, so Enter on a focused button does both: it presses the button and arms the simulator. The next one disarms it and adds a simulator flight, which becomes the active flight in place of the pilot's own (found on Adjust position and on the moments inside a solid, review of #361) |
-| **Reproduce** | Load a flight, move the focus to Adjust position with Tab, press Enter, finish, and press Enter on it again: the toast says Armed, then Sim flight 1 is the active flight |
-| **Check** | Enter on a focused button only presses it; Enter elsewhere still arms the simulator |
+| **Issue** | Export hidden (and any export of a hidden bando) keeps the bando's own name in the JSON and in the file name. The name often comes from the map: the search fills it with the first part of the geocoder's label (a street, a building), and Alt+click on the 3D scene names the bando with the reverse-geocoded address or, when that lookup fails, with the clicked latitude and longitude. The button promises a copy without its place: no map, no map names, no GPS landmarks |
+| **Reproduce** | shareCopy (src/app/core/share.ts) on a spec whose name is a geocoder label, privacy hidden: the copy's name is unchanged (run 2026-12-22 on 573e68d); SiteService.exportShared builds the file name from spec.name; the names come from bando-editor.ts pick2 and SiteService.generateFromPoint |
+| **Check** | No hidden export carries the bando's name or a pair of coordinates, in the file or the file name, also for bandos saved before the fix; each test fails before its fix. The owner's answer on Alt+click (B-065-T02) is recorded |
 
 **Steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | PRs |
-|---|---|---|---|---|---|---|
-| — | **Total** | 0.5 h | 0 h (0 of 1 steps recorded) | 0 h | 1 of 1 completed | |
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | Who | PRs |
+|---|---|---|---|---|---|---|:---:|---|
+| 🟢 Small | <a id="b-065-t02"></a>B-065-T02 — Owner decides whether Alt+click may send the clicked coordinates to the geocoder | — | 0 h | 0 h agent + 0.25 h owner | Planned | editor | [🤔](work/records/B-065.md) | PR #350 recorded |
+| 🟢 Small | **Total** | — | 0 h (0 of 2 steps recorded) | 0.25 h owner | 1 of 2 completed | | | |
 
 <details><summary>Done steps (1)</summary>
 
 | Effort | Step | Estimate | Actual | Status | PRs |
 |---|---|---|---|---|---|
-| — | <a id="b-072-t01"></a>B-072-T01 — Enter on a focused button only presses it | 0.5 h | 0 h | Completed | PR #361 fix; PR #366 derived closing 2026-12-23 |
+| — | <a id="b-065-t01"></a>B-065-T01 — Drop the bando's name from every hidden export and its file name | — | 0 h | Completed | PR #350 recorded; PR #348 fix: shared copy and simulator log; PR #342 fix: 3D export; PR #369 closing sweep 2026-12-23 |
 
 </details>
 
 <details>
 <summary>Next action, estimates and evidence</summary>
 
-[Full notes & evidence](work/records/B-072.md)
+[Full notes & evidence](work/records/B-065.md)
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: B-072-T01: PR #361 fix; PR #366 derived closing 2026-12-23. — |
+| PR / evidence | Steps: B-065-T01: PR #350 recorded; PR #348 fix: shared copy and simulator log; PR #342 fix: 3D export; PR #369 closing sweep 2026-12-23 · B-065-T02: PR #350 recorded. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-22 |
@@ -393,88 +352,6 @@ Current work ledger, reviewed 22 December 2026 against main `573e68d` (#343, mer
 
 ---
 
-### <a id="b-069"></a>[🐞 B-069](#top)
-
-**Two browser tests read the plan before it has redrawn**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0.25 h | — | — | 🤖 | — | — |
-
-💻 **→** Next: B-069-T01 — Wait for the redrawn plan in two browser tests (Implemented; verification pending).
-
-| | |
-|---|---|
-| **Issue** | Two browser tests read the plan once, right after a click, and sometimes before Angular has redrawn it. `e2e/takeoff-pad.e2e.ts` ("the take-off pad can be selected, dragged and moved from the ground menu") then finds the pad at its old spot, 20.09 px away where 6 are allowed. `e2e/basement-vertices-3d.e2e.ts` reads no knobs at all after the switch back to 2D, and its check that the outline changed passes on that empty text. The product is right: the pad stands exactly under the click on the next redraw, about 28 ms later. Either failure can stop any PR |
-| **Reproduce** | On main's code, one browser, 2026-12-22: the first test with `--repeat-each=3` failed 1 of 3, the second with `--repeat-each=5` failed 3 of 5 |
-| **Check** | Each test waits for what it reads (the pad under the click, the four knobs), with every tolerance unchanged, and passes 10 times in a row in one browser |
-
-**Steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
-|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="b-069-t01"></a>B-069-T01 — Wait for the redrawn plan in two browser tests | — | 0 h | 0.25 h | Implemented; verification pending | editor | PR #353 fix |
-| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0.25 h | 0 of 1 completed | | |
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/B-069.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: B-069-T01: PR #353 fix. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-12-22 |
-| Verification | Pending |
-| Reviewed | 2026-12-22 |
-
-</details>
-
----
-
-### <a id="b-070"></a>[🐞 B-070](#top)
-
-**The simulated telemetry stops after about 9.5 seconds**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0.25 h | — | — | 🤖 | — | — |
-
-💻 **→** Next: B-070-T01 — Wrap the simulated yaw, warn about an --origin that can never match (Implemented; verification pending).
-
-| | |
-|---|---|
-| **Issue** | tools/elrs_bridge.py --simulate sends the heading (0 to 360 degrees) as the yaw of a CRSF attitude frame, a signed 16-bit number of radians x 10000. Above about 188 degrees it does not fit, struct.pack fails and the simulation thread ends. The page stays connected with no new data |
-| **Reproduce** | Run python tools/elrs_bridge.py --simulate, connect the page and wait 10 seconds: the drone stops and the terminal shows a struct.error |
-| **Check** | The simulated flight keeps sending through full turns and for hours; a real heading above 188 degrees reads right; --origin with a trailing slash says what to write; sharing.md names the Origin check |
-
-**Steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
-|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="b-070-t01"></a>B-070-T01 — Wrap the simulated yaw, warn about an --origin that can never match | 0.5 h | 0 h | 0.25 h | Implemented; verification pending | maintenance | PR #360 fix |
-| 🟢 Small | **Total** | 0.5 h | 0 h (0 of 1 steps recorded) | 0.25 h | 0 of 1 completed | | |
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/B-070.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: B-070-T01: PR #360 fix. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-12-22 |
-| Verification | Pending |
-| Reviewed | 2026-12-22 |
-
-</details>
-
----
-
 ### <a id="b-073"></a>[🐞 B-073](#top)
 
 **Space does nothing on a focused button**
@@ -680,47 +557,6 @@ Current work ledger, reviewed 22 December 2026 against main `573e68d` (#343, mer
 
 ---
 
-### <a id="b-079"></a>[🐞 B-079](#top)
-
-**README matches the 3D context menu, the backlog cues, the harness and the solution**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0.25 h | — | — | 🤖 | — | — |
-
-💻 **→** Next: B-079-T01 — README matches the 3D context menu, the backlog cues, the harness and the solution (Implemented; verification pending).
-
-| | |
-|---|---|
-| **Issue** | README.md says the 3D context menu is still to come (F-042-T01 built it), links a missing angular-cli-ghpages repository, keeps a pending mascot check that was accepted (docs/mascot/README.md says the same), describes backlog cues that no longer exist, names harness v3.1.1, says no MCP server and no coordinator are configured, and describes a Vite override package.json no longer has. |
-| **Reproduce** | Read README.md beside the code, npm and the step records on origin/main (2026-12-23); compare with .mcp.json, package.json, docs/backlog/human-action.md and docs/archive/backlog-2026.md. |
-| **Check** | None of these sentences is left; every link in the changed lines answers. |
-
-**Steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
-|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="b-079-t01"></a>B-079-T01 — README matches the 3D context menu, the backlog cues, the harness and the solution | — | 0 h | 0.25 h | Implemented; verification pending | maintenance | PR #367 recorded |
-| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0.25 h | 0 of 1 completed | | |
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/B-079.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: B-079-T01: PR #367 recorded. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-12-22 |
-| Verification | Pending |
-| Reviewed | 2026-12-22 |
-
-</details>
-
----
-
 ### <a id="b-071"></a>[🐞 B-071](#top)
 
 **The push guard is not installed in the owner's clone**
@@ -813,6 +649,55 @@ Current work ledger, reviewed 22 December 2026 against main `573e68d` (#343, mer
 
 ---
 
+### <a id="f-098"></a>[✨ F-098](#top)
+
+**Reconcile to Harness 14.9.0 and bring the rule files under their load budgets**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔶 P2 | 🟢 Small | 1 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: F-098-T02 — Bring the always-loaded rules and the procedure files under their rule-load budgets (Planned).
+
+| | |
+|---|---|
+| **Issue** | Audit 2026-12-21: openbando is on Harness 14.2.2 while the template is at 14.9.0 (seven releases, 25 copied tools and pages changed); Grover and Hobo reconciled to 14.9.0 in the owner's full sweep of 2026-12-20, openbando did not. check:rule-load warns: always-loaded rules 3,914 tokens (budget 3,500), docs/backlog/records.md 2,017, docs/agents/areas/editor.md 3,102 and docs/agents/areas/flights.md 2,599 (budget 2,000 each). |
+| **Reproduce** | npm run check:freshness lists the template files changed since v14.2.2; npm run check:rule-load prints the four budget warnings. |
+| **Check** | check-harness --strict matches v14.9.0 (or the newest release then), every copied file byte-identical with the tag, adapted files carry the template diff with every project line kept; check:rule-load passes with no budget warning; checks and CI green. |
+
+**Feature steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="f-098-t02"></a>F-098-T02 — Bring the always-loaded rules and the procedure files under their rule-load budgets | — | 0 h | 1 h | Planned | maintenance | PR #343 recorded (audit 2026-12-21) |
+| 🟢 Small | **Total** | 1.5 h (1 of 2 steps) | 0 h (0 of 2 steps recorded) | 1 h | 1 of 2 completed | | |
+
+<details><summary>Done steps (1)</summary>
+
+| Effort | Step | Estimate | Actual | Status | PRs |
+|---|---|---|---|---|---|
+| — | <a id="f-098-t01"></a>F-098-T01 — Copy the changed files from v14.9.0, reconcile the adapted ones and move the stamp | 1.5 h | 0 h | Completed | PR #343 recorded (audit 2026-12-21); PR #347 recorded; PR #369 closing sweep 2026-12-23 |
+
+</details>
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/F-098.md) · [Notes](work/notes/F-098/)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: F-098-T01: PR #343 recorded (audit 2026-12-21); PR #347 recorded; PR #369 closing sweep 2026-12-23 · F-098-T02: PR #343 recorded (audit 2026-12-21). — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-21 |
+| Verification | Pending |
+| Reviewed | 2026-12-22 |
+
+</details>
+
+---
+
 ### <a id="f-040"></a>[✨ F-040](#top)
 
 **Adjust the replay drone's position in 3D, height included**
@@ -858,57 +743,6 @@ Current work ledger, reviewed 22 December 2026 against main `573e68d` (#343, mer
 | Opened | 2026-10-30 |
 | Verification | Pending |
 | Reviewed | 2026-10-31 |
-
-</details>
-
----
-
-### <a id="f-057"></a>[✨ F-057](#top)
-
-**Gauntlet pack for the site-edit assistant (openbando-v1), Italian and English**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔶 P2 | 🟡 Medium | 2 h agent + 0.25 h owner | — | — | 🤖 | — | ⏳ 🤔 |
-
-💻 **→** Next: F-057-T02 — Command and clarification cases, Italian and English (Implemented; verification pending).
-
-| | |
-|---|---|
-| **Issue** | The assistant offers six models (`AI_MODELS`, `src/app/services/ai.service.ts:21`; the review counted four) and any OpenAI-compatible server, and no case says which of them turns a request into the right commands (`{reply, commands}`, at most 8 of about 40 operations). The pilot types requests in Italian too, so every case set includes Italian phrasings. Owner decision 2026-11-26 in chat: "ok to all" (accepts proposal 1 of the shared-asset review, coordinator:F-016-T07); same message: "nerv and all modules will need to work with Italian". |
-| **Reproduce** | `ls evals/gauntlet` finds nothing; no pin of `@voidbrain/gauntlet-protocol`; `src/app/core/ai-prompt.ts` has English examples only. |
-| **Check** | `evals/gauntlet/openbando-v1.json`, model layer, regression and holdout splits, Italian and English requests over invented sites, graded on the normalised commands with `reply` ignored and positions within a tolerance (json-match, gauntlet-protocol:F-032, or a project runner that applies `normalizeCommands` then compares); `gauntlet validate` in CI from a pinned devDependency; the block-from-description skip recorded (the pilot reviews every block and `sanitizeBlock` bounds it); an owner-approved first run of the base models through Ollama sets the recommended entry in `AI_MODELS`, the page saying the quantisation differs from WebLLM's 4-bit MLC builds. |
-
-**Feature steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | Who | PRs |
-|---|---|---|---|---|---|---|---|---|:---:|---|
-| 🟡 Medium | <a id="f-057-t02"></a>F-057-T02 — Command and clarification cases, Italian and English | 1.5 h | 0 h | 1.5 h | Implemented; verification pending | — | [F-057-T03](#f-057-t03) | maintenance | 🤖 | PR #365 implemented |
-| 🟢 Small | <a id="f-057-t03"></a>F-057-T03 — Owner approves the first model run | 0 h | 0 h | 0 h agent + 0.25 h owner | Planned | [F-057-T02](#f-057-t02) | [F-057-T04](#f-057-t04) | maintenance | ⏳ 🤔 | PR #324 2026-12-13 gap review proposals 7, 16 |
-| 🟢 Small | <a id="f-057-t04"></a>F-057-T04 — First run and the recommended entry in AI&#95;MODELS | 0.5 h | 0 h | 0.5 h | Planned | [F-057-T03](#f-057-t03) | — | maintenance | ⏳ 🤖 | — |
-| 🟡 Medium | **Total** | 3 h | 0 h (0 of 4 steps recorded) | 2 h agent + 0.25 h owner | 1 of 4 completed | | | | | |
-
-<details><summary>Done steps (1)</summary>
-
-| Effort | Step | Estimate | Actual | Status | PRs |
-|---|---|---|---|---|---|
-| — | <a id="f-057-t01"></a>F-057-T01 — Pin gauntlet-protocol, validate in CI, record the skip and the grader route | 1 h | 0 h | Completed | PR #364 implemented |
-
-</details>
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/F-057.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: F-057-T01: PR #364 implemented · F-057-T02: PR #365 implemented · F-057-T03: PR #324 2026-12-13 gap review proposals 7, 16. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-11-26 |
-| Verification | Pending |
-| Reviewed | 2026-11-27 |
 
 </details>
 
@@ -960,48 +794,6 @@ Current work ledger, reviewed 22 December 2026 against main `573e68d` (#343, mer
 | Opened | 2026-12-10 |
 | Verification | Pending |
 | Reviewed | 2026-12-10 |
-
-</details>
-
----
-
-### <a id="f-098"></a>[✨ F-098](#top)
-
-**Reconcile to Harness 14.9.0 and bring the rule files under their load budgets**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔶 P2 | 🟡 Medium | 1.25 h | — | — | 🤖 | — | — |
-
-💻 **→** Next: F-098-T01 — Copy the changed files from v14.9.0, reconcile the adapted ones and move the stamp (Implemented; verification pending).
-
-| | |
-|---|---|
-| **Issue** | Audit 2026-12-21: openbando is on Harness 14.2.2 while the template is at 14.9.0 (seven releases, 25 copied tools and pages changed); Grover and Hobo reconciled to 14.9.0 in the owner's full sweep of 2026-12-20, openbando did not. check:rule-load warns: always-loaded rules 3,914 tokens (budget 3,500), docs/backlog/records.md 2,017, docs/agents/areas/editor.md 3,102 and docs/agents/areas/flights.md 2,599 (budget 2,000 each). |
-| **Reproduce** | npm run check:freshness lists the template files changed since v14.2.2; npm run check:rule-load prints the four budget warnings. |
-| **Check** | check-harness --strict matches v14.9.0 (or the newest release then), every copied file byte-identical with the tag, adapted files carry the template diff with every project line kept; check:rule-load passes with no budget warning; checks and CI green. |
-
-**Feature steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
-|---|---|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-098-t01"></a>F-098-T01 — Copy the changed files from v14.9.0, reconcile the adapted ones and move the stamp | 1.5 h | 0 h | 0.25 h | Implemented; verification pending | — | [F-098-T02](#f-098-t02) | maintenance | PR #343 recorded (audit 2026-12-21); PR #347 recorded |
-| 🟢 Small | <a id="f-098-t02"></a>F-098-T02 — Bring the always-loaded rules and the procedure files under their rule-load budgets | — | 0 h | 1 h | Planned | [F-098-T01](#f-098-t01) | — | maintenance | PR #343 recorded (audit 2026-12-21) |
-| 🟡 Medium | **Total** | 1.5 h (1 of 2 steps) | 0 h (0 of 2 steps recorded) | 1.25 h | 0 of 2 completed | | | | |
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/F-098.md) · [Notes](work/notes/F-098/)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: F-098-T01: PR #343 recorded (audit 2026-12-21); PR #347 recorded · F-098-T02: PR #343 recorded (audit 2026-12-21). — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-12-21 |
-| Verification | Pending |
-| Reviewed | 2026-12-22 |
 
 </details>
 
@@ -1133,6 +925,57 @@ Current work ledger, reviewed 22 December 2026 against main `573e68d` (#343, mer
 
 ---
 
+### <a id="f-057"></a>[✨ F-057](#top)
+
+**Gauntlet pack for the site-edit assistant (openbando-v1), Italian and English**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔶 P2 | 🟢 Small | 0.5 h agent + 0.25 h owner | — | — | ⏳ | — | 🤔 |
+
+🧑 **→** Next: [🤔](work/records/F-057.md) F-057-T03 — Owner approves the first model run (Planned).
+
+| | |
+|---|---|
+| **Issue** | The assistant offers six models (`AI_MODELS`, `src/app/services/ai.service.ts:21`; the review counted four) and any OpenAI-compatible server, and no case says which of them turns a request into the right commands (`{reply, commands}`, at most 8 of about 40 operations). The pilot types requests in Italian too, so every case set includes Italian phrasings. Owner decision 2026-11-26 in chat: "ok to all" (accepts proposal 1 of the shared-asset review, coordinator:F-016-T07); same message: "nerv and all modules will need to work with Italian". |
+| **Reproduce** | `ls evals/gauntlet` finds nothing; no pin of `@voidbrain/gauntlet-protocol`; `src/app/core/ai-prompt.ts` has English examples only. |
+| **Check** | `evals/gauntlet/openbando-v1.json`, model layer, regression and holdout splits, Italian and English requests over invented sites, graded on the normalised commands with `reply` ignored and positions within a tolerance (json-match, gauntlet-protocol:F-032, or a project runner that applies `normalizeCommands` then compares); `gauntlet validate` in CI from a pinned devDependency; the block-from-description skip recorded (the pilot reviews every block and `sanitizeBlock` bounds it); an owner-approved first run of the base models through Ollama sets the recommended entry in `AI_MODELS`, the page saying the quantisation differs from WebLLM's 4-bit MLC builds. |
+
+**Feature steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | Who | PRs |
+|---|---|---|---|---|---|---|---|---|:---:|---|
+| 🟢 Small | <a id="f-057-t03"></a>F-057-T03 — Owner approves the first model run | 0 h | 0 h | 0 h agent + 0.25 h owner | Planned | — | [F-057-T04](#f-057-t04) | maintenance | [🤔](work/records/F-057.md) | PR #324 2026-12-13 gap review proposals 7, 16 |
+| 🟢 Small | <a id="f-057-t04"></a>F-057-T04 — First run and the recommended entry in AI&#95;MODELS | 0.5 h | 0 h | 0.5 h | Planned | [F-057-T03](#f-057-t03) | — | maintenance | ⏳ 🤖 | — |
+| 🟢 Small | **Total** | 3 h | 0 h (0 of 4 steps recorded) | 0.5 h agent + 0.25 h owner | 2 of 4 completed | | | | | |
+
+<details><summary>Done steps (2)</summary>
+
+| Effort | Step | Estimate | Actual | Status | PRs |
+|---|---|---|---|---|---|
+| — | <a id="f-057-t01"></a>F-057-T01 — Pin gauntlet-protocol, validate in CI, record the skip and the grader route | 1 h | 0 h | Completed | PR #364 implemented |
+| — | <a id="f-057-t02"></a>F-057-T02 — Command and clarification cases, Italian and English | 1.5 h | 0 h | Completed | PR #365 implemented; PR #369 closing sweep 2026-12-23 |
+
+</details>
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/F-057.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: F-057-T01: PR #364 implemented · F-057-T02: PR #365 implemented; PR #369 closing sweep 2026-12-23 · F-057-T03: PR #324 2026-12-13 gap review proposals 7, 16. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-11-26 |
+| Verification | Pending |
+| Reviewed | 2026-11-27 |
+
+</details>
+
+---
+
 ### <a id="f-059"></a>[✨ F-059](#top)
 
 **Replace app-panel with 🧱 Bricks' bx-floating-panel**
@@ -1174,144 +1017,6 @@ Current work ledger, reviewed 22 December 2026 against main `573e68d` (#343, mer
 
 ---
 
-### <a id="f-042"></a>[✨ F-042](#top)
-
-**Right-click in the editor's 3D view: the same context menu as on the plan**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0.25 h | — | — | 🤖 | — | — |
-
-💻 **→** Next: F-042-T01 — Right-click in the editor 3D view opens the plan's context menu (Implemented; verification pending).
-
-| | |
-|---|---|
-| **Issue** | Right-click in the editor's 3D view: the same context menu as on the plan. |
-| **Reproduce** | Editor 3D view: right-click a building, another element and empty ground. |
-| **Check** | The same contextual actions as the plan open for the picked element or ground point. |
-
-**Feature steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
-|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-042-t01"></a>F-042-T01 — Right-click in the editor 3D view opens the plan's context menu | 3 h | 0 h | 0.25 h | Implemented; verification pending | editor | PR #363 implements |
-| 🟢 Small | **Total** | 3 h | 0 h (0 of 1 steps recorded) | 0.25 h | 0 of 1 completed | | |
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/F-042.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: F-042-T01: PR #363 implements. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-10-31 |
-| Verification | Pending |
-| Reviewed | 2026-10-31 |
-
-</details>
-
----
-
-### <a id="f-097"></a>[✨ F-097](#top)
-
-**Reconcile Harness 14.2.1 -> 14.2.2**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0 h | — | — | — | — | — |
-
-💻 **→** Next: all steps closed; verify and close the record.
-
-| | |
-|---|---|
-| **Issue** | Harness v14.2.2 (2026-12-14) is a patch, released at agent speed: the copied tools/merge-when-green.mjs regenerates the archive recap in a merge train (B-177, which broke Bricks train #384) and, in an Angular project, tools/check-conventions.mjs skips files git ignores (B-176). This repository is on 14.2.1 |
-| **Reproduce** | node tools/check-harness.mjs lists the copied files to update |
-| **Check** | check-harness --strict matches v14.2.2; checks and CI green |
-
-**Feature steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | PRs |
-|---|---|---|---|---|---|---|
-| — | **Total** | — | 0 h (0 of 1 steps recorded) | 0 h | 1 of 1 completed | |
-
-<details><summary>Done steps (1)</summary>
-
-| Effort | Step | Estimate | Actual | Status | PRs |
-|---|---|---|---|---|---|
-| — | <a id="f-097-t01"></a>F-097-T01 — Copy the changed files from v14.2.2 and move the stamp | — | 0 h | Completed | PR #335 recorded; PR #338 derived closing 2026-12-16 |
-
-</details>
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/F-097.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: F-097-T01: PR #335 recorded; PR #338 derived closing 2026-12-16. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-12-14 |
-| Verification | Pending |
-| Reviewed | 2026-12-14 |
-
-</details>
-
----
-
-### <a id="f-100"></a>[✨ F-100](#top)
-
-**Reconcile 🦺 Harness 14.11.0 to 14.13.0**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0.5 h | — | — | 🤖 | — | — |
-
-💻 **→** Next: F-100-T02 — Harness 14.13.0 to 14.14.0: cleaning up worktrees loses no commit (Implemented; verification pending).
-
-| | |
-|---|---|
-| **Issue** | 🦺 Harness 14.13.0 is prepared: a safer lander and sweep, records-only PRs that skip the heavy CI steps, and a check:freshness that knows an old checkout. OpenBando is on 14.11.0. |
-| **Reproduce** | Once v14.13.0 is tagged, npm run check:freshness lists the template files changed since v14.11.0. |
-| **Check** | check-harness --strict matches v14.13.0: every copied file byte-identical with the tag, adapted files carry the template diff with every project line kept; checks and CI green. |
-
-**Feature steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
-|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-100-t02"></a>F-100-T02 — Harness 14.13.0 to 14.14.0: cleaning up worktrees loses no commit | — | 0 h | 0.5 h | Implemented; verification pending | maintenance | PR #368 recorded |
-| 🟢 Small | **Total** | — | 0 h (0 of 2 steps recorded) | 0.5 h | 1 of 2 completed | | |
-
-<details><summary>Done steps (1)</summary>
-
-| Effort | Step | Estimate | Actual | Status | PRs |
-|---|---|---|---|---|---|
-| — | <a id="f-100-t01"></a>F-100-T01 — Copy the changed files from v14.13.0, reconcile the adapted ones and move the stamp | — | 0 h | Completed | PR #355 recorded; PR #366 derived closing 2026-12-23 |
-
-</details>
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/F-100.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: F-100-T01: PR #355 recorded; PR #366 derived closing 2026-12-23 · F-100-T02: PR #368 recorded. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-12-22 |
-| Verification | Pending |
-| Reviewed | 2026-12-22 |
-
-</details>
-
----
-
 ### <a id="f-039"></a>[✨ F-039](#top)
 
 **Coverage of the browser tests in the coverage table**
@@ -1348,6 +1053,55 @@ Current work ledger, reviewed 22 December 2026 against main `573e68d` (#343, mer
 | Opened | 2026-10-30 |
 | Verification | Pending |
 | Reviewed | 2026-11-26 |
+
+</details>
+
+---
+
+### <a id="f-041"></a>[✨ F-041](#top)
+
+**Align a replay to the model automatically, with a confidence level**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔹 P3 | 🟡 Medium | 4 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: F-041-T02 — Measure learned image features in place of edges on the three moments (Planned).
+
+| | |
+|---|---|
+| **Issue** | Align a replay to the model automatically, with a confidence level. |
+| **Reproduce** | Demo flight: inspect solid-crossing stretches; measure local vision candidates at 0:27.6, 1:13.1 and 1:35.9. |
+| **Check** | Detector lists and seeks to suspect stretches; learned-feature experiment meets the recorded ~3 m criterion before any alignment button ships. |
+
+**Feature steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟡 Medium | <a id="f-041-t02"></a>F-041-T02 — Measure learned image features in place of edges on the three moments | 4 h | 0 h | 4 h | Planned | replay | — |
+| 🟡 Medium | **Total** | 8 h | 0 h (0 of 2 steps recorded) | 4 h | 1 of 2 completed | | |
+
+<details><summary>Done steps (1)</summary>
+
+| Effort | Step | Estimate | Actual | Status | PRs |
+|---|---|---|---|---|---|
+| — | <a id="f-041-t01"></a>F-041-T01 — Collision detector for a replay: moments inside a solid, one click to fix | 4 h | 0 h | Completed | PR #361 detector and list; PR #369 closing sweep 2026-12-23 |
+
+</details>
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/F-041.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: F-041-T01: PR #361 detector and list; PR #369 closing sweep 2026-12-23. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-10-30 |
+| Verification | Pending |
+| Reviewed | 2026-12-22 |
 
 </details>
 
@@ -1397,89 +1151,6 @@ Current work ledger, reviewed 22 December 2026 against main `573e68d` (#343, mer
 | Opened | 2026-11-26 |
 | Verification | Pending |
 | Reviewed | 2026-12-21 |
-
-</details>
-
----
-
-### <a id="f-099"></a>[✨ F-099](#top)
-
-**A PR that changes only records skips the heavy CI steps**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔹 P3 | 🟡 Medium | 2 h | `project-harness:F-164-T01` | — | 🤖 | — | — |
-
-💻 **→** Next: F-099-T01 — A PR that changes only records skips the heavy CI steps (Implemented; verification pending).
-
-| | |
-|---|---|
-| **Issue** | CI runs every step on every PR (53 min, 6 jobs, median of eight runs on 2026-12-22), also when only records changed: the verification planner is off here. Owner 2026-12-22 in chat, about running only the tests a change needs: "shouldnt have been already ??", then "on on all". |
-| **Reproduce** | Open a PR that changes only docs/work/**: every test step runs. |
-| **Check** | A records-only PR skips the heavy steps, says so in the job summary and still reports every check under its own name; any other change, a train, a push to main and a failed plan run everything. |
-
-**Feature steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
-|---|---|---|---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="f-099-t01"></a>F-099-T01 — A PR that changes only records skips the heavy CI steps | — | 0 h | 2 h | Implemented; verification pending | `project-harness:F-164-T01` | — | maintenance | PR #345 recorded; PR #355 recorded |
-| 🟡 Medium | **Total** | — | 0 h (0 of 1 steps recorded) | 2 h | 0 of 1 completed | | | | |
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/F-099.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: F-099-T01: PR #345 recorded; PR #355 recorded. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-12-22 |
-| Verification | Pending |
-| Reviewed | 2026-12-22 |
-
-</details>
-
----
-
-### <a id="f-041"></a>[✨ F-041](#top)
-
-**Align a replay to the model automatically, with a confidence level**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🔴 Large | 4.25 h | — | — | 🤖 | — | — |
-
-💻 **→** Next: F-041-T01 — Collision detector for a replay: moments inside a solid, one click to fix (Implemented; verification pending).
-
-| | |
-|---|---|
-| **Issue** | Align a replay to the model automatically, with a confidence level. |
-| **Reproduce** | Demo flight: inspect solid-crossing stretches; measure local vision candidates at 0:27.6, 1:13.1 and 1:35.9. |
-| **Check** | Detector lists and seeks to suspect stretches; learned-feature experiment meets the recorded ~3 m criterion before any alignment button ships. |
-
-**Feature steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
-|---|---|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-041-t01"></a>F-041-T01 — Collision detector for a replay: moments inside a solid, one click to fix | 4 h | 0 h | 0.25 h | Implemented; verification pending | — | [F-041-T02](#f-041-t02) | replay | PR #361 detector and list |
-| 🟡 Medium | <a id="f-041-t02"></a>F-041-T02 — Measure learned image features in place of edges on the three moments | 4 h | 0 h | 4 h | Planned | [F-041-T01](#f-041-t01) | — | replay | — |
-| 🔴 Large | **Total** | 8 h | 0 h (0 of 2 steps recorded) | 4.25 h | 0 of 2 completed | | | | |
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/F-041.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: F-041-T01: PR #361 detector and list. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-10-30 |
-| Verification | Pending |
-| Reviewed | 2026-12-22 |
 
 </details>
 
