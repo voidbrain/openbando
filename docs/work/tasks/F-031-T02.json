@@ -9,7 +9,8 @@
     "check:media reports both sets current on the merged PR"
   ],
   "dependsOn": [
-    "F-031-T01"
+    "F-031-T01",
+    "F-031-T03"
   ],
   "resources": [
     "docs/guide/**",
@@ -41,5 +42,11 @@
   "category": "code",
   "areas": [
     "replay"
+  ],
+  "prs": [
+    {
+      "pr": 370,
+      "note": "recorded"
+    }
   ]
 }

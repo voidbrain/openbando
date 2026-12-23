@@ -2,11 +2,12 @@
   "version": 1,
   "id": "F-021-T02",
   "parent": "F-021",
-  "title": "Owner checks the three take-off pad fixes on the live site",
+  "title": "Agent checks the three take-off pad fixes on the live site",
   "goal": "See on the live site that the take-off pad previews its move in 3D, is dragged by itself and stays visible on the greenhouse",
   "status": "planned",
   "acceptance": [
-    "The owner's dated reply: the pad moves with the pointer in 3D, is grabbed directly, and stays visible on the greenhouse"
+    "The owner's dated reply: the pad moves with the pointer in 3D, is grabbed directly, and stays visible on the greenhouse",
+    "2026-12-23 (owner-step check): the steps on the linked page need no person, no private flight and no device: an agent runs docs/owner-checks.md, \"F-021 take-off pad dragged in 3D\", on the live site in headless Chrome, with a picture of each step"
   ],
   "dependsOn": [
     "F-021-T01"
@@ -26,22 +27,23 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "0.25 h owner",
-    "basis": "Three looks in the editor. Estimated 2026-12-22. Not a measurement.",
-    "reviewed": "2026-12-22",
-    "agentHours": 0,
-    "ownerHours": 0.25,
-    "ownerKind": "procedure"
+    "estimate": "0.5 h agent",
+    "basis": "Three looks in the editor. Estimated 2026-12-22. Not a measurement. 2026-12-23: owner step turned into agent work, estimated. Not a measurement.",
+    "reviewed": "2026-12-23",
+    "agentHours": 0.5
   },
-  "category": "owner-check",
+  "category": "evaluation",
   "prs": [
     {
       "pr": 360,
+      "note": "recorded"
+    },
+    {
+      "pr": 370,
       "note": "recorded"
     }
   ],
   "areas": [
     "editor"
-  ],
-  "ownerLink": "docs/owner-checks.md#f-021-take-off-pad-dragged-in-3d"
+  ]
 }
