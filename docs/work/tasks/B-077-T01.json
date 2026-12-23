@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "id": "B-077-T01",
+  "parent": "B-077",
+  "title": "Let the column case click only in a drawn, recentred view",
+  "goal": "Let the column case click only in a drawn, recentred view",
+  "status": "implemented",
+  "acceptance": [
+    "The case passes 20 times in a row, alone and under load, with its assertions and timeouts unchanged"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "e2e/context-menu-3d.e2e.ts",
+    "docs/work/records/B-077.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0 remaining",
+    "basis": "Estimated 2026-12-22 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-22",
+    "agentHours": 0,
+    "baselineAgentHours": 0.5,
+    "estimateAgentHours": 0.5
+  },
+  "category": "code",
+  "prs": [
+    {
+      "pr": 375,
+      "note": "implemented"
+    }
+  ],
+  "areas": [
+    "editor"
+  ]
+}

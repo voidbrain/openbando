@@ -481,13 +481,13 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟢 Small | 0.5 h | — | — | 🤖 | — | — |
+| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: B-075-T01 — Find why the debug readout is missing after a floor click (Planned).
+💻 **→** Next: B-075-T01 — Find why the debug readout is missing after a floor click (Implemented; verification pending).
 
 | | |
 |---|---|
-| **Issue** | The browser test for the basement controls fails now and then: after a click on the floor with Debug coordinates on, the readout never appears. Seen on a loaded Mac only; whether the test or the editor loses the click is not known yet |
+| **Issue** | The browser test for the basement controls fails now and then: after a click on the floor with Debug coordinates on, the readout never appears. Seen on a loaded Mac only. The editor loses the click (see Notes) |
 | **Reproduce** | Run e2e/editor-regressions.e2e.ts with -g basement.controls --repeat-each=3: on 2026-12-22 one run in three failed at line 162 with main's code (bcb9e0a) and one in three with F-042-T01's change; the machine's load was above 50 |
 | **Check** | The cause is named, and the test passes 10 times in a row with its assertions and timeouts unchanged |
 
@@ -495,8 +495,8 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
 |---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="b-075-t01"></a>B-075-T01 — Find why the debug readout is missing after a floor click | — | 0 h | 0.5 h | Planned | editor | PR #363 recorded |
-| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0.5 h | 0 of 1 completed | | |
+| 🟢 Small | <a id="b-075-t01"></a>B-075-T01 — Find why the debug readout is missing after a floor click | 0.5 h | 0 h | 0 h | Implemented; verification pending | editor | PR #363 recorded; PR #375 recorded |
+| 🟢 Small | **Total** | 0.5 h | 0 h (0 of 1 steps recorded) | 0 h | 0 of 1 completed | | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -505,7 +505,7 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: B-075-T01: PR #363 recorded. — |
+| PR / evidence | Steps: B-075-T01: PR #363 recorded; PR #375 recorded. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-22 |
@@ -547,6 +547,47 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 | Field | Value |
 |---|---|
 | PR / evidence | Steps: B-076-T01: PR #362 recorded. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-22 |
+| Verification | Pending |
+| Reviewed | 2026-12-22 |
+
+</details>
+
+---
+
+### <a id="b-077"></a>[🐞 B-077](#top)
+
+**The browser test for a column's right-click menu clicks before the 3D view has recentred**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: B-077-T01 — Let the column case click only in a drawn, recentred view (Implemented; verification pending).
+
+| | |
+|---|---|
+| **Issue** | e2e/context-menu-3d.e2e.ts, the column case: after the roof is clicked the 3D view recentres on the building in the next frame, and the other column is at the test's point only in that view. A fast run right-clicks in the old picture, where that point is the building's floor, and gets the building's menu. The app acts on what it shows; the test is at fault |
+| **Reproduce** | npx playwright test context-menu-3d -g 'on a column' --repeat-each=15, one worker: on 2026-12-22 every one of 11 runs with main's code failed at the second 'Column' (Received: Shed). CI passed |
+| **Check** | The case passes 20 times in a row, alone and under load, with its assertions and timeouts unchanged |
+
+**Steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="b-077-t01"></a>B-077-T01 — Let the column case click only in a drawn, recentred view | 0.5 h | 0 h | 0 h | Implemented; verification pending | editor | PR #375 implemented |
+| 🟢 Small | **Total** | 0.5 h | 0 h (0 of 1 steps recorded) | 0 h | 0 of 1 completed | | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/B-077.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: B-077-T01: PR #375 implemented. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-22 |
