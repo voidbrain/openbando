@@ -598,6 +598,47 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 ---
 
+### <a id="b-081"></a>[🐞 B-081](#top)
+
+**One of the four browser test parts takes two to three times as long as the others**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔹 P3 | 🟢 Small | 1 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: B-081-T01 — Share the browser tests over the four parts by their time (Planned).
+
+| | |
+|---|---|
+| **Issue** | Playwright splits the 86 browser tests evenly by number, in file name order, so the longest ones (showcase, takeoff-pad-3d, takeoff-pad, warehouse-visual, studio-layout) all run in part 4. A pull request waits for that part. |
+| **Reproduce** | Five full pull request runs of 2026-12-22 and 23 (main runs no browser tests): part 4 took 24, 15, 24, 21 and 24 minutes, the others 6 to 17. In #371, part 4 took 25 minutes and the others 8 to 10; its log shows 24.2 minutes for 21 tests. |
+| **Check** | In three full runs in a row no part takes more than 1.5 times the shortest one, and the four parts together still run every test once. |
+
+**Steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="b-081-t01"></a>B-081-T01 — Share the browser tests over the four parts by their time | — | 0 h | 1 h | Planned | maintenance | PR #372 recorded |
+| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 1 h | 0 of 1 completed | | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/B-081.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: B-081-T01: PR #372 recorded. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-23 |
+| Verification | Pending |
+| Reviewed | 2026-12-23 |
+
+</details>
+
+---
+
 ### <a id="b-071"></a>[🐞 B-071](#top)
 
 **The push guard is not installed in the owner's clone**
