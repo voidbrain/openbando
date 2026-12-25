@@ -738,9 +738,10 @@ export const IT: Readonly<Record<string, string>> = {
     'Non c’è spazio per alberi lì (o il tratto era troppo corto).',
   'Fence': 'Recinzione',
   'Fence options': 'Opzioni di Recinzione',
-  'Drag to draw a free-standing wall or fence': 'Trascina per disegnare un muro o una recinzione',
-  'Drag to draw a free-standing wall or fence. Select it to edit height or drag its ends.':
-    'Trascina per disegnare un muro o una recinzione. Selezionalo per cambiare l’altezza o trascinarne le estremità.',
+  'Click both ends, or drag, to draw a free-standing wall or fence':
+    'Clicca le due estremità, o trascina, per disegnare un muro o una recinzione',
+  'Click both ends, or drag, to draw a free-standing wall or fence. Select it to edit height or drag its ends.':
+    'Clicca le due estremità, o trascina, per disegnare un muro o una recinzione. Selezionalo per cambiare l’altezza o trascinarne le estremità.',
   'Material': 'Materiale',
   'Material: {0}': 'Materiale: {0}',
   'Masonry wall': 'Muro in muratura',
@@ -755,10 +756,10 @@ export const IT: Readonly<Record<string, string>> = {
   'Chain-link fence': 'Rete metallica',
   'Road': 'Strada',
   'Road options': 'Opzioni di Strada',
-  'Drag along the way: a road, track, path or railway laid on the ground':
-    'Trascina lungo il tracciato: strada, sterrato, sentiero o ferrovia sul terreno',
-  'Drag along the way. Select a road to change its kind, width or surface.':
-    'Trascina lungo il tracciato. Seleziona una strada per cambiarne tipo, larghezza o fondo.',
+  'Click both ends, or drag along the way: a road, track, path or railway laid on the ground':
+    'Clicca le due estremità, o trascina lungo il tracciato: strada, sterrato, sentiero o ferrovia sul terreno',
+  'Click both ends for a straight road, or drag along the way. Select a road to change its kind, width or surface.':
+    'Clicca le due estremità per una strada dritta, o trascina lungo il tracciato. Seleziona una strada per cambiarne tipo, larghezza o fondo.',
   'Drag along the way to draw a road.': 'Trascina lungo il tracciato per disegnare una strada.',
   'Kind: {0}': 'Tipo: {0}',
   'Kind': 'Tipo',
@@ -858,8 +859,8 @@ export const IT: Readonly<Record<string, string>> = {
   'Tunnel options': 'Opzioni di Tunnel',
   'Drag a tunnel (or a room) under the ground; it opens where the ground is cut':
     'Trascina un tunnel (o una stanza) sotto terra; si apre dove il terreno è tagliato',
-  'Drag from one end of the tunnel to the other. It opens where the ground is between its floor and ceiling: lower the ground at its ends with Terrain to make the mouths.':
-    'Trascina da un’estremità del tunnel all’altra. Si apre dove il terreno sta tra pavimento e soffitto: abbassa il terreno alle estremità con Terreno per fare gli imbocchi.',
+  'Click both ends of the tunnel, or drag from one to the other. It opens where the ground is between its floor and ceiling: lower the ground at its ends with Terrain to make the mouths.':
+    'Clicca le due estremità del tunnel, o trascina dall’una all’altra. Si apre dove il terreno sta tra pavimento e soffitto: abbassa il terreno alle estremità con Terreno per fare gli imbocchi.',
   'What: {0}': 'Cosa: {0}',
   'Room': 'Stanza',
   'Section: {0}': 'Sezione: {0}',
@@ -964,8 +965,12 @@ export const IT: Readonly<Record<string, string>> = {
     'Disegna il contorno a mano (uno stagno, una vasca), o lungo una linea centrale (un canale, un fosso)',
   'Width of the canal, metres': 'Larghezza del canale, metri',
   'Drag along the course of the canal.': 'Trascina lungo il percorso del canale.',
-  'Drag along the course of a canal or ditch: the water follows the line at the width above. Select it (click its edge) to change it.':
-    'Trascina lungo il percorso di un canale o di un fosso: l’acqua segue la linea alla larghezza indicata. Selezionala (clicca il bordo) per cambiarla.',
+  'Click both ends inside the building, or drag, to draw an interior wall.':
+    'Clicca le due estremità dentro l’edificio, o trascina, per disegnare un muro interno.',
+  'Click both ends of the bridge, or drag from one to the other. Select it to change height, width, style.':
+    'Clicca le due estremità del ponte, o trascina dall’una all’altra. Selezionalo per cambiarne altezza, larghezza e stile.',
+  'Click both ends of a canal or ditch, or drag along its course: the water follows the line at the width above. Select it (click its edge) to change it.':
+    'Clicca le due estremità di un canale o di un fosso, o trascina lungo il percorso: l’acqua segue la linea alla larghezza indicata. Selezionala (clicca il bordo) per cambiarla.',
   'Draw the outline by hand. Select it (click its edge, or in ☰ Elements) to change it or delete it.':
     'Disegna il contorno a mano. Selezionalo (clicca il bordo, o in ☰ Elementi) per cambiarlo o eliminarlo.',
   'Merge overlapping': 'Unisci sovrapposte',

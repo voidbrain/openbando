@@ -114,12 +114,13 @@ import { ElementPreview } from './element-preview';
 import { ToolIcon } from './tool-icon';
 import type { SiteContext, SitePick } from '../../three/site-view';
 import { pickKey } from '../../three/site-pick';
-import { SiteView } from './site-view';
+import { SiteView, type GroundPointer } from './site-view';
 import { CameraCompass } from '../widgets/camera-compass';
 import { TourService } from '../../services/tour.service';
 import type { PreviewTarget } from '../../three/element-preview';
 import { polyPts, type Drag, type EditorHost, type Handle, type Pick, type Tool } from './editor/editor-host';
 import { LayerTool } from './editor/layer-tool';
+import { LineGesture } from './editor/line-gesture';
 import { MeasureTool } from './editor/measure-tool';
 import { BlockTool } from './editor/block-tool';
 import { ToolbarDock } from './editor/toolbar-dock';
@@ -380,7 +381,7 @@ export class BandoEditor {
       group: 'fence',
       name: 'Fence',
       color: '#ff9f43',
-      hint: 'Drag to draw a free-standing wall or fence',
+      hint: 'Click both ends, or drag, to draw a free-standing wall or fence',
       where: 'out',
     },
     {
@@ -389,7 +390,7 @@ export class BandoEditor {
       group: 'layers',
       name: 'Road',
       color: '#b0b8c9',
-      hint: 'Drag along the way: a road, track, path or railway laid on the ground',
+      hint: 'Click both ends, or drag along the way: a road, track, path or railway laid on the ground',
       where: 'out',
     },
     {
@@ -883,6 +884,7 @@ export class BandoEditor {
     // the brush's area, as the plan draws it
     if (d?.t === 'scatter')
       return { pts: areaOf(this.scatterMode(), d.pts, this.scatterWidth()), closed: true, color: this.tc('scatter') };
+    if (d?.t === 'layer' && this.lineContext()) return { pts: d.pts, color: this.tc(this.tool()) };
     if (d?.t !== 'fenceDraw' && d?.t !== 'bridgeDraw' && d?.t !== 'under') return null;
     return {
       pts: [d.a, d.b],
@@ -1272,7 +1274,7 @@ export class BandoEditor {
       return 'Click the map to place it, facing the way set in the options. Select it to move or turn it.';
     if (t === 'structure')
       return this.structKind() === 'bridge'
-        ? 'Drag from one end of the bridge to the other. Select it to change height, width, style.'
+        ? 'Click both ends of the bridge, or drag from one to the other. Select it to change height, width, style.'
         : 'Click to place it. Select it to change height and size; drag to move.';
     if (t === 'building')
       return this.buildKind() === 'greenhouse'
@@ -1282,7 +1284,8 @@ export class BandoEditor {
       return this.b()
         ? `Click a touching building to merge it into “${this.b()!.name}”.`
         : 'Click the building to keep, then the one to merge into it.';
-    if (t === 'fence') return 'Drag to draw a free-standing wall or fence. Select it to edit height or drag its ends.';
+    if (t === 'fence')
+      return 'Click both ends, or drag, to draw a free-standing wall or fence. Select it to edit height or drag its ends.';
     if (t === 'void') return 'Drag a hole in the selected floor (on the ground floor tick “water” for a basin).';
     if (t === 'column') return 'Click inside the building to place a column on this floor; drag to move.';
     if (t === 'cut' || t === 'wing')
@@ -1296,13 +1299,14 @@ export class BandoEditor {
     if (t === 'tunnel')
       return (
         (this.under.kind() === 'tunnel'
-          ? 'Drag from one end of the tunnel to the other.'
+          ? 'Click both ends of the tunnel, or drag from one to the other.'
           : 'Drag a rectangle: a room under the ground (a bunker, a basement).') +
         ' It opens where the ground is between its floor and ceiling: lower the ground at its ends with Terrain to make the mouths.'
       );
-    if (t === 'road') return 'Drag along the way. Select a road to change its kind, width or surface.';
+    if (t === 'road')
+      return 'Click both ends for a straight road, or drag along the way. Select a road to change its kind, width or surface.';
     if (t === 'water' && this.layers.waterMode() === 'line')
-      return 'Drag along the course of a canal or ditch: the water follows the line at the width above. Select it (click its edge) to change it.';
+      return 'Click both ends of a canal or ditch, or drag along its course: the water follows the line at the width above. Select it (click its edge) to change it.';
     if (t === 'surface' || t === 'water')
       return `Draw the outline by hand. Select it (click its edge, or in ☰ Elements) to change it or delete it.`;
     if (t === 'terrain')
@@ -1340,7 +1344,9 @@ export class BandoEditor {
     if (t === 'door' || t === 'window')
       return this.b() ? `Click a wall of “${this.b()!.name}” to add a ${t}.` : 'Select a building first.';
     if (t === 'wall')
-      return this.b() ? 'Drag inside the building to draw an interior wall.' : 'Select a building first.';
+      return this.b()
+        ? 'Click both ends inside the building, or drag, to draw an interior wall.'
+        : 'Select a building first.';
     if (t === 'measure')
       return 'Click points: each one continues the chain (B of one is A of the next); click the same point twice, Esc or right-click to stop. Click a line to select it, drag to move it, Delete removes it.';
     if (this.indoor())
@@ -1376,6 +1382,20 @@ export class BandoEditor {
   protected readonly under = new UndergroundTool(this.host);
   protected readonly terrain = new TerrainTool(this.host);
   protected readonly measure = new MeasureTool(this.host);
+  /** What a line tool draws, and where: a line waiting for its second click is dropped when this changes. */
+  private readonly lineContext = computed(() => {
+    const t = this.tool();
+    const lines =
+      t === 'fence' ||
+      t === 'wall' ||
+      t === 'road' ||
+      (t === 'water' && this.layers.waterMode() === 'line') ||
+      (t === 'tunnel' && this.under.kind() === 'tunnel') ||
+      (t === 'structure' && this.structKind() === 'bridge');
+    if (!lines || this.mode() !== 'model' || this.debugMode() || this.pinMode() || this.blocks.armed()) return null;
+    return t === 'wall' ? `wall ${this.b()?.id} ${this.basementFocus() ? 'basement' : this.level()}` : t;
+  });
+  private readonly line = new LineGesture(this.host, this.lineContext);
   protected readonly measures3d = computed(() => {
     const chain = this.measure.chain();
     const selected = this.measure.sel(),
@@ -1538,6 +1558,10 @@ export class BandoEditor {
       if (!visible.some((x) => x.id === t)) untracked(() => this.tool.set('select'));
     });
     effect(() => {
+      this.lineContext();
+      untracked(() => this.line.cancelIfLeft());
+    });
+    effect(() => {
       const p = this.studio.focus();
       if (!p || !this.mapOn()) return;
       untracked(() => {
@@ -1644,6 +1668,8 @@ export class BandoEditor {
         // except sculpting, where the right button lowers the ground
         if (ev.button === 2 && !this.view3d() && !(this.tool() === 'terrain' && this.terrain.op() === 'sculpt'))
           ev.stopPropagation();
+        // the second click of a line ends it there, whatever is drawn under the pointer
+        else if (this.line.waiting() && this.svgEl()?.nativeElement.contains(ev.target as Node)) this.bgDown(ev);
       },
       true,
     );
@@ -1992,11 +2018,20 @@ export class BandoEditor {
     this.wrapEl().nativeElement.focus({ preventScroll: true });
     this.gestureStarted = false;
     this.warned = false;
+    this.line.press(e);
   }
 
   protected bgDown(e: PointerEvent): void {
     // Inner SVG elements delegate here too; never process the same click again on the SVG root.
     e.stopPropagation();
+    this.line.cancelIfLeft();
+    if (this.line.waiting()) {
+      if (e.ctrlKey) return; // a Mac's right click: the menu event that follows cancels the line
+      this.capture(e);
+      this.line.end();
+      this.move(e);
+      return;
+    }
     if (this.debugMode()) {
       this.debugAt(this.toWorld(e));
       return;
@@ -2578,22 +2613,23 @@ export class BandoEditor {
   }
 
   /** A drag / click on the ground in 3D with a tool active: the same code path as in 2D, with the ground point as the pointer. */
-  protected onGround3d(g: { phase: 'down' | 'move' | 'up' | 'hover'; x: number; z: number }): void {
+  protected onGround3d(g: GroundPointer): void {
     if (this.debugMode()) {
       if (g.phase === 'down') this.debugAt(g);
       return;
     }
-    if (g.phase === 'hover') {
+    if (g.phase === 'hover' && !this.line.waiting()) {
       this.hover.set({ x: g.x, z: g.z }); // the height readout and the brush ring follow the pointer
       if (this.tool() === 'measure' && this.measure.chain().a)
         this.measure.hover.set(this.measure.point({ x: g.x, z: g.z }));
       return;
     }
     const fake = {
-      clientX: 0,
-      clientY: 0,
+      clientX: g.clientX,
+      clientY: g.clientY,
       pointerId: 1,
       shiftKey: false,
+      ctrlKey: g.ctrlKey,
       button: 0,
       currentTarget: null,
       stopPropagation: () => undefined,
@@ -2608,8 +2644,8 @@ export class BandoEditor {
     this.world3d = { x: g.x, z: g.z };
     try {
       if (g.phase === 'down') this.bgDown(fake);
-      else if (g.phase === 'move') this.move(fake);
-      else this.up(fake);
+      else if (g.phase === 'up') this.up(fake);
+      else this.move(fake);
     } finally {
       this.world3d = null;
     }
@@ -3010,8 +3046,9 @@ export class BandoEditor {
       if (this.tool() === 'measure') this.measure.hover.set(this.measure.point(this.toWorld(e)));
       return;
     }
+    this.line.track(e);
     // a drag whose button was released elsewhere (a right-click menu, a lost pointer-up) must not keep following the pointer
-    if (e.buttons === 0 && e.pointerType === 'mouse' && !this.world3d) {
+    if (e.buttons === 0 && e.pointerType === 'mouse' && !this.world3d && !this.line.waiting()) {
       if (d.t === 'sculpt') this.terrain.sculptUp();
       this.drag.set(null);
       this.dragPlacement.set(null);
@@ -3223,6 +3260,10 @@ export class BandoEditor {
         this.drag.set({ ...d, b: { x: snap(p.x, 0.5), z: snap(p.z, 0.5) } });
         break;
       case 'layer': {
+        if (this.line.straight()) {
+          this.drag.set({ ...d, pts: [d.pts[0]!, p] });
+          break;
+        }
         const last = d.pts[d.pts.length - 1]!;
         if (Math.hypot(p.x - last.x, p.z - last.z) * this.ppm() >= 4) this.drag.set({ ...d, pts: [...d.pts, p] });
         break;
@@ -3384,6 +3425,7 @@ export class BandoEditor {
 
   protected up(e: PointerEvent): void {
     const d = this.drag();
+    if (this.line.hold(d, e)) return;
     this.drag.set(null);
     this.magnetHit.set(false);
     this.dragPlacement.set(null);
@@ -3654,6 +3696,7 @@ export class BandoEditor {
       this.measure.endChain();
       return;
     }
+    if (this.line.cancel()) return; // and so does one while a line waits for its second click
     const at = under();
     const items = at ? this.ctxItems(...at) : [];
     if (!items.length) return;
