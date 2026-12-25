@@ -4,9 +4,10 @@
   "parent": "B-078",
   "title": "Give a structure's height its own range",
   "goal": "Give a structure's height its own range",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
-    "A structure gets the height asked for, within a range that fits structures; doors and windows keep theirs; a test covers both"
+    "A structure gets the height asked for, within a range that fits structures; doors and windows keep theirs; a test covers both",
+    "2026-12-24, closed (derived closing, F-034-T02): #365 merged 2026-12-22 and #374 merged 2026-12-23, on green CI; validation automated"
   ],
   "dependsOn": [],
   "resources": [
@@ -42,6 +43,10 @@
     {
       "pr": 374,
       "note": "recorded"
+    },
+    {
+      "pr": 376,
+      "note": "derived closing 2026-12-24"
     }
   ],
   "areas": [
