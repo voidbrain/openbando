@@ -21,6 +21,15 @@
     "typescript"
   ],
   "privacy": "Neutral repository fixtures only; no private flights, coordinates or addresses",
+  "history": [
+    {
+      "date": "2026-12-25",
+      "text": "Landed in a merge train",
+      "pr": 377,
+      "train": 379,
+      "commit": "749a1eaeeac877bd24c295423e7fd9357f6726ef"
+    }
+  ],
   "validation": [
     "npm test",
     "CI check and e2e jobs"
