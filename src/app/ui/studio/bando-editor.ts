@@ -381,7 +381,7 @@ export class BandoEditor {
       group: 'fence',
       name: 'Fence',
       color: '#ff9f43',
-      hint: 'Drag to draw a free-standing wall or fence',
+      hint: 'Click both ends, or drag, to draw a free-standing wall or fence',
       where: 'out',
     },
     {
@@ -390,7 +390,7 @@ export class BandoEditor {
       group: 'layers',
       name: 'Road',
       color: '#b0b8c9',
-      hint: 'Drag along the way: a road, track, path or railway laid on the ground',
+      hint: 'Click both ends, or drag along the way: a road, track, path or railway laid on the ground',
       where: 'out',
     },
     {
@@ -1274,7 +1274,7 @@ export class BandoEditor {
       return 'Click the map to place it, facing the way set in the options. Select it to move or turn it.';
     if (t === 'structure')
       return this.structKind() === 'bridge'
-        ? 'Drag from one end of the bridge to the other. Select it to change height, width, style.'
+        ? 'Click both ends of the bridge, or drag from one to the other. Select it to change height, width, style.'
         : 'Click to place it. Select it to change height and size; drag to move.';
     if (t === 'building')
       return this.buildKind() === 'greenhouse'
@@ -1284,7 +1284,8 @@ export class BandoEditor {
       return this.b()
         ? `Click a touching building to merge it into “${this.b()!.name}”.`
         : 'Click the building to keep, then the one to merge into it.';
-    if (t === 'fence') return 'Drag to draw a free-standing wall or fence. Select it to edit height or drag its ends.';
+    if (t === 'fence')
+      return 'Click both ends, or drag, to draw a free-standing wall or fence. Select it to edit height or drag its ends.';
     if (t === 'void') return 'Drag a hole in the selected floor (on the ground floor tick “water” for a basin).';
     if (t === 'column') return 'Click inside the building to place a column on this floor; drag to move.';
     if (t === 'cut' || t === 'wing')
@@ -1298,13 +1299,14 @@ export class BandoEditor {
     if (t === 'tunnel')
       return (
         (this.under.kind() === 'tunnel'
-          ? 'Drag from one end of the tunnel to the other.'
+          ? 'Click both ends of the tunnel, or drag from one to the other.'
           : 'Drag a rectangle: a room under the ground (a bunker, a basement).') +
         ' It opens where the ground is between its floor and ceiling: lower the ground at its ends with Terrain to make the mouths.'
       );
-    if (t === 'road') return 'Drag along the way. Select a road to change its kind, width or surface.';
+    if (t === 'road')
+      return 'Click both ends for a straight road, or drag along the way. Select a road to change its kind, width or surface.';
     if (t === 'water' && this.layers.waterMode() === 'line')
-      return 'Drag along the course of a canal or ditch: the water follows the line at the width above. Select it (click its edge) to change it.';
+      return 'Click both ends of a canal or ditch, or drag along its course: the water follows the line at the width above. Select it (click its edge) to change it.';
     if (t === 'surface' || t === 'water')
       return `Draw the outline by hand. Select it (click its edge, or in ☰ Elements) to change it or delete it.`;
     if (t === 'terrain')
@@ -1342,7 +1344,9 @@ export class BandoEditor {
     if (t === 'door' || t === 'window')
       return this.b() ? `Click a wall of “${this.b()!.name}” to add a ${t}.` : 'Select a building first.';
     if (t === 'wall')
-      return this.b() ? 'Drag inside the building to draw an interior wall.' : 'Select a building first.';
+      return this.b()
+        ? 'Click both ends inside the building, or drag, to draw an interior wall.'
+        : 'Select a building first.';
     if (t === 'measure')
       return 'Click points: each one continues the chain (B of one is A of the next); click the same point twice, Esc or right-click to stop. Click a line to select it, drag to move it, Delete removes it.';
     if (this.indoor())
