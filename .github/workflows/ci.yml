@@ -150,6 +150,9 @@ jobs:
       - name: Telemetry bridge answers only OpenBando's pages (B-067)
         run: node --test tools/elrs-bridge.test.mjs
 
+      - name: The map-data proxy limits its requests and its cache (B-068)
+        run: node --test tools/overpass-proxy.test.mjs
+
       - name: Every UI text has its Italian
         run: npm run check:i18n
 
