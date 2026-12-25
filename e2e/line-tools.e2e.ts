@@ -53,6 +53,10 @@ async function openEditor(page: Page): Promise<void> {
     .filter({ hasText: yard.name })
     .getByRole('button', { name: 'Edit', exact: true })
     .click();
+  // the plan opens with the building some 17 pixels wide: twice closer, a line across it is clearly not a click
+  const before = (await building(page)).width;
+  for (let i = 0; i < 2; i++) await page.getByRole('button', { name: 'Zoom in', exact: true }).click();
+  await expect.poll(async () => (await building(page)).width).toBeGreaterThan(before * 3.9);
 }
 
 const editor = (page: Page): Locator => page.locator('app-bando-editor');
@@ -222,6 +226,13 @@ test('a right-click, Esc and another tool each cancel the line waiting for its s
   await pickTool(page, 'fence');
   await page.mouse.move(b.x, b.y, { steps: 4 });
   await expect(preview(page, fence)).toHaveCount(0);
+
+  // Ctrl + click is a Mac's right click: it starts no line
+  await page.keyboard.down('Control');
+  await page.mouse.click(a.x, a.y);
+  await page.keyboard.up('Control');
+  await page.mouse.move(b.x, b.y, { steps: 4 });
+  await expect(preview(page, fence)).toHaveCount(0);
   await expect(made(page, fence)).toHaveCount(0);
 });
 
@@ -286,5 +297,7 @@ for (const t of TOOLS.filter((x) => x.id === 'fence' || x.id === 'road'))
 
     await page.locator('[data-tour="view-2d"]').click();
     await expect(made(page, t)).toHaveCount(2);
-    for (const i of [0, 1]) expect(await width(made(page, t).nth(i))).toBeGreaterThan(20);
+    // both are as long as they were drawn: about half the building, which is 20 m wide
+    const half = (await building(page)).width / 2;
+    for (const i of [0, 1]) expect(await width(made(page, t).nth(i))).toBeGreaterThan(half * 0.7);
   });

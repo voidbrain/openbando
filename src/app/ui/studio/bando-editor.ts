@@ -114,12 +114,13 @@ import { ElementPreview } from './element-preview';
 import { ToolIcon } from './tool-icon';
 import type { SiteContext, SitePick } from '../../three/site-view';
 import { pickKey } from '../../three/site-pick';
-import { SiteView } from './site-view';
+import { SiteView, type GroundPointer } from './site-view';
 import { CameraCompass } from '../widgets/camera-compass';
 import { TourService } from '../../services/tour.service';
 import type { PreviewTarget } from '../../three/element-preview';
 import { polyPts, type Drag, type EditorHost, type Handle, type Pick, type Tool } from './editor/editor-host';
 import { LayerTool } from './editor/layer-tool';
+import { LineGesture } from './editor/line-gesture';
 import { MeasureTool } from './editor/measure-tool';
 import { BlockTool } from './editor/block-tool';
 import { ToolbarDock } from './editor/toolbar-dock';
@@ -883,6 +884,7 @@ export class BandoEditor {
     // the brush's area, as the plan draws it
     if (d?.t === 'scatter')
       return { pts: areaOf(this.scatterMode(), d.pts, this.scatterWidth()), closed: true, color: this.tc('scatter') };
+    if (d?.t === 'layer' && this.lineContext()) return { pts: d.pts, color: this.tc(this.tool()) };
     if (d?.t !== 'fenceDraw' && d?.t !== 'bridgeDraw' && d?.t !== 'under') return null;
     return {
       pts: [d.a, d.b],
@@ -1376,6 +1378,20 @@ export class BandoEditor {
   protected readonly under = new UndergroundTool(this.host);
   protected readonly terrain = new TerrainTool(this.host);
   protected readonly measure = new MeasureTool(this.host);
+  /** What a line tool draws, and where: a line waiting for its second click is dropped when this changes. */
+  private readonly lineContext = computed(() => {
+    const t = this.tool();
+    const lines =
+      t === 'fence' ||
+      t === 'wall' ||
+      t === 'road' ||
+      (t === 'water' && this.layers.waterMode() === 'line') ||
+      (t === 'tunnel' && this.under.kind() === 'tunnel') ||
+      (t === 'structure' && this.structKind() === 'bridge');
+    if (!lines || this.mode() !== 'model' || this.debugMode() || this.pinMode() || this.blocks.armed()) return null;
+    return t === 'wall' ? `wall ${this.b()?.id} ${this.basementFocus() ? 'basement' : this.level()}` : t;
+  });
+  private readonly line = new LineGesture(this.host, this.lineContext);
   protected readonly measures3d = computed(() => {
     const chain = this.measure.chain();
     const selected = this.measure.sel(),
@@ -1538,6 +1554,10 @@ export class BandoEditor {
       if (!visible.some((x) => x.id === t)) untracked(() => this.tool.set('select'));
     });
     effect(() => {
+      this.lineContext();
+      untracked(() => this.line.cancelIfLeft());
+    });
+    effect(() => {
       const p = this.studio.focus();
       if (!p || !this.mapOn()) return;
       untracked(() => {
@@ -1644,6 +1664,8 @@ export class BandoEditor {
         // except sculpting, where the right button lowers the ground
         if (ev.button === 2 && !this.view3d() && !(this.tool() === 'terrain' && this.terrain.op() === 'sculpt'))
           ev.stopPropagation();
+        // the second click of a line ends it there, whatever is drawn under the pointer
+        else if (this.line.waiting() && this.svgEl()?.nativeElement.contains(ev.target as Node)) this.bgDown(ev);
       },
       true,
     );
@@ -1992,11 +2014,20 @@ export class BandoEditor {
     this.wrapEl().nativeElement.focus({ preventScroll: true });
     this.gestureStarted = false;
     this.warned = false;
+    this.line.press(e);
   }
 
   protected bgDown(e: PointerEvent): void {
     // Inner SVG elements delegate here too; never process the same click again on the SVG root.
     e.stopPropagation();
+    this.line.cancelIfLeft();
+    if (this.line.waiting()) {
+      if (e.ctrlKey) return; // a Mac's right click: the menu event that follows cancels the line
+      this.capture(e);
+      this.line.end();
+      this.move(e);
+      return;
+    }
     if (this.debugMode()) {
       this.debugAt(this.toWorld(e));
       return;
@@ -2578,22 +2609,23 @@ export class BandoEditor {
   }
 
   /** A drag / click on the ground in 3D with a tool active: the same code path as in 2D, with the ground point as the pointer. */
-  protected onGround3d(g: { phase: 'down' | 'move' | 'up' | 'hover'; x: number; z: number }): void {
+  protected onGround3d(g: GroundPointer): void {
     if (this.debugMode()) {
       if (g.phase === 'down') this.debugAt(g);
       return;
     }
-    if (g.phase === 'hover') {
+    if (g.phase === 'hover' && !this.line.waiting()) {
       this.hover.set({ x: g.x, z: g.z }); // the height readout and the brush ring follow the pointer
       if (this.tool() === 'measure' && this.measure.chain().a)
         this.measure.hover.set(this.measure.point({ x: g.x, z: g.z }));
       return;
     }
     const fake = {
-      clientX: 0,
-      clientY: 0,
+      clientX: g.clientX,
+      clientY: g.clientY,
       pointerId: 1,
       shiftKey: false,
+      ctrlKey: g.ctrlKey,
       button: 0,
       currentTarget: null,
       stopPropagation: () => undefined,
@@ -2608,8 +2640,8 @@ export class BandoEditor {
     this.world3d = { x: g.x, z: g.z };
     try {
       if (g.phase === 'down') this.bgDown(fake);
-      else if (g.phase === 'move') this.move(fake);
-      else this.up(fake);
+      else if (g.phase === 'up') this.up(fake);
+      else this.move(fake);
     } finally {
       this.world3d = null;
     }
@@ -3010,8 +3042,9 @@ export class BandoEditor {
       if (this.tool() === 'measure') this.measure.hover.set(this.measure.point(this.toWorld(e)));
       return;
     }
+    this.line.track(e);
     // a drag whose button was released elsewhere (a right-click menu, a lost pointer-up) must not keep following the pointer
-    if (e.buttons === 0 && e.pointerType === 'mouse' && !this.world3d) {
+    if (e.buttons === 0 && e.pointerType === 'mouse' && !this.world3d && !this.line.waiting()) {
       if (d.t === 'sculpt') this.terrain.sculptUp();
       this.drag.set(null);
       this.dragPlacement.set(null);
@@ -3223,6 +3256,10 @@ export class BandoEditor {
         this.drag.set({ ...d, b: { x: snap(p.x, 0.5), z: snap(p.z, 0.5) } });
         break;
       case 'layer': {
+        if (this.line.straight()) {
+          this.drag.set({ ...d, pts: [d.pts[0]!, p] });
+          break;
+        }
         const last = d.pts[d.pts.length - 1]!;
         if (Math.hypot(p.x - last.x, p.z - last.z) * this.ppm() >= 4) this.drag.set({ ...d, pts: [...d.pts, p] });
         break;
@@ -3384,6 +3421,7 @@ export class BandoEditor {
 
   protected up(e: PointerEvent): void {
     const d = this.drag();
+    if (this.line.hold(d, e)) return;
     this.drag.set(null);
     this.magnetHit.set(false);
     this.dragPlacement.set(null);
@@ -3654,6 +3692,7 @@ export class BandoEditor {
       this.measure.endChain();
       return;
     }
+    if (this.line.cancel()) return; // and so does one while a line waits for its second click
     const at = under();
     const items = at ? this.ctxItems(...at) : [];
     if (!items.length) return;
