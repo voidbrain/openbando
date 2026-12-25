@@ -358,9 +358,9 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟢 Small | 1 h | — | — | 🤖 | — | — |
+| 🟡 Implemented | 🔹 P3 | 🟢 Small | 1 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: B-068-T01 — Expire the cache, cap it and limit requests in the map-data proxy (Ready).
+💻 **→** Next: B-068-T01 — Expire the cache, cap it and limit requests in the map-data proxy (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -372,7 +372,7 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
 |---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="b-068-t01"></a>B-068-T01 — Expire the cache, cap it and limit requests in the map-data proxy | — | 0 h | 1 h | Ready | maintenance | PR #350 recorded |
+| 🟢 Small | <a id="b-068-t01"></a>B-068-T01 — Expire the cache, cap it and limit requests in the map-data proxy | — | 0 h | 1 h | Implemented; verification pending | maintenance | PR #350 recorded; PR #378 implemented |
 | 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 1 h | 0 of 1 completed | | |
 
 <details>
@@ -382,7 +382,7 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: B-068-T01: PR #350 recorded. — |
+| PR / evidence | Steps: B-068-T01: PR #350 recorded; PR #378 implemented. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-22 |
@@ -1384,9 +1384,9 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🔴 Large | 6 h | — | — | 🤖 | — | — |
+| 🟡 Implemented | 🔹 P3 | 🔴 Large | 6 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: F-043-T01 — Line tools draw by click A, live preview, click B, keeping the drag (Ready).
+💻 **→** Next: F-043-T01 — Line tools draw by click A, live preview, click B, keeping the drag (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -1396,10 +1396,10 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 **Feature steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas |
-|---|---|---|---|---|---|---|
-| 🔴 Large | <a id="f-043-t01"></a>F-043-T01 — Line tools draw by click A, live preview, click B, keeping the drag | 6 h | 0 h | 6 h | Ready | editor |
-| 🔴 Large | **Total** | 6 h | 0 h (0 of 1 steps recorded) | 6 h | 0 of 1 completed | |
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🔴 Large | <a id="f-043-t01"></a>F-043-T01 — Line tools draw by click A, live preview, click B, keeping the drag | 6 h | 0 h | 6 h | Implemented; verification pending | editor | PR #377 implemented |
+| 🔴 Large | **Total** | 6 h | 0 h (0 of 1 steps recorded) | 6 h | 0 of 1 completed | | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -1408,7 +1408,7 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 | Field | Value |
 |---|---|
-| PR / evidence | — |
+| PR / evidence | Steps: F-043-T01: PR #377 implemented. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-10-31 |

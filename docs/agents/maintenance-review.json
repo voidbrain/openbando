@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "reviewed": "2026-12-23T09:18:21.645Z",
+  "reviewed": "2026-12-25T15:52:05.582Z",
   "policy": "bbcee169337c26dac3af0542af1082135546a3a8f9e43505203a9da3b38d64b5",
   "inputs": {
     "AGENTS.md": "ce49f11fbba1335de8fbe0f93355b3f91b3b0df4945b4015e14b814f4d681b09",
@@ -12,7 +12,7 @@
     "docs/agents/areas/buildings.md": "8564f89d44a9ca54d47678dafe3adc4772848936537a0359647c5bde60c2e856",
     "docs/agents/areas/editor-geometry.md": "9ba42f0532e47f2011ba5fac4df0a4ab03718cd7fd295014e7d0e0c2a6740d6f",
     "docs/agents/areas/editor-library.md": "de05bf2a3eb355c35dee6d23e722ab96b0dfc228281baa23b21d8e716dc090bd",
-    "docs/agents/areas/editor.md": "e4e87aa42f7897b807d44ef32f4798827270030a13e71fcbce589b98b32cb246",
+    "docs/agents/areas/editor.md": "abcb8caa2a5929f306a832d6fe0693dcfa64eb3aaf2b50ed8e8ac648954bd59f",
     "docs/agents/areas/flights.md": "89f1986c748960ca3652f62b778eda1685b759f65f4d1c7ae7d99962d158eb38",
     "docs/agents/areas/harness.md": "a2f6236079337840ee27c7f57802a7efc0dc9359a140005ae2a376c9acbf4c2a",
     "docs/agents/areas/languages.md": "3a98ef9574cc79aed940e4eec6e5b04bcefb73732e69d8eb6a8e54645ed83fa9",
@@ -97,6 +97,12 @@
     }
   },
   "outcomes": [
+    {
+      "kind": "rule",
+      "disposition": "implemented",
+      "target": "docs/agents/areas/editor.md",
+      "evidence": "F-043-T01 (2026-12-25): the editor note says every line tool draws by two clicks or by a drag and names the shared gesture; no requirement or safeguard removed. Tests: src/app/ui/studio/editor/line-gesture.spec.ts and e2e/line-tools.e2e.ts."
+    },
     {
       "kind": "rule",
       "disposition": "implemented",
