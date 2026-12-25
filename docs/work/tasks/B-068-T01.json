@@ -4,7 +4,7 @@
   "parent": "B-068",
   "title": "Expire the cache, cap it and limit requests in the map-data proxy",
   "goal": "Expire the cache, cap it and limit requests in the map-data proxy",
-  "status": "ready",
+  "status": "implemented",
   "acceptance": [
     "Expired cache files are deleted, the cache has a size limit, requests are limited per address like ai-proxy.php, the cache folder is not served by the web server, and the header comment says what the host stores"
   ],
@@ -16,6 +16,15 @@
     "bounded-edit"
   ],
   "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "history": [
+    {
+      "date": "2026-12-25",
+      "text": "Landed in a merge train",
+      "pr": 378,
+      "train": 379,
+      "commit": "a1f78a0149b171c89fc624cc5d87572a643411e7"
+    }
+  ],
   "validation": [
     "The checks in AGENTS.md, \"Checks before you finish\"; CI"
   ],
@@ -34,6 +43,10 @@
     {
       "pr": 350,
       "note": "recorded"
+    },
+    {
+      "pr": 378,
+      "note": "implemented"
     }
   ],
   "areas": [

@@ -4,7 +4,7 @@
   "parent": "F-043",
   "title": "Line tools draw by click A, live preview, click B, keeping the drag",
   "goal": "Shared two-click handling for Fence, Wall, Road, Water line, Tunnel and Bridge, with a case per tool and the guide reviewed",
-  "status": "ready",
+  "status": "implemented",
   "acceptance": [
     "A browser case per line tool draws by two clicks and by drag",
     "The guide steps that show these tools are reviewed"
@@ -21,6 +21,15 @@
     "typescript"
   ],
   "privacy": "Neutral repository fixtures only; no private flights, coordinates or addresses",
+  "history": [
+    {
+      "date": "2026-12-25",
+      "text": "Landed in a merge train",
+      "pr": 377,
+      "train": 379,
+      "commit": "749a1eaeeac877bd24c295423e7fd9357f6726ef"
+    }
+  ],
   "validation": [
     "npm test",
     "CI check and e2e jobs"
@@ -42,5 +51,11 @@
   "category": "code",
   "areas": [
     "editor"
+  ],
+  "prs": [
+    {
+      "pr": 377,
+      "note": "implemented"
+    }
   ]
 }

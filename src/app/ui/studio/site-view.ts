@@ -22,6 +22,16 @@ import type { GroundStyle } from '../../three/site-model';
 import type { MeasureViewItem } from '../../three/measure-view';
 import type { BuildingHandle } from '../../three/building-handles';
 
+/** The pointer on the ground (site metres) while a drawing tool is active, and where it is on the screen. */
+export interface GroundPointer {
+  phase: 'down' | 'move' | 'up' | 'hover';
+  x: number;
+  z: number;
+  clientX: number;
+  clientY: number;
+  ctrlKey: boolean;
+}
+
 /** The editor's 3D mode: orbit the site, edit the selected indoor floor and share tool/undo paths with the plan. */
 @Component({
   selector: 'app-site-view',
@@ -122,7 +132,7 @@ export class SiteView {
   readonly speedMax = input(10);
   readonly picked = output<SitePick | null>();
   readonly contexted = output<SiteContext>();
-  readonly ground = output<{ phase: 'down' | 'move' | 'up' | 'hover'; x: number; z: number }>();
+  readonly ground = output<GroundPointer>();
   /** How the terrain is drawn. */
   readonly groundStyle = input<GroundStyle>('natural');
   /** A brush ring on the ground (terrain tools), or none. */
@@ -145,6 +155,10 @@ export class SiteView {
 
   constructor() {
     afterNextRender(() => {
+      // before the renderer's own listeners, which report the ground point of the same event
+      let pointer: Pick<GroundPointer, 'clientX' | 'clientY' | 'ctrlKey'> = { clientX: 0, clientY: 0, ctrlKey: false };
+      for (const type of ['pointerdown', 'pointermove', 'pointerup'] as const)
+        this.cv().nativeElement.addEventListener(type, (e) => (pointer = e));
       try {
         this.r = new SiteViewRenderer(this.cv().nativeElement);
       } catch {
@@ -159,7 +173,10 @@ export class SiteView {
       this.r.groundStyle = untracked(() => this.groundStyle());
       this.r.onPick = (p) => this.picked.emit(p);
       this.r.onContext = (c) => this.contexted.emit(c);
-      this.r.onGround = (phase, x, z) => this.ground.emit({ phase, x, z });
+      this.r.onGround = (phase, x, z) => {
+        const { clientX, clientY, ctrlKey } = pointer;
+        this.ground.emit({ phase, x, z, clientX, clientY, ctrlKey });
+      };
       this.r.onMeasurePick = (index, label) => this.measurePicked.emit({ index, label });
       this.schedule(0);
     });
