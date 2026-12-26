@@ -4,9 +4,10 @@
   "parent": "B-068",
   "title": "Expire the cache, cap it and limit requests in the map-data proxy",
   "goal": "Expire the cache, cap it and limit requests in the map-data proxy",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
-    "Expired cache files are deleted, the cache has a size limit, requests are limited per address like ai-proxy.php, the cache folder is not served by the web server, and the header comment says what the host stores"
+    "Expired cache files are deleted, the cache has a size limit, requests are limited per address like ai-proxy.php, the cache folder is not served by the web server, and the header comment says what the host stores",
+    "2026-12-26, verified on main by a reader who did not build it, closed: tools/overpass-proxy.php; overpass-proxy.test.mjs: expired deleted, size cap, 429 per address, outside web root with deny file. No php on this Mac; the CI log of #378 shows them run, 0 skipped. Header says what is stored."
   ],
   "dependsOn": [],
   "resources": [
@@ -33,10 +34,10 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "1 h agent",
-    "basis": "Estimated 2026-12-22 at agent speed. Not a measurement.",
-    "reviewed": "2026-12-22",
-    "agentHours": 1
+    "estimate": "0 remaining",
+    "basis": "Estimated 2026-12-22 at agent speed. Not a measurement. Closed 2026-12-26 (verification).",
+    "reviewed": "2026-12-26",
+    "agentHours": 0
   },
   "category": "code",
   "prs": [
@@ -47,6 +48,10 @@
     {
       "pr": 378,
       "note": "implemented"
+    },
+    {
+      "pr": 381,
+      "note": "recorded"
     }
   ],
   "areas": [
