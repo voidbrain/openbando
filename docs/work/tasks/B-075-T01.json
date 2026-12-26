@@ -4,9 +4,10 @@
   "parent": "B-075",
   "title": "Find why the debug readout is missing after a floor click",
   "goal": "Find why the debug readout is missing after a floor click",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
-    "The cause is named, and the test passes 10 times in a row with its assertions and timeouts unchanged"
+    "The cause is named, and the test passes 10 times in a row with its assertions and timeouts unchanged",
+    "2026-12-26, verified on main by a reader who did not build it, closed: Cause named in B-075.md (a press before the redraw). e2e/press-after-pick.e2e.ts, four cases; editor-regressions.e2e.ts unchanged by #375. 10 of 10 is recorded in the note, not rerun; CI green."
   ],
   "dependsOn": [],
   "resources": [
@@ -27,8 +28,8 @@
   "effort": {
     "size": "small",
     "estimate": "0 remaining",
-    "basis": "Estimated 2026-12-22 at agent speed. Not a measurement.",
-    "reviewed": "2026-12-22",
+    "basis": "Estimated 2026-12-22 at agent speed. Not a measurement. Closed 2026-12-26 (verification).",
+    "reviewed": "2026-12-26",
     "agentHours": 0,
     "baselineAgentHours": 0.5,
     "estimateAgentHours": 0.5
