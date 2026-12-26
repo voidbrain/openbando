@@ -361,8 +361,7 @@
       "when": [
         "src/app/**/*.ts"
       ],
-      "then": "when coverage changes on purpose (code removed, tests added), refresh the coverage table and its baseline",
-      "run": "npm run coverage",
+      "then": "when coverage changes on purpose (code removed, tests added), refresh the coverage table and its baseline: commit both files from the CI run's coverage-page artifact (npm run coverage alone has no browser tests, so it would drop the Browser and Combined tables)",
       "checked": "CI (fails when a folder drops more than 2 points)"
     },
     {
@@ -550,11 +549,14 @@
     {
       "title": "Code coverage",
       "path": "docs/agents/coverage.md",
-      "about": "unit tests, per folder; browser tests not counted"
+      "about": "per folder: unit tests, browser tests, and both combined"
     }
   ],
   "coverage": {
     "summary": "coverage/openbando/coverage-summary.json",
+    "lcov": "coverage/openbando/lcov.info",
+    "browser": {},
+    "combined": {},
     "folders": [
       "src/app/core/",
       "src/app/three/",

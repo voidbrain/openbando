@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './coverage';
 
 /** A panel expanded near the bottom of the window moves up to fit, and a click inside it never scrolls the page (B-032). */
 test('a panel expanded at the bottom of the window fits, and clicking it does not scroll the page', async ({

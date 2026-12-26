@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Page } from './coverage';
 import { SNIPPETS } from '../src/app/core/tour';
 
 /** What went wrong on the page: uncaught errors, console errors (not failed downloads of map tiles) and tour warnings. */

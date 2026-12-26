@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './coverage';
 
 /** A new bando has a place of its own, even after a hidden one was open, and Generate waits until it is chosen. */
 test('New bando after a hidden one shows the map and waits for a place', async ({ page }) => {

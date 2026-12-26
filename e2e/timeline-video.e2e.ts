@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './coverage';
 /** Timeline drags move the video with the replay, paused and playing (B-040). A browser that drops a seek is covered by
  * the stalled-seek case in services.spec.ts; this guards the ordinary path with the real demo flight and video. */
 test('timeline drags move the video with the replay', async ({ page }) => {

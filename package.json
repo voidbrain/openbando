@@ -10,7 +10,7 @@
     "test": "ng test",
     "element-map": "node tools/build-element-map.mjs",
     "impact-map": "node tools/impact-map.mjs",
-    "coverage": "ng test --watch=false --coverage --coverage-reporters=json-summary --coverage-include='src/**/*.ts' --coverage-exclude='**/*.spec.ts' && node tools/coverage-table.mjs --write",
+    "coverage": "ng test --watch=false --coverage --coverage-reporters=json-summary --coverage-reporters=lcovonly --coverage-include='src/**/*.ts' --coverage-exclude='**/*.spec.ts' && node tools/coverage-table.mjs --write",
     "examples": "esbuild tools/examples/build-examples.ts --bundle --platform=node --format=esm --outfile=.angular/build-examples.mjs --log-level=warning && node .angular/build-examples.mjs && node tools/build-catalog.mjs",
     "check:gauntlet": "esbuild tools/gauntlet/build-pack.ts --bundle --platform=node --format=esm --outfile=.angular/build-pack.mjs --log-level=warning && node .angular/build-pack.mjs && gauntlet validate --pack=evals/gauntlet/openbando-v1.json",
     "check:i18n": "esbuild tools/i18n/check-i18n.ts --bundle --platform=node --format=esm --outfile=.angular/check-i18n.mjs --log-level=warning && node .angular/check-i18n.mjs",
