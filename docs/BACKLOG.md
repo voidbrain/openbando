@@ -103,9 +103,9 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔶 P2 | 🟢 Small | 0.25 h | — | — | 🤖 | — | — |
+| 🟡 Implemented | 🔶 P2 | 🟢 Small | 0 h | — | — | — | — | — |
 
-💻 **→** Next: B-080-T01 — Agent rules describe the project as it is on main (Implemented; verification pending).
+💻 **→** Next: all steps closed; verify and close the record.
 
 | | |
 |---|---|
@@ -115,10 +115,17 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 **Steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
-|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="b-080-t01"></a>B-080-T01 — Agent rules describe the project as it is on main | — | 0 h | 0.25 h | Implemented; verification pending | maintenance | PR #371 recorded |
-| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0.25 h | 0 of 1 completed | | |
+| Effort | Step | Estimate | Actual | Remaining | Status | PRs |
+|---|---|---|---|---|---|---|
+| — | **Total** | — | 0 h (0 of 1 steps recorded) | 0 h | 1 of 1 completed | |
+
+<details><summary>Done steps (1)</summary>
+
+| Effort | Step | Estimate | Actual | Status | PRs |
+|---|---|---|---|---|---|
+| — | <a id="b-080-t01"></a>B-080-T01 — Agent rules describe the project as it is on main | — | 0 h | Completed | PR #371 recorded |
+
+</details>
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -358,9 +365,9 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔹 P3 | 🟢 Small | 1 h | — | — | 🤖 | — | — |
+| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0 h | — | — | — | — | — |
 
-💻 **→** Next: B-068-T01 — Expire the cache, cap it and limit requests in the map-data proxy (Implemented; verification pending).
+💻 **→** Next: all steps closed; verify and close the record.
 
 | | |
 |---|---|
@@ -370,10 +377,17 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 **Steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
-|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="b-068-t01"></a>B-068-T01 — Expire the cache, cap it and limit requests in the map-data proxy | — | 0 h | 1 h | Implemented; verification pending | maintenance | PR #350 recorded; PR #378 implemented |
-| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 1 h | 0 of 1 completed | | |
+| Effort | Step | Estimate | Actual | Remaining | Status | PRs |
+|---|---|---|---|---|---|---|
+| — | **Total** | — | 0 h (0 of 1 steps recorded) | 0 h | 1 of 1 completed | |
+
+<details><summary>Done steps (1)</summary>
+
+| Effort | Step | Estimate | Actual | Status | PRs |
+|---|---|---|---|---|---|
+| — | <a id="b-068-t01"></a>B-068-T01 — Expire the cache, cap it and limit requests in the map-data proxy | — | 0 h | Completed | PR #350 recorded; PR #378 implemented; PR #381 recorded |
+
+</details>
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -382,7 +396,7 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: B-068-T01: PR #350 recorded; PR #378 implemented. — |
+| PR / evidence | Steps: B-068-T01: PR #350 recorded; PR #378 implemented; PR #381 recorded. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-22 |
@@ -481,9 +495,9 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0 h | — | — | 🤖 | — | — |
+| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0 h | — | — | — | — | — |
 
-💻 **→** Next: B-075-T01 — Find why the debug readout is missing after a floor click (Implemented; verification pending).
+💻 **→** Next: all steps closed; verify and close the record.
 
 | | |
 |---|---|
@@ -493,10 +507,17 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 **Steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
-|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="b-075-t01"></a>B-075-T01 — Find why the debug readout is missing after a floor click | 0.5 h | 0 h | 0 h | Implemented; verification pending | editor | PR #363 recorded; PR #375 recorded |
-| 🟢 Small | **Total** | 0.5 h | 0 h (0 of 1 steps recorded) | 0 h | 0 of 1 completed | | |
+| Effort | Step | Estimate | Actual | Remaining | Status | PRs |
+|---|---|---|---|---|---|---|
+| — | **Total** | 0.5 h | 0 h (0 of 1 steps recorded) | 0 h | 1 of 1 completed | |
+
+<details><summary>Done steps (1)</summary>
+
+| Effort | Step | Estimate | Actual | Status | PRs |
+|---|---|---|---|---|---|
+| — | <a id="b-075-t01"></a>B-075-T01 — Find why the debug readout is missing after a floor click | 0.5 h | 0 h | Completed | PR #363 recorded; PR #375 recorded |
+
+</details>
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -563,9 +584,9 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0 h | — | — | 🤖 | — | — |
+| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0 h | — | — | — | — | — |
 
-💻 **→** Next: B-077-T01 — Let the column case click only in a drawn, recentred view (Implemented; verification pending).
+💻 **→** Next: all steps closed; verify and close the record.
 
 | | |
 |---|---|
@@ -575,10 +596,17 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 **Steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
-|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="b-077-t01"></a>B-077-T01 — Let the column case click only in a drawn, recentred view | 0.5 h | 0 h | 0 h | Implemented; verification pending | editor | PR #375 implemented |
-| 🟢 Small | **Total** | 0.5 h | 0 h (0 of 1 steps recorded) | 0 h | 0 of 1 completed | | |
+| Effort | Step | Estimate | Actual | Remaining | Status | PRs |
+|---|---|---|---|---|---|---|
+| — | **Total** | 0.5 h | 0 h (0 of 1 steps recorded) | 0 h | 1 of 1 completed | |
+
+<details><summary>Done steps (1)</summary>
+
+| Effort | Step | Estimate | Actual | Status | PRs |
+|---|---|---|---|---|---|
+| — | <a id="b-077-t01"></a>B-077-T01 — Let the column case click only in a drawn, recentred view | 0.5 h | 0 h | Completed | PR #375 implemented |
+
+</details>
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -604,9 +632,9 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0 h | — | — | 🤖 | — | — |
+| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0 h | — | — | — | — | — |
 
-💻 **→** Next: B-078-T01 — Give a structure's height its own range (Implemented; verification pending).
+💻 **→** Next: all steps closed; verify and close the record.
 
 | | |
 |---|---|
@@ -616,10 +644,17 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 **Steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
-|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="b-078-t01"></a>B-078-T01 — Give a structure's height its own range | 0.5 h | 0 h | 0 h | Implemented; verification pending | editor | PR #365 recorded; PR #374 recorded |
-| 🟢 Small | **Total** | 0.5 h | 0 h (0 of 1 steps recorded) | 0 h | 0 of 1 completed | | |
+| Effort | Step | Estimate | Actual | Remaining | Status | PRs |
+|---|---|---|---|---|---|---|
+| — | **Total** | 0.5 h | 0 h (0 of 1 steps recorded) | 0 h | 1 of 1 completed | |
+
+<details><summary>Done steps (1)</summary>
+
+| Effort | Step | Estimate | Actual | Status | PRs |
+|---|---|---|---|---|---|
+| — | <a id="b-078-t01"></a>B-078-T01 — Give a structure's height its own range | 0.5 h | 0 h | Completed | PR #365 recorded; PR #374 recorded |
+
+</details>
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -1196,6 +1231,54 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 ---
 
+### <a id="f-043"></a>[✨ F-043](#top)
+
+**Line tools also draw by click A, live preview, click B (keeping the drag)**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0 h | — | — | — | — | — |
+
+💻 **→** Next: all steps closed; verify and close the record.
+
+| | |
+|---|---|
+| **Issue** | Line tools also draw by click A, live preview, click B (keeping the drag). |
+| **Reproduce** | Editor: Fence, Wall, Road, Water line, Tunnel and Bridge; click A, move, click B; also drag. |
+| **Check** | Both gestures draw once with live preview; Esc/right-click cancels the pending segment. |
+
+**Feature steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | PRs |
+|---|---|---|---|---|---|---|
+| — | **Total** | 6 h | 0 h (0 of 1 steps recorded) | 0 h | 1 of 1 completed | |
+
+<details><summary>Done steps (1)</summary>
+
+| Effort | Step | Estimate | Actual | Status | PRs |
+|---|---|---|---|---|---|
+| — | <a id="f-043-t01"></a>F-043-T01 — Line tools draw by click A, live preview, click B, keeping the drag | 6 h | 0 h | Completed | PR #377 implemented |
+
+</details>
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/F-043.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: F-043-T01: PR #377 implemented. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-10-31 |
+| Verification | Pending |
+| Reviewed | 2026-10-31 |
+
+</details>
+
+---
+
 ### <a id="f-031"></a>[✨ F-031](#top)
 
 **Clips and films say when their sources changed since recording**
@@ -1373,47 +1456,6 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 | Opened | 2026-11-26 |
 | Verification | Pending |
 | Reviewed | 2026-12-21 |
-
-</details>
-
----
-
-### <a id="f-043"></a>[✨ F-043](#top)
-
-**Line tools also draw by click A, live preview, click B (keeping the drag)**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔹 P3 | 🔴 Large | 6 h | — | — | 🤖 | — | — |
-
-💻 **→** Next: F-043-T01 — Line tools draw by click A, live preview, click B, keeping the drag (Implemented; verification pending).
-
-| | |
-|---|---|
-| **Issue** | Line tools also draw by click A, live preview, click B (keeping the drag). |
-| **Reproduce** | Editor: Fence, Wall, Road, Water line, Tunnel and Bridge; click A, move, click B; also drag. |
-| **Check** | Both gestures draw once with live preview; Esc/right-click cancels the pending segment. |
-
-**Feature steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
-|---|---|---|---|---|---|---|---|
-| 🔴 Large | <a id="f-043-t01"></a>F-043-T01 — Line tools draw by click A, live preview, click B, keeping the drag | 6 h | 0 h | 6 h | Implemented; verification pending | editor | PR #377 implemented |
-| 🔴 Large | **Total** | 6 h | 0 h (0 of 1 steps recorded) | 6 h | 0 of 1 completed | | |
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/F-043.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: F-043-T01: PR #377 implemented. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-10-31 |
-| Verification | Pending |
-| Reviewed | 2026-10-31 |
 
 </details>
 

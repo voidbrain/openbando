@@ -4,9 +4,10 @@
   "parent": "B-077",
   "title": "Let the column case click only in a drawn, recentred view",
   "goal": "Let the column case click only in a drawn, recentred view",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
-    "The case passes 20 times in a row, alone and under load, with its assertions and timeouts unchanged"
+    "The case passes 20 times in a row, alone and under load, with its assertions and timeouts unchanged",
+    "2026-12-26, verified on main by a reader who did not build it, closed: context-menu-3d.e2e.ts:3 nextFrame and the wait for the drawn building; the diff of da57c75 changes no assertion or timeout. 20 of 20 alone and under load is recorded in B-077.md, not rerun; CI green."
   ],
   "dependsOn": [],
   "resources": [
@@ -26,8 +27,8 @@
   "effort": {
     "size": "small",
     "estimate": "0 remaining",
-    "basis": "Estimated 2026-12-22 at agent speed. Not a measurement.",
-    "reviewed": "2026-12-22",
+    "basis": "Estimated 2026-12-22 at agent speed. Not a measurement. Closed 2026-12-26 (verification).",
+    "reviewed": "2026-12-26",
     "agentHours": 0,
     "baselineAgentHours": 0.5,
     "estimateAgentHours": 0.5
