@@ -454,9 +454,9 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟢 Small | 1 h | — | — | 🤖 | — | — |
+| 🟡 Implemented | 🔹 P3 | 🟢 Small | 1 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: B-074-T01 — Panels open inside a narrow screen (Planned).
+💻 **→** Next: B-074-T01 — Panels open inside a narrow screen (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -468,7 +468,7 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
 |---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="b-074-t01"></a>B-074-T01 — Panels open inside a narrow screen | — | 0 h | 1 h | Planned | replay | PR #361 recorded |
+| 🟢 Small | <a id="b-074-t01"></a>B-074-T01 — Panels open inside a narrow screen | — | 0 h | 1 h | Implemented; verification pending | replay | PR #361 recorded; PR #384 implemented |
 | 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 1 h | 0 of 1 completed | | |
 
 <details>
@@ -478,7 +478,7 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: B-074-T01: PR #361 recorded. — |
+| PR / evidence | Steps: B-074-T01: PR #361 recorded; PR #384 implemented. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-22 |

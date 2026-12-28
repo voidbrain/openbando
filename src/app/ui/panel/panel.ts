@@ -1,7 +1,17 @@
-import { Component, ElementRef, Injector, afterNextRender, computed, effect, inject, input } from '@angular/core';
+import {
+  Component,
+  ElementRef,
+  Injector,
+  afterNextRender,
+  computed,
+  effect,
+  inject,
+  input,
+  signal,
+} from '@angular/core';
 import { LayoutStore } from '../../state/layout.store';
 import { TourService } from '../../services/tour.service';
-import { CASCADE_STEP, PANEL_BY_ID, cascadeIndex, type PanelId } from '../panel-defs';
+import { CASCADE_STEP, PANEL_BY_ID, cascadeIndex, firstBox, type PanelId } from '../panel-defs';
 
 /**
  * A floating window: drag it by the title bar, collapse it (▾), make it transparent (◐, keeps only the content marked
@@ -20,7 +30,6 @@ import { CASCADE_STEP, PANEL_BY_ID, cascadeIndex, type PanelId } from '../panel-
     '[style.z-index]': 'state().z',
     '[style.left]': 'leftCss()',
     '[style.top.px]': 'state().y ?? at(def().anchor.top)',
-    '[style.right.px]': 'state().x === null ? at(def().anchor.right, -1) : null',
     '[style.bottom.px]': 'state().y === null ? at(def().anchor.bottom) : null',
     '[style.width.px]': 'panelWidth()',
     // collapsed: drop the remembered height so the box hugs the title bar instead of staying big over the page;
@@ -30,6 +39,7 @@ import { CASCADE_STEP, PANEL_BY_ID, cascadeIndex, type PanelId } from '../panel-
       'panelHeight() === null && def().maxHeight ? "min(" + def().maxHeight + "px, calc(100vh - 8px))" : null',
     '(pointerdown)': 'raise(); gripDown($event)',
     '(document:pointerup)': 'sizeCommit()',
+    '(window:resize)': 'windowWidth.set($any($event.target).innerWidth)',
     '(document:pointercancel)': 'sizeCommit()',
   },
   template: `
@@ -205,26 +215,33 @@ export class Panel {
   readonly state = computed(() => this.layout.panels()[this.id()]);
   /** Panels opened at the same first place step aside, so the new one never covers the last exactly. */
   private readonly cascade = computed(() => cascadeIndex(this.id(), this.layout.panels()) * CASCADE_STEP);
+  /** The window's width, followed so that a panel on the right edge or in the middle stays there on a resize. */
+  protected readonly windowWidth = signal(innerWidth);
   /** Left edge: where it was dragged, its anchor, or centred across the window (never off its left side). */
   protected leftCss(): string | null {
     const x = this.state().x;
     if (x !== null) return `${x}px`;
-    const a = this.def().anchor;
-    if (a.center) return `max(8px, calc(50% - ${(this.panelWidth() ?? 300) / 2}px))`;
-    const l = this.at(a.left);
-    return l === null ? null : `${l}px`;
+    return `${this.firstBox().left}px`;
   }
 
-  /** An anchor distance stepped by the cascade (null when not anchored on that side); a right anchor steps towards the edge, so the panel stays on screen. */
-  protected at(v: number | undefined, sign = 1): number | null {
-    return v === undefined ? null : Math.max(0, v + sign * this.cascade());
+  /** Where it first opens, kept inside the window (B-074): the remembered or default width, the anchor, the cascade. */
+  private firstBox(): { left: number; width: number } {
+    const d = this.def();
+    const w = this.state().w ?? d.width;
+    return firstBox(w === d.width ? d : { ...d, width: w }, this.cascade(), this.windowWidth());
+  }
+
+  /** A top or bottom anchor distance stepped by the cascade (null when not anchored on that side). */
+  protected at(v: number | undefined): number | null {
+    return v === undefined ? null : Math.max(0, v + this.cascade());
   }
   private drag: { dx: number; dy: number } | null = null;
   /** True while the user drags the header (move) — suppresses the re-open size guard. */
 
   /** Width: the remembered size, else the default. */
   protected panelWidth(): number | null {
-    return this.state().w ?? this.def().width ?? null;
+    const w = this.state().w ?? this.def().width ?? null;
+    return w === null ? null : Math.min(w, Math.max(0, this.windowWidth() - 8));
   }
 
   /**

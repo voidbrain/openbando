@@ -1,5 +1,31 @@
 import { describe, expect, it } from 'vitest';
-import { PANELS, cascadeIndex, type PanelId } from './panel-defs';
+import { PANELS, cascadeIndex, firstBox, type PanelId } from './panel-defs';
+
+describe('panels on a narrow screen (B-074)', () => {
+  it.each(PANELS.map((p) => [p.id, p] as const))('%s opens fully inside a 390 px screen', (_id, def) => {
+    for (const cascade of [0, 26, 52]) {
+      const b = firstBox(def, cascade, 390);
+      expect(b.left).toBeGreaterThanOrEqual(0);
+      expect(b.left + b.width).toBeLessThanOrEqual(390);
+    }
+  });
+  it('keeps the anchored place on a wide screen', () => {
+    expect(
+      firstBox(
+        PANELS.find((p) => p.id === 'radio')!,
+        0,
+        1280,
+      ),
+    ).toEqual({ left: 280, width: 280 });
+    expect(
+      firstBox(
+        PANELS.find((p) => p.id === 'speed')!,
+        0,
+        1280,
+      ),
+    ).toEqual({ left: 1280 - 12 - 170, width: 170 });
+  });
+});
 
 const layout = (on: Partial<Record<PanelId, { z?: number; x?: number }>>) =>
   Object.fromEntries(
