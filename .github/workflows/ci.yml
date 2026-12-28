@@ -176,6 +176,9 @@ jobs:
       - name: No merge conflict markers in tracked files
         run: npm run check:conflict-markers
 
+      - name: Every browser test file is in exactly one part (B-081)
+        run: node --test tools/e2e-parts.test.mjs && npm run check:e2e-parts
+
       - name: Threat map rows cite a test or an open gap record (F-056)
         run: npm run test:threat-map && npm run check:threat-map
 
@@ -263,7 +266,8 @@ jobs:
         if: steps.plan.outputs.records_only != 'true'
         env:
           E2E_COVERAGE: '1' # e2e/coverage.ts saves what each test ran
-        run: npx playwright test --shard=${{ matrix.shard }}/4 --workers=1
+        # the part's files come from e2e/parts.json (B-081-T01); check:e2e-parts fails when a file is in no part or two
+        run: npx playwright test $(node tools/e2e-parts.mjs ${{ matrix.shard }}) --workers=1
 
       - name: This shard's browser coverage, for the coverage job
         if: steps.plan.outputs.records_only != 'true'
