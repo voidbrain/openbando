@@ -42,5 +42,11 @@
   "category": "code",
   "areas": [
     "maintenance"
+  ],
+  "prs": [
+    {
+      "pr": 390,
+      "note": "opened by NERV from coding/f-058-t04-4e80ad99"
+    }
   ]
 }
