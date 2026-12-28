@@ -454,9 +454,9 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟢 Small | 0.5 h | — | — | 🤖 | — | — |
+| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: B-073-T01 — Space presses a focused button (Planned).
+💻 **→** Next: B-073-T01 — Space presses a focused button (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -468,8 +468,8 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
 |---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="b-073-t01"></a>B-073-T01 — Space presses a focused button | — | 0 h | 0.5 h | Planned | flying | PR #361 recorded |
-| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0.5 h | 0 of 1 completed | | |
+| 🟢 Small | <a id="b-073-t01"></a>B-073-T01 — Space presses a focused button | 0.5 h | 0 h | 0 h | Implemented; verification pending | flying | PR #361 recorded; PR #383 first repair, by a queue job; replaced by the PR that adds the click and tap case; PR #391 recorded |
+| 🟢 Small | **Total** | 0.5 h | 0 h (0 of 1 steps recorded) | 0 h | 0 of 1 completed | | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -478,7 +478,7 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: B-073-T01: PR #361 recorded. — |
+| PR / evidence | Steps: B-073-T01: PR #361 recorded; PR #383 first repair, by a queue job; replaced by the PR that adds the click and tap case; PR #391 recorded. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-22 |
