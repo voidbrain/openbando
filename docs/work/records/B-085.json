@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "B-085",
+  "kind": "bug",
+  "title": "An overdue audit or maintenance review hides whether a PR's code passes its tests",
+  "priority": "P3",
+  "opened": "2026-12-28",
+  "reviewed": "2026-12-28"
+}

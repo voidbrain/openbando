@@ -145,6 +145,47 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 ---
 
+### <a id="b-084"></a>[🐞 B-084](#top)
+
+**One stray GPS fix in a log freezes the page while the Path panel is open**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔶 P2 | 🟢 Small | 1 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: B-084-T01 — Keep the solids check short when a fix is far away (Planned).
+
+| | |
+|---|---|
+| **Issue** | The Path panel checks the replayed path against the model's solids every 0.25 m, on the page's own thread and with no upper limit (core/flight/solid-stretches.ts, F-041). A log with one fix far away makes that path hundreds of kilometres long, so the page does not answer while it is checked. The log readers keep such a fix; only a CSV row whose latitude or longitude is 0 is dropped. |
+| **Reproduce** | Measured 2026-12-28 in Node with 300 solids and an invented flight of 600 fixes: 8 ms as it is, 2.1 s with one fix 1 degree away, 18.4 s with one fix 10 degrees away. In the app: load such a log with the Path panel open. |
+| **Check** | A log with one fix 10 degrees away keeps the page answering, and the moments of the rest of the path are still listed; a test with that log fails before the fix. The moments of the demo flight stay the same. |
+
+**Steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="b-084-t01"></a>B-084-T01 — Keep the solids check short when a fix is far away | — | 0 h | 1 h | Planned | replay | PR #392 recorded |
+| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 1 h | 0 of 1 completed | | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/B-084.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: B-084-T01: PR #392 recorded. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-28 |
+| Verification | Pending |
+| Reviewed | 2026-12-28 |
+
+</details>
+
+---
+
 ### <a id="b-017"></a>[🐞 B-017](#top)
 
 **Villetta replay misalignment with video**
@@ -710,6 +751,129 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 | Opened | 2026-12-23 |
 | Verification | Pending |
 | Reviewed | 2026-12-23 |
+
+</details>
+
+---
+
+### <a id="b-085"></a>[🐞 B-085](#top)
+
+**An overdue audit or maintenance review hides whether a PR's code passes its tests**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔹 P3 | 🟢 Small | 0.5 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: B-085-T01 — Run the audit and maintenance gates after the code checks (Planned).
+
+| | |
+|---|---|
+| **Issue** | In ci.yml the job check runs the audit and maintenance gates before lint, unit tests, type check and build. When one is overdue the job stops there, so no PR learns whether its code passes, and coverage and race-browser are skipped. Seen on 2026-12-21 (audit-2026-12-22-6, report only) and again on 2026-12-28. |
+| **Reproduce** | The check job of PR #391 (run of 2026-12-28): 'Scope-aware audit evidence' fails and every later step is skipped. |
+| **Check** | With an overdue audit the job check still fails, and its log also shows the results of lint, unit tests, type check and build. No gate is removed or made a warning. |
+
+**Steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="b-085-t01"></a>B-085-T01 — Run the audit and maintenance gates after the code checks | — | 0 h | 0.5 h | Planned | maintenance | PR #392 recorded |
+| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0.5 h | 0 of 1 completed | | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/B-085.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: B-085-T01: PR #392 recorded. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-28 |
+| Verification | Pending |
+| Reviewed | 2026-12-28 |
+
+</details>
+
+---
+
+### <a id="b-086"></a>[🐞 B-086](#top)
+
+**The README does not name Export 3D nor the moments inside a solid**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔹 P3 | 🟢 Small | 0.5 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: B-086-T01 — Describe Export 3D and the moments inside a solid (Planned).
+
+| | |
+|---|---|
+| **Issue** | Two features on main since 2026-12-22 are missing from the README, and from the area notes: Export 3D (a .glb, an .stl and a JSON for a simulator, F-064) and the Path panel's list of moments where the replay goes through a solid (F-041). The impact map asks for both with a new feature. |
+| **Reproduce** | Search README.md and docs/agents/areas for 'Export 3D', '.glb' or 'inside a solid': nothing. |
+| **Check** | The README says what both do, and the sharing and flights area notes name core/flight/solid-stretches.ts and three/mesh-export.ts, with what a hidden bando's export leaves out. |
+
+**Steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="b-086-t01"></a>B-086-T01 — Describe Export 3D and the moments inside a solid | — | 0 h | 0.5 h | Planned | maintenance | PR #392 recorded |
+| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0.5 h | 0 of 1 completed | | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/B-086.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: B-086-T01: PR #392 recorded. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-28 |
+| Verification | Pending |
+| Reviewed | 2026-12-28 |
+
+</details>
+
+---
+
+### <a id="b-087"></a>[🐞 B-087](#top)
+
+**A bando file with a malformed part is accepted and then cannot be drawn**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔹 P3 | 🟡 Medium | 1.5 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: B-087-T01 — Check floors, walls and pads of an imported bando file (Planned).
+
+| | |
+|---|---|
+| **Issue** | sanitizeSpec (core/site-spec.ts) checks basements, structures, terrain and layers of an imported file, but takes building floors, free-standing walls and pads as they are. A file with a malformed one is imported and saved, and then building its 3D model throws each time it is opened. |
+| **Reproduce** | Checked 2026-12-28 with sanitizeSpec and buildSiteFromSpec: a building without levels, an inner wall written as { a, c }, a wall without its ends and a pad that is null are each accepted, and the model then throws a TypeError. e2e/press-after-pick.e2e.ts uses the inner wall case on purpose. |
+| **Check** | Each of the four files is either refused with the message for an invalid file or opens without its malformed part, with a test per case that fails before the fix; every example and an exported bando still import unchanged. |
+
+**Steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟡 Medium | <a id="b-087-t01"></a>B-087-T01 — Check floors, walls and pads of an imported bando file | — | 0 h | 1.5 h | Planned | editor | PR #392 recorded |
+| 🟡 Medium | **Total** | — | 0 h (0 of 1 steps recorded) | 1.5 h | 0 of 1 completed | | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/B-087.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: B-087-T01: PR #392 recorded. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-28 |
+| Verification | Pending |
+| Reviewed | 2026-12-28 |
 
 </details>
 
