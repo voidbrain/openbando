@@ -10,6 +10,7 @@ import {
   readFileSync,
   rmSync,
   statSync,
+  symlinkSync,
   utimesSync,
   writeFileSync,
 } from 'node:fs';
@@ -338,4 +339,51 @@ test('method, origin and query checks keep refusing invalid requests', SKIP_OPT,
   assert.equal((await proxy.post(queryFor(50), { Origin: 'https://untrusted.invalid' })).status, 403);
   assert.equal((await proxy.post('not-overpass')).status, 400);
   assert.equal(upstream.hits(), 0);
+});
+
+test('without a private folder or a working counter nothing is asked', SKIP_OPT, async (t) => {
+  const upstream = await startUpstream(t);
+  const link = join(tempDir(t), 'link');
+  symlinkSync(tempDir(t), link);
+  const linked = await startProxy(t, { upstream: upstream.url, dataDir: link });
+  assert.equal((await linked.post(queryFor(60))).status, 503);
+  // a folder of another user; as root every folder is one's own
+  if (process.getuid && process.getuid() !== 0) {
+    const foreign = await startProxy(t, { upstream: upstream.url, dataDir: '/usr' });
+    assert.equal((await foreign.post(queryFor(61))).status, 503);
+  }
+
+  // counters that cannot be opened, for this minute and the next
+  const dataDir = tempDir(t);
+  const address = createHash('sha1').update('127.0.0.1').digest('hex');
+  const minute = Math.floor(Date.now() / 60_000);
+  for (const m of [minute, minute + 1]) mkdirSync(join(dataDir, 'rate', `${address}-${m}.cnt`), { recursive: true });
+  const broken = await startProxy(t, { upstream: upstream.url, dataDir });
+  assert.equal((await broken.post(queryFor(62))).status, 429);
+  assert.equal(upstream.hits(), 0);
+});
+
+test('a folder left open to others is closed before it is used', SKIP_OPT, async (t) => {
+  if (process.platform === 'win32') return;
+  const upstream = await startUpstream(t);
+  const dataDir = join(tempDir(t), 'open');
+  mkdirSync(dataDir, { mode: 0o755 });
+  const proxy = await startProxy(t, { upstream: upstream.url, dataDir });
+  assert.equal((await proxy.post(queryFor(63))).status, 200);
+  assert.equal(statSync(dataDir).mode & 0o077, 0);
+});
+
+test('an answer over the size limit is stopped and not kept', SKIP_OPT, async (t) => {
+  const upstream = await startUpstream(t, (res) => {
+    res.writeHead(200, { 'Content-Type': 'application/json' });
+    res.end(JSON.stringify({ elements: [], pad: 'x'.repeat(300_000) }));
+  });
+  const dataDir = tempDir(t);
+  const env = { OPENBANDO_OVERPASS_MAX_ANSWER: '100000' };
+  const proxy = await startProxy(t, { upstream: upstream.url, dataDir, env });
+  assert.equal((await proxy.post(queryFor(64))).status, 502);
+  assert.deepEqual(
+    readdirSync(join(dataDir, 'cache')).filter((name) => name.endsWith('.json')),
+    [],
+  );
 });
