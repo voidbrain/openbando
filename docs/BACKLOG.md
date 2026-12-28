@@ -151,9 +151,9 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔶 P2 | 🟢 Small | 1 h | — | — | 🤖 | — | — |
+| 🟡 Implemented | 🔶 P2 | 🟢 Small | 1 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: B-084-T01 — Keep the solids check short when a fix is far away (Planned).
+💻 **→** Next: B-084-T01 — Keep the solids check short when a fix is far away (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -165,7 +165,7 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
 |---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="b-084-t01"></a>B-084-T01 — Keep the solids check short when a fix is far away | — | 0 h | 1 h | Planned | replay | PR #392 recorded |
+| 🟢 Small | <a id="b-084-t01"></a>B-084-T01 — Keep the solids check short when a fix is far away | — | 0 h | 1 h | Implemented; verification pending | replay | PR #392 recorded; PR #393 recorded |
 | 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 1 h | 0 of 1 completed | | |
 
 <details>
@@ -175,7 +175,7 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: B-084-T01: PR #392 recorded. — |
+| PR / evidence | Steps: B-084-T01: PR #392 recorded; PR #393 recorded. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-28 |
