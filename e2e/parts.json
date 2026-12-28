@@ -1,0 +1,21 @@
+{
+  "1": ["showcase", "warehouse-visual", "racing", "autosync-pair", "basement-vertices-3d"],
+  "2": ["takeoff-pad-3d", "guide", "editor-regressions", "building-handles", "context-menu-3d"],
+  "3": ["takeoff-pad", "studio-layout", "a11y", "courtyard", "example-info", "fly-entry"],
+  "4": [
+    "new-bando",
+    "fly-guide",
+    "indoor-placement",
+    "inside-solid",
+    "line-tools",
+    "moment-pins",
+    "panel-fit",
+    "panel-narrow",
+    "pick-menu-clip",
+    "pick-menu",
+    "press-after-pick",
+    "timeline-video",
+    "tool-palette",
+    "vegetation"
+  ]
+}
