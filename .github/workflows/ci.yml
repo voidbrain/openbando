@@ -260,6 +260,13 @@ jobs:
         if: steps.plan.outputs.records_only != 'true'
         run: npx playwright install --with-deps chromium
 
+      # F-058-T04: one axe pass per main route, before the others. It is a single test, so one part runs it.
+      - name: Axe pass per route
+        if: steps.plan.outputs.records_only != 'true' && matrix.shard == 1
+        env:
+          E2E_COVERAGE: '1'
+        run: npx playwright test --grep @axe --workers=1
+
       # WebGL uses software rendering on GitHub runners. Give each browser its own runner while distributing
       # the complete suite across shards; the tests and their timeouts remain unchanged.
       - name: Guide steps and accessibility
@@ -267,7 +274,7 @@ jobs:
         env:
           E2E_COVERAGE: '1' # e2e/coverage.ts saves what each test ran
         # the part's files come from e2e/parts.json (B-081-T01); check:e2e-parts fails when a file is in no part or two
-        run: npx playwright test $(node tools/e2e-parts.mjs ${{ matrix.shard }}) --workers=1
+        run: npx playwright test $(node tools/e2e-parts.mjs ${{ matrix.shard }}) --grep-invert @axe --workers=1
 
       - name: This shard's browser coverage, for the coverage job
         if: steps.plan.outputs.records_only != 'true'
