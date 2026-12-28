@@ -45,5 +45,11 @@
   "category": "code",
   "areas": [
     "maintenance"
+  ],
+  "prs": [
+    {
+      "pr": 382,
+      "note": "recorded"
+    }
   ]
 }
