@@ -1,38 +1,110 @@
 {
  "src/app/core/": {
-  "lines": 93.9,
-  "statements": 90.9,
-  "branches": 82.1,
-  "functions": 90.2
+  "lines": 94,
+  "statements": 91.1,
+  "branches": 82.5,
+  "functions": 90.9
  },
  "src/app/three/": {
-  "lines": 69.1,
-  "statements": 70,
-  "branches": 60,
-  "functions": 67.2
+  "lines": 71,
+  "statements": 70.4,
+  "branches": 59.5,
+  "functions": 67.1
  },
  "src/app/services/": {
-  "lines": 40.9,
-  "statements": 39.8,
-  "branches": 34.5,
-  "functions": 42
+  "lines": 43.4,
+  "statements": 41.7,
+  "branches": 36.1,
+  "functions": 44.1
  },
  "src/app/state/": {
-  "lines": 90.3,
+  "lines": 88.7,
   "statements": 84.2,
   "branches": 73.7,
   "functions": 81.2
  },
  "src/app/ui/": {
-  "lines": 0.7,
-  "statements": 0.8,
-  "branches": 0.7,
-  "functions": 0.7
+  "lines": 4.1,
+  "statements": 4.1,
+  "branches": 2.6,
+  "functions": 3.4
  },
  "all": {
-  "lines": 54,
-  "statements": 54.1,
-  "branches": 48.2,
-  "functions": 50.8
+  "lines": 56.3,
+  "statements": 55.2,
+  "branches": 48.8,
+  "functions": 52
+ },
+ "browser:src/app/core/": {
+  "lines": 69.1,
+  "statements": 69.1,
+  "branches": null,
+  "functions": null
+ },
+ "browser:src/app/three/": {
+  "lines": 90,
+  "statements": 90,
+  "branches": null,
+  "functions": null
+ },
+ "browser:src/app/services/": {
+  "lines": 60.4,
+  "statements": 60.4,
+  "branches": null,
+  "functions": null
+ },
+ "browser:src/app/state/": {
+  "lines": 94.3,
+  "statements": 94.3,
+  "branches": null,
+  "functions": null
+ },
+ "browser:src/app/ui/": {
+  "lines": 77.3,
+  "statements": 77.3,
+  "branches": null,
+  "functions": null
+ },
+ "browser:all": {
+  "lines": 73.6,
+  "statements": 73.6,
+  "branches": null,
+  "functions": null
+ },
+ "combined:src/app/core/": {
+  "lines": 95.4,
+  "statements": 95.4,
+  "branches": null,
+  "functions": null
+ },
+ "combined:src/app/three/": {
+  "lines": 95.2,
+  "statements": 95.2,
+  "branches": null,
+  "functions": null
+ },
+ "combined:src/app/services/": {
+  "lines": 73,
+  "statements": 73,
+  "branches": null,
+  "functions": null
+ },
+ "combined:src/app/state/": {
+  "lines": 97.9,
+  "statements": 97.9,
+  "branches": null,
+  "functions": null
+ },
+ "combined:src/app/ui/": {
+  "lines": 77.2,
+  "statements": 77.2,
+  "branches": null,
+  "functions": null
+ },
+ "combined:all": {
+  "lines": 85.4,
+  "statements": 85.4,
+  "branches": null,
+  "functions": null
  }
 }

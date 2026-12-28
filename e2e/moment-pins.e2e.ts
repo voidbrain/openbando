@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './coverage';
 /** Pins at moments (B-017): stop the replay, press Pin this moment, click the ground; the pin is reported and can be removed. */
 test('a pin at a moment of the replay is placed from the 3D view and can be removed', async ({ page }) => {
   test.setTimeout(180_000);

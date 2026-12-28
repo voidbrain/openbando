@@ -1,4 +1,4 @@
-import { expect, test, type Locator, type Page } from '@playwright/test';
+import { expect, test, type Locator, type Page } from './coverage';
 
 /** Opens an invented yard with these trees, loads the demo flight and returns the Path panel's list of moments. */
 async function openYard(page: Page, trees: { x: number; z: number }[]): Promise<Locator> {

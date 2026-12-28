@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './coverage';
 
 /** Every tool on offer has its own palette button, two to a row: nothing waits behind a long press or a right click. */
 test('the tool palette shows every outdoor tool, two to a row', async ({ page }) => {

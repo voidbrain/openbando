@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './coverage';
 
 /** A menu in an options bar dragged to the bottom of the editor opens upwards and stays inside the editor (B-031, reopened). */
 test('menu in an options bar at the bottom of the editor opens upward, inside the editor', async ({ page }) => {
