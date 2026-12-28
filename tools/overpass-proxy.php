@@ -15,11 +15,13 @@
  *   - Both live outside the web root by default (a 0700 folder under the system temp directory, configurable via
  *     $DATA_DIR or OPENBANDO_OVERPASS_DATA_DIR). An Apache .htaccess deny file is also written inside in case you
  *     place the folder under the web root; on other web servers, keep $DATA_DIR outside the web root.
+ *   - The folder must belong to the user this script runs as; it is closed to others before it is used. When it is a
+ *     link or belongs to someone else, or a counter cannot be written, the script refuses the request.
  *
  * Install: upload as /overpass-proxy.php (HTTPS) and check $ALLOWED_ORIGINS. In the app: Bandos -> Area ->
  * "Data server…" -> https://YOUR-DOMAIN/overpass-proxy.php
  * Optional environment overrides: OPENBANDO_OVERPASS_UPSTREAMS (comma-separated URLs), OPENBANDO_OVERPASS_DATA_DIR,
- * OPENBANDO_OVERPASS_MAX_BYTES.
+ * OPENBANDO_OVERPASS_MAX_BYTES, OPENBANDO_OVERPASS_MAX_ANSWER.
  */
 
 // --- settings -----------------------------------------------------------------------------------------------
@@ -48,6 +50,10 @@ $envMaxBytes     = getenv('OPENBANDO_OVERPASS_MAX_BYTES');
 $MAX_CACHE_BYTES = ($envMaxBytes !== false && preg_match('/^[1-9]\d*$/', $envMaxBytes) === 1)
     ? (int) $envMaxBytes
     : 50 * 1024 * 1024;             // bytes kept in the cache
+$envMaxAnswer    = getenv('OPENBANDO_OVERPASS_MAX_ANSWER');
+$MAX_ANSWER      = ($envMaxAnswer !== false && preg_match('/^[1-9]\d*$/', $envMaxAnswer) === 1)
+    ? (int) $envMaxAnswer
+    : 20 * 1024 * 1024;             // bytes read from an Overpass server
 $PER_MINUTE      = 20;              // requests per IP per minute
 $MAX_QUERY       = 6000;            // bytes: an Overpass query of this app is ~600
 // -------------------------------------------------------------------------------------------------------------
@@ -83,16 +89,36 @@ function write_atomic(string $path, string $content): bool {
     return true;
 }
 
-function ensure_private_dir(string $dir): void {
+/** Makes $dir a folder that only this script's user can open; false when it is a link or belongs to someone else. */
+function ensure_private_dir(string $dir): bool {
     if (!is_dir($dir)) {
         @mkdir($dir, 0700, true);
     }
+    clearstatcache(true, $dir);
+    if (is_link($dir) || !is_dir($dir)) {
+        return false;
+    }
+    if (PHP_OS_FAMILY !== 'Windows') {
+        $probe = function_exists('posix_geteuid') ? null : tmpfile();
+        $me = $probe === null ? posix_geteuid() : ($probe ? (fstat($probe)['uid'] ?? null) : null);
+        if ($me === null || @fileowner($dir) !== $me) {
+            return false;
+        }
+        if ((fileperms($dir) & 0077) !== 0) {
+            @chmod($dir, 0700);
+            clearstatcache(true, $dir);
+            if ((fileperms($dir) & 0077) !== 0) {
+                return false;
+            }
+        }
+    }
     $deny = $dir . '/.htaccess';
-    if (is_dir($dir) && !is_file($deny)) {
+    if (!is_file($deny)) {
         $rules = "<IfModule mod_authz_core.c>\nRequire all denied\n</IfModule>\n"
                . "<IfModule !mod_authz_core.c>\nOrder allow,deny\nDeny from all\n</IfModule>\n";
-        write_atomic($deny, $rules);
+        return write_atomic($deny, $rules);
     }
+    return true;
 }
 
 function check_rate_limit(string $rateDir, string $addr, int $perMinute, int $now): bool {
@@ -105,20 +131,17 @@ function check_rate_limit(string $rateDir, string $addr, int $perMinute, int $no
     $rf = $rateDir . '/' . sha1($addr) . '-' . (int) floor($now / 60) . '.cnt';
     $fh = @fopen($rf, 'c+');
     if ($fh === false) {
-        return true;
+        return false;
     }
-    $allowed = true;
+    $allowed = false;
     if (flock($fh, LOCK_EX)) {
         rewind($fh);
         $raw = stream_get_contents($fh);
         $n = ($raw !== false) ? (int) trim($raw) : 0;
-        if ($n >= $perMinute) {
-            $allowed = false;
-        } else {
+        if ($n < $perMinute) {
             rewind($fh);
             ftruncate($fh, 0);
-            fwrite($fh, (string) ($n + 1));
-            fflush($fh);
+            $allowed = fwrite($fh, (string) ($n + 1)) !== false && fflush($fh);
         }
         flock($fh, LOCK_UN);
     }
@@ -190,9 +213,10 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'OPTIONS') { http_response_code(204);
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST')    { http_response_code(405); exit('POST only'); }
 if ($origin !== '' && !in_array($origin, $ALLOWED_ORIGINS, true)) { http_response_code(403); exit('origin not allowed'); }
 
-ensure_private_dir($DATA_DIR);
-ensure_private_dir($CACHE_DIR);
-ensure_private_dir($RATE_DIR);
+if (!ensure_private_dir($DATA_DIR) || !ensure_private_dir($CACHE_DIR) || !ensure_private_dir($RATE_DIR)) {
+    http_response_code(503);
+    exit('proxy not configured: $DATA_DIR must be a private folder of its own');
+}
 
 $now = time();
 if (!check_rate_limit($RATE_DIR, $_SERVER['REMOTE_ADDR'] ?? '', $PER_MINUTE, $now)) {
@@ -232,20 +256,27 @@ foreach ($UPSTREAMS as $url) {
         $last = 502;
         continue;
     }
+    $body = '';
     curl_setopt_array($ch, [
         CURLOPT_POST           => true,
         CURLOPT_POSTFIELDS     => 'data=' . rawurlencode($q),
-        CURLOPT_RETURNTRANSFER => true,
         CURLOPT_CONNECTTIMEOUT => 6,
         CURLOPT_TIMEOUT        => 28,
         CURLOPT_USERAGENT      => 'OpenBando proxy (+https://github.com/voidbrain/openbando)',
+        CURLOPT_WRITEFUNCTION  => static function ($ch, string $part) use (&$body, $MAX_ANSWER): int {
+            if (strlen($body) + strlen($part) > $MAX_ANSWER) {
+                return 0; // stops the transfer
+            }
+            $body .= $part;
+            return strlen($part);
+        },
     ]);
-    $body = curl_exec($ch);
+    $done = curl_exec($ch);
     $code = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
     if (PHP_VERSION_ID < 80000) {
         curl_close($ch);
     }
-    if ($body !== false && $code === 200 && json_decode($body) !== null) {
+    if ($done !== false && $code === 200 && json_decode($body) !== null) {
         if (strlen($body) <= $MAX_CACHE_BYTES && write_atomic($file, $body)) {
             clearstatcache(true, $file);
             prune_cache($CACHE_DIR, $LOCK_FILE, $TTL, $MAX_CACHE_BYTES, time(), $file);
