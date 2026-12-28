@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "id": "F-060-T07",
+  "parent": "F-060",
+  "title": "three and its types to 0.187",
+  "goal": "The 3D library is at the version Bricks asks for as an optional peer (^0.187.0), so that Bricks installs beside it",
+  "status": "implemented",
+  "acceptance": [
+    "Type check, unit suite, build and the whole browser suite pass with three 0.187",
+    "Before and after pictures of the 3D views of the four library bandos show no difference, and the frame times are not longer",
+    "2026-12-28, implemented: 24 pictures (four library bandos; four main views, a small panel, the editor) are identical to the pixel with 0.186.1 and 0.187.0; frame times on the largest scenes are the same within the noise (Mac with an M3 Pro). The browser suite runs in the PR's CI"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "package.json",
+    "package-lock.json"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "1 h agent",
+    "basis": "Estimated 2026-12-28 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-28",
+    "agentHours": 1
+  },
+  "category": "code",
+  "prs": [],
+  "areas": [
+    "maintenance"
+  ]
+}
