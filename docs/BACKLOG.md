@@ -1631,7 +1631,7 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟣 Very large | 10.5 h agent + 0.5 h owner | [F-059-T01](#f-059-t01) | — | 🤖 | ⏳ 🧑‍🔧 | — |
+| 🔴 Open | 🔹 P3 | 🟣 Very large | 11.5 h agent + 0.5 h owner | [F-059-T01](#f-059-t01) | — | 🤖 | ⏳ 🧑‍🔧 | — |
 
 💻 **→** Next: F-060-T02 — OpenBando's look on Bricks tokens (Planned).
 
@@ -1646,11 +1646,12 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | Who | PRs |
 |---|---|---|---|---|---|---|---|---|:---:|---|
 | 🟡 Medium | <a id="f-060-t02"></a>F-060-T02 — OpenBando's look on Bricks tokens | — | 0 h | 3 h | Planned | — | [F-060-T03](#f-060-t03) | maintenance | 🤖 | — |
+| 🟢 Small | <a id="f-060-t07"></a>F-060-T07 — three and its types to 0.187 | — | 0 h | 1 h | Implemented; verification pending | — | — | maintenance | 🤖 | PR #394 recorded |
 | 🟡 Medium | <a id="f-060-t03"></a>F-060-T03 — Buttons and icon buttons move to Bricks | — | 0 h | 3 h | Planned | [F-060-T02](#f-060-t02), [F-059-T01](#f-059-t01) | [F-060-T04](#f-060-t04) | maintenance | ⏳ 🤖 | — |
 | 🟡 Medium | <a id="f-060-t04"></a>F-060-T04 — Inputs, selects, toggles and checkboxes move to Bricks | — | 0 h | 3 h | Planned | [F-060-T03](#f-060-t03) | [F-060-T05](#f-060-t05) | maintenance | ⏳ 🤖 | — |
 | 🟡 Medium | <a id="f-060-t05"></a>F-060-T05 — Tabs and toasts move to Bricks | — | 0 h | 1.5 h | Planned | [F-060-T04](#f-060-t04) | [F-060-T06](#f-060-t06) | maintenance | ⏳ 🤖 | — |
 | 🟢 Small | <a id="f-060-t06"></a>F-060-T06 — Owner: the app looks and works as before | — | 0 h | 0 h agent + 0.5 h owner | Planned | [F-060-T05](#f-060-t05) | — | maintenance | ⏳ 🧑‍🔧 | — |
-| 🟣 Very large | **Total** | — | 0 h (0 of 6 steps recorded) | 10.5 h agent + 0.5 h owner | 1 of 6 completed | | | | | |
+| 🟣 Very large | **Total** | — | 0 h (0 of 7 steps recorded) | 11.5 h agent + 0.5 h owner | 1 of 7 completed | | | | | |
 
 <details><summary>Done steps (1)</summary>
 
@@ -1667,7 +1668,7 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-060-T01: PR #362 opened by NERV. — |
+| PR / evidence | Steps: F-060-T01: PR #362 opened by NERV · F-060-T07: PR #394 recorded. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-13 |
