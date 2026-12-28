@@ -42,6 +42,10 @@
     {
       "pr": 383,
       "note": "first repair, by a queue job; replaced by the PR that adds the click and tap case"
+    },
+    {
+      "pr": 391,
+      "note": "recorded"
     }
   ],
   "areas": [
