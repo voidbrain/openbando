@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "total": 28,
+  "files": {
+    "src/app/ui/panels/racing-controls.ts": {
+      "disclosure": 3
+    },
+    "src/app/ui/panels/video-panel.ts": {
+      "disclosure": 1
+    },
+    "src/app/ui/panels/views-panel.ts": {
+      "disclosure": 1
+    },
+    "src/app/ui/studio/assistant-box.ts": {
+      "disclosure": 2
+    },
+    "src/app/ui/studio/bando-editor.html": {
+      "disclosure": 1,
+      "toolbar": 2
+    },
+    "src/app/ui/studio/blocks-box.ts": {
+      "disclosure": 1,
+      "tablist": 1
+    },
+    "src/app/ui/studio/elements-box.ts": {
+      "disclosure": 11,
+      "tablist": 1
+    },
+    "src/app/ui/studio/pick-menu.ts": {
+      "listbox": 1
+    },
+    "src/app/ui/studio/site-view.ts": {
+      "disclosure": 1
+    },
+    "src/app/ui/tour-overlay.ts": {
+      "dialog": 1
+    },
+    "src/app/ui/version-badge.ts": {
+      "menu": 1
+    }
+  }
+}
