@@ -1,17 +1,19 @@
-import {readdirSync, readFileSync} from 'node:fs';
-import {join} from 'node:path';
+import { readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 // Every var(--name) in src must name a custom property declared somewhere in src
 // (styles.scss :root, a component rule, or setProperty) or carry a fallback.
+// `node tools/check-css-vars.mjs [folder]`: another folder than src, for the test.
 const files = [];
 const walk = dir => {
-  for (const entry of readdirSync(dir, {withFileTypes: true})) {
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
     const path = join(dir, entry.name);
     if (entry.isDirectory()) walk(path);
     else if (/\.(ts|html|scss)$/.test(entry.name)) files.push(path);
   }
 };
-walk(new URL('../src', import.meta.url).pathname);
+walk(process.argv[2] ?? fileURLToPath(new URL('../src', import.meta.url)));
 
 const declared = new Set();
 const uses = [];

@@ -206,7 +206,7 @@ jobs:
         run: npm run check:freshness -- --github
 
       - name: Shared surface text contrast
-        run: npm run check:contrast
+        run: node --test tools/check-css-vars.test.mjs && npm run check:contrast
 
       - name: AGENTS conventions and unused exports
         run: npm run check:conventions
