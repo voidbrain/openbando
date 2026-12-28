@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "id": "B-084-T01",
+  "parent": "B-084",
+  "title": "Keep the solids check short when a fix is far away",
+  "goal": "Keep the solids check short when a fix is far away",
+  "status": "planned",
+  "acceptance": [
+    "A log with one fix 10 degrees away keeps the page answering, and the moments of the rest of the path are still listed; a test with that log fails before the fix. The moments of the demo flight stay the same."
+  ],
+  "dependsOn": [],
+  "resources": [
+    "src/app/core/flight/solid-stretches.ts",
+    "src/app/core/flight/solid-stretches.spec.ts"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "1 h agent",
+    "basis": "Estimated 2026-12-28 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-28",
+    "agentHours": 1
+  },
+  "category": "code",
+  "prs": [
+    {
+      "pr": 392,
+      "note": "recorded"
+    }
+  ],
+  "areas": [
+    "replay"
+  ]
+}

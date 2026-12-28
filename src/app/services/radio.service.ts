@@ -16,12 +16,27 @@ export class RadioService {
   axes: readonly number[] = [];
 
   constructor() {
+    // Space presses a button the pilot reached with the keyboard. After a click or a tap the button keeps the focus, but
+    // the pilot is flying: Space is the throttle again (B-073). Not :focus-visible: a key may turn it on by itself.
+    let pointerLast = false;
+    let focusByPointer = false;
+    const listen = { capture: true };
+    addEventListener('pointerdown', () => (pointerLast = focusByPointer = true), listen);
+    addEventListener('keydown', () => (pointerLast = false), listen);
+    addEventListener('focusin', () => (focusByPointer = pointerLast), listen);
+    const pressesButton = (e: KeyboardEvent): boolean =>
+      e.code === 'Space' && !focusByPointer && (e.target as HTMLElement | null)?.tagName === 'BUTTON';
+
     addEventListener('keydown', (e) => {
-      if (this.isTyping(e)) return;
+      if (this.isTyping(e) || pressesButton(e)) return;
       this.keysDown[e.code] = true;
       if (/^Arrow|Space/.test(e.code)) e.preventDefault();
     });
-    addEventListener('keyup', (e) => (this.keysDown[e.code] = false));
+    addEventListener('keyup', (e) => {
+      // Some browsers press a focused button when Space comes up, whatever its keydown did.
+      if (e.code === 'Space' && this.keysDown['Space']) e.preventDefault();
+      this.keysDown[e.code] = false;
+    });
     addEventListener('blur', () => Object.keys(this.keysDown).forEach((k) => (this.keysDown[k] = false)));
   }
 
