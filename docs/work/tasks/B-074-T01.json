@@ -11,7 +11,9 @@
   "dependsOn": [],
   "resources": [
     "src/app/ui/panel-defs.ts",
-    "src/app/ui/panel/panel.ts"
+    "src/app/ui/panel/panel.ts",
+    "src/app/ui/panel-defs.spec.ts",
+    "e2e/panel-narrow.e2e.ts"
   ],
   "capabilities": [
     "bounded-edit"
