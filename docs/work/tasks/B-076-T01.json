@@ -11,7 +11,9 @@
   "dependsOn": [],
   "resources": [
     "src/styles.scss",
-    "design-system/tokens.json"
+    "design-system/tokens.json",
+    "tools/check-css-vars.mjs",
+    "package.json"
   ],
   "capabilities": [
     "bounded-edit"
