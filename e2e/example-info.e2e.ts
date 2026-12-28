@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './coverage';
 import AxeBuilder from '@axe-core/playwright';
 
 test('example descriptions stay compact and work with hover, keyboard and tap', async ({ page }) => {

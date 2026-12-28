@@ -1,4 +1,4 @@
-import { expect, test, type Locator, type Page } from '@playwright/test';
+import { expect, test, type Locator, type Page } from './coverage';
 import { readFile } from 'node:fs/promises';
 import type { SiteSpec } from '../src/app/core/site-spec';
 

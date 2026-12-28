@@ -4,7 +4,7 @@
 
 What must follow a change, and what must run again after it (docs/agents/change-impact.md). `npm run check:freshness` lists, on every PR, the rows a branch sets off and the order to run them.
 
-**More detail:** [Element map](element-map.md) (every control, its tip, the clips that show it) · [Guide](../guide/README.md) (generated from the tour) · [Design system](../../design-system/README.md) · [Code coverage](coverage.md) (unit tests, per folder; browser tests not counted)
+**More detail:** [Element map](element-map.md) (every control, its tip, the clips that show it) · [Guide](../guide/README.md) (generated from the tour) · [Design system](../../design-system/README.md) · [Code coverage](coverage.md) (per folder: unit tests, browser tests, and both combined)
 
 | Id | When these change | Made of (content) | This must follow | Command | Runs again after | Checked by |
 |---|---|---|---|---|---|---|
@@ -26,7 +26,7 @@ What must follow a change, and what must run again after it (docs/agents/change-
 | panels | `src/app/ui/panel-defs.ts`, `src/app/ui/panels/**` |  | a new or renamed panel gets its Views entry, its guide step (core/tour.ts) and its line in the README |  |  | nothing |
 | docs | `src/app/ui/**`, `src/app/three/**`, `src/app/core/**`, `src/app/services/**` |  | a new or changed feature updates the README (what the app does) and the area's notes in docs/agents/areas/ (one file per area) |  |  | nothing (BACKLOG-RULES, Documentation consistency) |
 | impact-page | `.harness.json` |  | regenerate the impact map page | `node tools/impact-map.mjs` |  | CI (impact map page matches the rows) |
-| coverage | `src/app/**/*.ts` |  | when coverage changes on purpose (code removed, tests added), refresh the coverage table and its baseline | `npm run coverage` |  | CI (fails when a folder drops more than 2 points) |
+| coverage | `src/app/**/*.ts` |  | when coverage changes on purpose (code removed, tests added), refresh the coverage table and its baseline: commit both files from the CI run's coverage-page artifact (npm run coverage alone has no browser tests, so it would drop the Browser and Combined tables) |  |  | CI (fails when a folder drops more than 2 points) |
 | work-records | `docs/work/records/*.md`, `docs/work/tasks/*.json`, `docs/work/layout.json` |  | regenerate the ledger docs/BACKLOG.md from the record sources (it is generated; never edit it by hand) | `npm run work:build` |  | CI (check:work: the ledger matches its sources) |
 
 ## Content dependencies

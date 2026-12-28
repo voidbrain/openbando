@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Page } from './coverage';
 
 const load = async (page: Page, panel: string, url: string, name: string, type: string): Promise<void> => {
   await page.evaluate(

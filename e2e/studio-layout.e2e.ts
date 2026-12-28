@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './coverage';
 
 test('Expand studio fills the window in 2D and 3D, keeps the docked inspector and the compass in place, and restores', async ({
   page,

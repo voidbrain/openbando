@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expectInteractionContrast } from './contrast';
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Page } from './coverage';
 
 /** axe on the page as it is now (WCAG 2 A and AA); the 3D canvases and the map tiles are left out. */
 async function axe(page: Page): Promise<string[]> {
