@@ -82,6 +82,28 @@ export class SiteCollider implements CollisionWorld {
     return floor === null ? null : floor * k;
   }
 
+  /** The box around everything {@link hit} can answer for, clearance included, world metres; null when nothing is solid. */
+  bounds(): { min: [number, number, number]; max: [number, number, number] } | null {
+    if (!this.solids.length && !this.trees.length) return null;
+    const min: [number, number, number] = [Infinity, Infinity, Infinity],
+      max: [number, number, number] = [-Infinity, -Infinity, -Infinity];
+    const add = (axis: 0 | 1 | 2, from: number, to: number): void => {
+      min[axis] = Math.min(min[axis], from * this.scale - this.margin);
+      max[axis] = Math.max(max[axis], to * this.scale + this.margin);
+    };
+    for (const [x0, x1, y0, y1, z0, z1] of this.solids) {
+      add(0, x0, x1);
+      add(1, y0, y1);
+      add(2, z0, z1);
+    }
+    for (const [x, z, r, top, base] of this.trees) {
+      add(0, x - r, x + r);
+      add(1, base ?? -Infinity, top);
+      add(2, z - r, z + r);
+    }
+    return { min, max };
+  }
+
   hit(p: Vec3): boolean {
     const k = this.scale;
     const x = p.x / k,
