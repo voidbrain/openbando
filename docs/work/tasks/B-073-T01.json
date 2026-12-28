@@ -7,7 +7,8 @@
   "status": "implemented",
   "acceptance": [
     "Space presses a focused button, and still raises the throttle when no button has the focus",
-    "2026-12-28, implemented on the job branch coding/job-b-073-t01-e9a1bb89: RadioService ignores Space whose target is a button; test src/app/services/radio-space.spec.ts committed first. The sandbox could not run ng test (cannot read ~/.angular-config.json), so the test's fail-then-pass run is left to CI."
+    "After a mouse click or a tap on a button Space is the throttle, though the button keeps the focus (added 2026-12-28)",
+    "2026-12-28, implemented: RadioService leaves Space to a button only when the focus came by keyboard; tests e2e/space-throttle.e2e.ts and src/app/services/radio-space.spec.ts"
   ],
   "dependsOn": [],
   "resources": [
@@ -40,7 +41,7 @@
     },
     {
       "pr": 383,
-      "note": "opened by NERV from coding/b-073-t01-e9a1bb89"
+      "note": "first repair, by a queue job; replaced by the PR that adds the click and tap case"
     }
   ],
   "areas": [
