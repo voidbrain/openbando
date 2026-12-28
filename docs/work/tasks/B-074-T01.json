@@ -4,7 +4,7 @@
   "parent": "B-074",
   "title": "Panels open inside a narrow screen",
   "goal": "Panels open inside a narrow screen",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "Every panel opens fully inside a 390 px wide screen, with its title bar and Close reachable"
   ],
