@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "B-084",
+  "kind": "bug",
+  "title": "One stray GPS fix in a log freezes the page while the Path panel is open",
+  "priority": "P2",
+  "opened": "2026-12-28",
+  "reviewed": "2026-12-28"
+}

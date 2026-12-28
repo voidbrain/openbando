@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "kind": "full",
+  "reviewed": "2026-12-28T21:48:40.000Z",
+  "baseline": "e69cbf0999a18795d1840e000458dd1f5a2b4d61",
+  "report": "docs/audits/2026-12-28-full.md",
+  "areas": {
+    "code": {
+      "result": "checked",
+      "evidence": "Read in full: every changed file of src/app outside its tests (core, three, services, ui, the Italian dictionary). lint, format:check, check:conventions (192 files, no unused export), type check and build pass",
+      "limits": "Code unchanged since 2026-12-21 not read again; the tools copied from the template compared, not read"
+    },
+    "logic": {
+      "result": "checked",
+      "evidence": "Read against their records: solid stretches, pins, 3D export, hidden copies, line drawing, menu in 3D, panel places, take-off pad. Three doubts measured in Node: a log with a far fix, malformed bando files, 3D export of the four library bandos",
+      "limits": "No real flight log, device or pilot check; the live site was not used"
+    },
+    "tests": {
+      "result": "checked",
+      "evidence": "Unit suite 95 files, 667 tests pass; tests of five changed tools and the race relay pass. Read: all changed unit specs and nine changed browser tests",
+      "limits": "Browser suite not run here, evidence is CI on the merged PRs; five tool tests run, only their titles or part of them read"
+    },
+    "documentation": {
+      "result": "checked",
+      "evidence": "README, AGENTS and the changed area notes read as diffs, long lines cut; new features looked up in README, area notes and guide; docs links and record formats by the checks",
+      "limits": "Generated pages, archives and most procedure texts not read"
+    },
+    "harness": {
+      "result": "checked",
+      "evidence": "74 of 74 copied files are identical to template v14.14.0; check:rules, check:tooling, check:integrations, check:maintenance pass; check-harness --strict asks for v14.16.0",
+      "limits": "The copied files were compared, not reviewed; their review belongs to the template"
+    },
+    "security": {
+      "result": "checked",
+      "evidence": "Read: proxy, telemetry bridge, hidden sharing, threat-map check, workflow diffs. GitHub: 0 code-scanning and 0 secret-scanning alerts, 3 Dependabot alerts (one development package). npm audit without development packages: 0",
+      "limits": "No attack was tried; servers and their settings outside the repository not seen; one low point went to the owner privately"
+    },
+    "delivery": {
+      "result": "checked",
+      "evidence": "All Pages deploys since 2026-12-22 green; the daily maintenance run green 23 to 27 December, failed on the 28th for this audit; CI of the open PRs read",
+      "limits": "CI minutes and costs not measured"
+    },
+    "backlog": {
+      "result": "checked",
+      "evidence": "check:work, check:backlog, check:dependencies, check:queue, check:overlap pass; records touched by the changed code read",
+      "limits": "Most of the 121 changed record and step files were checked by tools only; the merged PRs were not reconciled"
+    }
+  },
+  "findings": [
+    {
+      "id": "audit-2026-12-28-1",
+      "text": "One stray GPS fix makes the solids check walk the whole jump, and the page freezes while the Path panel is open: 8 ms for a clean flight of 600 fixes, 2.1 s with one fix 1 degree away, 18.4 s with one 10 degrees away (B-084)",
+      "evidence": "docs/work/records/B-084.md"
+    },
+    {
+      "id": "audit-2026-12-28-2",
+      "text": "A bando file whose floors, walls or pads are malformed is accepted, and building its model then throws each time (B-087)",
+      "evidence": "docs/work/records/B-087.md"
+    },
+    {
+      "id": "audit-2026-12-28-3",
+      "text": "The audit and maintenance gates run before lint, tests, types and build, so an overdue review leaves every open PR without those results (B-085)",
+      "evidence": "docs/work/records/B-085.md"
+    },
+    {
+      "id": "audit-2026-12-28-4",
+      "text": "Export 3D and the list of moments inside a solid are not in the README nor in the area notes (B-086)",
+      "evidence": "docs/work/records/B-086.md"
+    },
+    {
+      "id": "audit-2026-12-28-5",
+      "text": "Three Dependabot alerts on domutils, a development package, open since 2026-12-22; the fix, PR #380, is green and not landed (PR #380)",
+      "evidence": "https://github.com/voidbrain/openbando/pull/380"
+    },
+    {
+      "id": "audit-2026-12-28-6",
+      "text": "One low point went to the owner privately, as the public rules ask (report only)",
+      "evidence": null
+    },
+    {
+      "id": "audit-2026-12-28-7",
+      "text": "npm run deps:audit ends well when the audit could not run: on this computer it printed \"Dependency audit unknown\" and exit 0. Plain npm audit ran (report only; for the template)",
+      "evidence": "tools/dependency-audit.mjs"
+    },
+    {
+      "id": "audit-2026-12-28-8",
+      "text": "On Harness 14.14.0 while the template is at 14.16.0; 25 rule files over their reading budget (a warning) (F-098-T02 for the budgets; the next reconcile for the version)",
+      "evidence": "docs/work/records/F-098.md"
+    },
+    {
+      "id": "audit-2026-12-28-9",
+      "text": "Guide clips (39 changed files) and Welcome films (45) may show older controls (F-031-T01, F-031-T03)",
+      "evidence": "docs/work/records/F-031.md"
+    },
+    {
+      "id": "audit-2026-12-28-10",
+      "text": "Nine records have every step closed and are still open: B-061, B-068, B-075, B-077, B-078, B-080, F-001, F-021, F-043; F-021 and F-041 are over the record size; merged PRs #369 to #384 are not reconciled; the architecture review is two days late (the next closing sweep and reconcile)",
+      "evidence": null
+    },
+    {
+      "id": "audit-2026-12-28-11",
+      "text": "Export 3D has no message for a failure: if writing the files failed, nothing would be shown. No failure was found: the four library bandos export in 0.2 to 0.4 s (report only)",
+      "evidence": null
+    }
+  ]
+}
