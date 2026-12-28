@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "id": "B-085-T01",
+  "parent": "B-085",
+  "title": "Run the audit and maintenance gates after the code checks",
+  "goal": "Run the audit and maintenance gates after the code checks",
+  "status": "planned",
+  "acceptance": [
+    "With an overdue audit the job check still fails, and its log also shows the results of lint, unit tests, type check and build. No gate is removed or made a warning."
+  ],
+  "dependsOn": [],
+  "resources": [
+    ".github/workflows/ci.yml"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0.5 h agent",
+    "basis": "Estimated 2026-12-28 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-28",
+    "agentHours": 0.5
+  },
+  "category": "code",
+  "prs": [],
+  "areas": [
+    "maintenance"
+  ]
+}
