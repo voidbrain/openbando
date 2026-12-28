@@ -1,7 +1,7 @@
 // The threat map (docs/security/threats.md): every row of a table with an "Evidence" column cites, in that column, a
 // test file (`src/limits.spec.ts`, also with a line number or as a link) or a gap record of this repository (F-056).
 // Fails on a row with neither, on a cited test file that does not exist, and on a gap record that is not open: closed in
-// its place or gone to the archive. `node tools/check-threat-map.mjs [root]`. F-056.
+// its place or gone to the archive. A missing map fails too. `node tools/check-threat-map.mjs [root]`. F-056.
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -62,7 +62,8 @@ function rowProblems({ risk, evidence }) {
 }
 
 if (!existsSync(join(root, MAP))) {
-  console.log(`No threat map yet (${MAP}): nothing to check.`);
+  console.error(`No threat map: ${MAP} is missing.`);
+  process.exitCode = 1;
 } else {
   const rows = evidenceRows(readFileSync(join(root, MAP), 'utf8'));
   const problems = rows.length ? rows.flatMap(rowProblems) : ['no row in a table with an Evidence column'];

@@ -135,6 +135,7 @@ Two providers, one chat:
   The token typed in the app is stored in `localStorage`.
 
 The model sees text only (building names, sizes, floors, counts, structures), not images.
+What can go wrong with the assistant and its proxy, and what stops it: [threat map](docs/security/threats.md).
 
 ## Deploying to GitHub Pages
 
