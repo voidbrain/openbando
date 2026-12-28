@@ -18,6 +18,8 @@ export class RadioService {
   constructor() {
     addEventListener('keydown', (e) => {
       if (this.isTyping(e)) return;
+      // Space belongs to a focused button (it presses it); the throttle only gets it from the page.
+      if (e.code === 'Space' && (e.target as HTMLElement | null)?.tagName === 'BUTTON') return;
       this.keysDown[e.code] = true;
       if (/^Arrow|Space/.test(e.code)) e.preventDefault();
     });
