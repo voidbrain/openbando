@@ -4,9 +4,10 @@
   "parent": "B-084",
   "title": "Keep the solids check short when a fix is far away",
   "goal": "Keep the solids check short when a fix is far away",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
-    "A log with one fix 10 degrees away keeps the page answering, and the moments of the rest of the path are still listed; a test with that log fails before the fix. The moments of the demo flight stay the same."
+    "A log with one fix 10 degrees away keeps the page answering, and the moments of the rest of the path are still listed; a test with that log fails before the fix. The moments of the demo flight stay the same.",
+    "2026-12-28, implemented: the path is checked only where it runs near the solids. The same three logs in Node: 4 ms, 1.8 s and 18.0 s before; 5 ms, 2 ms and 2 ms after. 240 invented paths over the four library bandos (2,655 moments) give the same list as before. Not tried in a browser"
   ],
   "dependsOn": [],
   "resources": [
