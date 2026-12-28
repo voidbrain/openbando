@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "id": "B-082-T01",
+  "parent": "B-082",
+  "title": "The AI proxy's limits have no test, and some of them can be passed",
+  "goal": "The AI proxy's limits have no test, and some of them can be passed",
+  "status": "planned",
+  "acceptance": [
+    "A test runs the proxy against a local stand-in, like tools/overpass-proxy.test.mjs, and proves: refusal without a real token, with a wrong token, from another origin, over the size and over the rate; an answer length between 1 and the cap; a limit for the whole day; no key and no provider error text in any answer; counters the web server does not serve; a block answer of the length the app asks for. Each defect's test fails before its fix"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "tools/ai-proxy.php",
+    "tools/ai-proxy.test.mjs",
+    ".github/workflows/ci.yml",
+    "docs/security/threats.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "medium",
+    "estimate": "1.5 h agent",
+    "basis": "Estimated 2026-12-28 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-28",
+    "agentHours": 1.5
+  },
+  "category": "code",
+  "prs": [],
+  "areas": [
+    "maintenance"
+  ]
+}

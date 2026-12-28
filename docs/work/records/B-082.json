@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "B-082",
+  "kind": "bug",
+  "title": "The AI proxy's limits have no test, and some of them can be passed",
+  "priority": "P3",
+  "opened": "2026-12-28",
+  "reviewed": "2026-12-28"
+}
