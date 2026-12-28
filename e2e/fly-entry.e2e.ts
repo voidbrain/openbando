@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './coverage';
 
 test('returning pilots open bandos, Fly opens telemetry, and Views can close and reopen', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('openbando-welcome', JSON.stringify({ completed: true })));

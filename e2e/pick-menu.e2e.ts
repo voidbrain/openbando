@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './coverage';
 
 /** A picture menu near the bottom of the window opens upwards, fits the window and never scrolls the page. */
 test('a menu at the bottom of the window opens upwards without scrolling the page', async ({ page }) => {

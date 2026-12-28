@@ -1,4 +1,4 @@
-import { expect, test, type Locator, type Page } from '@playwright/test';
+import { expect, test, type Locator, type Page } from './coverage';
 
 /** The 3D view moves to what was just selected in its next frame: a click before that lands in the old picture (B-077). */
 const nextFrame = (page: Page) =>

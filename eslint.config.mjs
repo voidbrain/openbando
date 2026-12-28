@@ -76,6 +76,24 @@ export default tseslint.config(
     languageOptions: { globals: { ...globals.node } },
   },
   {
+    // a browser test with Playwright's own `test` would be missing from the browser coverage without a word (F-039)
+    files: ['e2e/**/*.e2e.ts'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          paths: [
+            {
+              name: '@playwright/test',
+              importNames: ['test'],
+              message: "Import test from './coverage': it also collects the browser coverage.",
+            },
+          ],
+        },
+      ],
+    },
+  },
+  {
     files: ['src/**/*.html'],
     extends: [...angularEslint.configs.templateRecommended, ...angularEslint.configs.templateAccessibility],
     rules: {},

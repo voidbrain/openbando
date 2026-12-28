@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './coverage';
 
 // Flicker is motion-dependent, so keep the orbit recording as well as the still frames in the report.
 test.use({ video: 'on' });

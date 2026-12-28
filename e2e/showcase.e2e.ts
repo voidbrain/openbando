@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './coverage';
 
 /** The showcase link plays the welcome tour by itself and returns to Welcome with playback stopped. */
 test('the showcase link plays to the end', async ({ page }) => {

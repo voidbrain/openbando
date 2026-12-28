@@ -137,11 +137,19 @@ jobs:
       - name: Test, with coverage
         if: steps.plan.outputs.records_only != 'true'
         # every source file is included, so a file no test runs shows at 0 % instead of being left out
-        run: npx ng test --watch=false --coverage --coverage-reporters=json-summary --coverage-include='src/**/*.ts' --coverage-exclude='**/*.spec.ts'
+        run: npx ng test --watch=false --coverage --coverage-reporters=json-summary --coverage-reporters=lcovonly --coverage-include='src/**/*.ts' --coverage-exclude='**/*.spec.ts'
 
-      - name: Code coverage table (enforced since 2026-11-26)
+      - name: Unit coverage, for the coverage job
         if: steps.plan.outputs.records_only != 'true'
-        run: node tools/coverage-table.mjs --check --github
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: unit-coverage
+          path: coverage/openbando/
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: The browser coverage of the shards merges into the table's figures (F-039)
+        run: node --test tools/compact-browser-coverage.test.mjs
 
       - name: Race relay integration
         if: steps.plan.outputs.records_only != 'true'
@@ -253,7 +261,18 @@ jobs:
       # the complete suite across shards; the tests and their timeouts remain unchanged.
       - name: Guide steps and accessibility
         if: steps.plan.outputs.records_only != 'true'
+        env:
+          E2E_COVERAGE: '1' # e2e/coverage.ts saves what each test ran
         run: npx playwright test --shard=${{ matrix.shard }}/4 --workers=1
+
+      - name: This shard's browser coverage, for the coverage job
+        if: steps.plan.outputs.records_only != 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: browser-coverage-${{ matrix.shard }}
+          path: coverage/browser/
+          if-no-files-found: error
+          retention-days: 7
 
       # Keep the warehouse angle captures on success too, so the terrain seam can be visually reviewed.
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -262,6 +281,45 @@ jobs:
           name: playwright-report-${{ matrix.shard }}
           path: playwright-report/
           retention-days: 7
+
+  coverage:
+    # Unit, Browser and Combined tables from the unit run and every e2e shard (F-039). Enforced since 2026-11-26: a folder
+    # that drops more than coverage.drop points fails here, no longer in check, which ends before the shards do.
+    if: ${{ (github.event_name == 'pull_request' || inputs.e2e == true) && needs.check.outputs.records_only != 'true' }}
+    needs: [check, e2e]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # the baseline is read from origin/main
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: unit-coverage
+          path: coverage/openbando
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: browser-coverage-*
+          merge-multiple: true
+          path: coverage/browser
+      - name: Browser and combined coverage
+        run: node tools/browser-coverage.mjs
+      - name: Coverage page and baseline
+        run: node tools/coverage-table.mjs --write
+      # The page to commit when coverage changes on purpose (the coverage row in .harness.json).
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: coverage-page
+          path: |
+            docs/agents/coverage.md
+            docs/agents/coverage.json
+          if-no-files-found: error
+          retention-days: 30
+      - name: Code coverage table
+        run: node tools/coverage-table.mjs --check --github
 
   race-browser:
     # Focused racing/editor UI checks supplement the complete sharded browser suite on PRs.

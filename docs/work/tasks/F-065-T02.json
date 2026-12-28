@@ -8,7 +8,9 @@
   "acceptance": [
     "OpenBando adopts Bricks first (its adoption guide). Once the installed @voidbrain/bricks ships ui-roles.json (🧱 Bricks:F-062-T01, Bricks#338, not on npm on 2026-12-14): conventions.uiRoles is node_modules/@voidbrain/bricks/ui-roles.json; node tools/check-conventions.mjs --baseline writes docs/ui-baseline.json from that day's counts; .harness.json records conventions.uiReconciled { version, total } (no previous at the first); check:conventions and check:freshness pass"
   ],
-  "dependsOn": [],
+  "dependsOn": [
+    "bricks:F-062-T01"
+  ],
   "resources": [
     "AGENTS.md"
   ],
@@ -34,6 +36,10 @@
     {
       "pr": 328,
       "note": "Harness v14.1.0 reconcile"
+    },
+    {
+      "pr": 382,
+      "note": "recorded"
     }
   ],
   "areas": [

@@ -1,5 +1,5 @@
 import { source as axeSource } from 'axe-core';
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Page } from './coverage';
 
 /** Page-wide axe is separate; these probes exercise representative real hover/focus states in this document. */
 export async function expectInteractionContrast(page: Page, scope: string): Promise<void> {
