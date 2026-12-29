@@ -1,10 +1,11 @@
-import { Component, effect, inject, signal, untracked } from '@angular/core';
+import { Component, computed, effect, inject, signal, untracked } from '@angular/core';
 import { PanelPlacer } from '../../services/panel-placer.service';
 import { PANELS } from '../panel-defs';
 import { ViewStore } from '../../state/view.store';
 import { LayoutStore } from '../../state/layout.store';
 import { LibraryStore } from '../../services/library-store.service';
 import { storageAdvice } from '../../core/storage-errors';
+import { isSafari, persistAdvice } from '../../core/storage-persist';
 import type { Privacy } from '../../core/share';
 import { BackupService } from '../../services/backup.service';
 import { DownloadService } from '../../services/download.service';
@@ -44,6 +45,9 @@ import { BandoEditor } from './bando-editor';
             {{ advice(pb) }}
             <button class="btn" (click)="backupAll()">Back up all</button>
           </div>
+        }
+        @if (!storage.health().problem && site.bandos().length && keepAdvice(); as ka) {
+          <div class="notice warn">{{ ka }}</div>
         }
         @if (site.bandos().length === 0) {
           <div class="empty dim">
@@ -289,6 +293,10 @@ export class StudioPanel {
   private readonly layout = inject(LayoutStore);
   protected readonly storage = inject(LibraryStore);
   protected readonly advice = storageAdvice;
+  /** Whether the browser may delete the bandos (it said no, cannot say yes, or is Safari's seven-day rule). */
+  protected readonly keepAdvice = computed(() =>
+    persistAdvice(this.storage.persistence(), isSafari(navigator.userAgent)),
+  );
   /** A newer release of the example this bando was copied from (its own edits are not touched: a fresh copy is offered). */
   protected newer = (b: SiteEntry): ExampleBando | null => newerExample(b, this.examples.list());
   private readonly downloads = inject(DownloadService);

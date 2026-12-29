@@ -1,5 +1,6 @@
 import { Service, signal } from '@angular/core';
 import { storageProblem, type StorageProblem } from '../core/storage-errors';
+import { requestPersistence, type Persistence } from '../core/storage-persist';
 
 /** What the library keeps: bandos, the pilot's own blocks, the cached online catalogue, and small bookkeeping values. */
 export type Collection = 'sites' | 'blocks' | 'catalog' | 'meta';
@@ -27,6 +28,9 @@ export class LibraryStore {
     failed: 0,
     problem: null,
   });
+  /** The browser's answer to "keep this data", asked once after the first saved bando; null until then. */
+  readonly persistence = signal<Persistence | null>(null);
+  private asked = false;
   private ready: Promise<void> | null = null;
 
   constructor() {
@@ -68,11 +72,24 @@ export class LibraryStore {
   put(c: Collection, key: string, value: unknown, afterPersist?: () => void): void {
     this.mem.get(c)!.set(key, value);
     this.revision.update((n) => n + 1);
+    const saved = (): void => {
+      if (c === 'sites') this.askToKeep();
+      afterPersist?.();
+    };
     if (this.db)
-      void this.write(c, (s) => s.put({ key, value })).then((saved) => {
-        if (saved) afterPersist?.();
+      void this.write(c, (s) => s.put({ key, value })).then((ok) => {
+        if (ok) saved();
       });
-    else if (this.lsWrite(`${LS}${c}/${key}`, value)) afterPersist?.();
+    else if (this.lsWrite(`${LS}${c}/${key}`, value)) saved();
+  }
+
+  /** After the first saved bando, ask the browser (once) not to delete the library. */
+  private askToKeep(): void {
+    if (this.asked) return;
+    this.asked = true;
+    void requestPersistence(typeof navigator === 'undefined' ? undefined : navigator.storage).then((p) =>
+      this.persistence.set(p),
+    );
   }
 
   delete(c: Collection, key: string): void {

@@ -19,11 +19,12 @@
   "id": "F-100-T05",
   "title": "The pilot is told when the browser may delete the bandos, and the app asks it not to",
   "goal": "The pilot is told when the browser may delete the bandos, and the app asks it not to",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "Acceptance: after the first saved bando the app asks the browser once to keep its data; tests, failing first, cover yes, no and a browser without the function; when the answer is no, the Bandos panel says in Italian and English that the browser may delete them and points to \"Back up all\"; on Safari it names the seven days whatever the answer is; an owner check on a real Safari.",
     "Why: finding 1.",
-    "Found by the review of 2026-12-29: docs/reviews/architecture/2026-12-29.md"
+    "Found by the review of 2026-12-29: docs/reviews/architecture/2026-12-29.md",
+    "2026-12-29, implemented on coding/f-100-t05-d393318a: src/app/core/storage-persist.ts (tests first in storage-persist.spec.ts, committed failing), LibraryStore asks once after the first saved bando, the Bandos panel shows the notice in English and Italian. The unit tests could not be run in the job sandbox (ng test cannot read its home config): CI runs them. Left: an owner check on a real Safari; 0.5 h remains."
   ],
   "resources": [
     "src/**",
