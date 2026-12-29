@@ -1,3 +1,5 @@
+import { IT_STORAGE } from './it-storage';
+
 /**
  * Italian. Keys are the English text exactly as the page shows it (trimmed); `{0}`, `{1}` ... are the parts that change
  * and may move in the translation. A " · " list is also translated part by part, so short labels go here once. To find
@@ -5,6 +7,7 @@
  * Voice as in English: short, direct, "tu", no exclamation marks. "Bando" stays (it is the app's word).
  */
 export const IT: Readonly<Record<string, string>> = {
+  ...IT_STORAGE,
   'About this bando': 'Informazioni sul bando',
   'Export 3D': 'Esporta 3D',
   "Save the open bando's 3D model for a simulator: a .glb, an .stl and a JSON with its units, origin (the take-off pad) and axes. A bando with a place writes its exact coordinates in the JSON":
@@ -1464,10 +1467,6 @@ export const IT: Readonly<Record<string, string>> = {
     'Lo spazio del browser per questo sito è pieno: le ultime modifiche restano solo finché questa scheda è aperta. Fai Backup di tutto (pannello Bando), poi elimina i bando che non ti servono o libera spazio nel browser.',
   'This browser does not let OpenBando keep data (a private window, or storage blocked for this site): changes last only until this tab closes. Back up all (Bandos panel) to keep them.':
     'Questo browser non lascia a OpenBando conservare dati (finestra privata, o spazio bloccato per questo sito): le modifiche durano finché questa scheda è aperta. Fai Backup di tutto (pannello Bando) per tenerle.',
-  'A change could not be saved (the browser interrupted the write). It is still here: save again, or Back up all (Bandos panel) to be safe.':
-    'Una modifica non è stata salvata (il browser ha interrotto la scrittura). È ancora qui: salva di nuovo, o fai Backup di tutto (pannello Bando) per sicurezza.',
-  'A change could not be saved in the browser. It is still here until this tab closes: Back up all (Bandos panel) to keep it.':
-    'Una modifica non è stata salvata nel browser. Resta qui finché questa scheda è aperta: fai Backup di tutto (pannello Bando) per tenerla.',
   'OpenBando: your bandos in 3D, and your flights back inside them.':
     'OpenBando: i tuoi bando in 3D, e i tuoi voli di nuovo lì dentro.',
   'Build the place. Fly it again. Share it, or keep it secret.':
