@@ -346,12 +346,19 @@ export class StudioPanel {
 
   /** Export the open bando's 3D model as mesh files a simulator imports, with the sidecar JSON (F-064). */
   protected async exportMesh(): Promise<void> {
-    const { exportSiteMesh } = await import('../../three/mesh-export');
-    const out = await exportSiteMesh(this.site.active());
-    this.downloads.save(out.names.glb, out.glb, 'model/gltf-binary');
-    this.downloads.save(out.names.stl, out.stl, 'model/stl');
-    this.downloads.save(out.names.json, JSON.stringify(out.sidecar, null, 2), 'application/json');
-    this.toast.show(`Exported ${out.names.glb}, ${out.names.stl} and ${out.names.json}.`);
+    try {
+      const { exportSiteMesh } = await import('../../three/mesh-export');
+      const out = await exportSiteMesh(this.site.active());
+      this.downloads.save(out.names.glb, out.glb, 'model/gltf-binary');
+      this.downloads.save(out.names.stl, out.stl, 'model/stl');
+      this.downloads.save(out.names.json, JSON.stringify(out.sidecar, null, 2), 'application/json');
+      this.toast.show(`Exported ${out.names.glb}, ${out.names.stl} and ${out.names.json}.`);
+    } catch {
+      this.toast.show(
+        'The 3D files could not be written. Try again; if it keeps happening, free some space or use another browser.',
+        5000,
+      );
+    }
   }
 
   protected rename(id: string, current: string): void {
