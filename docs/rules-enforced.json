@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "open": 8,
+  "open": 0,
   "rules": {
     "18117434": {
       "rule": "The Library panel (`ui/studio/blocks-box.ts`, button \"▦ Library\") arms a placeme",
@@ -830,9 +830,9 @@
     },
     "da37154f": {
       "rule": "Arming a path pin cancels an unfinished Adjust position preview with `endAdjust(",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "Extend that spec: arm while adjusting, adjust while armed"
+      "by": "check",
+      "check": "e2e/moment-pins.e2e.ts",
+      "proof": "e2e/moment-pins.e2e.ts"
     },
     "c6181c69": {
       "rule": "CI prints ordinary freshness reminders as warnings; required maintenance evidenc",
@@ -871,9 +871,9 @@
     },
     "65ea1b96": {
       "rule": "Views promotes Flights/Timeline/Video/Studio (editor last, plain `.vis` row) abo",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "Add saved folds after a reload to the same test; the rest is review"
+      "by": "check",
+      "check": "e2e/views-panel.e2e.ts",
+      "proof": "e2e/views-panel.e2e.ts"
     },
     "3fa7cc07": {
       "rule": "`tools/elrs_bridge.py` publishes live telemetry, GPS included, on a WebSocket bo",
@@ -1004,9 +1004,9 @@
     },
     "0ccdcfa7": {
       "rule": "Editor: Terrain group (Sculpt + 7 brushes + Tunnel), Layers group (Road, Surface",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "In line-tools.e2e.ts, one undo after each draw removes the element"
+      "by": "check",
+      "check": "e2e/line-tools.e2e.ts",
+      "proof": "e2e/line-tools.e2e.ts"
     },
     "e793bd8b": {
       "rule": "Sculpt (the default terrain brush, Populous-style): hold the left button to rais",
@@ -1058,9 +1058,9 @@
     },
     "ccc03d94": {
       "rule": "Speed-trail colours never change racing drone identity colours or name-label col",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "One assertion on the label in the same test"
+      "by": "check",
+      "check": "e2e/racing.e2e.ts",
+      "proof": "e2e/racing.e2e.ts"
     },
     "4744dff0": {
       "rule": "Villetta uses `BuildingSpec.archShape = 'parabola'`; absent retains the original",
@@ -1135,9 +1135,9 @@
     },
     "cbe446bc": {
       "rule": "Shared control rules must pair fill and foreground in every state: enabled `.btn",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "List every panel id in a11y.e2e.ts from PANELS and fail on one without a scene"
+      "by": "check",
+      "check": "e2e/panels-a11y.e2e.ts",
+      "proof": "e2e/panels-a11y.e2e.ts"
     },
     "0e4dc82d": {
       "rule": "Contrast probes reuse one in-page axe engine and discover style representatives ",
@@ -1152,9 +1152,9 @@
     },
     "8db84668": {
       "rule": "The showcase is called \"Welcome\" in every language (a name: `translate=\"no\"` in ",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "Run the caption assertion in Italian too"
+      "by": "check",
+      "check": "e2e/showcase.e2e.ts",
+      "proof": "e2e/showcase.e2e.ts"
     },
     "e7f5246f": {
       "rule": "A first visit shows only the empty world (`isVoidSpec`: no buildings, trees, str",
@@ -1233,9 +1233,9 @@
     },
     "817be3da": {
       "rule": "`ui/mascot.ts` uses the shared frame loop only while Welcome is shown, with redu",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "Assert in fly-entry.e2e.ts that no app-mascot is present"
+      "by": "check",
+      "check": "e2e/fly-entry.e2e.ts",
+      "proof": "e2e/fly-entry.e2e.ts"
     },
     "3e83bf3f": {
       "rule": "Welcome tour card highlights run alongside the mascot; distribute rendered masco",
@@ -1257,9 +1257,9 @@
     },
     "3a013da0": {
       "rule": "Tour caption countdown is determinate remaining time, reset per snippet. Use ren",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "One assertion on the label in guide.e2e.ts"
+      "by": "check",
+      "check": "e2e/guide.e2e.ts",
+      "proof": "e2e/guide.e2e.ts"
     },
     "1aba613a": {
       "rule": "The pilot taking over ends a playing guide or showcase first, through `TourServi",
