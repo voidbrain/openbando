@@ -762,9 +762,9 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟢 Small | 0.5 h | — | — | 🤖 | — | — |
+| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: B-083-T01 — The assistant sends the bando's name, which can be its address, to the AI server (Planned).
+💻 **→** Next: B-083-T01 — The assistant sends the bando's name, which can be its address, to the AI server (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -774,10 +774,10 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 **Steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas |
-|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="b-083-t01"></a>B-083-T01 — The assistant sends the bando's name, which can be its address, to the AI server | — | 0 h | 0.5 h | Planned | editor |
-| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0.5 h | 0 of 1 completed | |
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="b-083-t01"></a>B-083-T01 — The assistant sends the bando's name, which can be its address, to the AI server | — | 0 h | 0 h | Implemented; verification pending | editor | PR #400 opened by NERV from coding/b-083-t01-a951e6ee |
+| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0 h | 0 of 1 completed | | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -786,7 +786,7 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 | Field | Value |
 |---|---|
-| PR / evidence | — |
+| PR / evidence | Steps: B-083-T01: PR #400 opened by NERV from coding/b-083-t01-a951e6ee. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-28 |
