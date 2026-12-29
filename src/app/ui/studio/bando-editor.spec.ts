@@ -147,7 +147,10 @@ describe('BandoEditor context menu (ctxItems)', () => {
         const items = ctxItems.call(editor, pk, { x: 2, z: 3 });
         expect(items.length, pk).toBeGreaterThan(1);
         expect(items[0], pk).toEqual({ label: header, head: true });
-        expect(items.some((it) => typeof it.act === 'function'), pk).toBe(true);
+        expect(
+          items.some((it) => typeof it.act === 'function'),
+          pk,
+        ).toBe(true);
         expect(pickSignal()?.t, pk).toBe(pickType);
       }
 
@@ -172,7 +175,10 @@ describe('BandoEditor context menu (ctxItems)', () => {
         expect(items.length, kind).toBeGreaterThan(1);
         expect(items[0]?.head, kind).toBe(true);
         expect(items[0]?.label, kind).not.toBe('Ground');
-        expect(items.some((it) => typeof it.act === 'function'), kind).toBe(true);
+        expect(
+          items.some((it) => typeof it.act === 'function'),
+          kind,
+        ).toBe(true);
       }
 
       const measItems = ctxItems.call(editor, 'meas:0', { x: 2, z: 3 });

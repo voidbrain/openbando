@@ -5,13 +5,7 @@ import { placeBlock } from '../core/blocks';
 import { sanitizeCatalog } from '../core/catalog';
 import { FENCE_MATERIALS, newFence } from '../core/fences';
 import { Vec3 } from '../core/math3d';
-import {
-  emptySpec,
-  type BuildingSpec,
-  type SiteSpec,
-  type StructureKind,
-  type StructureSpec,
-} from '../core/site-spec';
+import { emptySpec, type BuildingSpec, type SiteSpec, type StructureKind, type StructureSpec } from '../core/site-spec';
 import { buildSiteFromSpec, type SiteModel } from './site-model';
 import { STRUCTURE_DEFAULTS } from './structures';
 
