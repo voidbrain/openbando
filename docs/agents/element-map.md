@@ -4,7 +4,7 @@
 
 The element-level part of the impact map ([impact-map.md](impact-map.md), from the harness, lists what must follow a change). Every control the templates show, with its label, its `data-tour` mark, the guide steps that show it as a tip on hover and the guide steps whose clips use it (F-032). Generated; CI fails when this page differs from the code.
 
-**412 controls** · 9 with a tip on hover · 122 with a title · 18 shown in a clip · 31 whose name the script cannot read (a bound expression; axe checks the real names)
+**412 controls** · 9 with a tip on hover · 122 with a title · 18 shown in a clip · 30 whose name the script cannot read (a bound expression; axe checks the real names)
 
 ## Tips per file
 
@@ -95,9 +95,9 @@ What the panels' "?" (tips on hover) covers: a guide step's tip, the browser's o
 
 | Control | Element | Mark | Title | Tip (guide step) | In clips |
 |---|---|---|---|---|---|
-| (none) | input |  |  |  |  |
 | … | button |  |  |  |  |
 | Go live | button |  |  |  |  |
+| Telemetry URL | input |  |  |  |  |
 
 ### src/app/ui/panels/path-panel.ts
 

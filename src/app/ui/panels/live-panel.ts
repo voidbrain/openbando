@@ -9,7 +9,7 @@ import { Panel } from '../panel/panel';
   template: `
     <app-panel id="live">
       <div class="row">
-        <input type="text" class="grow" [value]="url()" (input)="url.set(text($event))" />
+        <input type="text" class="grow" aria-label="Telemetry URL" [value]="url()" (input)="url.set(text($event))" />
         <button class="btn" [class.danger]="live.connected" (click)="live.toggle(url())">{{ live.connected ? 'Disconnect' : 'Connect' }}</button>
       </div>
       <div class="row"><button class="btn" [class.on]="live.following()" (click)="live.followLatest()">Go live</button></div>
