@@ -635,6 +635,9 @@ export function sanitizeSpec(raw: unknown): SiteSpec | null {
   const s = raw as Partial<SiteSpec>;
   if (typeof s.id !== 'string' || !Array.isArray(s.buildings) || !s.origin || typeof s.origin.lat !== 'number')
     return null;
+  const pads = Array.isArray(s.pads)
+    ? (s.pads as PadSpec[]).filter((p) => isObject(p) && [p.x, p.z, p.w, p.d].every(Number.isFinite))
+    : [];
   return {
     version: 1,
     id: s.id,
@@ -709,9 +712,7 @@ export function sanitizeSpec(raw: unknown): SiteSpec | null {
         ...(Array.isArray(b.fixtures) ? { fixtures: cleanStructures(b.fixtures) } : {}),
       };
     }),
-    pads: Array.isArray(s.pads)
-      ? (s.pads as PadSpec[]).filter((p) => isObject(p) && [p.x, p.z, p.w, p.d].every(Number.isFinite))
-      : [],
+    pads,
     walls: Array.isArray(s.walls)
       ? (s.walls as WallSpec[]).filter(
           (w) => isObject(w) && isPoint(w.a) && isPoint(w.b) && Number.isFinite(w.height) && Number.isFinite(w.thick),
@@ -731,7 +732,7 @@ export function sanitizeSpec(raw: unknown): SiteSpec | null {
         ? { building: s.takeoffOn.building, level: s.takeoffOn.level }
         : undefined,
     terrain: sanitizeTerrain(s.terrain),
-    ...sanitizeLayers(s),
+    ...sanitizeLayers({ ...s, pads }),
     calibCorners: s.calibCorners ?? { p1: { x: -100, z: -100 }, p2: { x: 100, z: 100 } },
     geoCorners:
       s.geoCorners && typeof s.geoCorners.p1?.lat === 'number' && typeof s.geoCorners.p2?.lat === 'number'
