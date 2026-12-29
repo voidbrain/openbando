@@ -39,6 +39,7 @@
     "press-after-pick",
     "tool-palette",
     "elements-box",
-    "floor-focus"
+    "floor-focus",
+    "plan-selection"
   ]
 }

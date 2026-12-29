@@ -56,7 +56,7 @@ test('Elements box groups a hall with 20 columns by row in both tabs and selects
   const bar = page.locator('app-bando-editor > .bar');
   await bar.getByRole('button', { name: '☰ Elements', exact: true }).click();
   const box = page.locator('app-elements-box');
-  await expect(box).toBeVisible();
+  await expect(box.getByRole('tab', { name: 'By category', exact: true })).toBeVisible();
   await expect(box.getByRole('tab', { name: 'By category', exact: true })).toHaveClass(/\bon\b/);
   const colsSection = box.locator('details').filter({ has: page.locator('summary b', { hasText: /^Columns$/ }) });
   await expect(colsSection.locator('summary .cnt')).toHaveText('20 in 2 rows');
