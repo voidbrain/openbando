@@ -7,7 +7,8 @@
     "basement-vertices-3d",
     "space-throttle",
     "axe-routes",
-    "indoor-placement"
+    "indoor-placement",
+    "panels-a11y"
   ],
   "2": [
     "takeoff-pad-3d",
@@ -37,6 +38,10 @@
     "pick-menu-clip",
     "pick-menu",
     "press-after-pick",
-    "tool-palette"
+    "tool-palette",
+    "elements-box",
+    "floor-focus",
+    "plan-selection",
+    "views-panel"
   ]
 }

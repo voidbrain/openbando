@@ -2148,7 +2148,7 @@ export class BandoEditor {
     }
     if (t !== 'select' && isSel) return this.bgDownSelected(this.floorBuilding() ?? bd, p, t);
     this.pick.set({ t: 'building' });
-    if (this.indoor()) return;
+    if (this.indoor()) return t === 'select' ? this.bgDown(e) : undefined; // the floor: a box or a lasso starts
     this.drag.set({ t: 'move', ox: bd.pos.x, oz: bd.pos.z, px: p.x, pz: p.z });
   }
 

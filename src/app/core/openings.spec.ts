@@ -91,4 +91,35 @@ describe('opening preview', () => {
     const id = addOpening(b, 0, { x: 3.04, z: 5.2 }, 'window', 2)!;
     expect(listOpenings(b, 0).find((o) => o.id === id)!.c).toBeCloseTo(pv.c, 5);
   });
+
+  it('returns null when previewing or placing an opening on an edge with wallEdges false', () => {
+    const rect = building();
+    rect.footprint = [
+      { x: -10, z: -6 },
+      { x: 10, z: -6 },
+      { x: 10, z: 6 },
+      { x: -10, z: 6 },
+    ];
+    rect.levels[0]!.wallEdges = [true, true, false, true];
+    expect(previewOpening(rect, 0, { x: 0, z: 6 }, 'door', 2)).toBeNull();
+    expect(addOpening(rect, 0, { x: 0, z: 6 }, 'door', 2)).toBeNull();
+    expect(addOpening(rect, 0, { x: 0, z: 6 }, 'window', 2)).toBeNull();
+    expect(listOpenings(rect, 0)).toHaveLength(0);
+    expect(previewOpening(rect, 0, { x: 0, z: -6 }, 'door', 2)).not.toBeNull();
+    expect(addOpening(rect, 0, { x: 0, z: -6 }, 'door', 2)).toBe('p:0');
+
+    const diag = building();
+    diag.footprint = [
+      { x: -10, z: -6 },
+      { x: 10, z: -6 },
+      { x: 8, z: 6 },
+      { x: -10, z: 6 },
+    ];
+    diag.levels[0]!.wallEdges = [true, false, true, true];
+    expect(previewOpening(diag, 0, { x: 9, z: 0 }, 'door', 2)).toBeNull();
+    expect(addOpening(diag, 0, { x: 9, z: 0 }, 'door', 2)).toBeNull();
+    expect(addOpening(diag, 0, { x: 9, z: 0 }, 'window', 2)).toBeNull();
+    expect(listOpenings(diag, 0)).toHaveLength(0);
+    expect(addOpening(diag, 0, { x: 0, z: -6 }, 'window', 2)).toBe('p:0');
+  });
 });

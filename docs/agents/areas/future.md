@@ -20,8 +20,6 @@ Area notes for OpenBando ([index](../areas.md)). Read before you change this are
 - Presentation and sharing: camera bookmarks, cinematic camera paths, saved scenes (panel layout + camera + time),
   shareable packages (bando + flight + video), video overlays, a guided first flight in the simulator. Already there:
   the welcome tour, MP4 render, hidden exports, example releases.
-- Roadmap: (1) stabilize: done in large part (storage failures reported, undo restores the selection, the AI proxy fails
-  closed, deploy runs every check); PR #124 passed all browser shards after the elapsed-time guide fix; keep future failures in the backlog. (2) Validate core behaviour: a
-  regression matrix of the example bandos (load, build, collide, export / import round trip) on top of
-  `core/examples.spec.ts`. (3) Maintainability: keep splitting `bando-editor.ts` into tools under `ui/studio/editor/`
-  (terrain, layers, underground, measure, blocks and the host are split already).
+- Direction (the work order is in `docs/work`): a regression matrix of the example bandos (load, build, collide, export /
+  import round trip) on top of `core/examples.spec.ts`, and more of `bando-editor.ts` split into tools under
+  `ui/studio/editor/` (terrain, layers, underground, measure, blocks and the host are split already).

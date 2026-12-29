@@ -22,22 +22,32 @@ test('a pin at a moment of the replay is placed from the 3D view and can be remo
   await expect(pin).toBeEnabled({ timeout: 30_000 });
   await page.locator('app-timeline-panel button[title="Back to start"]').click();
   const startPin = page.getByRole('button', { name: 'Pin start', exact: true });
+  const endPin = page.getByRole('button', { name: 'Pin end', exact: true });
+  const adjust = page.getByRole('button', { name: 'Adjust position', exact: true });
+  const doneAdjust = page.getByRole('button', { name: 'Done adjusting', exact: true });
+  const removePins = page.getByRole('button', { name: 'Remove the pins at moments', exact: true });
   await expect(startPin).toBeEnabled();
-  await page.getByRole('button', { name: 'Adjust position', exact: true }).click();
-  await expect(page.getByRole('button', { name: 'Done adjusting', exact: true })).toHaveAttribute(
-    'aria-pressed',
-    'true',
-  );
+  await expect(endPin).toBeDisabled();
+  await adjust.click();
+  await expect(doneAdjust).toHaveAttribute('aria-pressed', 'true');
+  // Nudge to create an unfinished Adjust position preview; arming a pin cancels it without keeping the pin (B-041).
+  await page.keyboard.press('ArrowLeft');
+  await expect(removePins).toBeVisible();
   await startPin.click();
-  await expect(page.getByRole('button', { name: 'Adjust position', exact: true })).toHaveAttribute(
-    'aria-pressed',
-    'false',
-  );
+  await expect(adjust).toHaveAttribute('aria-pressed', 'false');
   await expect(startPin).toHaveClass(/on/);
-  await startPin.click();
+  await expect(removePins).toHaveCount(0);
+  // Starting Adjust position while a pin is armed cancels the armed pin.
+  await adjust.click();
+  await expect(doneAdjust).toHaveAttribute('aria-pressed', 'true');
+  await expect(startPin).not.toHaveClass(/on/);
+  await page.keyboard.press('Escape');
+  await expect(adjust).toHaveAttribute('aria-pressed', 'false');
   const scrub = page.locator('app-timeline-panel .scrub');
   const b = (await scrub.boundingBox())!;
   await page.mouse.click(b.x + b.width * 0.3, b.y + b.height / 2);
+  await expect(startPin).toBeDisabled();
+  await expect(endPin).toBeDisabled();
   await pin.click();
   await expect(pin).toHaveClass(/on/);
   const stage = page.locator('app-stage canvas').first();

@@ -1,5 +1,5 @@
 {
-  "e2e/editor-regressions.e2e.ts": 825,
+  "e2e/editor-regressions.e2e.ts": 749,
   "src/app/core/ai-commands.ts": 712,
   "src/app/core/basement.spec.ts": 1102,
   "src/app/core/basement.ts": 704,

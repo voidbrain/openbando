@@ -215,10 +215,19 @@ jobs:
         run: npm run check:freshness -- --github
 
       - name: Shared surface text contrast
-        run: node --test tools/check-css-vars.test.mjs && npm run check:contrast
+        run: node --test tools/check-css-vars.test.mjs tools/check-contrast.test.mjs && npm run check:contrast
+
+      - name: The design system names every colour and editor tool
+        run: npm run check:tokens
 
       - name: AGENTS conventions and unused exports
         run: npm run check:conventions
+
+      - name: Source rules of this project
+        run: node --test tools/check-source-rules.test.mjs && npm run check:source-rules
+
+      - name: Content rules (examples, private places, pictures, audit reports, generated pages)
+        run: node --test tools/check-content.test.mjs tools/rules-proof.test.mjs && npm run check:content
 
       - name: Type check
         if: steps.plan.outputs.records_only != 'true'

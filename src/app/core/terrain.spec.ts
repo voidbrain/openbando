@@ -156,6 +156,45 @@ describe('buildHeights', () => {
     expect(Math.abs(heightAt(slope, 11.5, 2.5) - y)).toBeLessThan(Math.abs(before - y)); // just outside, closer to the pad than before
   });
 
+  it('blends the ground beside a pad over 2 to 15 m according to the slope under it', () => {
+    const pad = {
+      poly: [
+        { x: 0.5, z: -2.5 },
+        { x: 9.5, z: -2.5 },
+        { x: 9.5, z: 2.5 },
+        { x: 0.5, z: 2.5 },
+      ],
+    };
+    const slopeGrid = (grade: number) => {
+      const g = emptyGrid(flat(50));
+      for (let j = 0; j < g.nz; j++) for (let i = 0; i < g.nx; i++) g.h[j * g.nx + i] = (g.x0 + i * g.cell) * grade;
+      return g;
+    };
+
+    // Gentle slope (span 0.4 m -> blend clamped to minimum 2 m): blended at d = 1.5 m, untouched at d = 2.5 m.
+    const gentle = slopeGrid(0.05);
+    const yGentle = flattenPad(gentle, pad);
+    expect(yGentle).toBeCloseTo(0.25, 5);
+    expect(heightAt(gentle, 11, 0)).toBeCloseTo(0.55 + (0.25 - 0.55) * (1 - 1.5 / 2), 4);
+    expect(heightAt(gentle, 12, 0)).toBeCloseTo(0.6, 5);
+
+    // Moderate slope (span 2.4 m -> blend = 7.2 m): median height, blended past 2 m on both sides, untouched past 7.2 m.
+    const mid = slopeGrid(0.3);
+    const yMid = flattenPad(mid, pad);
+    expect(yMid).toBeCloseTo(1.5, 5);
+    expect(heightAt(mid, 13, 0)).toBeCloseTo(3.9 + (1.5 - 3.9) * (1 - 3.5 / 7.2), 4);
+    expect(heightAt(mid, -3, 0)).toBeCloseTo(-0.9 + (1.5 + 0.9) * (1 - 3.5 / 7.2), 4);
+    expect(heightAt(mid, 17, 0)).toBeCloseTo(5.1, 5);
+    expect(heightAt(mid, -7, 0)).toBeCloseTo(-2.1, 5);
+
+    // Steep slope (span 8 m -> blend capped at 15 m): blended at d = 14.5 m, untouched at d = 15.5 m.
+    const steep = slopeGrid(1.0);
+    const ySteep = flattenPad(steep, pad);
+    expect(ySteep).toBeCloseTo(5, 5);
+    expect(heightAt(steep, 24, 0)).toBeCloseTo(24 + (5 - 24) * (1 - 14.5 / 15), 4);
+    expect(heightAt(steep, 25, 0)).toBeCloseTo(25, 5);
+  });
+
   it('real ground keeps its slope up to the edge (it used to be forced down there, making walls and pits)', () => {
     const t: TerrainSpec = {
       ...flat(30),

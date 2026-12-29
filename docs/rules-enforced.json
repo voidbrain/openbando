@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "open": 102,
+  "open": 0,
   "rules": {
     "18117434": {
       "rule": "The Library panel (`ui/studio/blocks-box.ts`, button \"▦ Library\") arms a placeme",
@@ -23,17 +23,11 @@
       "by": "text",
       "why": "It tells what this part of the app does today and where its code is; it asks nothing and forbids nothing, so there is no breach to refuse"
     },
-    "90270565": {
-      "rule": "Contrast rules apply to all text and controls, not only buttons. Pair foreground",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "outdated: Written twice with rule 198 (same pairs, same probes); keep one text that names both checks. The duty stays"
-    },
     "96fab050": {
       "rule": "`core/` is plain TypeScript: from Angular it imports only the signal primitives ",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "A line ceiling per component that may only go down: npm run check:source-sizes exists in package.json and no workflow calls it; configure it and call it in ci.yml"
+      "by": "check",
+      "check": "check:conventions",
+      "proof": "tools/rules-proof.test.mjs"
     },
     "1644d539": {
       "rule": "The **spec is the source of truth** (`core/site-spec.ts`): the 3D model, plan ov",
@@ -47,27 +41,27 @@
     },
     "b3552398": {
       "rule": "Every wall builder must add `level.baseY`. A new geometry builder needs a collid",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "One contract test over every StructureKind, fence material and block: has collider, stands on its floor and on sloped ground, has a pick tag (src/app/three/builders-contract.spec.ts)"
+      "by": "check",
+      "check": "src/app/three/builders-contract.spec.ts",
+      "proof": "src/app/three/builders-contract.spec.ts"
     },
     "bd7f3ad2": {
       "rule": "Meshes that can be clicked in the 3D editor carry `userData.pick` (`{ kind, id |",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "Same contract test as rule 3, over every kind"
+      "by": "check",
+      "check": "src/app/three/builders-contract.spec.ts",
+      "proof": "src/app/three/builders-contract.spec.ts"
     },
     "a1fda553": {
       "rule": "`SiteService.applySpec` re-applies the calibration every time (Save, every edit)",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "ESLint no-restricted-syntax: assignment to .calibration outside site.service.ts and the store"
+      "by": "check",
+      "check": "check:source-rules",
+      "proof": "tools/check-source-rules.test.mjs"
     },
     "7d1e2a87": {
       "rule": "Before any UI change (templates, styles, user-facing text) read [design-system/R",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "Extend tools/check-contrast.mjs: compare tool colours with the tools list, fail on a catalogue token found nowhere, and a per-file count of literal colours that may only go down"
+      "by": "check",
+      "check": "check:conventions",
+      "proof": "tools/rules-proof.test.mjs"
     },
     "49ba9744": {
       "rule": "**A UI component or view**: first search the solution's shared UI library, 🧱 Br",
@@ -78,15 +72,15 @@
     },
     "e4ed30cd": {
       "rule": "A lint rule is disabled only on its line, with the reason after `--`; the copied",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "ESLint eslint-comments/require-description and no-unlimited-disable, linterOptions.reportUnusedDisableDirectives: error"
+      "by": "check",
+      "check": "check:source-rules",
+      "proof": "tools/check-source-rules.test.mjs"
     },
     "47b9072e": {
       "rule": "Coverage: OpenBando sets `coverage.enforce: true` (owner, 2026-11-26), so a fold",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "Add 'coverage' to the required checks of ruleset 'protect main' (owner's yes), after making the job report on records-only PRs"
+      "by": "check",
+      "check": "tools/rules-proof.test.mjs",
+      "proof": "tools/rules-proof.test.mjs"
     },
     "d87ffe96": {
       "rule": "The two bugs that taught this, and their cross-part tests: [flights](docs/agents",
@@ -95,9 +89,9 @@
     },
     "07a6771d": {
       "rule": "Test coordinates are neutral (Milan centre, 45.4642, 9.1900, or open sea at 1°N ",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "One scan over tracked text (tools/check-places.mjs in ci.yml): each latitude/longitude pair must lie in a short list of allowed boxes (Milan centre, open sea, 0/0, the public example); the list names allowed places only"
+      "by": "check",
+      "check": "check:source-rules",
+      "proof": "tools/check-source-rules.test.mjs"
     },
     "82431b14": {
       "rule": "Typed coordinates are parsed locally (`parseLatLon`) and never sent to the geoco",
@@ -107,9 +101,9 @@
     },
     "48d214b7": {
       "rule": "Villetta's and Bardwell House's places are private: their coordinates, addresses",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "Same scan as rule 11, over the PR's files, title, body and commit messages; plus a local, untracked word list read by the push guard"
+      "by": "check",
+      "check": "check:private",
+      "proof": "tools/rules-proof.test.mjs"
     },
     "5027e436": {
       "rule": "Keep real-device, pointer/visual and untested tool combinations explicit. <!-- p",
@@ -118,9 +112,9 @@
     },
     "bf75d513": {
       "rule": "Buildings snapped flush (B-035): two identical wall boxes in one place fight in ",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "An assertion in site-model.spec.ts that above-ground wall materials have no polygonOffset"
+      "by": "check",
+      "check": "src/app/three/site-model-rules.spec.ts",
+      "proof": "src/app/three/site-model-rules.spec.ts"
     },
     "86bc2059": {
       "rule": "`BuildingSpec.ruin` (0..1, absent = intact) is a property, not a kind (`core/rui",
@@ -136,9 +130,9 @@
     },
     "ec2e5029": {
       "rule": "Example bandos are generated: `npm run examples` (`tools/examples/build-examples",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "checked by ci.yml: npm run examples && git diff --exit-code library/bandos public/library; its proof is not named"
+      "by": "check",
+      "check": "examples",
+      "proof": "tools/rules-proof.test.mjs"
     },
     "f0e778bc": {
       "rule": "Example descriptions appear in the info tooltip beside the Bandos → Examples tit",
@@ -148,15 +142,15 @@
     },
     "c741a91a": {
       "rule": "An example's title is its name only (\"Bando Villetta\", \"Bardwell House\"): never ",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "In example-info.e2e.ts assert the card title equals the bando's name"
+      "by": "check",
+      "check": "e2e/example-info.e2e.ts",
+      "proof": "e2e/example-info.e2e.ts"
     },
     "618e3088": {
       "rule": "Examples carry a `release` (raise it when an example changes in a way its copies",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "One diff check in ci.yml: a file of library/bandos or library/blocks that differs from origin/main needs a higher release or version, or a named exception in the PR"
+      "by": "check",
+      "check": "check:content",
+      "proof": "tools/check-content.test.mjs"
     },
     "12b7b18b": {
       "rule": "Example bandos live in `library/bandos/*.json` (a SiteSpec plus an `about` line)",
@@ -166,9 +160,9 @@
     },
     "e7a333d2": {
       "rule": "`library/bandos/bardwell-house-no-place.json` is built by `npm run examples` fro",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "The coordinate scan of rule 11 includes tools/examples/data/*.json, and a file list there refuses an unknown name"
+      "by": "check",
+      "check": "check:content",
+      "proof": "tools/check-content.test.mjs"
     },
     "d9c8ad97": {
       "rule": "The refinements in its section of `build-examples.ts` are measured on the pilot'",
@@ -177,9 +171,9 @@
     },
     "94bd6c77": {
       "rule": "`library/bandos/villetta-no-place.json` remains the place-hidden source (no priv",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "checked by ci.yml: npm run examples && git diff --exit-code public/library; examples.spec.ts; its proof is not named"
+      "by": "check",
+      "check": "examples",
+      "proof": "tools/rules-proof.test.mjs"
     },
     "22025d6c": {
       "rule": "Greenhouse `BuildingSpec.ribSpacing` optionally sets a measured pitch; absent = ",
@@ -195,9 +189,9 @@
     },
     "9aca34fc": {
       "rule": "`abando/cage-ladder` v2 is the reusable open cage, not a solid cylinder. Refresh",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "The diff check of rule 22, and compare Villetta's fixture with the block's expansion in examples.spec.ts"
+      "by": "check",
+      "check": "check:content",
+      "proof": "tools/check-content.test.mjs"
     },
     "7b058716": {
       "rule": "Overpass answers 429 / 500 without CORS headers: do not treat the browser's \"acc",
@@ -221,9 +215,9 @@
     },
     "249e8404": {
       "rule": "Satellite ground: `GroundStyle 'satellite'` lays the Esri World Imagery tiles on",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "A unit test: a hidden spec offers no satellite style and requests no tile"
+      "by": "check",
+      "check": "src/app/three/site-ground-style.spec.ts",
+      "proof": "src/app/three/site-ground-style.spec.ts"
     },
     "5aec87b9": {
       "rule": "`npm run clips` (local, needs ffmpeg): records each guide step with the GPU, cut",
@@ -232,27 +226,27 @@
     },
     "b3054fe9": {
       "rule": "`docs/guide/media.json` says, for the guide clips and the Welcome films, the com",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "Keep the PR warning; make the weekly audit gate (check:audits) fail when a set has been stale for over 30 days"
+      "by": "check",
+      "check": "tools/rules-proof.test.mjs",
+      "proof": "tools/rules-proof.test.mjs"
     },
     "2d5edbc8": {
       "rule": "Per clip (F-032 step 2): `tools/build-element-map.mjs` also writes `docs/guide/c",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "checked by ci.yml: build-element-map.mjs && git diff --exit-code docs/guide/clip-sources.json; its proof is not named"
+      "by": "check",
+      "check": "tools/rules-proof.test.mjs",
+      "proof": "tools/rules-proof.test.mjs"
     },
     "0fec79f2": {
       "rule": "Keys (F-032 step 3): the element map lists every global key (`ShortcutsService` ",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "checked by tools/build-element-map.mjs, npm run check:i18n; its proof is not named"
+      "by": "check",
+      "check": "tools/rules-proof.test.mjs",
+      "proof": "tools/rules-proof.test.mjs"
     },
     "8335995d": {
       "rule": "Design-system guides (F-032 step 4): the element map lists each guide with the f",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "checked by tools/build-element-map.mjs (ci.yml 'Element map matches the code'); its proof is not named"
+      "by": "check",
+      "check": "tools/rules-proof.test.mjs",
+      "proof": "tools/rules-proof.test.mjs"
     },
     "117b4c2a": {
       "rule": "Tips per file (F-032 step 5): the element map counts, per file, the controls \"?\"",
@@ -276,27 +270,26 @@
     },
     "595e2ee9": {
       "rule": "The indigo/purple palette is accepted (F-016, 28 October); retain it. Indoor flo",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "Judge palette changes by the owner's yes; the test half is held"
+      "by": "judgement",
+      "who": "the owner: another palette needs their yes; the indoor half is held by e2e/indoor-placement.e2e.ts"
     },
     "ebf1b2c5": {
       "rule": "Inspector is docked right by default; `.work` owns the map, SVG, 3D canvas and c",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "Assert in studio-layout.e2e.ts that map, plan and 3D canvas end where the inspector starts, docked, in both modes"
+      "by": "check",
+      "check": "e2e/studio-layout.e2e.ts",
+      "proof": "e2e/studio-layout.e2e.ts"
     },
     "116db0fb": {
       "rule": "Ground-coordinate debug mode is transient and does not edit the spec. Coordinate",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "Assert in that test, on a hidden bando, that the readout has x, y, z only and the spec is unchanged"
+      "by": "check",
+      "check": "e2e/press-after-pick.e2e.ts",
+      "proof": "e2e/press-after-pick.e2e.ts"
     },
     "0657e90c": {
       "rule": "Inner SVG handlers delegate to `bgDown`; it must stop propagation so an indoor m",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "Assert the number of measures after one click in press-after-pick.e2e.ts"
+      "by": "check",
+      "check": "e2e/press-after-pick.e2e.ts",
+      "proof": "e2e/press-after-pick.e2e.ts"
     },
     "755e9190": {
       "rule": "WebGL canvases (inspector preview, 3D editor view) skip rendering while hidden; ",
@@ -316,9 +309,9 @@
     },
     "be32c260": {
       "rule": "`ui/studio/elements-box.ts` has two tabs: by category (buildings, structures, wa",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "One browser test on the Elements box: rows for a hall with 20 columns"
+      "by": "check",
+      "check": "e2e/elements-box.e2e.ts",
+      "proof": "e2e/elements-box.e2e.ts"
     },
     "c7aad3e5": {
       "rule": "`core/modules.ts`: façade patterns (`doors` / `panels` / `store` = 2 lower-panel",
@@ -345,15 +338,15 @@
     },
     "c4f2b50c": {
       "rule": "The catalogue lives in `library/blocks/*.json` (see `library/README.md`); `tools",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "The diff check of rule 22"
+      "by": "check",
+      "check": "check:content",
+      "proof": "tools/check-content.test.mjs"
     },
     "576f7cbb": {
       "rule": "`LibraryStore` (IndexedDB, localStorage fallback in tests) is loaded by an app i",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "A test that reads the services before LibraryStore is ready and expects a refusal"
+      "by": "check",
+      "check": "check:source-rules",
+      "proof": "tools/check-source-rules.test.mjs"
     },
     "c777bfa0": {
       "rule": "`core/catalog.ts` `BLOCK_CATEGORIES` / `blockCategory` / `groupBlocks`: the Libr",
@@ -384,39 +377,38 @@
     },
     "73e30bd9": {
       "rule": "The 2D/3D editor has a vertical tool palette. `tools` in `bando-editor.ts` lists",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "Token check of rule 6: tools list and tokens.json agree, colours distinct; build the test's names from the tools list"
+      "by": "check",
+      "check": "check:tokens",
+      "proof": "tools/rules-proof.test.mjs"
     },
     "d63a86f2": {
       "rule": "Rule (the owner, 2026-10-31): every drag previews its result live, in 2D and 3D:",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "Build the line-tools test from the editor's own list of line tools, and fail on one without a case"
+      "by": "check",
+      "check": "e2e/line-tools.e2e.ts",
+      "proof": "e2e/line-tools.e2e.ts"
     },
     "c84cce57": {
       "rule": "Select is the default tool: click selects, drag on empty floor = marquee (column",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "Add both gestures to indoor-placement.e2e.ts and takeoff-pad.e2e.ts"
+      "by": "check",
+      "check": "e2e/plan-selection.e2e.ts",
+      "proof": "e2e/plan-selection.e2e.ts"
     },
     "b850b5f6": {
       "rule": "In the 2D plan, right click opens a context menu (`onContext` / `ctxItems`) buil",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "Unit test: every pick kind gives a non-empty ctxItems"
+      "by": "check",
+      "check": "src/app/ui/studio/bando-editor.spec.ts",
+      "proof": "src/app/ui/studio/bando-editor.spec.ts"
     },
-    "2e4357cf": {
-      "rule": "Repeatable blocks live in the Modules section (columns rows, façade pattern, bay",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "outdated: Contradicted by rule 161: no hard-coded presets, only library pattern blocks; applyStore is now called from core/blocks.ts:348"
+    "5289474f": {
+      "rule": "Repeatable parts of a building (column rows, façade pattern, bay) are in `core/m",
+      "by": "text",
+      "why": "It tells where the code of these parts is and who calls it; it asks nothing and forbids nothing"
     },
     "8bc41321": {
       "rule": "Floors: clicking a floor button (`pickLevel`) sets `floorFocus`: the inspector p",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "A browser test of the floor button: focus, again to clear, other building clears"
+      "by": "check",
+      "check": "e2e/floor-focus.e2e.ts",
+      "proof": "e2e/floor-focus.e2e.ts"
     },
     "e300749a": {
       "rule": "3D handles (`building-handles.ts`, selected building or −1 vertices with Select)",
@@ -443,21 +435,21 @@
     },
     "6bdb6739": {
       "rule": "Building fixtures (`BuildingSpec.fixtures`): structures in the building's own fr",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "One assertion in the fixture test of site-model.spec.ts"
+      "by": "check",
+      "check": "src/app/three/site-model-rules.spec.ts",
+      "proof": "src/app/three/site-model-rules.spec.ts"
     },
     "ed635d7b": {
       "rule": "Greenhouses: `BuildingSpec.glass === false` leaves only the steel skeleton (no g",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "Ask the collider at the roof with glass false in site-model.spec.ts"
+      "by": "check",
+      "check": "src/app/three/site-model-rules.spec.ts",
+      "proof": "src/app/three/site-model-rules.spec.ts"
     },
     "2fc88d5a": {
       "rule": "Building pads (`flattenPad`) are levelled to the median ground height under the ",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "Assert heights beside a pad on a slope in terrain.spec.ts"
+      "by": "check",
+      "check": "src/app/core/terrain.spec.ts",
+      "proof": "src/app/core/terrain.spec.ts"
     },
     "e82adc5f": {
       "rule": "Barrel vaults are closed at both ends by a half-ellipse wall in the building's c",
@@ -467,21 +459,21 @@
     },
     "be255b7b": {
       "rule": "Lesson: panel height must be bound as `[style.height.px]`; a unit-less `[style.h",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "One pattern in the project's source rules (ESLint or check-conventions RULES): \\[style\\.(height|width|top|left)\\]= with a number"
+      "by": "check",
+      "check": "check:source-rules",
+      "proof": "tools/check-source-rules.test.mjs"
     },
     "61ff1d9a": {
       "rule": "Lesson: in an `effect`, read the signal BEFORE any `if (renderer)` guard (`const",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "Use the parser in check-conventions: a signal read only inside a non-signal if in effect() is refused (harness)"
+      "by": "check",
+      "check": "check:source-rules",
+      "proof": "tools/check-source-rules.test.mjs"
     },
     "450e7e0a": {
       "rule": "Views panel: foldable sections like the inspector (remembered in `abando-float-v",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "Add a section eye to the Views test in editor-regressions.e2e.ts"
+      "by": "check",
+      "check": "e2e/editor-regressions.e2e.ts",
+      "proof": "e2e/editor-regressions.e2e.ts"
     },
     "8ae2e13d": {
       "rule": "Panels opened at the same first place step aside by `CASCADE_STEP` (`cascadeInde",
@@ -489,53 +481,47 @@
       "check": "src/app/ui/panel-defs.spec.ts",
       "proof": "src/app/ui/panel-defs.spec.ts"
     },
-    "c0eb4643": {
-      "rule": "Layout: the studio panel defaults to 760 × 540; \"Reset UI\" clears all remembered",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "outdated: The default width is 600 (panel-defs.ts:118) and it widens up to 900 while the editor is open (studio-panel.ts:309); the raising half is held by state.spec.ts"
-    },
-    "de8964f9": {
-      "rule": "Patches: when diffing a working copy, exclude `node_modules` (a symlink there ge",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "outdated: Work goes by branches and pull requests, and .gitignore line 1 ignores /node_modules, a symlink included"
+    "62dab158": {
+      "rule": "Layout: the studio panel is 600 px wide by default (`ui/panel-defs.ts`) and wide",
+      "by": "check",
+      "check": "src/app/state/state.spec.ts",
+      "proof": "src/app/state/state.spec.ts"
     },
     "79fce6c9": {
       "rule": "Selection: Shift-click adds trees / columns; a drag selects with a box or a lass",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "One browser test per gesture"
+      "by": "check",
+      "check": "e2e/plan-selection.e2e.ts",
+      "proof": "e2e/plan-selection.e2e.ts"
     },
     "f7d83c3c": {
       "rule": "Option choices between kinds of things use `PickMenu` (`ui/studio/pick-menu.ts`)",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "Count native select in the hand-built baseline (rule 7), with a reason per exception"
+      "by": "check",
+      "check": "check:conventions",
+      "proof": "tools/rules-proof.test.mjs"
     },
     "e7a53bfa": {
       "rule": "The palette and the options bar are draggable by their `⠿` grip (positions in `a",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "One drag and Reset UI in tool-palette.e2e.ts"
+      "by": "check",
+      "check": "e2e/tool-palette.e2e.ts",
+      "proof": "e2e/tool-palette.e2e.ts"
     },
     "0c824040": {
       "rule": "Magnet (Select options): moving a building runs `autoAlign` live (reach ~16 px),",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "One drag with Alt near a neighbour in building-handles.e2e.ts"
+      "by": "check",
+      "check": "e2e/building-handles.e2e.ts",
+      "proof": "e2e/building-handles.e2e.ts"
     },
     "3f32372f": {
       "rule": "Toasts render in `app-toast-host`, last in the app root: a toast inside `positio",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "Assert in editor-regressions.e2e.ts that a toast is the top element at its centre"
+      "by": "check",
+      "check": "e2e/editor-regressions.e2e.ts",
+      "proof": "e2e/editor-regressions.e2e.ts"
     },
     "ccbdb594": {
       "rule": "Several map areas (`StudioService.areas`, \"Add area\"): one Overpass request for ",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "Assert fillGaps in site.spec.ts"
+      "by": "check",
+      "check": "src/app/services/site.spec.ts",
+      "proof": "src/app/services/site.spec.ts"
     },
     "be6e7578": {
       "rule": "`core/align.ts`: `snapBeside` / `autoAlign` put a (new or merging) building flus",
@@ -545,9 +531,9 @@
     },
     "02d65c3b": {
       "rule": "`core/measure.ts`: magnet targets (corners, wall middles, columns, trees, struct",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "Add both to press-after-pick.e2e.ts"
+      "by": "check",
+      "check": "e2e/press-after-pick.e2e.ts",
+      "proof": "e2e/press-after-pick.e2e.ts"
     },
     "1e29076e": {
       "rule": "Fence materials and roof kinds have one list each: `FENCE_MATERIALS` (core/fence",
@@ -563,20 +549,19 @@
     },
     "9d1318fb": {
       "rule": "Columns: `colSet` (+ primary pick) is the selection; `duplicateColumns` copies i",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "One browser test of the band indoors"
+      "by": "check",
+      "check": "e2e/plan-selection.e2e.ts",
+      "proof": "e2e/plan-selection.e2e.ts"
     },
     "a105203e": {
       "rule": "`AiService.changes`: one entry per command that changed something, with a link (",
       "by": "text",
       "why": "Feature description; acceptAll has no test"
     },
-    "afad8676": {
+    "1182fa1a": {
       "rule": "`ui/studio/elements-box.ts`: list of all elements with outline thumbnails; trees",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "outdated: Replaced by treeZones, single linkage at 14 m (rules 50, 51; core/elements.ts:38, elements-box.ts:458)"
+      "by": "text",
+      "why": "It tells what this list shows today and where its code is; it asks nothing and forbids nothing"
     },
     "ea9ce40f": {
       "rule": "The replay follows the video's clock smoothly (`followClock` in `core/flight/rep",
@@ -602,15 +587,15 @@
     },
     "eeec2d1f": {
       "rule": "The main view's chase camera ignores the mouse; a drag or wheel on it switches t",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "A service test with a fake clock on lookAround"
+      "by": "check",
+      "check": "src/app/services/scene.service.spec.ts",
+      "proof": "src/app/services/scene.service.spec.ts"
     },
-    "22c13aaa": {
+    "e517f538": {
       "rule": "Cameras stay above the drone's own ground (B-037): the orbit and chase cameras a",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "outdated: Contradicted by rule 141 (B-044): cameras use cameraGroundAt, never building floors; scene.service.ts:299. The clearance and tunnel half still holds (camera-rig.spec.ts)"
+      "by": "check",
+      "check": "src/app/three/camera-rig.spec.ts",
+      "proof": "src/app/three/camera-rig.spec.ts"
     },
     "b1fc0dd2": {
       "rule": "The replay and the drawn path follow a Catmull-Rom curve through the fixes (`cur",
@@ -626,9 +611,9 @@
     },
     "a06d71b0": {
       "rule": "The showcase's replay screen (`arrange('replay')`) is placed as soon as the log ",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "Compare the panel box on its first and last frame in showcase.e2e.ts"
+      "by": "check",
+      "check": "e2e/showcase.e2e.ts",
+      "proof": "e2e/showcase.e2e.ts"
     },
     "0b753da8": {
       "rule": "Welcome films (`npm run films`): build = Chiari turning, the drag driven from in",
@@ -643,9 +628,9 @@
     },
     "bb3a02b5": {
       "rule": "The FPV camera (main page and FPV window) is drawn solid: no x-ray fading (`XRay",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "A test of SceneService.solidly: roofs visible and no faded material during the call, restored after"
+      "by": "check",
+      "check": "src/app/services/scene.service.spec.ts",
+      "proof": "src/app/services/scene.service.spec.ts"
     },
     "795dbc5e": {
       "rule": "Views → 3D camera: a segmented \"camera\" switch (which camera the main page uses)",
@@ -671,9 +656,9 @@
     },
     "2159b27d": {
       "rule": "Paths: the whole path is a thin washed-out line (`aheadColor`), the part already",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "Test SceneService.turnPath"
+      "by": "check",
+      "check": "src/app/services/scene.service.spec.ts",
+      "proof": "src/app/services/scene.service.spec.ts"
     },
     "fd04b187": {
       "rule": "Logs are parsed in a Web Worker (`services/log-parse.worker.ts` via `parseLogFil",
@@ -688,33 +673,33 @@
     },
     "d2ac428a": {
       "rule": "Every seek the app asks of the video goes through `VideoService.seekVideo`, whic",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "ESLint no-restricted-syntax: assignment to .currentTime outside video.service.ts, video-scanner.ts and the Welcome films"
+      "by": "check",
+      "check": "check:source-rules",
+      "proof": "tools/check-source-rules.test.mjs"
     },
     "121105dd": {
       "rule": "Auto-sync plays the video fast to measure its motion (`scanVideo`): `scanRate` (",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "A unit test of video-scanner.ts with a video that gives no frames"
+      "by": "check",
+      "check": "src/app/services/video-scanner.spec.ts",
+      "proof": "src/app/services/video-scanner.spec.ts"
     },
     "8ee795c0": {
       "rule": "`core/racing/race.ts` defines bounded local-metre packages, common gate lap dete",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "In race.service.spec.ts, export from a hidden bando with a reference and assert the exact set of keys"
+      "by": "check",
+      "check": "src/app/services/race.service.spec.ts",
+      "proof": "src/app/services/race.service.spec.ts"
     },
     "9159d591": {
       "rule": "`RaceService` has its own clock/metadata and derives local tracks from FlightSer",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "Assert in race.service.spec.ts that a geometry change clears tracks"
+      "by": "check",
+      "check": "src/app/services/race.service.spec.ts",
+      "proof": "src/app/services/race.service.spec.ts"
     },
     "b45cd6b9": {
       "rule": "`RaceLinksService` owns independent WS/SSE sources and optional authenticated ro",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "Test join() with a spy: no token in any URL and none in localStorage"
+      "by": "check",
+      "check": "src/app/services/race-links.service.spec.ts",
+      "proof": "src/app/services/race-links.service.spec.ts"
     },
     "083d342b": {
       "rule": "`RaceRenderer` draws identity-colour non-colliding ghosts in every scene view; n",
@@ -724,15 +709,15 @@
     },
     "492013ed": {
       "rule": "`docs/racing/README.md` documents the server-free and optional relay workflows a",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "checked by ci.yml 'Race relay integration', 'Type check', job race-browser; its proof is not named"
+      "by": "check",
+      "check": "test:race-relay",
+      "proof": "tools/racing/relay.test.mjs"
     },
     "a82821ff": {
       "rule": "Saved-bando Fly opens telemetry except Live link and selects 3D without arming. ",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "Extend fly-entry.e2e.ts"
+      "by": "check",
+      "check": "e2e/fly-entry.e2e.ts",
+      "proof": "e2e/fly-entry.e2e.ts"
     },
     "fb5532ea": {
       "rule": "Fly checklist (F-018, `ui/panels/fly-panel.ts`, steps in `core/fly-guide.ts`): R",
@@ -753,9 +738,9 @@
     },
     "c376c3b6": {
       "rule": "Bandos rebuilt from flight video (F-053): a slow survey pass (no flips) with bla",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "The place scan of rule 11 also refuses point-cloud file types; hidden-export.spec.ts asserts the exact keys"
+      "by": "check",
+      "check": "check:content",
+      "proof": "tools/check-content.test.mjs"
     },
     "4852c31e": {
       "rule": "Multi-user authoring: the catalogue is published only by the maintainer (`librar",
@@ -777,17 +762,16 @@
       "by": "text",
       "why": "An idea for later in the list of future work, not a rule: nothing in the code has to follow it until a step is planned for it"
     },
-    "4b524346": {
-      "rule": "Roadmap: (1) stabilize: done in large part (storage failures reported, undo rest",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "outdated: 'Deploy runs every check' contradicts rule 167 and deploy-gh-pages.yml (e2e: false); PR #124's state is dated. Work order now lives in docs/work"
+    "83a19e35": {
+      "rule": "Direction (the work order is in `docs/work`): a regression matrix of the example",
+      "by": "text",
+      "why": "It names a direction for later work; the work itself is ordered and tracked in docs/work"
     },
     "90e0b46b": {
       "rule": "`.harness.json` owns OpenBando’s template version, copied/adapted provenance, im",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "Fail when a file under 'copied' differs from the stamped tag, in check-freshness --github (harness); an outdated tag stays a warning"
+      "by": "check",
+      "check": "check:rules",
+      "proof": "tools/rules-proof.test.mjs"
     },
     "7daa2460": {
       "rule": "Capability assessment reads actual project code/tooling first. GitHub connector ",
@@ -796,9 +780,9 @@
     },
     "6fcf0216": {
       "rule": "MCP recommendations: `tools/mcp.mjs` and its catalogue are copied. Validate meta",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "checked by npm run check:integrations (ci.yml); its proof is not named"
+      "by": "check",
+      "check": "check:integrations",
+      "proof": "tools/rules-proof.test.mjs"
     },
     "d51808ef": {
       "rule": "Solution context: no role is selected here. Consult [solution guidance](../solut",
@@ -817,9 +801,9 @@
     },
     "7131445f": {
       "rule": "Audits: the shared [procedure](../audit.md) owns required areas, dated report/ma",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "A diff check: files of docs/audits present on origin/main are not deleted, and closed ones not changed"
+      "by": "check",
+      "check": "check:content",
+      "proof": "tools/check-content.test.mjs"
     },
     "68e41828": {
       "rule": "Quality: Prefer meaningful regression/interaction tests and existing strict type",
@@ -828,9 +812,9 @@
     },
     "d3521258": {
       "rule": "Camera constraints use `SiteCollider.cameraGroundAt`: terrain and underground fl",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "A pattern in the source rules: scene.service.ts and three/site-view.ts pass only cameraGroundAt to a camera"
+      "by": "check",
+      "check": "check:source-rules",
+      "proof": "tools/check-source-rules.test.mjs"
     },
     "9dd128e9": {
       "rule": "A newly selected video/log pair restores only its own finite saved offset; other",
@@ -846,21 +830,21 @@
     },
     "da37154f": {
       "rule": "Arming a path pin cancels an unfinished Adjust position preview with `endAdjust(",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "Extend that spec: arm while adjusting, adjust while armed"
+      "by": "check",
+      "check": "e2e/moment-pins.e2e.ts",
+      "proof": "e2e/moment-pins.e2e.ts"
     },
     "c6181c69": {
       "rule": "CI prints ordinary freshness reminders as warnings; required maintenance evidenc",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "checked by check:maintenance and check:audits in ci.yml and maintenance.yml; its proof is not named"
+      "by": "check",
+      "check": "check:maintenance",
+      "proof": "tools/rules-proof.test.mjs"
     },
     "6211fc3f": {
       "rule": "Audits also cover the guides and their clips, the design system and accessibilit",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "A check in ci.yml that refuses GPS metadata in tracked images and videos"
+      "by": "check",
+      "check": "check:content",
+      "proof": "tools/check-content.test.mjs"
     },
     "5d3efe02": {
       "rule": "The templates stay in English. `I18nService` (`services/i18n.service.ts`) rewrit",
@@ -869,9 +853,9 @@
     },
     "32e97a18": {
       "rule": "`core/i18n.ts` (pure, tested): exact entries, `{0}` patterns (holes may move), a",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "Extend tools/i18n/check-i18n.ts: read template literals with holes, and refuse confirm( or prompt( whose text is not in tr("
+      "by": "check",
+      "check": "check:source-rules",
+      "proof": "tools/check-source-rules.test.mjs"
     },
     "e32e7773": {
       "rule": "The AI answers in the chosen language: `replyLanguage(lang)` is appended to `SYS",
@@ -887,21 +871,21 @@
     },
     "65ea1b96": {
       "rule": "Views promotes Flights/Timeline/Video/Studio (editor last, plain `.vis` row) abo",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "Add saved folds after a reload to the same test; the rest is review"
+      "by": "check",
+      "check": "e2e/views-panel.e2e.ts",
+      "proof": "e2e/views-panel.e2e.ts"
     },
     "3fa7cc07": {
       "rule": "`tools/elrs_bridge.py` publishes live telemetry, GPS included, on a WebSocket bo",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "A test that starts both without options and reads the bound address; a source rule refusing listen( or serve( without a host"
+      "by": "check",
+      "check": "check:source-rules",
+      "proof": "tools/check-source-rules.test.mjs"
     },
     "43543fd8": {
       "rule": "`core/share.ts` `shareCopy(spec, 'exact' | 'hidden', heights)`: a hidden copy dr",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "Assert in hidden-export.spec.ts the exact list of keys of a hidden copy, so a new field fails until it is judged"
+      "by": "check",
+      "check": "src/app/services/hidden-export.spec.ts",
+      "proof": "src/app/services/hidden-export.spec.ts"
     },
     "fde88d34": {
       "rule": "Backup: \"Back up all\" / \"Restore…\" in the Bandos list (`BackupService`, pure par",
@@ -917,9 +901,9 @@
     },
     "7f0859c9": {
       "rule": "`spec.privacy === 'hidden'`: no map under the editor (the map controls are repla",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "The place scan of rule 11; in new-bando.e2e.ts assert 'no map' and no tile request on a hidden bando"
+      "by": "check",
+      "check": "e2e/new-bando.e2e.ts",
+      "proof": "e2e/new-bando.e2e.ts"
     },
     "7bcb0a7e": {
       "rule": "The take-off pad is the pad under `droneStart` (`takeoffPadIndex`, core/site-spe",
@@ -968,9 +952,9 @@
     },
     "5e62d079": {
       "rule": "Storage: `LibraryStore.health` counts writes the browser refused (IndexedDB erro",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "ESLint no-restricted-properties: localStorage.setItem only in storage.service.ts and library-store.service.ts"
+      "by": "check",
+      "check": "check:source-rules",
+      "proof": "tools/check-source-rules.test.mjs"
     },
     "cbcd2515": {
       "rule": "`tools/ai-proxy.php` refuses to run with the placeholder or a short token (`OPEN",
@@ -990,9 +974,9 @@
     },
     "76643ab5": {
       "rule": "`core/terrain.ts`: the height grid (`TerrainSpec`: cell, half, base, strokes). T",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "A size assertion on the serialised spec after a real terrain is loaded"
+      "by": "check",
+      "check": "src/app/services/site.spec.ts",
+      "proof": "src/app/services/site.spec.ts"
     },
     "2401e34c": {
       "rule": "`core/site-ground.ts` `siteGround(spec)` is the one place the ground is built, i",
@@ -1014,15 +998,15 @@
     },
     "064804aa": {
       "rule": "A new element that stands on the ground lifts its mesh AND its collider boxes by",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "The contract test of rule 3"
+      "by": "check",
+      "check": "src/app/three/builders-contract.spec.ts",
+      "proof": "src/app/three/builders-contract.spec.ts"
     },
     "0ccdcfa7": {
       "rule": "Editor: Terrain group (Sculpt + 7 brushes + Tunnel), Layers group (Road, Surface",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "In line-tools.e2e.ts, one undo after each draw removes the element"
+      "by": "check",
+      "check": "e2e/line-tools.e2e.ts",
+      "proof": "e2e/line-tools.e2e.ts"
     },
     "e793bd8b": {
       "rule": "Sculpt (the default terrain brush, Populous-style): hold the left button to rais",
@@ -1074,9 +1058,9 @@
     },
     "ccc03d94": {
       "rule": "Speed-trail colours never change racing drone identity colours or name-label col",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "One assertion on the label in the same test"
+      "by": "check",
+      "check": "e2e/racing.e2e.ts",
+      "proof": "e2e/racing.e2e.ts"
     },
     "4744dff0": {
       "rule": "Villetta uses `BuildingSpec.archShape = 'parabola'`; absent retains the original",
@@ -1086,15 +1070,14 @@
     },
     "a372f659": {
       "rule": "Road vertices sample the rendered terrain triangles and use polygon offset; cut ",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "Keep the look with a person; the geometry half is held"
+      "by": "judgement",
+      "who": "the reviewer looks at the terrain seams on screen; the road and ceiling geometry is held by tests"
     },
     "14cac199": {
       "rule": "The mascot pokes the grounded drone twice (pose 17), retracting his hand between",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "build.py writes the hash of timeline.json into a file; mascot.spec.ts compares it"
+      "by": "check",
+      "check": "check:content",
+      "proof": "tools/check-content.test.mjs"
     },
     "91c3c18e": {
       "rule": "Villetta store north is the rotated building’s local east (`doors.e`); keep its ",
@@ -1110,15 +1093,15 @@
     },
     "7f1a5150": {
       "rule": "`ui/widgets/camera-compass.ts` is the fixed north widget in the main stage and e",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "Assert in panel-defs.spec.ts that no panel has the id compass"
+      "by": "check",
+      "check": "src/app/ui/panel-defs.spec.ts",
+      "proof": "src/app/ui/panel-defs.spec.ts"
     },
     "e5d258fa": {
       "rule": "A hidden site's flight calibration may contain a private GPS `reference` establi",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "Same exact-keys test as rule 118"
+      "by": "check",
+      "check": "src/app/services/hidden-export.spec.ts",
+      "proof": "src/app/services/hidden-export.spec.ts"
     },
     "6f512215": {
       "rule": "Courtyards (`basement.courtyards`, F-002): rings in the outline's frame; `baseme",
@@ -1140,33 +1123,27 @@
     },
     "b6a97706": {
       "rule": "Inspector uses per-edge switches for polygonal or converted basements. Hidden wa",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "Assert in openings.spec.ts that placing on an edge with wallEdges false gives null"
-    },
-    "cc52db53": {
-      "rule": "Overpass (map data for roads and terrain features) answers 429 / 500 without COR",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "outdated: Same rule as 30 in areas/buildings.md, and it says so; keep one, link the other"
+      "by": "check",
+      "check": "src/app/core/openings.spec.ts",
+      "proof": "src/app/core/openings.spec.ts"
     },
     "f62593cf": {
       "rule": "Chrome theme: use shared indigo/purple surface tokens for panels, fields, menus ",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "The literal-colour count of rule 6"
+      "by": "check",
+      "check": "check:conventions",
+      "proof": "tools/rules-proof.test.mjs"
     },
-    "56de5a87": {
+    "cbe446bc": {
       "rule": "Shared control rules must pair fill and foreground in every state: enabled `.btn",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "List every panel id in a11y.e2e.ts from PANELS and fail on one without a scene"
+      "by": "check",
+      "check": "e2e/panels-a11y.e2e.ts",
+      "proof": "e2e/panels-a11y.e2e.ts"
     },
     "0e4dc82d": {
       "rule": "Contrast probes reuse one in-page axe engine and discover style representatives ",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "A test that check-contrast.mjs keeps 4.5; budgets by review"
+      "by": "check",
+      "check": "check:contrast",
+      "proof": "tools/check-contrast.test.mjs"
     },
     "a06138d7": {
       "rule": "UI contrast fixtures use a small real model to avoid unrelated software-renderin",
@@ -1175,15 +1152,15 @@
     },
     "8db84668": {
       "rule": "The showcase is called \"Welcome\" in every language (a name: `translate=\"no\"` in ",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "Run the caption assertion in Italian too"
+      "by": "check",
+      "check": "e2e/showcase.e2e.ts",
+      "proof": "e2e/showcase.e2e.ts"
     },
     "e7f5246f": {
       "rule": "A first visit shows only the empty world (`isVoidSpec`: no buildings, trees, str",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "A test on isVoidSpec and SceneService.autoOrbit"
+      "by": "check",
+      "check": "src/app/services/scene.service.spec.ts",
+      "proof": "src/app/services/scene.service.spec.ts"
     },
     "7a566df8": {
       "rule": "The showcase (`SHOWCASE` in core/tour.ts, section `showcase`, kept out of Guide ",
@@ -1199,9 +1176,9 @@
     },
     "d195649e": {
       "rule": "`core/tour.ts` is the script: snippets (one feature each, beats = caption + acti",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "In build-element-map.mjs, fail when a hover or action mark of tour.ts is in no template"
+      "by": "check",
+      "check": "tools/rules-proof.test.mjs",
+      "proof": "tools/rules-proof.test.mjs"
     },
     "92f94935": {
       "rule": "`TourService` plays it on the real UI with synthetic events, a drawn cursor and ",
@@ -1221,15 +1198,15 @@
     },
     "6d6ec739": {
       "rule": "Every panel's title bar has `?` (hover tips on / off, the same setting as Guide ",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "Source rule: no requestAnimationFrame in tour.service.ts"
+      "by": "check",
+      "check": "check:source-rules",
+      "proof": "tools/check-source-rules.test.mjs"
     },
     "54c17b69": {
       "rule": "\"Guide me\" (`ui/panels/guide-panel.ts`, opened from Welcome or Views) plays tour",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "checked by ci.yml 'Guide pages match the tour'; its proof is not named"
+      "by": "check",
+      "check": "tools/rules-proof.test.mjs",
+      "proof": "tools/rules-proof.test.mjs"
     },
     "8f29d4d8": {
       "rule": "Drive guide glides and drags from elapsed active time, not a fixed number of awa",
@@ -1239,9 +1216,9 @@
     },
     "36e5996f": {
       "rule": "Studio shadows are static between scene rebuilds: disable automatic shadow-map u",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "A source rule on shadowMap.autoUpdate, or an assertion in a renderer test"
+      "by": "check",
+      "check": "check:source-rules",
+      "proof": "tools/check-source-rules.test.mjs"
     },
     "8e6f5aea": {
       "rule": "`docs/mascot/README.md` is the character bible. Do not replace the approved coar",
@@ -1250,15 +1227,15 @@
     },
     "bba27f7b": {
       "rule": "`public/mascot/timeline.json` drives `core/mascot.ts` and `tools/mascot/build.py",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "The hash of rule 187"
+      "by": "check",
+      "check": "check:content",
+      "proof": "tools/check-content.test.mjs"
     },
     "817be3da": {
       "rule": "`ui/mascot.ts` uses the shared frame loop only while Welcome is shown, with redu",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "Assert in fly-entry.e2e.ts that no app-mascot is present"
+      "by": "check",
+      "check": "e2e/fly-entry.e2e.ts",
+      "proof": "e2e/fly-entry.e2e.ts"
     },
     "3e83bf3f": {
       "rule": "Welcome tour card highlights run alongside the mascot; distribute rendered masco",
@@ -1280,9 +1257,9 @@
     },
     "3a013da0": {
       "rule": "Tour caption countdown is determinate remaining time, reset per snippet. Use ren",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "One assertion on the label in guide.e2e.ts"
+      "by": "check",
+      "check": "e2e/guide.e2e.ts",
+      "proof": "e2e/guide.e2e.ts"
     },
     "1aba613a": {
       "rule": "The pilot taking over ends a playing guide or showcase first, through `TourServi",
@@ -1298,9 +1275,9 @@
     },
     "74f28f30": {
       "rule": "Generated guide text changes in `tools/build-guide.mjs` or the tour source, then",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "checked by ci.yml 'Guide pages match the tour'; its proof is not named"
+      "by": "check",
+      "check": "tools/rules-proof.test.mjs",
+      "proof": "tools/rules-proof.test.mjs"
     }
   },
   "without": {
