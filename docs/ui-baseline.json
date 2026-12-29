@@ -10,7 +10,7 @@
     "tablist",
     "toolbar"
   ],
-  "total": 984,
+  "total": 980,
   "files": {
     "src/app/ui/float-box.ts": {
       "button": 2,
@@ -45,7 +45,7 @@
     },
     "src/app/ui/panels/guide-panel.ts": {
       "button": 4,
-      "copy": 3,
+      "copy": 1,
       "input": 1,
       "look": 3
     },
@@ -109,7 +109,7 @@
     },
     "src/app/ui/panels/views-panel.ts": {
       "button": 15,
-      "copy": 4,
+      "copy": 2,
       "disclosure": 1,
       "input": 1,
       "look": 5,
