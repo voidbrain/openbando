@@ -27,6 +27,44 @@ const NEUTRAL = [
 ];
 const neutral = (lat, lon) => NEUTRAL.some(([a, b, d]) => Math.abs(lat - a) <= d && Math.abs(lon - b) <= d);
 
+/** The text of the block that opens at `open` (its brace), braces of strings included: enough for our own code. */
+const block = (text, open) => {
+  for (let i = open, deep = 0; i < text.length; i++) {
+    if (text[i] === '{') deep++;
+    else if (text[i] === '}' && --deep === 0) return text.slice(open, i + 1);
+  }
+  return text.slice(open);
+};
+const READ = /this\.(?:[\w]+\.)*\w+\(\)/g;
+/** An effect whose guard is no signal (`if (r)`) and that reads a signal only behind it: it never runs again. */
+const readBehindGuard = (body) => {
+  for (const g of body.matchAll(/\bif \((!?)(?:this\.)?\w+\) (\{|return\b)?/g)) {
+    const before = body.slice(0, g.index);
+    // `if (!r) return;` guards the rest, `if (r) …` its own block or statement
+    const at = g.index + g[0].length;
+    const behind = g[1] && g[2] === 'return' ? body.slice(at) : g[2] === '{' ? block(body, at - 1) : body.slice(at, body.indexOf(';', at));
+    const seen = new Set(before.match(READ) ?? []);
+    if (!seen.size && READ.test(behind)) return true;
+    READ.lastIndex = 0;
+  }
+  return false;
+};
+
+// small settings (a panel's fold, a chosen model): losing one costs a click. Work of the pilot never goes here.
+const SETTINGS = [
+  'src/app/services/ai.service.ts',
+  'src/app/services/geo.service.ts',
+  'src/app/services/library-store.service.ts',
+  'src/app/services/site.service.ts',
+  'src/app/services/storage.service.ts',
+  'src/app/ui/float-box.ts',
+  'src/app/ui/panels/fly-panel.ts',
+  'src/app/ui/panels/guide-panel.ts',
+  'src/app/ui/panels/views-panel.ts',
+  'src/app/ui/studio/editor/toolbar-dock.ts',
+  'src/app/ui/studio/element-preview.ts',
+];
+
 /** Each rule: the files it holds in, what breaks it (a pattern, narrowed by `when`), and what to do instead. */
 export const RULES = [
   {
@@ -95,6 +133,33 @@ export const RULES = [
     pattern: /(?<![\w.]|[-+*/] )(-?\d{1,2}\.\d{4,})\s*,\s*(?:(?:lon|lng|longitude)['"]?\s*:\s*)?(-?\d{1,3}\.\d+)(?![\w.])/g,
     when: (m) => !neutral(Number(m[1]), Number(m[2])),
     say: 'test coordinates are neutral: Milan centre, or open sea at 1°N 1°E',
+  },
+  {
+    name: 'storage-write',
+    files: except(app, ...SETTINGS),
+    pattern: /\blocalStorage(?:\.setItem|\[)/g,
+    say: 'save the work of the pilot through LibraryStore, which tells when a write is refused; a setting through StorageService',
+  },
+  {
+    name: 'native-dialog',
+    files: app,
+    pattern: /(?<![\w.])(?:window\.)?(?:confirm|prompt|alert)\(\s*(?!tr\()['"`\w]/g,
+    say: 'the text of a native dialog goes through tr()',
+  },
+  {
+    name: 'effect-guard',
+    files: app,
+    pattern: /\beffect\(\(\) => \{/g,
+    when: (m, _file, text) => readBehindGuard(block(text, m.index + m[0].length - 1)),
+    say: 'read the signal before the guard: behind a false one it is never tracked',
+  },
+  {
+    name: 'library-ready',
+    files: only('src/app/app.config.ts'),
+    // the whole file: the stores are read from memory, so the app waits for the database before it starts
+    pattern: /^/g,
+    when: (_m, _file, text) => !/provideAppInitializer\(async \(\) => \{(?:(?!\bawait\b)[\s\S])*await inject\(LibraryStore\)\.init\(\)/.test(text),
+    say: 'the app initializer waits for LibraryStore.init() before anything else',
   },
 ];
 

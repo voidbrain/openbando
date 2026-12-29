@@ -3,6 +3,45 @@ import AxeBuilder from '@axe-core/playwright';
 import { readFile } from 'node:fs/promises';
 import type { SiteSpec } from '../src/app/core/site-spec';
 
+function yardFixture(
+  site: { id: string; name: string; [key: string]: unknown },
+  building: Record<string, unknown>,
+  level: Record<string, unknown> = {},
+): { id: string; name: string; [key: string]: unknown } {
+  return {
+    version: 1,
+    createdAt: 0,
+    privacy: 'hidden',
+    origin: { lat: 0, lon: 0 },
+    bearingDeg: 0,
+    genScale: 1,
+    trees: [],
+    pads: [],
+    ...site,
+    buildings: [
+      {
+        id: 'b',
+        name: 'Shed',
+        pos: { x: 0, z: 0 },
+        rotDeg: 0,
+        ...building,
+        levels: [
+          {
+            baseY: 0,
+            height: 4,
+            sides: { n: true, s: true, e: true, w: true },
+            doors: {},
+            partitions: [],
+            roof: 'flat',
+            roofRise: 0,
+            ...level,
+          },
+        ],
+      },
+    ],
+  };
+}
+
 /** Check actual CSS cascade states: a palette-pair check cannot catch a hover override. */
 async function expectButtonContrast(button: Locator): Promise<void> {
   const read = () =>
@@ -75,46 +114,19 @@ test('basement controls and explicit roof choice update the selected building', 
   test.setTimeout(180_000);
   await page.goto('/');
   await page.getByRole('button', { name: 'Open the bandos', exact: true }).click();
-  const fixture = {
-    version: 1,
-    id: 'regression-yard',
-    name: 'Regression yard',
-    createdAt: 0,
-    origin: { lat: 0, lon: 0 },
-    privacy: 'hidden',
-    bearingDeg: 0,
-    genScale: 1,
-    groundColor: '#789b52',
-    extent: 60,
-    seed: 7,
-    droneStart: { x: -20, z: 0 },
-    calibCorners: { p1: { x: -30, z: -30 }, p2: { x: 30, z: 30 } },
-    trees: [],
-    pads: [],
-    buildings: [
-      {
-        id: 'b',
-        name: 'Shed',
-        pos: { x: 0, z: 0 },
-        rotDeg: 0,
-        length: 14,
-        width: 10,
-        ruin: 0.7,
-        basement: { height: 3 },
-        levels: [
-          {
-            baseY: 0,
-            height: 4,
-            sides: { n: true, s: true, e: true, w: true },
-            doors: {},
-            partitions: [],
-            roof: 'gable',
-            roofRise: 2,
-          },
-        ],
-      },
-    ],
-  };
+  const fixture = yardFixture(
+    {
+      id: 'regression-yard',
+      name: 'Regression yard',
+      groundColor: '#789b52',
+      extent: 60,
+      seed: 7,
+      droneStart: { x: -20, z: 0 },
+      calibCorners: { p1: { x: -30, z: -30 }, p2: { x: 30, z: 30 } },
+    },
+    { length: 14, width: 10, ruin: 0.7, basement: { height: 3 } },
+    { roof: 'gable', roofRise: 2 },
+  );
   await page
     .locator('app-studio-panel input[type=file]')
     .first()
@@ -363,6 +375,30 @@ test('Reset UI restores hidden panels at default geometry without reopening clos
   await views.getByRole('button', { name: 'Hide every panel but this one', exact: true }).click();
   await views.getByRole('button', { name: 'Reset UI', exact: true }).click();
   await expect(timeline).toBeVisible();
+  const toast = page.locator('app-toast-host .toast.show');
+  await expect(toast).toHaveText('Layout reset');
+  await expect
+    .poll(() =>
+      toast.evaluate((el) => {
+        const node = el as HTMLElement,
+          r = node.getBoundingClientRect();
+        const cx = r.left + r.width / 2,
+          cy = r.top + r.height / 2;
+        const under = document.elementFromPoint(cx, cy)?.closest('app-panel')?.getAttribute('data-id') ?? null;
+        const prev = node.style.pointerEvents;
+        node.style.pointerEvents = 'auto';
+        try {
+          return {
+            under,
+            topIsToast: document.elementFromPoint(cx, cy) === node,
+            inStage: !!node.closest('app-stage'),
+          };
+        } finally {
+          node.style.pointerEvents = prev;
+        }
+      }),
+    )
+    .toEqual({ under: 'timeline', topIsToast: true, inStage: false });
   await expect(speed).toBeVisible();
   await expect(timeline).not.toHaveClass(/ghost|min/);
   await expect.poll(async () => Math.abs((await timeline.boundingBox())!.x - initial!.x)).toBeLessThan(2);
@@ -399,43 +435,18 @@ for (const locale of [
     await page.goto(`/?lang=${locale.lang}`);
     await page.getByRole('button', { name: locale.open, exact: true }).click();
     // Opening Bandos shows the list; import and edit a local model before opening its assistant.
-    const fixture = {
-      version: 1,
-      id: 'notice-yard',
-      name: 'Notice yard',
-      createdAt: 0,
-      privacy: 'hidden',
-      origin: { lat: 0, lon: 0 },
-      bearingDeg: 0,
-      genScale: 1,
-      extent: 30,
-      seed: 1,
-      droneStart: { x: -10, z: 0 },
-      calibCorners: { p1: { x: -15, z: -15 }, p2: { x: 15, z: 15 } },
-      trees: [],
-      pads: [],
-      buildings: [
-        {
-          id: 'b',
-          name: 'Shed',
-          pos: { x: 0, z: 0 },
-          rotDeg: 0,
-          length: 10,
-          width: 8,
-          levels: [
-            {
-              baseY: 0,
-              height: 3,
-              sides: { n: true, s: true, e: true, w: true },
-              doors: {},
-              partitions: [],
-              roof: 'flat',
-              roofRise: 0,
-            },
-          ],
-        },
-      ],
-    };
+    const fixture = yardFixture(
+      {
+        id: 'notice-yard',
+        name: 'Notice yard',
+        extent: 30,
+        seed: 1,
+        droneStart: { x: -10, z: 0 },
+        calibCorners: { p1: { x: -15, z: -15 }, p2: { x: 15, z: 15 } },
+      },
+      { length: 10, width: 8 },
+      { height: 3 },
+    );
     const studio = page.locator('app-studio-panel');
     await studio
       .locator('input[type=file]')
@@ -477,44 +488,18 @@ for (const rotation of [0, 37]) {
       { x: 1, z: 1 },
       { x: 12, z: 8 },
     ];
-    const fixture = {
-      version: 1,
-      id: `diagonal-yard-${rotation}`,
-      name: `Diagonal yard ${rotation}`,
-      createdAt: 0,
-      privacy: 'hidden',
-      origin: { lat: 0, lon: 0 },
-      bearingDeg: 0,
-      genScale: 1,
-      extent: 60,
-      seed: 1,
-      droneStart: { x: -20, z: 0 },
-      trees: [],
-      pads: [],
-      calibCorners: { p1: { x: -30, z: -30 }, p2: { x: 30, z: 30 } },
-      buildings: [
-        {
-          id: 'b',
-          name: 'Shed',
-          pos: { x: 0, z: 0 },
-          rotDeg: rotation,
-          length: 14,
-          width: 10,
-          basement: { height: 3, partitions: [partition] },
-          levels: [
-            {
-              baseY: 0,
-              height: 4,
-              sides: { n: true, s: true, e: true, w: true },
-              doors: {},
-              partitions: [partition],
-              roof: 'flat',
-              roofRise: 0,
-            },
-          ],
-        },
-      ],
-    };
+    const fixture = yardFixture(
+      {
+        id: `diagonal-yard-${rotation}`,
+        name: `Diagonal yard ${rotation}`,
+        extent: 60,
+        seed: 1,
+        droneStart: { x: -20, z: 0 },
+        calibCorners: { p1: { x: -30, z: -30 }, p2: { x: 30, z: 30 } },
+      },
+      { rotDeg: rotation, length: 14, width: 10, basement: { height: 3, partitions: [partition] } },
+      { partitions: [partition] },
+    );
     await page.goto('/?lang=en');
     await page.getByRole('button', { name: 'Open the bandos', exact: true }).click();
     const studio = page.locator('app-studio-panel');
@@ -664,44 +649,17 @@ test('basement Cut preserves open perimeter spans in plan and 3D', async ({ page
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
   await page.getByRole('button', { name: 'Open the bandos', exact: true }).click();
-  const fixture = {
-    version: 1,
-    id: 'open-wall-yard',
-    name: 'Open wall yard',
-    createdAt: 0,
-    privacy: 'hidden',
-    origin: { lat: 0, lon: 0 },
-    bearingDeg: 0,
-    genScale: 1,
-    extent: 40,
-    seed: 1,
-    droneStart: { x: -12, z: 0 },
-    calibCorners: { p1: { x: -20, z: -20 }, p2: { x: 20, z: 20 } },
-    trees: [],
-    pads: [],
-    buildings: [
-      {
-        id: 'b',
-        name: 'Shed',
-        pos: { x: 0, z: 0 },
-        rotDeg: 0,
-        length: 10,
-        width: 8,
-        basement: { height: 3, sides: { e: false }, columns: [{ x: 1, z: 1, size: 0.5 }] },
-        levels: [
-          {
-            baseY: 0,
-            height: 4,
-            sides: { n: true, s: true, e: true, w: true },
-            doors: {},
-            partitions: [],
-            roof: 'flat',
-            roofRise: 0,
-          },
-        ],
-      },
-    ],
-  };
+  const fixture = yardFixture(
+    {
+      id: 'open-wall-yard',
+      name: 'Open wall yard',
+      extent: 40,
+      seed: 1,
+      droneStart: { x: -12, z: 0 },
+      calibCorners: { p1: { x: -20, z: -20 }, p2: { x: 20, z: 20 } },
+    },
+    { length: 10, width: 8, basement: { height: 3, sides: { e: false }, columns: [{ x: 1, z: 1, size: 0.5 }] } },
+  );
   const studio = page.locator('app-studio-panel');
   await studio
     .locator('input[type=file]')
@@ -794,6 +752,26 @@ test('Views promotes workflow panels and scopes camera controls to the 3D main p
     .click();
   await expect(views.getByText('Follow replay', { exact: true })).toHaveCount(0);
   await expect(options.getByRole('button', { name: 'Follow the replay (Chase & FPV)', exact: true })).toBeVisible();
+  const simShow = views.getByRole('button', { name: 'Show every panel in Simulator', exact: true });
+  const simHide = views.getByRole('button', { name: 'Hide every panel in Simulator', exact: true });
+  await expect(simShow).toHaveAttribute('aria-pressed', 'false');
+  await simShow.click();
+  await expect(simHide).toHaveAttribute('aria-pressed', 'true');
+  for (const id of ['simulator', 'radio', 'help'])
+    await expect(page.locator(`app-panel[data-id="${id}"]`)).toBeVisible();
+  await page
+    .locator('app-panel[data-id="simulator"]')
+    .getByRole('button', { name: 'Close Simulator', exact: true })
+    .click();
+  await expect(simShow).toHaveAttribute('aria-pressed', 'mixed');
+  await expect(simShow.locator('path[fill="currentColor"]')).toHaveCount(1);
+  await simShow.click();
+  await expect(simHide).toHaveAttribute('aria-pressed', 'true');
+  await simHide.click();
+  await expect(simShow).toHaveAttribute('aria-pressed', 'false');
+  for (const id of ['simulator', 'radio', 'help'])
+    await expect(page.locator(`app-panel[data-id="${id}"]`)).toBeHidden();
+  await expect(page.locator('app-panel[data-id="views"]')).toBeVisible();
 });
 
 test('a shown panel is fully opaque even when its entrance animation stalls', async ({ page }) => {

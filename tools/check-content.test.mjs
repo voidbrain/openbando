@@ -1,14 +1,8 @@
-// Breaks each content rule and sees the refusal, then breaks each generated page and sees CI's own command refuse it.
+// Breaks each content rule and sees the refusal.
 import assert from 'node:assert/strict';
-import { execFileSync, spawnSync } from 'node:child_process';
-import { appendFileSync, copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync } from 'node:fs';
-import { tmpdir } from 'node:os';
-import { dirname, join } from 'node:path';
-import { after, before, test } from 'node:test';
-import { fileURLToPath } from 'node:url';
+import { test } from 'node:test';
 import { nameRefused, numberKept, placeLeft, reportKept, saysWhere } from './check-content.mjs';
 
-const root = fileURLToPath(new URL('..', import.meta.url));
 const json = (v) => JSON.stringify(v);
 
 test('a changed example or block needs a higher number', () => {
@@ -55,41 +49,3 @@ test('point clouds and unknown example data are refused by name', () => {
   assert.ok(nameRefused('tools/examples/data/yard.json'));
   assert.equal(nameRefused('tools/examples/data/chiari-e-forti.osm.json'), null);
 });
-
-// CI runs these two halves: write the page again, then refuse a difference. Here in a clone with one line changed.
-const ci = readFileSync(join(root, '.github/workflows/ci.yml'), 'utf8');
-const GENERATED = [
-  ['docs/agents/element-map.md', 'node tools/build-element-map.mjs && git diff --exit-code -- docs/agents/element-map.md docs/guide/clip-sources.json'],
-  ['docs/guide/clip-sources.json', 'node tools/build-element-map.mjs && git diff --exit-code -- docs/agents/element-map.md docs/guide/clip-sources.json'],
-  ['docs/guide/README.md', 'node tools/build-guide.mjs && git diff --exit-code -- docs/guide'],
-  ['library/bandos/playground.json', 'npm run examples && git diff --exit-code -- library/bandos public/library'],
-  ['public/library/catalog.json', 'npm run examples && git diff --exit-code -- library/bandos public/library'],
-];
-let copy = '';
-before(() => {
-  copy = mkdtempSync(join(tmpdir(), 'openbando-generated-'));
-  execFileSync('git', ['clone', '-q', '--shared', root, copy]);
-  // the files as they are here, also those not committed yet
-  const changed = execFileSync('git', ['diff', '--name-only', '--diff-filter=AM', '-z', 'HEAD'], { cwd: root, encoding: 'utf8' });
-  for (const f of changed.split('\0').filter(Boolean)) {
-    mkdirSync(dirname(join(copy, f)), { recursive: true });
-    copyFileSync(join(root, f), join(copy, f));
-  }
-  symlinkSync(join(root, 'node_modules'), join(copy, 'node_modules'));
-  appendFileSync(join(copy, '.git/info/exclude'), 'node_modules\n');
-});
-after(() => rmSync(copy, { recursive: true, force: true }));
-const git = (...args) =>
-  execFileSync('git', ['-c', 'user.name=test', '-c', 'user.email=test@example.org', ...args], { cwd: copy, stdio: 'pipe' });
-
-for (const [file, command] of GENERATED)
-  test(`CI refuses ${file} when it is changed by hand`, () => {
-    assert.ok(ci.includes(`run: ${command}\n`), 'the command is no longer in ci.yml');
-    const run = () => spawnSync('sh', ['-c', command], { cwd: copy, stdio: 'pipe' }).status;
-    git('add', '-A');
-    git('commit', '-qm', 'as it is', '--allow-empty', '--no-verify');
-    assert.equal(run(), 0, 'the page is up to date to start with');
-    appendFileSync(join(copy, file), '\n \n');
-    git('commit', '-qam', 'by hand', '--no-verify');
-    assert.notEqual(run(), 0);
-  });

@@ -76,17 +76,17 @@ describe('racing across loaded/shared flights', () => {
       const cal = TestBed.inject(CalibrationStore);
       const flights = TestBed.inject(FlightService);
       const race = TestBed.inject(RaceService);
-      const spec = emptySpec({ lat: 1.2345, lon: 2.3456 }, 'Hidden race site');
+      const spec = emptySpec({ lat: 45.4642, lon: 9.19 }, 'Hidden race site');
       spec.id = 'hidden-race-site';
       spec.privacy = 'hidden';
-      spec.calibration = { rot: 0, dx: 0, dz: 0, reference: { lat: 1.23456, lon: 2.34567 } };
+      spec.calibration = { rot: 0, dx: 0, dz: 0, reference: { lat: 45.46512, lon: 9.19034 } };
       lib.save(spec);
       expect(site.useStored(spec.id)).toBe(true);
       TestBed.tick();
-      expect(cal.calibration().reference).toEqual({ lat: 1.23456, lon: 2.34567 });
+      expect(cal.calibration().reference).toEqual({ lat: 45.46512, lon: 9.19034 });
       const flight = flights.add('Pilot A', [
-        { lat: 1.23456, lon: 2.34567, alt: 0, t: 0 },
-        { lat: 1.23466, lon: 2.34577, alt: 2, t: 2 },
+        { lat: 45.46512, lon: 9.19034, alt: 0, t: 0 },
+        { lat: 45.46522, lon: 9.19044, alt: 2, t: 2 },
       ]);
       TestBed.tick();
       race.useGate(flight.id);
@@ -122,7 +122,7 @@ describe('racing across loaded/shared flights', () => {
       for (const point of exported.tracks[0]!.points) {
         expect(Object.keys(point).sort()).toEqual(['t', 'x', 'y', 'z']);
       }
-      expect(text).not.toMatch(/reference|1\.23456|2\.34567|"(?:lat|lon)"/);
+      expect(text).not.toMatch(/reference|45\.46|9\.19|"(?:lat|lon)"/);
     } finally {
       setHiddenSite(false);
     }

@@ -4,6 +4,8 @@ import { boundingZone } from '../core/areas';
 import { setSiteOrigin } from '../core/constants';
 import { emptySpec, sanitizeSpec, type ZoneSpec } from '../core/site-spec';
 import { shareCopy } from '../core/share';
+import { siteGround } from '../core/site-ground';
+import { getTerrainBase } from '../core/terrain';
 import { toLocal } from '../core/geo';
 import { ElevationService } from './elevation.service';
 import { FlightService } from './flight.service';
@@ -212,5 +214,79 @@ describe("SiteService: the pilot's path alignment", () => {
       areaSpy.mockRestore();
       elevSpy.mockRestore();
     }
+  });
+});
+
+describe('SiteService: real terrain base heights', () => {
+  beforeEach(() => {
+    localStorage.clear();
+    TestBed.resetTestingModule();
+  });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    setSiteOrigin({ lat: 0, lon: 0 });
+    setTakeoff({ x: 0, z: 0 });
+    setHiddenSite(false);
+    TestBed.resetTestingModule();
+  });
+
+  it('keeps real terrain base heights in the registry so the serialised spec stays small', async () => {
+    const tilePx = new Uint8ClampedArray(256 * 256 * 4);
+    for (let y = 0; y < 256; y++) {
+      for (let x = 0; x < 256; x++) {
+        const k = (y * 256 + x) * 4;
+        tilePx[k] = 128;
+        tilePx[k + 1] = 100 + Math.floor(y / 8);
+        tilePx[k + 2] = 0;
+        tilePx[k + 3] = 255;
+      }
+    }
+    const fetchTile = vi.fn(async () => new Response(new Blob([new Uint8Array(4)])));
+    const decodeBitmap = vi.fn(async () => ({ width: 256, height: 256 }));
+    vi.stubGlobal('fetch', fetchTile);
+    vi.stubGlobal('createImageBitmap', decodeBitmap);
+    vi.stubGlobal(
+      'OffscreenCanvas',
+      class {
+        constructor(
+          public width: number,
+          public height: number,
+        ) {}
+        getContext() {
+          return {
+            drawImage: () => undefined,
+            getImageData: () => ({ data: tilePx }),
+          };
+        }
+      },
+    );
+
+    const lib = TestBed.inject(SiteLibraryService);
+    const site = TestBed.inject(SiteService);
+    const origin = { lat: 45.4642, lon: 9.19 };
+    const spec = emptySpec(origin, 'Milan terrain test');
+    spec.id = 'real-terrain-size';
+    spec.zone = { lat: origin.lat, lon: origin.lon, halfE: 100, halfN: 100 };
+    lib.save(spec);
+    site.useStored(spec.id);
+
+    expect(await site.loadRealGround()).toBe(true);
+
+    const loaded = site.active();
+    const base = loaded.terrain?.base;
+    expect(base?.source).toBe('aws-terrarium');
+    expect(base?.data).toBeUndefined();
+    expect(base?.datum).toBeGreaterThanOrEqual(100);
+    expect(base?.datum).toBeLessThanOrEqual(132);
+
+    const heights = getTerrainBase(base!.key);
+    expect(heights).toBeInstanceOf(Float32Array);
+    expect(heights!.length).toBe(241 * 241);
+    expect(siteGround(loaded).at(0, 0)).toBeCloseTo(0, 3);
+
+    const serialized = JSON.stringify(loaded);
+    expect(serialized.length).toBeLessThan(4000);
+    expect(serialized.length).toBeLessThan(heights!.byteLength / 50);
   });
 });

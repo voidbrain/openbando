@@ -37,6 +37,8 @@
     "pick-menu-clip",
     "pick-menu",
     "press-after-pick",
-    "tool-palette"
+    "tool-palette",
+    "elements-box",
+    "floor-focus"
   ]
 }

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { PANELS, cascadeIndex, firstBox, type PanelId } from './panel-defs';
+import { PANEL_BY_ID, PANELS, cascadeIndex, firstBox, type PanelId } from './panel-defs';
 
 describe('panels on a narrow screen (B-074)', () => {
   it.each(PANELS.map((p) => [p.id, p] as const))('%s opens fully inside a 390 px screen', (_id, def) => {
@@ -46,5 +46,14 @@ describe('panels opened at the same place', () => {
     const l = layout({ vpOrbit: { z: 12, x: 300 }, vpChase: { z: 13 }, speed: { z: 11 } });
     expect(cascadeIndex('vpChase', l)).toBe(0);
     expect(cascadeIndex('vpFpv', l)).toBe(0);
+  });
+});
+
+describe('removed Map north panel', () => {
+  it('has no panel with the id compass (north is shown by the fixed camera-compass widget)', () => {
+    const ids: readonly string[] = PANELS.map((p) => p.id);
+    expect(ids).not.toContain('compass');
+    expect('compass' in PANEL_BY_ID).toBe(false);
+    expect(PANELS.some((p) => /map north/i.test(p.title))).toBe(false);
   });
 });
