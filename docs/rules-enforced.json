@@ -1282,5 +1282,63 @@
   },
   "without": {
     "c63a033c": "Said here in this project's own words: rule 7d1e2a87, answered below"
+  },
+  "procedures": {
+    "14ead6ae": {
+      "by": "text",
+      "why": "says where the rules stand"
+    },
+    "1fdd55e4": {
+      "by": "judgement",
+      "who": "the pull request reviewer"
+    },
+    "03a430f2": {
+      "by": "judgement",
+      "who": "the pull request reviewer"
+    },
+    "e5180f31": {
+      "by": "judgement",
+      "who": "the pull request reviewer"
+    },
+    "c1405db9": {
+      "by": "judgement",
+      "who": "the pull request reviewer"
+    },
+    "f6a17930": {
+      "by": "judgement",
+      "who": "the pull request reviewer"
+    },
+    "7c132906": {
+      "by": "text",
+      "why": "says where the rules stand"
+    },
+    "0dfceb8d": {
+      "by": "text",
+      "why": "describes the project, asks nothing"
+    },
+    "135b8eef": {
+      "by": "text",
+      "why": "describes the project, asks nothing"
+    },
+    "c034f802": {
+      "by": "judgement",
+      "who": "the pull request reviewer"
+    },
+    "6b25d325": {
+      "by": "text",
+      "why": "describes the archive as it is"
+    },
+    "eef225a3": {
+      "by": "text",
+      "why": "describes the project, asks nothing"
+    },
+    "4178b100": {
+      "by": "judgement",
+      "who": "the pull request reviewer"
+    },
+    "9e13b5d9": {
+      "by": "judgement",
+      "who": "the pull request reviewer"
+    }
   }
 }

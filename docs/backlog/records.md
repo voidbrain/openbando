@@ -2,9 +2,7 @@
 
 Read before you change any record. Part of the [backlog rules](../BACKLOG-RULES.md).
 
-
 Create a record (with its T01 step) or a step with `npm run new -- record|step …`; `npm run check:backlog` and `npm run check:work` name any missing or malformed field.
-
 
 ## Record and evidence requirements
 
@@ -15,7 +13,6 @@ Create a record (with its T01 step) or a step with `npm run new -- record|step �
 - Verification records date, method, result and evidence separately from Reviewed. Methods: Human, Unit/integration, Browser/accessibility, Real-device and Documentation. Use Pending where applicable; different checks may have different dates. Verification states the current result: one entry per method, the latest check of it. Earlier results (a failure since fixed, a superseded pass) belong in PR / evidence, labelled with their PR or run, so the cell never reads “Pending; … passed” for the same check. A unit test does not prove visual or field behaviour, and an overall CI result does not replace checking which jobs ran.
 - **A bug fix starts with a failing test.** The fix for a B- record commits a test that reproduces the defect and fails without the fix: commit it before the fix, and do not edit that test while making it pass (a changed expectation is a changed requirement: say which). When no test can show the defect (visual, device-only or external-service behaviour), record why and the manual check that replaces it. The record names it in PR / evidence or Verification: `Test: <file or test name>`, or `No test: <reason and manual check>`. A finished B- record or step with neither fails.
 - Reviewed is when status/evidence were actually reconciled, not an inferred merge date. Preserve existing dated history; do not invent dates.
-- Whenever you change a record, also read [human action](human-action.md) (the human-action line and the Issue / Reproduce / Check table every record carries, and when the line must change with the record) and [estimates](estimates.md), "Effort" (sizes, rationale, and reassessing effort when scope, dependencies, implementation or verification change).
 
 ## Records kept as JSON
 
