@@ -45,12 +45,6 @@
       "check": "src/app/three/builders-contract.spec.ts",
       "proof": "src/app/three/builders-contract.spec.ts"
     },
-    "bd7f3ad2": {
-      "rule": "Meshes that can be clicked in the 3D editor carry `userData.pick` (`{ kind, id |",
-      "by": "check",
-      "check": "src/app/three/builders-contract.spec.ts",
-      "proof": "src/app/three/builders-contract.spec.ts"
-    },
     "a1fda553": {
       "rule": "`SiteService.applySpec` re-applies the calibration every time (Save, every edit)",
       "by": "check",
@@ -81,11 +75,6 @@
       "by": "check",
       "check": "tools/rules-proof.test.mjs",
       "proof": "tools/rules-proof.test.mjs"
-    },
-    "d87ffe96": {
-      "rule": "The two bugs that taught this, and their cross-part tests: [flights](docs/agents",
-      "by": "text",
-      "why": "Link to areas/flights.md; the tests are rule 125"
     },
     "07a6771d": {
       "rule": "Test coordinates are neutral (Milan centre, 45.4642, 9.1900, or open sea at 1°N ",
@@ -1278,6 +1267,17 @@
       "by": "check",
       "check": "tools/rules-proof.test.mjs",
       "proof": "tools/rules-proof.test.mjs"
+    },
+    "f143f7d6": {
+      "rule": "Meshes that can be clicked in the 3D editor carry `userData.pick` (`{ kind, id |",
+      "by": "check",
+      "check": "src/app/three/builders-contract.spec.ts",
+      "proof": "src/app/three/builders-contract.spec.ts"
+    },
+    "9da1d256": {
+      "rule": "The two bugs that taught this, and their cross-part tests: [flights](flights.md)",
+      "by": "text",
+      "why": "Link to areas/flights.md; the tests are rule 125"
     }
   },
   "without": {
