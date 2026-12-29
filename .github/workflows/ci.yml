@@ -223,6 +223,9 @@ jobs:
       - name: Source rules of this project
         run: node --test tools/check-source-rules.test.mjs && npm run check:source-rules
 
+      - name: Content rules (examples, private places, pictures, audit reports, generated pages)
+        run: node --test tools/check-content.test.mjs && npm run check:content
+
       - name: Type check
         if: steps.plan.outputs.records_only != 'true'
         run: npx tsc -p tsconfig.app.json --noEmit --noUnusedLocals --noUnusedParameters && npx tsc -p tools/examples/tsconfig.json && npx tsc -p tools/i18n/tsconfig.json && npx tsc -p tools/gauntlet/tsconfig.json && npx tsc -p tools/racing/tsconfig.json && npx tsc -p tsconfig.spec.json --noEmit && npx tsc -p tsconfig.e2e.json
