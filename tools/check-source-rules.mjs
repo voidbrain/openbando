@@ -78,7 +78,7 @@ export const RULES = [
     files: linted,
     // a directive is a comment that starts with the word: prose and patterns that name it are not
     pattern: /(?:\/\/|\/\*|<!--)[ \t]*eslint-disable(-next-line|-line)?\b([^\n]*)/g,
-    when: (m) => !m[1] || !/\s--\s+\S/.test(m[2].replace(/(?:\*\/|-->).*$/, '')),
+    when: (m) => !m[1] || !/\s--\s+\S/.test(m[2].replace(/(?:\*\/|--!?>).*$/, '')),
     say: 'disable a lint rule on its own line only, with the reason after --',
   },
   {
