@@ -4,16 +4,20 @@
   "parent": "B-082",
   "title": "The AI proxy's limits have no test and are not complete",
   "goal": "The AI proxy's limits have no test and are not complete",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
-    "A test runs the proxy against a local stand-in, like tools/overpass-proxy.test.mjs, and proves each limit and refusal the page docs/security/threats.md names, one of them for the whole day, and that a block answer of the length the app asks for arrives whole. The owner's private note lists the exact cases; each defect's test fails before its fix"
+    "A test runs the proxy against a local stand-in, like tools/overpass-proxy.test.mjs, and proves each limit and refusal the page docs/security/threats.md names, one of them for the whole day, and that a block answer of the length the app asks for arrives whole. The owner's private note lists the exact cases; each defect's test fails before its fix",
+    "2026-12-29, implemented: tools/ai-proxy.test.mjs and tools/overpass-proxy.test.mjs run both proxies against a local stand-in in CI"
   ],
   "dependsOn": [],
   "resources": [
     "tools/ai-proxy.php",
     "tools/ai-proxy.test.mjs",
     ".github/workflows/ci.yml",
-    "docs/security/threats.md"
+    "docs/security/threats.md",
+    "tools/overpass-proxy.php",
+    "tools/overpass-proxy.test.mjs",
+    "docs/agents/areas/sharing.md"
   ],
   "capabilities": [
     "bounded-edit"
@@ -33,7 +37,12 @@
     "agentHours": 1.5
   },
   "category": "code",
-  "prs": [],
+  "prs": [
+    {
+      "pr": 398,
+      "note": "tests first, then the repair"
+    }
+  ],
   "areas": [
     "maintenance"
   ]

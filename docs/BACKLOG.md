@@ -885,9 +885,9 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟡 Medium | 1.5 h | — | — | 🤖 | — | — |
+| 🟡 Implemented | 🔹 P3 | 🟡 Medium | 1.5 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: B-082-T01 — The AI proxy's limits have no test and are not complete (Planned).
+💻 **→** Next: B-082-T01 — The AI proxy's limits have no test and are not complete (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -897,10 +897,10 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 **Steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas |
-|---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="b-082-t01"></a>B-082-T01 — The AI proxy's limits have no test and are not complete | — | 0 h | 1.5 h | Planned | maintenance |
-| 🟡 Medium | **Total** | — | 0 h (0 of 1 steps recorded) | 1.5 h | 0 of 1 completed | |
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟡 Medium | <a id="b-082-t01"></a>B-082-T01 — The AI proxy's limits have no test and are not complete | — | 0 h | 1.5 h | Implemented; verification pending | maintenance | PR #398 tests first, then the repair |
+| 🟡 Medium | **Total** | — | 0 h (0 of 1 steps recorded) | 1.5 h | 0 of 1 completed | | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -909,7 +909,7 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 | Field | Value |
 |---|---|
-| PR / evidence | — |
+| PR / evidence | Steps: B-082-T01: PR #398 tests first, then the repair. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-28 |
