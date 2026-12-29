@@ -37,6 +37,8 @@ before(() => {
   appendFileSync(at('.git/info/exclude'), 'node_modules\n');
   git('add', '-A');
   git('commit', '-qm', 'as it is', '--allow-empty');
+  // CI checks out no branch named main, so a clone of it has none to compare with
+  git('update-ref', 'refs/remotes/origin/main', 'HEAD');
 });
 after(() => rmSync(copy, { recursive: true, force: true }));
 
