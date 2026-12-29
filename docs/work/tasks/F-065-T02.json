@@ -7,7 +7,8 @@
   "status": "implemented",
   "acceptance": [
     "OpenBando adopts Bricks first (its adoption guide). Once the installed @voidbrain/bricks ships ui-roles.json (🧱 Bricks:F-062-T01, Bricks#338, not on npm on 2026-12-14): conventions.uiRoles is node_modules/@voidbrain/bricks/ui-roles.json; node tools/check-conventions.mjs --baseline writes docs/ui-baseline.json from that day's counts; .harness.json records conventions.uiReconciled { version, total } (no previous at the first); check:conventions and check:freshness pass",
-    "2026-12-28, implemented: @voidbrain/bricks 0.41.0 is a dependency (no other package came with it), conventions.uiRoles names its ui-roles.json, docs/ui-baseline.json is written by the tool: 28 hand-built parts in 11 files (21 fold-outs, 2 tab lists, 2 toolbars, 1 list box, 1 dialog, 1 menu), and conventions.uiReconciled records 14.14.0 with 28"
+    "2026-12-28, implemented: @voidbrain/bricks 0.41.0 is a dependency (no other package came with it), conventions.uiRoles names its ui-roles.json, docs/ui-baseline.json is written by the tool: 28 hand-built parts in 11 files (21 fold-outs, 2 tab lists, 2 toolbars, 1 list box, 1 dialog, 1 menu), and conventions.uiReconciled records 14.14.0 with 28",
+    "2026-12-29, checked on main (9976b14) on coding/f-065-t02-e9e3eb84, everything is there (PR #396; #382 had only recorded that the role map shipped): the dependency, conventions.uiRoles and conventions.uiReconciled; writing the baseline again with --baseline changes nothing; check:conventions passes and check:freshness lists nothing about the baseline (its other findings are not this step's). \"Adopts Bricks first\" is read as Bricks installed here, as F-065's notes do; moving the parts to Bricks is F-060. Nothing is left to check."
   ],
   "dependsOn": [
     "bricks:F-062-T01"
@@ -36,10 +37,12 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "0.5 h agent",
-    "basis": "Estimated 2026-12-14 at agent speed. Not a measurement.",
-    "reviewed": "2026-12-14",
-    "agentHours": 0.5
+    "estimate": "0 h, implemented",
+    "basis": "Estimated 2026-12-14 at agent speed. Not a measurement. Implemented 2026-12-28, checked on main 2026-12-29.",
+    "reviewed": "2026-12-29",
+    "agentHours": 0,
+    "baselineAgentHours": 0.5,
+    "estimateAgentHours": 0.5
   },
   "category": "code",
   "prs": [
