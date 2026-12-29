@@ -3,7 +3,7 @@
     "path": "../project-harness",
     "repo": "https://github.com/voidbrain/project-harness"
   },
-  "version": "16.0.1",
+  "version": "17.0.0",
   "stacks": [
     "core",
     "angular"
@@ -96,7 +96,10 @@
     "docs/agents/work-usage-launch.md": "core/docs/agents/work-usage-launch.md",
     "tools/check-unused.mjs": "core/tools/check-unused.mjs",
     "tools/left-processes.mjs": "core/tools/left-processes.mjs",
-    "tools/literal-colours.mjs": "angular/tools/literal-colours.mjs"
+    "tools/literal-colours.mjs": "angular/tools/literal-colours.mjs",
+    "tools/tighter.mjs": "core/tools/tighter.mjs",
+    "tools/check-switches.mjs": "core/tools/check-switches.mjs",
+    "tools/shell-words.mjs": "core/tools/shell-words.mjs"
   },
   "forked": {},
   "adapted": {
@@ -129,7 +132,8 @@
     "docs/backlog/human-action.md": "core/docs/backlog/human-action.md",
     "docs/backlog/ledger-header.md": "core/docs/backlog/ledger-header.md",
     "docs/backlog/step-fields.md": "core/docs/backlog/step-fields.md",
-    "docs/backlog/records-json.md": "core/docs/backlog/records-json.md"
+    "docs/backlog/records-json.md": "core/docs/backlog/records-json.md",
+    "docs/agents/angular-checks.md": "angular/docs/agents/angular-checks.md"
   },
   "ciStatus": {
     "workflow": "CI",
@@ -141,9 +145,9 @@
   "conventions": {
     "uiRoles": "node_modules/@voidbrain/bricks/ui-roles.json",
     "uiReconciled": {
-      "version": "16.0.1",
-      "total": 980,
-      "previous": 984
+      "version": "17.0.0",
+      "total": 978,
+      "previous": 980
     },
     "pureDirs": [
       [
@@ -719,7 +723,8 @@
     "estimation": {
       "since": "2026-12-10"
     },
-    "categoryRequired": true
+    "categoryRequired": true,
+    "derivedRepositories": []
   },
   "workUsage": {
     "enabled": true,
@@ -777,6 +782,12 @@
         "lat": 45.464,
         "lng": 9.19,
         "km": 5
+      },
+      {
+        "name": "An invented point in the open sea (tests)",
+        "lat": 1.2346,
+        "lng": 2.3457,
+        "km": 1
       }
     ],
     "allow": [

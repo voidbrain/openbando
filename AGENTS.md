@@ -5,18 +5,7 @@ The app is **OpenBando** (tagline "Build, Fly, Share."). The repository is `void
 
 ### Architecture
 
-- `core/` is plain TypeScript: from Angular it imports only the signal primitives (`signal`, `computed`, `untracked`), which run without the framework; keep it that way so it stays unit-testable (`npm run check:conventions`). Put logic there, keep
-  components thin. `three/` builds Three.js objects from the spec; `services/` and `state/` hold signals; `ui/` is templates.
-- The **spec is the source of truth** (`core/site-spec.ts`): the 3D model, plan overlay, inspector preview and AI context derive from it. Edit the spec through `SiteEditor` (`commitSite` = one undo step; `beginGesture` +
-  `live` for drags) and then `SiteService.applyDraft()` to rebuild the 3D scene.
-- Coordinates: x east, z south, y up, metres. Building-local frames differ (README, "Data and units"): mixing the min-corner
-  frame (partitions, voids, columns) with the centred one (openings of shaped buildings, footprints) is the usual bug. Convert in one place and test it.
-- Every wall builder must add `level.baseY`. A new geometry builder needs a collider: the collider only knows axis-aligned
-  boxes and vertical cylinders (ground based); cut long or rotated parts into short boxes.
-- Meshes that can be clicked in the 3D editor carry `userData.pick` (`{ kind, id | i }`); keep it when adding a new builder (merged meshes: [editor geometry](docs/agents/areas/editor-geometry.md)). <!-- project -->
-- `SiteService.applySpec` re-applies the calibration every time (Save, every edit). The pilot's own alignment (pins, compass)
-  therefore lives in `SiteSpec.calibration`; an effect in `SiteService` copies live changes into the spec. Do not set the
-  calibration anywhere without going through the store, or it will be undone on the next edit. <!-- project -->
+Before changing code, read [architecture](docs/agents/areas/architecture.md) (binding).
 
 ### Design system
 
@@ -39,7 +28,7 @@ Before you open, update or merge a PR, read [pull requests](docs/agents/pull-req
 <!-- safety:end -->
 
 ```bash
-npm run check:freshness        # first, at session start
+npm run check:freshness
 npx ng test --watch=false && npx ng build && npm run lint && npm run format:check
 npx tsc -p tsconfig.app.json --noEmit --noUnusedLocals --noUnusedParameters
 npx tsc -p tools/examples/tsconfig.json && npx tsc -p tools/i18n/tsconfig.json && npx tsc -p tools/racing/tsconfig.json
@@ -48,11 +37,11 @@ npm run check:i18n             # also check:contrast, check:backlog, check:work,
 npm run code:map -- <path>     # exports with line ranges: read those lines, not the whole file
 ```
 
-- Format and lint in CI too (`check:tooling`; a project with no source code records `tooling.exempt` with its reason).
 - A failing test is evidence until shown otherwise: change its expectation only when the requirement deliberately changed, and say which; otherwise fix the code.
 - A bug fix starts with a committed test that fails without the fix; the fix never edits that test to pass (BACKLOG-RULES, "A bug fix starts with a failing test").
 - Replacing a feature removes its state, helpers and tests too: no dead code.
 - Change what the task needs: no reformatting, refactoring or "improvements" of code the task does not touch; record an unrelated problem instead of fixing it.
+- Script first: what repeats and needs no judgement is a script or a check; a skill is for steps that need it, an agent only for judgement or work apart. Search the harness's and the project's scripts and skills before you write one.
 - Write the least code the agreed outcome needs: no unrequested features, options or configuration, no abstraction with one use, no handling for cases that cannot occur.
 - A refactor keeps behaviour: the same tests, unchanged, pass before and after. New input validation comes with tests for the invalid input.
 - A lint rule is disabled only on its line, with the reason after `--`; the copied harness tools and `tools/prototypes/` are not linted. <!-- project -->
@@ -60,17 +49,18 @@ npm run code:map -- <path>     # exports with line ranges: read those lines, not
 
 ### Changing a harness file
 
-Before editing a file listed in `.harness.json` (`copied`, `forked`, `adapted`, or `.harness.json` itself), decide: this project only, or every project. The edit is the trigger, whatever the request's words: an "allow X" that changes how work is done is a rule.
-- **This project only**: content or a setting stays here; a project line in a template section ends with `<!-- project -->`; a changed harness rule is an override (APPLY.md, "Project overrides").
+Before editing a file listed in `.harness.json`, or that file, decide: this project only, or every project. The edit is the trigger, whatever the request's words: an "allow X" that changes how work is done is a rule. (`check:freshness` lists the harness files a branch changes; `check:rules` refuses an edited copied tool.)
+- **This project only**: content or a setting; a project line in a template section ends with `<!-- project -->`; a changed harness rule is an override (APPLY.md, "Project overrides").
 - **Every project**: the template first, then reconcile the harness here (APPLY.md, "Changing the harness from a project").
-- **Unsure**: ask the user before editing. Never decide silently. (`check:freshness` lists the harness files a branch changes.)
+- **Unsure**: ask the user before editing. Never decide silently.
 
 ### Procedures: read before the task
 
-Each procedure is binding when its trigger applies: read it before the task; a short index never defers a requirement. A compacted or summarised context keeps this file but not the procedures: re-read a procedure before the next action it triggers. All of them: [procedure index](docs/agents/procedures.md). `npm run check:rules` fails when a never or ask-first rule lives only in a procedure.
+A procedure is binding when its trigger applies: read it before the task, and again before the next action it triggers once the context was compacted. All of them: [procedure index](docs/agents/procedures.md).
 
 | Before you | Read |
 |---|---|
+| change code | [architecture](docs/agents/areas/architecture.md) |
 | start a session | [session start](docs/agents/session-start.md) |
 | open, update or merge a PR | [pull requests](docs/agents/pull-requests.md) |
 | update or close a backlog record | [backlog rules](docs/BACKLOG-RULES.md) (it names the one file a change needs) |
@@ -83,21 +73,17 @@ Each procedure is binding when its trigger applies: read it before the task; a s
 | switch tasks or hand off context | [task context](docs/agents/task-context.md) |
 | work in parallel: claimed tasks, branches, model assignments | [parallel work](docs/agents/parallel-work.md) (claims inside) |
 | reassess architecture or decisions | [architecture review](docs/agents/architecture-review.md) |
-| set up the project or change its stack or workflow (capability assessment) | [MCP guidance](docs/agents/mcp.md), "In short" |
-| add, configure or rely on an MCP connection, or edit MCP selections | [MCP guidance](docs/agents/mcp.md) (commands inside) |
+| set up the project, change its stack or workflow, or add or rely on an MCP connection | [MCP guidance](docs/agents/mcp.md) |
 | work across repositories of a solution | [solution profile](docs/agents/solution-profile.md) (the refresh is the coordinator's: its `docs/SOLUTION.md`) |
-| add or use a shared skill | [skills](docs/agents/skills.md) |
+| write, add or use a script, a skill or an agent | [skills](docs/agents/skills.md) |
 | adopt or reconcile the harness, or review maintenance evidence | [maintenance](docs/agents/maintenance.md) |
-| change AGENTS.md, CLAUDE.md, BACKLOG-RULES or `docs/backlog/`; measure friction; consolidate rules | [rule review](docs/agents/rule-review.md) |
-| run the agent-behaviour checks or measure a rule change, when a runner is set | [behaviour checks](docs/agents/behaviour-checks.md) |
+| change a rule (this file, CLAUDE.md, the backlog rules, a procedure) or measure friction | [rule review](docs/agents/rule-review.md) |
+| run the agent-behaviour checks | [behaviour checks](docs/agents/behaviour-checks.md) |
 | run an audit, or record its findings or an improvement proposal | [audit](docs/agents/audit.md) ([findings](docs/agents/audit-findings.md)) |
 
 ### Testing the joins
 
 - A change that touches how two parts meet gets a test across both, not one per side. Unit tests on each part did not catch the bugs that reached users.
-- The two bugs that taught this, and their cross-part tests: [flights](docs/agents/areas/flights.md). <!-- project -->
-- Test coordinates are neutral (Milan centre, 45.4642, 9.1900, or open sea at 1°N 1°E for flights). Never use a real bando's place, and never the private ones' (see Privacy). The map starts at Milan centre (`DEFAULT_START`) until the pilot searches. <!-- project -->
-- Typed coordinates are parsed locally (`parseLatLon`) and never sent to the geocoder: a bando's coordinates are the pilot's secret. <!-- project -->
 
 ### Known pitfalls
 
@@ -107,21 +93,7 @@ Each procedure is binding when its trigger applies: read it before the task; a s
 
 Before changing an area, read its section in [docs/agents/areas.md](docs/agents/areas.md): the rules and lessons there are as binding as this file.
 
-OpenBando keeps one file per area under `docs/agents/areas/`, linked in the table below; harness capabilities and reconciliation: [areas/harness.md](docs/agents/areas/harness.md). <!-- project -->
-
-| Area | Covers |
-|---|---|
-| Editor: [tools](docs/agents/areas/editor.md), [library](docs/agents/areas/editor-library.md), [geometry](docs/agents/areas/editor-geometry.md) | tools, selection, library, coordinates, water and ground |
-| [Terrain, roads and underground](docs/agents/areas/terrain.md) | ground, roads, underground, basements |
-| [Buildings and example bandos](docs/agents/areas/buildings.md) | ruins, generated and measured examples |
-| [Sharing and privacy](docs/agents/areas/sharing.md) | export, backup, import, hidden bandos |
-| [Flights, replay and racing](docs/agents/areas/flights.md) | logs, video sync, replay, cameras, racing, Fly |
-| [Welcome, guide and mascot](docs/agents/areas/welcome.md) | first visit, showcase, guide and its tests, mascot |
-| [Panels and Views](docs/agents/areas/panels.md) | Views hierarchy, Hide all / Reset UI |
-| [Languages](docs/agents/areas/languages.md) | the Italian dictionary, `check:i18n` |
-| [UI chrome and contrast](docs/agents/areas/ui-chrome.md) | tokens, control states, contrast |
-| [Moving to Bricks](docs/agents/areas/bricks.md) | hand-built parts and tokens, their counts and Bricks parts |
-| [Future](docs/agents/areas/future.md) | proposals that are not implemented |
+OpenBando keeps one file per area under `docs/agents/areas/`, linked in that page; harness capabilities and reconciliation: [areas/harness.md](docs/agents/areas/harness.md). <!-- project -->
 
 ## Privacy
 
