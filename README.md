@@ -47,6 +47,13 @@ stay in the browser (IndexedDB); videos and logs are read from your disk and nev
 - **Examples**: ready bandos to open as a copy: Chiari e Forti; Villetta and Bardwell House, shared without their place; and Playground, a made-up works with every block of the library, hills, water and a tunnel.
 - **Sharing**: export a bando with its exact place or hidden (no coordinates, plain names for the bando and its parts; its real
   ground travels inside the file); a bando whose place is hidden stays hidden. Flights on a bando without its place start on its take-off pad; pins fit them.
+- **Export 3D** (Bandos panel): save the open bando's 3D model for a simulator, as a `.glb`, a binary `.stl` and a
+  `.mesh.json` beside them with the units, the origin (the ground under the take-off pad) and the axes of each file. A bando
+  with a place writes its exact coordinates in the JSON; a hidden bando's export has a neutral name and no coordinates
+  or bearing.
+- **Inside a solid** (Path panel): where a replayed path passes through a wall or other solid of the model (the GPS drifted,
+  or the model has no opening there), listed as moments; each button jumps the replay to its moment and opens Adjust position,
+  so you can pin the drone where it really was.
 - **Backup**: save every bando and your own blocks in one file, and restore it (the newer copy of a bando wins).
 - **Video**: load the flight's video, sync it with the log automatically, replay both together, render an MP4.
 - **AI assistant** (optional): a chat that turns sentences like "3 rooms with doors, close the north windows, add a crane"
