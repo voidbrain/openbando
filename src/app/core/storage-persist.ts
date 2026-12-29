@@ -3,11 +3,18 @@
  */
 export type Persistence = 'granted' | 'denied' | 'unsupported';
 
-/** Ask the browser once to keep this site's data. A browser without the function is `unsupported`; a refusal, or an error, is `denied`. */
-export async function requestPersistence(storage: Pick<StorageManager, 'persist'> | undefined): Promise<Persistence> {
+/**
+ * Ask the browser to keep this site's data, unless it does already or was asked before (`asked`): then only read what it
+ * holds to. A browser without the function is `unsupported`; a refusal, or an error, is `denied`.
+ */
+export async function requestPersistence(
+  storage: Partial<Pick<StorageManager, 'persist' | 'persisted'>> | undefined,
+  asked = false,
+): Promise<Persistence> {
   if (typeof storage?.persist !== 'function') return 'unsupported';
   try {
-    return (await storage.persist()) ? 'granted' : 'denied';
+    if (await storage.persisted?.()) return 'granted';
+    return !asked && (await storage.persist()) ? 'granted' : 'denied';
   } catch {
     return 'denied';
   }
