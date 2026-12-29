@@ -10,7 +10,7 @@
     "tablist",
     "toolbar"
   ],
-  "total": 980,
+  "total": 978,
   "files": {
     "src/app/ui/float-box.ts": {
       "button": 2,
@@ -129,7 +129,7 @@
     },
     "src/app/ui/studio/assistant-box.ts": {
       "button": 11,
-      "copy": 3,
+      "copy": 2,
       "disclosure": 2,
       "input": 4,
       "look": 18,
@@ -250,7 +250,6 @@
       "svg": 1
     },
     "src/styles.scss": {
-      "copy": 1,
       "look": 18,
       "rule for a plain element": 8
     }
