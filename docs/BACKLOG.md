@@ -584,9 +584,9 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟢 Small | 0.5 h | — | — | 🤖 | — | — |
+| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0.5 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: B-076-T01 — Declare the six tokens and check that every used token is declared (Planned).
+💻 **→** Next: B-076-T01 — Declare the six tokens and check that every used token is declared (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -598,7 +598,7 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
 |---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="b-076-t01"></a>B-076-T01 — Declare the six tokens and check that every used token is declared | — | 0 h | 0.5 h | Planned | maintenance | PR #362 recorded |
+| 🟢 Small | <a id="b-076-t01"></a>B-076-T01 — Declare the six tokens and check that every used token is declared | — | 0 h | 0.5 h | Implemented; verification pending | maintenance | PR #362 recorded; PR #389 opened by NERV from coding/b-076-t01-13d75230; PR #395 recorded |
 | 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0.5 h | 0 of 1 completed | | |
 
 <details>
@@ -608,7 +608,7 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: B-076-T01: PR #362 recorded. — |
+| PR / evidence | Steps: B-076-T01: PR #362 recorded; PR #389 opened by NERV from coding/b-076-t01-13d75230; PR #395 recorded. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-22 |
@@ -721,9 +721,9 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟢 Small | 1 h | — | — | 🤖 | — | — |
+| 🟡 Implemented | 🔹 P3 | 🟢 Small | 1 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: B-081-T01 — Share the browser tests over the four parts by their time (Planned).
+💻 **→** Next: B-081-T01 — Share the browser tests over the four parts by their time (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -735,7 +735,7 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
 |---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="b-081-t01"></a>B-081-T01 — Share the browser tests over the four parts by their time | — | 0 h | 1 h | Planned | maintenance | PR #372 recorded |
+| 🟢 Small | <a id="b-081-t01"></a>B-081-T01 — Share the browser tests over the four parts by their time | — | 0 h | 1 h | Implemented; verification pending | maintenance | PR #372 recorded; PR #386 opened by NERV from coding/b-081-t01-5d53640a; PR #395 recorded |
 | 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 1 h | 0 of 1 completed | | |
 
 <details>
@@ -745,12 +745,53 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: B-081-T01: PR #372 recorded. — |
+| PR / evidence | Steps: B-081-T01: PR #372 recorded; PR #386 opened by NERV from coding/b-081-t01-5d53640a; PR #395 recorded. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-23 |
 | Verification | Pending |
 | Reviewed | 2026-12-23 |
+
+</details>
+
+---
+
+### <a id="b-083"></a>[🐞 B-083](#top)
+
+**The assistant sends the bando's name, which can be its address, to the AI server**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔹 P3 | 🟢 Small | 0.5 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: B-083-T01 — The assistant sends the bando's name, which can be its address, to the AI server (Planned).
+
+| | |
+|---|---|
+| **Issue** | With the provider Server / home PC, every message carries the bando's name. The name can be the street address or the clicked coordinates (B-065), and a bando's coordinates are the pilot's secret. The model does not need it, and the panel only says that messages and the building list are sent |
+| **Reproduce** | buildContext in src/app/core/ai-prompt.ts starts with the site's name; AiService.send puts it in the system message that serverChat posts. Read on 2026-12-28 |
+| **Check** | A test gives the bando an invented address as its name and finds it in no request to the server; it fails before the fix. The panel's text names what is sent: the messages, and the buildings and structures with their names |
+
+**Steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas |
+|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="b-083-t01"></a>B-083-T01 — The assistant sends the bando's name, which can be its address, to the AI server | — | 0 h | 0.5 h | Planned | editor |
+| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0.5 h | 0 of 1 completed | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/B-083.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-28 |
+| Verification | Pending |
+| Reviewed | 2026-12-28 |
 
 </details>
 
@@ -828,6 +869,47 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 | Field | Value |
 |---|---|
 | PR / evidence | Steps: B-086-T01: PR #392 recorded. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-28 |
+| Verification | Pending |
+| Reviewed | 2026-12-28 |
+
+</details>
+
+---
+
+### <a id="b-082"></a>[🐞 B-082](#top)
+
+**The AI proxy's limits have no test and are not complete**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔹 P3 | 🟡 Medium | 1.5 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: B-082-T01 — The AI proxy's limits have no test and are not complete (Planned).
+
+| | |
+|---|---|
+| **Issue** | tools/ai-proxy.php adds a paid key to each request. No test runs its limits, and they are not complete. The exact points are in the owner's private note, not here. Also, a block description asks for a longer answer than the proxy allows, so the answer can be cut |
+| **Reproduce** | No test file names tools/ai-proxy.php. Read in the code on 2026-12-28; not run |
+| **Check** | A test runs the proxy against a local stand-in, like tools/overpass-proxy.test.mjs, and proves each limit and refusal the page docs/security/threats.md names, one of them for the whole day, and that a block answer of the length the app asks for arrives whole. The owner's private note lists the exact cases; each defect's test fails before its fix |
+
+**Steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas |
+|---|---|---|---|---|---|---|
+| 🟡 Medium | <a id="b-082-t01"></a>B-082-T01 — The AI proxy's limits have no test and are not complete | — | 0 h | 1.5 h | Planned | maintenance |
+| 🟡 Medium | **Total** | — | 0 h (0 of 1 steps recorded) | 1.5 h | 0 of 1 completed | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/B-082.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-28 |
@@ -977,9 +1059,9 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔶 P2 | 🟢 Small | 0.5 h | `bricks:F-062-T01` | — | ⏳ | — | — |
+| 🟡 Implemented | 🔶 P2 | 🟢 Small | 0.5 h | `bricks:F-062-T01` | — | 🤖 | — | — |
 
-💻 **→** Next: F-065-T02 — Point conventions.uiRoles at Bricks' role map and write the first docs/ui-baseline.json (Planned).
+💻 **→** Next: F-065-T02 — Point conventions.uiRoles at Bricks' role map and write the first docs/ui-baseline.json (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -991,7 +1073,7 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
 |---|---|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-065-t02"></a>F-065-T02 — Point conventions.uiRoles at Bricks' role map and write the first docs/ui-baseline.json | — | 0 h | 0.5 h | Planned | `bricks:F-062-T01` | — | maintenance | PR #328 Harness v14.1.0 reconcile; PR #382 recorded |
+| 🟢 Small | <a id="f-065-t02"></a>F-065-T02 — Point conventions.uiRoles at Bricks' role map and write the first docs/ui-baseline.json | — | 0 h | 0.5 h | Implemented; verification pending | `bricks:F-062-T01` | — | maintenance | PR #328 Harness v14.1.0 reconcile; PR #382 recorded; PR #396 recorded |
 | 🟢 Small | **Total** | — | 0 h (0 of 2 steps recorded) | 0.5 h | 1 of 2 completed | | | | |
 
 <details><summary>Done steps (1)</summary>
@@ -1009,7 +1091,7 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-065-T01: PR #328 Harness v14.1.0 reconcile · F-065-T02: PR #328 Harness v14.1.0 reconcile; PR #382 recorded. — |
+| PR / evidence | Steps: F-065-T01: PR #328 Harness v14.1.0 reconcile · F-065-T02: PR #328 Harness v14.1.0 reconcile; PR #382 recorded; PR #396 recorded. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-14 |
@@ -1077,7 +1159,7 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 |---|---|---|---|---|---|:---:|:---:|:---:|
 | 🔴 Open | 🔶 P2 | 🟡 Medium | 1.5 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: F-033-T01 — Agent compares the impact map with the code and lists what is missing (Planned).
+💻 **→** Next: F-033-T01 — Agent compares the impact map with the code and lists what is missing (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -1089,7 +1171,7 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
 |---|---|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-033-t01"></a>F-033-T01 — Agent compares the impact map with the code and lists what is missing | — | 0 h | 0.5 h | Planned | — | [F-033-T02](#f-033-t02) | maintenance | PR #370 recorded |
+| 🟢 Small | <a id="f-033-t01"></a>F-033-T01 — Agent compares the impact map with the code and lists what is missing | — | 0 h | 0.5 h | Implemented; verification pending | — | [F-033-T02](#f-033-t02) | maintenance | PR #370 recorded; PR #385 opened by NERV from coding/f-033-t01-8dca71e3; PR #395 recorded |
 | 🟢 Small | <a id="f-033-t02"></a>F-033-T02 — Apply the owner's impact map corrections | 1 h | 0 h | 1 h | Planned | [F-033-T01](#f-033-t01) | — | maintenance | — |
 | 🟡 Medium | **Total** | 1 h (1 of 2 steps) | 0 h (0 of 2 steps recorded) | 1.5 h | 0 of 2 completed | | | | |
 
@@ -1100,7 +1182,7 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-033-T01: PR #370 recorded. — |
+| PR / evidence | Steps: F-033-T01: PR #370 recorded; PR #385 opened by NERV from coding/f-033-t01-8dca71e3; PR #395 recorded. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-10-29 |
@@ -1167,9 +1249,9 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔶 P2 | 🟡 Medium | 3.5 h | `bricks:F-062-T01` | — | 🤖 | — | — |
+| 🔴 Open | 🔶 P2 | 🟡 Medium | 1.5 h | `bricks:F-062-T01` | — | 🤖 | — | — |
 
-💻 **→** Next: F-058-T04 — The axe pass per route in the browser suite (Ready).
+💻 **→** Next: F-058-T04 — The axe pass per route in the browser suite (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -1181,9 +1263,9 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
 |---|---|---|---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="f-058-t04"></a>F-058-T04 — The axe pass per route in the browser suite | 2 h | 0 h | 2 h | Ready | — | — | maintenance | — |
-| 🟡 Medium | <a id="f-058-t02"></a>F-058-T02 — Built backlog views and the UI baseline | 1.5 h | 0 h | 1.5 h | Planned | `bricks:F-062-T01` | — | maintenance | PR #320 reconciled to 13.1.1: records as JSON, built views, required checks; UI baseline waits on project-harness:F-139-T04; PR #343 closing sweep 2026-12-21 |
-| 🟡 Medium | **Total** | 8.5 h | 0 h (0 of 4 steps recorded) | 3.5 h | 2 of 4 completed | | | | |
+| 🟢 Small | <a id="f-058-t04"></a>F-058-T04 — The axe pass per route in the browser suite | 2 h | 0 h | 0 h | Implemented; verification pending | — | — | maintenance | PR #390 opened by NERV from coding/f-058-t04-4e80ad99; PR #395 recorded |
+| 🟡 Medium | <a id="f-058-t02"></a>F-058-T02 — Built backlog views and the UI baseline | 1.5 h | 0 h | 1.5 h | Planned | `bricks:F-062-T01` | — | maintenance | PR #320 reconciled to 13.1.1: records as JSON, built views, required checks; UI baseline waits on project-harness:F-139-T04; PR #343 closing sweep 2026-12-21; PR #396 recorded |
+| 🟡 Medium | **Total** | 8.5 h | 0 h (0 of 4 steps recorded) | 1.5 h | 2 of 4 completed | | | | |
 
 <details><summary>Done steps (2)</summary>
 
@@ -1201,7 +1283,7 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-058-T01: PR #334 closing sweep · F-058-T02: PR #320 reconciled to 13.1.1: records as JSON, built views, required checks; UI baseline waits on project-harness:F-139-T04; PR #343 closing sweep 2026-12-21 · F-058-T03: PR #320 featurePlans on, records migrated to JSON and prose, order: queue with backlog-queue adopted. — |
+| PR / evidence | Steps: F-058-T01: PR #334 closing sweep · F-058-T02: PR #320 reconciled to 13.1.1: records as JSON, built views, required checks; UI baseline waits on project-harness:F-139-T04; PR #343 closing sweep 2026-12-21; PR #396 recorded · F-058-T03: PR #320 featurePlans on, records migrated to JSON and prose, order: queue with backlog-queue adopted · F-058-T04: PR #390 opened by NERV from coding/f-058-t04-4e80ad99; PR #395 recorded. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-10 |
@@ -1484,6 +1566,55 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 ---
 
+### <a id="f-056"></a>[✨ F-056](#top)
+
+**Threat map with the NERV checker**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: F-056-T02 — Write the threat map (Implemented; verification pending).
+
+| | |
+|---|---|
+| **Issue** | openbando: `tools/ai-proxy.php` adds a paid key server-side, so a visitor's input reaches a model through a key the visitor never sees. NERV keeps a threat map (OWASP LLM top 10 rows, each citing a test or a gap record) and a checker (`tools/check-threat-map.mjs`, `docs/security/agentic-threats.md`); no other repository has either. NERV's map still cites closed records as gaps (report N6), so the checker here also fails on a gap that cites a closed record. Evidence: [NERV practices transfer report](https://github.com/voidbrain/coordinator/blob/main/docs/reviews/2026-11-26-nerv-practices-transfer.md), inventory 10; class B item B1; N6. Owner decision 2026-11-26 in chat: "NERV practices inventory accept all" (all 22 proposals of the [report](https://github.com/voidbrain/coordinator/blob/main/docs/reviews/2026-11-26-nerv-practices-transfer.md); this record is proposal 18). |
+| **Reproduce** | Search openbando for a threat map or a security page naming prompt injection, tool or key misuse: none. |
+| **Check** | A short threat map lists each applicable LLM top 10 risk with the test or the gap record that covers it, and a checker in CI fails on a row without either and on a gap that cites a closed record (F-056-T01, F-056-T02). The map covers the proxy first: input limits, key exposure, cost abuse and output handling. |
+
+**Feature steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="f-056-t02"></a>F-056-T02 — Write the threat map | 1.5 h | 0 h | 0 h | Implemented; verification pending | maintenance | PR #387 opened by NERV from coding/f-056-t02-65e043c2; PR #395 recorded |
+| 🟢 Small | **Total** | 2.5 h | 0 h (0 of 2 steps recorded) | 0 h | 1 of 2 completed | | |
+
+<details><summary>Done steps (1)</summary>
+
+| Effort | Step | Estimate | Actual | Status | PRs |
+|---|---|---|---|---|---|
+| — | <a id="f-056-t01"></a>F-056-T01 — Threat-map checker with the closed-gap rule | 1 h | 0 h | Completed | PR #357 checker; PR #360 closed |
+
+</details>
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/F-056.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: F-056-T01: PR #357 checker; PR #360 closed · F-056-T02: PR #387 opened by NERV from coding/f-056-t02-65e043c2; PR #395 recorded. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-11-26 |
+| Verification | Pending |
+| Reviewed | 2026-12-21 |
+
+</details>
+
+---
+
 ### <a id="f-031"></a>[✨ F-031](#top)
 
 **Clips and films say when their sources changed since recording**
@@ -1576,50 +1707,42 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 ---
 
-### <a id="f-056"></a>[✨ F-056](#top)
+### <a id="f-101"></a>[✨ F-101](#top)
 
-**Threat map with the NERV checker**
+**Check the in-browser model's files against known hashes**
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
 | 🔴 Open | 🔹 P3 | 🟡 Medium | 1.5 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: F-056-T02 — Write the threat map (Planned).
+💻 **→** Next: F-101-T01 — Check the in-browser model's files against known hashes (Planned).
 
 | | |
 |---|---|
-| **Issue** | openbando: `tools/ai-proxy.php` adds a paid key server-side, so a visitor's input reaches a model through a key the visitor never sees. NERV keeps a threat map (OWASP LLM top 10 rows, each citing a test or a gap record) and a checker (`tools/check-threat-map.mjs`, `docs/security/agentic-threats.md`); no other repository has either. NERV's map still cites closed records as gaps (report N6), so the checker here also fails on a gap that cites a closed record. Evidence: [NERV practices transfer report](https://github.com/voidbrain/coordinator/blob/main/docs/reviews/2026-11-26-nerv-practices-transfer.md), inventory 10; class B item B1; N6. Owner decision 2026-11-26 in chat: "NERV practices inventory accept all" (all 22 proposals of the [report](https://github.com/voidbrain/coordinator/blob/main/docs/reviews/2026-11-26-nerv-practices-transfer.md); this record is proposal 18). |
-| **Reproduce** | Search openbando for a threat map or a security page naming prompt injection, tool or key misuse: none. |
-| **Check** | A short threat map lists each applicable LLM top 10 risk with the test or the gap record that covers it, and a checker in CI fails on a row without either and on a gap that cites a closed record (F-056-T01, F-056-T02). The map covers the proxy first: input limits, key exposure, cost abuse and output handling. |
+| **Issue** | The in-browser assistant downloads its weights from Hugging Face and its compiled library from GitHub at run time, with no fixed hash. A file changed at the source would run in the pilot's browser. The lockfile covers only the WebLLM package |
+| **Reproduce** | AiService.load calls CreateMLCEngine with no appConfig, so the package's own model list is used; its addresses point at a main branch. WebLLM 0.2.86 can check hashes (verifyIntegrity), and the app gives it none. Read on 2026-12-28 |
+| **Check** | Each model in AI_MODELS carries the hashes WebLLM can check, a test fails when one is missing, and a file that does not match is refused with a clear message. What WebLLM cannot check is named in docs/security/threats.md |
 
 **Feature steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
-|---|---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="f-056-t02"></a>F-056-T02 — Write the threat map | 1.5 h | 0 h | 1.5 h | Planned | maintenance | — |
-| 🟡 Medium | **Total** | 2.5 h | 0 h (0 of 2 steps recorded) | 1.5 h | 1 of 2 completed | | |
-
-<details><summary>Done steps (1)</summary>
-
-| Effort | Step | Estimate | Actual | Status | PRs |
-|---|---|---|---|---|---|
-| — | <a id="f-056-t01"></a>F-056-T01 — Threat-map checker with the closed-gap rule | 1 h | 0 h | Completed | PR #357 checker; PR #360 closed |
-
-</details>
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas |
+|---|---|---|---|---|---|---|
+| 🟡 Medium | <a id="f-101-t01"></a>F-101-T01 — Check the in-browser model's files against known hashes | — | 0 h | 1.5 h | Planned | maintenance |
+| 🟡 Medium | **Total** | — | 0 h (0 of 1 steps recorded) | 1.5 h | 0 of 1 completed | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
 
-[Full notes & evidence](work/records/F-056.md)
+[Full notes & evidence](work/records/F-101.md)
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-056-T01: PR #357 checker; PR #360 closed. — |
+| PR / evidence | — |
 | Components | — |
 | Decisions | — |
-| Opened | 2026-11-26 |
+| Opened | 2026-12-28 |
 | Verification | Pending |
-| Reviewed | 2026-12-21 |
+| Reviewed | 2026-12-28 |
 
 </details>
 
