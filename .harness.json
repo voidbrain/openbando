@@ -125,6 +125,8 @@
     ]
   },
   "conventions": {
+    "uiRoles": "node_modules/@voidbrain/bricks/ui-roles.json",
+    "uiReconciled": { "version": "14.14.0", "total": 28 },
     "pureDirs": [
       [
         "src/app/core/",
