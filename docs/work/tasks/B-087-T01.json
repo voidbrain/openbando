@@ -4,7 +4,7 @@
   "parent": "B-087",
   "title": "Check floors, walls and pads of an imported bando file",
   "goal": "Check floors, walls and pads of an imported bando file",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "Each of the four files is either refused with the message for an invalid file or opens without its malformed part, with a test per case that fails before the fix; every example and an exported bando still import unchanged."
   ],
@@ -35,6 +35,10 @@
     {
       "pr": 392,
       "note": "recorded"
+    },
+    {
+      "pr": 401,
+      "note": "opened by NERV from coding/b-087-t01-b43aec23"
     }
   ],
   "areas": [
