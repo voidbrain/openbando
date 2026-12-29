@@ -619,6 +619,17 @@ function cleanBasement(raw: BuildingSpec['basement']): BuildingSpec['basement'] 
   };
 }
 
+const isObject = (v: unknown): boolean => !!v && typeof v === 'object';
+const isPoint = (p: Vec2): boolean => isObject(p) && Number.isFinite(p.x) && Number.isFinite(p.z);
+
+/** Inner walls of a floor: only pairs of points stay; anything else in the file is dropped. */
+function cleanPartitions(raw: unknown): [Vec2, Vec2][] {
+  if (!Array.isArray(raw)) return [];
+  return raw
+    .filter((w) => Array.isArray(w) && w.length === 2 && isPoint(w[0]) && isPoint(w[1]))
+    .map(([a, b]) => [{ ...a }, { ...b }] as [Vec2, Vec2]);
+}
+
 export function sanitizeSpec(raw: unknown): SiteSpec | null {
   if (!raw || typeof raw !== 'object') return null;
   const s = raw as Partial<SiteSpec>;
@@ -677,19 +688,35 @@ export function sanitizeSpec(raw: unknown): SiteSpec | null {
     bearingDeg: typeof s.bearingDeg === 'number' ? s.bearingDeg : 0,
     genScale: typeof s.genScale === 'number' ? s.genScale : 1,
     groundColor: typeof s.groundColor === 'string' ? s.groundColor : '#789b52',
-    buildings: (s.buildings.filter((b) => b && typeof b.length === 'number') as BuildingSpec[]).map((b) => {
+    buildings: (
+      s.buildings.filter(
+        (b) =>
+          b &&
+          typeof b.length === 'number' &&
+          Array.isArray(b.levels) &&
+          b.levels.length > 0 &&
+          b.levels.every(isObject),
+      ) as BuildingSpec[]
+    ).map((b) => {
       const { basement, ...rest } = b;
       const clean = cleanBasement(basement);
       const valid = clean && keepValidRings({ ...rest, basement: clean } as BuildingSpec);
       const kept = valid && migrateCompassDoors({ ...rest, basement: valid } as BuildingSpec);
       return {
         ...rest,
+        levels: rest.levels.map((l) => ({ ...l, partitions: cleanPartitions(l.partitions) })),
         ...(kept ? { basement: kept } : {}),
         ...(Array.isArray(b.fixtures) ? { fixtures: cleanStructures(b.fixtures) } : {}),
       };
     }),
-    pads: Array.isArray(s.pads) ? (s.pads as PadSpec[]) : [],
-    walls: Array.isArray(s.walls) ? (s.walls as WallSpec[]) : [],
+    pads: Array.isArray(s.pads)
+      ? (s.pads as PadSpec[]).filter((p) => isObject(p) && [p.x, p.z, p.w, p.d].every(Number.isFinite))
+      : [],
+    walls: Array.isArray(s.walls)
+      ? (s.walls as WallSpec[]).filter(
+          (w) => isObject(w) && isPoint(w.a) && isPoint(w.b) && Number.isFinite(w.height) && Number.isFinite(w.thick),
+        )
+      : [],
     // a 'shapes' structure carries primitives from files or AI output: they are checked and capped like the rest
     structures: Array.isArray(s.structures) ? cleanStructures(s.structures as StructureSpec[]) : [],
     trees: Array.isArray(s.trees) ? (s.trees as TreeSpec[]) : [],
