@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "id": "F-101-T01",
+  "parent": "F-101",
+  "title": "Check the in-browser model's files against known hashes",
+  "goal": "Check the in-browser model's files against known hashes",
+  "status": "planned",
+  "acceptance": [
+    "Each model in AI_MODELS carries the hashes WebLLM can check, a test fails when one is missing, and a file that does not match is refused with a clear message. What WebLLM cannot check is named in docs/security/threats.md"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "src/app/services/ai.service.ts",
+    "docs/security/threats.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "medium",
+    "estimate": "1.5 h agent",
+    "basis": "Estimated 2026-12-28 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-28",
+    "agentHours": 1.5
+  },
+  "category": "code",
+  "prs": [],
+  "areas": [
+    "maintenance"
+  ]
+}
