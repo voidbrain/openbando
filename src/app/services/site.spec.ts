@@ -1,14 +1,18 @@
 import { TestBed } from '@angular/core/testing';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { boundingZone } from '../core/areas';
 import { setSiteOrigin } from '../core/constants';
-import { emptySpec, sanitizeSpec } from '../core/site-spec';
+import { emptySpec, sanitizeSpec, type ZoneSpec } from '../core/site-spec';
 import { shareCopy } from '../core/share';
 import { toLocal } from '../core/geo';
+import { ElevationService } from './elevation.service';
 import { FlightService } from './flight.service';
+import { GeoService, type Footprint } from './geo.service';
 import { autoAlignFlights, setHiddenSite, setTakeoff } from '../core/takeoff';
 import { CalibrationStore } from '../state/calibration.store';
 import { SiteLibraryService } from './site-library.service';
 import { SiteService } from './site.service';
+import { StudioService } from './studio.service';
 
 describe("SiteService: the pilot's path alignment", () => {
   beforeEach(() => localStorage.clear());
@@ -110,5 +114,103 @@ describe("SiteService: the pilot's path alignment", () => {
     const flight = flights.add('recorded', points);
     expect(flight.loc[0]!.x).toBeCloseTo(40, 4);
     expect(flight.loc[0]!.z).toBeCloseTo(-50, 4);
+  });
+
+  it('generates multiple areas in one boundingZone request and honours fillGaps', async () => {
+    const M_LAT = 111132;
+    const areaA: ZoneSpec = { lat: 45.4642, lon: 9.19, halfE: 40, halfN: 40 };
+    const areaB: ZoneSpec = { lat: 45.4642 - 200 / M_LAT, lon: 9.19, halfE: 40, halfN: 40 };
+    const box = boundingZone([areaA, areaB]);
+    const footprintAt = (lat: number, lon: number, name: string): Footprint => {
+      const dLat = 5 / M_LAT;
+      const dLon = 5 / (111320 * Math.cos((lat * Math.PI) / 180));
+      return {
+        name,
+        dx: 10,
+        dz: 10,
+        headingDeg: 90,
+        ring: [
+          [lon - dLon, lat - dLat],
+          [lon + dLon, lat - dLat],
+          [lon + dLon, lat + dLat],
+          [lon - dLon, lat + dLat],
+        ],
+      };
+    };
+
+    const geo = TestBed.inject(GeoService);
+    const elevation = TestBed.inject(ElevationService);
+    const studio = TestBed.inject(StudioService);
+    const site = TestBed.inject(SiteService);
+    const lib = TestBed.inject(SiteLibraryService);
+    const areaSpy = vi.spyOn(geo, 'areaData').mockImplementation(async () => ({
+      footprints: [
+        footprintAt(areaA.lat, areaA.lon, 'North'),
+        footprintAt(box.lat, box.lon, 'Gap'),
+        footprintAt(areaB.lat, areaB.lon, 'South'),
+      ],
+      trees: [
+        { x: 20, z: -100, h: 8, r: 2, kind: 'd' },
+        { x: 20, z: 0, h: 8, r: 2, kind: 'd' },
+        { x: 20, z: 100, h: 8, r: 2, kind: 'd' },
+      ],
+      roads: [],
+      surfaces: [],
+      waters: [],
+      structures: [],
+      partial: false,
+    }));
+    const elevSpy = vi.spyOn(elevation, 'fetchBase').mockRejectedValue(new Error('offline'));
+    try {
+      studio.create();
+      studio.name.set('Split areas');
+      studio.zone.set(areaA);
+      studio.addArea();
+      studio.zone.set(areaB);
+      studio.fillGaps.set(false);
+      await studio.generate();
+
+      expect(areaSpy).toHaveBeenCalledTimes(1);
+      expect(areaSpy).toHaveBeenCalledWith(
+        expect.closeTo(box.lat, 6),
+        expect.closeTo(box.lon, 6),
+        expect.closeTo(box.halfE, 1),
+        expect.closeTo(box.halfN, 1),
+        0,
+      );
+      const noGaps = site.active();
+      expect(noGaps.fillGaps).toBe(false);
+      expect(noGaps.areas).toEqual([areaA, areaB]);
+      expect(noGaps.buildings.map((b) => b.name)).toEqual(['North', 'South']);
+      expect(noGaps.trees.map((t) => t.z)).toEqual([-100, 100]);
+      expect(lib.load(noGaps.id)?.fillGaps).toBe(false);
+      expect(lib.load(noGaps.id)?.areas).toEqual([areaA, areaB]);
+
+      areaSpy.mockClear();
+      studio.create();
+      studio.name.set('Merged areas');
+      studio.zone.set(areaA);
+      studio.addArea();
+      studio.zone.set(areaB);
+      studio.fillGaps.set(true);
+      await studio.generate();
+
+      expect(areaSpy).toHaveBeenCalledTimes(1);
+      const filled = site.active();
+      expect(filled.fillGaps).toBe(true);
+      expect(filled.areas).toEqual([areaA, areaB]);
+      expect(filled.buildings.map((b) => b.name)).toEqual(['North', 'Gap', 'South']);
+      expect(filled.trees.map((t) => t.z)).toEqual([-100, 0, 100]);
+      expect(lib.load(filled.id)?.fillGaps).toBe(true);
+
+      studio.edit(noGaps.id);
+      expect(studio.fillGaps()).toBe(false);
+      expect(studio.areas()).toEqual([areaA, areaB]);
+      studio.edit(filled.id);
+      expect(studio.fillGaps()).toBe(true);
+    } finally {
+      areaSpy.mockRestore();
+      elevSpy.mockRestore();
+    }
   });
 });
