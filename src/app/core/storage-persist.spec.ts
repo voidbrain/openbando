@@ -25,6 +25,19 @@ describe('asking the browser to keep the data', () => {
       }),
     ).toBe('denied');
   });
+  it('does not ask again once asked: it reads what the browser holds to', async () => {
+    const never = async (): Promise<boolean> => {
+      throw new Error('asked again');
+    };
+    expect(await requestPersistence({ persist: never, persisted: async () => true }, true)).toBe('granted');
+    expect(await requestPersistence({ persist: never, persisted: async () => false }, true)).toBe('denied');
+  });
+  it('does not ask a browser that already keeps the data', async () => {
+    let asked = 0;
+    const storage = { persist: async () => (asked++, true), persisted: async () => true };
+    expect(await requestPersistence(storage)).toBe('granted');
+    expect(asked).toBe(0);
+  });
   it('reports a browser without the function', async () => {
     expect(await requestPersistence(undefined)).toBe('unsupported');
     expect(await requestPersistence({} as never)).toBe('unsupported');
