@@ -4,9 +4,10 @@
   "parent": "B-087",
   "title": "Check floors, walls and pads of an imported bando file",
   "goal": "Check floors, walls and pads of an imported bando file",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
-    "Each of the four files is either refused with the message for an invalid file or opens without its malformed part, with a test per case that fails before the fix; every example and an exported bando still import unchanged."
+    "Each of the four files is either refused with the message for an invalid file or opens without its malformed part, with a test per case that fails before the fix; every example and an exported bando still import unchanged.",
+    "2026-12-29, closed (derived closing, F-034-T02): #392 merged 2026-12-28 and #401 merged 2026-12-29, on green CI; validation automated"
   ],
   "dependsOn": [],
   "resources": [
@@ -28,7 +29,7 @@
     "estimate": "1.5 h agent",
     "basis": "Estimated 2026-12-28 at agent speed. Not a measurement.",
     "reviewed": "2026-12-28",
-    "agentHours": 1.5
+    "agentHours": 0
   },
   "category": "code",
   "prs": [
