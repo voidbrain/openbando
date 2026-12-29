@@ -4,10 +4,11 @@
   "parent": "B-083",
   "title": "The assistant sends the bando's name, which can be its address, to the AI server",
   "goal": "The assistant sends the bando's name, which can be its address, to the AI server",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "A test gives the bando an invented address as its name and finds it in no request to the server; it fails before the fix. The panel's text names what is sent: the messages, and the buildings and structures with their names",
-    "2026-12-29, implemented: src/app/core/ai-prompt.spec.ts (committed first) and buildContext without the site name; the panel text names what is sent; 0 h remain. The new test could not be run in the job sandbox (ng test cannot read its config there): CI runs it."
+    "2026-12-29, implemented: src/app/core/ai-prompt.spec.ts (committed first) and buildContext without the site name; the panel text names what is sent; 0 h remain. The new test could not be run in the job sandbox (ng test cannot read its config there): CI runs it.",
+    "2026-12-29, closed (derived closing, F-034-T02): #400 merged 2026-12-29, on green CI; validation automated"
   ],
   "dependsOn": [],
   "resources": [
@@ -37,6 +38,10 @@
     {
       "pr": 400,
       "note": "opened by NERV from coding/b-083-t01-a951e6ee"
+    },
+    {
+      "pr": 407,
+      "note": "derived closing 2026-12-29"
     }
   ],
   "areas": [
