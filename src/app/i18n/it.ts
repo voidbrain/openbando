@@ -1342,8 +1342,8 @@ export const IT: Readonly<Record<string, string>> = {
   'Show': 'Mostra',
   'Free the GPU memory': 'Libera la memoria della GPU',
   'Unload': 'Scarica dalla memoria',
-  'Any OpenAI-compatible server: Ollama or LM Studio on your PC (over HTTPS, e.g. Tailscale), a proxy on your hosting, or a cloud API. Your messages and the building list are sent to it.':
-    'Qualsiasi server compatibile con OpenAI: Ollama o LM Studio sul tuo PC (via HTTPS, ad es. Tailscale), un proxy sul tuo hosting o un’API cloud. I tuoi messaggi e l’elenco degli edifici gli vengono inviati.',
+  "Any OpenAI-compatible server: Ollama or LM Studio on your PC (over HTTPS, e.g. Tailscale), a proxy on your hosting, or a cloud API. What is sent to it: your messages, and the buildings and structures with their names and sizes (not the bando's own name).":
+    'Qualsiasi server compatibile con OpenAI: Ollama o LM Studio sul tuo PC (via HTTPS, ad es. Tailscale), un proxy sul tuo hosting o un’API cloud. Gli vengono inviati i tuoi messaggi, e gli edifici e le strutture con i loro nomi e le loro misure (non il nome del bando).',
   '{0} (~{1} GB GPU)': '{0} (~{1} GB di GPU)',
   '(a small model on a laptop GPU can take 10–40 s)':
     '(un modello piccolo sulla GPU di un portatile può metterci 10–40 s)',

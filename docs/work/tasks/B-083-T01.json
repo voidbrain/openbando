@@ -4,9 +4,10 @@
   "parent": "B-083",
   "title": "The assistant sends the bando's name, which can be its address, to the AI server",
   "goal": "The assistant sends the bando's name, which can be its address, to the AI server",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
-    "A test gives the bando an invented address as its name and finds it in no request to the server; it fails before the fix. The panel's text names what is sent: the messages, and the buildings and structures with their names"
+    "A test gives the bando an invented address as its name and finds it in no request to the server; it fails before the fix. The panel's text names what is sent: the messages, and the buildings and structures with their names",
+    "2026-12-29, implemented: src/app/core/ai-prompt.spec.ts (committed first) and buildContext without the site name; the panel text names what is sent; 0 h remain. The new test could not be run in the job sandbox (ng test cannot read its config there): CI runs it."
   ],
   "dependsOn": [],
   "resources": [
@@ -29,10 +30,15 @@
     "estimate": "0.5 h agent",
     "basis": "Estimated 2026-12-28 at agent speed. Not a measurement.",
     "reviewed": "2026-12-28",
-    "agentHours": 0.5
+    "agentHours": 0
   },
   "category": "code",
-  "prs": [],
+  "prs": [
+    {
+      "pr": 400,
+      "note": "opened by NERV from coding/b-083-t01-a951e6ee"
+    }
+  ],
   "areas": [
     "editor"
   ]
