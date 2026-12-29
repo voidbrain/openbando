@@ -107,4 +107,33 @@ test('outdoors Shift and a drag select trees, and Shift and a click add one', as
   await page.mouse.click(third.x, third.y);
   await page.keyboard.up('Shift');
   await expect(page.locator('[data-tour="inspector"]')).toContainText('3 trees');
+  // without Shift the same drag moves the map and selects nothing more
+  const before = await centre(page, 'tree:2');
+  await page.mouse.move(before.x + 60, before.y + 60);
+  await page.mouse.down();
+  await page.mouse.move(before.x + 160, before.y + 60, { steps: 6 });
+  await page.mouse.up();
+  await expect.poll(async () => Math.round((await centre(page, 'tree:2')).x - before.x)).toBeGreaterThan(60);
+});
+
+test('indoors a lasso selects only the columns inside it', async ({ page }) => {
+  test.setTimeout(180_000);
+  await openHall(page);
+  await page.locator('app-bando-editor [data-pk="building:b"]').first().click({ force: true });
+  await page.locator('app-bando-editor > .bar').getByRole('button', { name: 'Indoors', exact: true }).click();
+  await page.locator('app-bando-editor .opts').getByRole('button', { name: 'Lasso' }).click();
+  const [a, b, below] = [await centre(page, 'col:0'), await centre(page, 'col:3'), await centre(page, 'col:10')];
+  const by = (b.x - a.x) / 9;
+  // a triangle: the whole first row's start, and of the second row only its first column
+  await page.mouse.move(a.x - by, a.y - by);
+  await page.mouse.down();
+  for (const [x, y] of [
+    [b.x + by, a.y - by],
+    [b.x + by, a.y + by],
+    [a.x + by, below.y + by],
+    [a.x - by, below.y + by],
+  ] as const)
+    await page.mouse.move(x, y, { steps: 6 });
+  await page.mouse.up();
+  await expect(page.locator('.toast.show')).toContainText(/^5 columns selected/);
 });

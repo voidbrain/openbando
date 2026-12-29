@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "open": 25,
+  "open": 8,
   "rules": {
     "18117434": {
       "rule": "The Library panel (`ui/studio/blocks-box.ts`, button \"▦ Library\") arms a placeme",
@@ -142,9 +142,9 @@
     },
     "c741a91a": {
       "rule": "An example's title is its name only (\"Bando Villetta\", \"Bardwell House\"): never ",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "In example-info.e2e.ts assert the card title equals the bando's name"
+      "by": "check",
+      "check": "e2e/example-info.e2e.ts",
+      "proof": "e2e/example-info.e2e.ts"
     },
     "618e3088": {
       "rule": "Examples carry a `release` (raise it when an example changes in a way its copies",
@@ -275,21 +275,21 @@
     },
     "ebf1b2c5": {
       "rule": "Inspector is docked right by default; `.work` owns the map, SVG, 3D canvas and c",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "Assert in studio-layout.e2e.ts that map, plan and 3D canvas end where the inspector starts, docked, in both modes"
+      "by": "check",
+      "check": "e2e/studio-layout.e2e.ts",
+      "proof": "e2e/studio-layout.e2e.ts"
     },
     "116db0fb": {
       "rule": "Ground-coordinate debug mode is transient and does not edit the spec. Coordinate",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "Assert in that test, on a hidden bando, that the readout has x, y, z only and the spec is unchanged"
+      "by": "check",
+      "check": "e2e/press-after-pick.e2e.ts",
+      "proof": "e2e/press-after-pick.e2e.ts"
     },
     "0657e90c": {
       "rule": "Inner SVG handlers delegate to `bgDown`; it must stop propagation so an indoor m",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "Assert the number of measures after one click in press-after-pick.e2e.ts"
+      "by": "check",
+      "check": "e2e/press-after-pick.e2e.ts",
+      "proof": "e2e/press-after-pick.e2e.ts"
     },
     "755e9190": {
       "rule": "WebGL canvases (inspector preview, 3D editor view) skip rendering while hidden; ",
@@ -309,9 +309,9 @@
     },
     "be32c260": {
       "rule": "`ui/studio/elements-box.ts` has two tabs: by category (buildings, structures, wa",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "One browser test on the Elements box: rows for a hall with 20 columns"
+      "by": "check",
+      "check": "e2e/elements-box.e2e.ts",
+      "proof": "e2e/elements-box.e2e.ts"
     },
     "c7aad3e5": {
       "rule": "`core/modules.ts`: façade patterns (`doors` / `panels` / `store` = 2 lower-panel",
@@ -383,15 +383,15 @@
     },
     "d63a86f2": {
       "rule": "Rule (the owner, 2026-10-31): every drag previews its result live, in 2D and 3D:",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "Build the line-tools test from the editor's own list of line tools, and fail on one without a case"
+      "by": "check",
+      "check": "e2e/line-tools.e2e.ts",
+      "proof": "e2e/line-tools.e2e.ts"
     },
     "c84cce57": {
       "rule": "Select is the default tool: click selects, drag on empty floor = marquee (column",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "Add both gestures to indoor-placement.e2e.ts and takeoff-pad.e2e.ts"
+      "by": "check",
+      "check": "e2e/plan-selection.e2e.ts",
+      "proof": "e2e/plan-selection.e2e.ts"
     },
     "b850b5f6": {
       "rule": "In the 2D plan, right click opens a context menu (`onContext` / `ctxItems`) buil",
@@ -406,9 +406,9 @@
     },
     "8bc41321": {
       "rule": "Floors: clicking a floor button (`pickLevel`) sets `floorFocus`: the inspector p",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "A browser test of the floor button: focus, again to clear, other building clears"
+      "by": "check",
+      "check": "e2e/floor-focus.e2e.ts",
+      "proof": "e2e/floor-focus.e2e.ts"
     },
     "e300749a": {
       "rule": "3D handles (`building-handles.ts`, selected building or −1 vertices with Select)",
@@ -471,9 +471,9 @@
     },
     "450e7e0a": {
       "rule": "Views panel: foldable sections like the inspector (remembered in `abando-float-v",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "Add a section eye to the Views test in editor-regressions.e2e.ts"
+      "by": "check",
+      "check": "e2e/editor-regressions.e2e.ts",
+      "proof": "e2e/editor-regressions.e2e.ts"
     },
     "8ae2e13d": {
       "rule": "Panels opened at the same first place step aside by `CASCADE_STEP` (`cascadeInde",
@@ -489,9 +489,9 @@
     },
     "79fce6c9": {
       "rule": "Selection: Shift-click adds trees / columns; a drag selects with a box or a lass",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "One browser test per gesture"
+      "by": "check",
+      "check": "e2e/plan-selection.e2e.ts",
+      "proof": "e2e/plan-selection.e2e.ts"
     },
     "f7d83c3c": {
       "rule": "Option choices between kinds of things use `PickMenu` (`ui/studio/pick-menu.ts`)",
@@ -501,21 +501,21 @@
     },
     "e7a53bfa": {
       "rule": "The palette and the options bar are draggable by their `⠿` grip (positions in `a",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "One drag and Reset UI in tool-palette.e2e.ts"
+      "by": "check",
+      "check": "e2e/tool-palette.e2e.ts",
+      "proof": "e2e/tool-palette.e2e.ts"
     },
     "0c824040": {
       "rule": "Magnet (Select options): moving a building runs `autoAlign` live (reach ~16 px),",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "One drag with Alt near a neighbour in building-handles.e2e.ts"
+      "by": "check",
+      "check": "e2e/building-handles.e2e.ts",
+      "proof": "e2e/building-handles.e2e.ts"
     },
     "3f32372f": {
       "rule": "Toasts render in `app-toast-host`, last in the app root: a toast inside `positio",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "Assert in editor-regressions.e2e.ts that a toast is the top element at its centre"
+      "by": "check",
+      "check": "e2e/editor-regressions.e2e.ts",
+      "proof": "e2e/editor-regressions.e2e.ts"
     },
     "ccbdb594": {
       "rule": "Several map areas (`StudioService.areas`, \"Add area\"): one Overpass request for ",
@@ -531,9 +531,9 @@
     },
     "02d65c3b": {
       "rule": "`core/measure.ts`: magnet targets (corners, wall middles, columns, trees, struct",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "Add both to press-after-pick.e2e.ts"
+      "by": "check",
+      "check": "e2e/press-after-pick.e2e.ts",
+      "proof": "e2e/press-after-pick.e2e.ts"
     },
     "1e29076e": {
       "rule": "Fence materials and roof kinds have one list each: `FENCE_MATERIALS` (core/fence",
@@ -549,9 +549,9 @@
     },
     "9d1318fb": {
       "rule": "Columns: `colSet` (+ primary pick) is the selection; `duplicateColumns` copies i",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "One browser test of the band indoors"
+      "by": "check",
+      "check": "e2e/plan-selection.e2e.ts",
+      "proof": "e2e/plan-selection.e2e.ts"
     },
     "a105203e": {
       "rule": "`AiService.changes`: one entry per command that changed something, with a link (",
@@ -611,9 +611,9 @@
     },
     "a06d71b0": {
       "rule": "The showcase's replay screen (`arrange('replay')`) is placed as soon as the log ",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "Compare the panel box on its first and last frame in showcase.e2e.ts"
+      "by": "check",
+      "check": "e2e/showcase.e2e.ts",
+      "proof": "e2e/showcase.e2e.ts"
     },
     "0b753da8": {
       "rule": "Welcome films (`npm run films`): build = Chiari turning, the drag driven from in",
@@ -715,9 +715,9 @@
     },
     "a82821ff": {
       "rule": "Saved-bando Fly opens telemetry except Live link and selects 3D without arming. ",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "Extend fly-entry.e2e.ts"
+      "by": "check",
+      "check": "e2e/fly-entry.e2e.ts",
+      "proof": "e2e/fly-entry.e2e.ts"
     },
     "fb5532ea": {
       "rule": "Fly checklist (F-018, `ui/panels/fly-panel.ts`, steps in `core/fly-guide.ts`): R",

@@ -144,6 +144,75 @@ test('a press in the plan right after Measure is picked sets the first point', a
   );
 });
 
+test('Measure snaps to corners, chains angles, drags a shared end knob and deletes or clears', async ({ page }) => {
+  test.setTimeout(180_000);
+  await openEditor(page);
+  await measure(page).click();
+  const b = await walls(page);
+  const svg = page.locator('app-bando-editor svg.ov');
+
+  // Hover near a building corner: the magnet ring and its label appear.
+  await page.mouse.move(b.x + 2, b.y + 2);
+  await expect(svg.locator('text[fill="#ffe066"]')).toHaveText('corner');
+
+  // Chain two perpendicular segments on open ground; the shared point shows a 90.0° filled angle arc.
+  const first = { x: b.x - 40, y: b.y + b.height + 30 };
+  const second = { x: b.x + b.width + 40, y: b.y + b.height + 30 };
+  const third = { x: second.x, y: b.y - 30 };
+  await page.mouse.click(first.x, first.y);
+  await page.mouse.click(second.x, second.y);
+  await page.mouse.click(third.x, third.y);
+  await expect(page.locator('[data-pk^="meas:"]')).toHaveCount(2);
+  await expect(svg.locator('path[fill="#ffb3f0"]')).toHaveCount(1);
+  await expect(svg.locator('text', { hasText: /^\s*90\.0°\s*$/ })).toHaveCount(1);
+
+  // Right-click ends the chain without opening a context menu.
+  await page.mouse.click(third.x, third.y, { button: 'right' });
+  await expect(page.locator('app-bando-editor .ctx')).toHaveCount(0);
+
+  // Click the middle of the first measure to select it and show its two white end knobs.
+  const seg0 = page.locator('[data-pk="meas:0"]');
+  const seg0Box = (await seg0.boundingBox())!;
+  await page.mouse.click(seg0Box.x + seg0Box.width / 2, seg0Box.y + seg0Box.height / 2);
+  const knobs = svg.locator('circle.mhit[fill="#fff"]');
+  await expect(knobs).toHaveCount(2);
+
+  // Drag the shared end knob: both chained measures follow the moved corner together.
+  const sharedBefore = await seg0.evaluate((el) => ({
+    x: Number(el.getAttribute('x2')),
+    y: Number(el.getAttribute('y2')),
+  }));
+  const sharedKnob = (await knobs.nth(1).boundingBox())!;
+  const kx = sharedKnob.x + sharedKnob.width / 2;
+  const ky = sharedKnob.y + sharedKnob.height / 2;
+  await page.mouse.move(kx, ky);
+  await page.mouse.down();
+  try {
+    await page.mouse.move(kx + 25, ky + 20, { steps: 6 });
+  } finally {
+    await page.mouse.up();
+  }
+  const endsAfter = await page.evaluate(() => {
+    const a = document.querySelector('[data-pk="meas:0"]')!;
+    const c = document.querySelector('[data-pk="meas:1"]')!;
+    return {
+      a2: { x: Number(a.getAttribute('x2')), y: Number(a.getAttribute('y2')) },
+      c1: { x: Number(c.getAttribute('x1')), y: Number(c.getAttribute('y1')) },
+    };
+  });
+  expect(Math.hypot(endsAfter.a2.x - sharedBefore.x, endsAfter.a2.y - sharedBefore.y)).toBeGreaterThan(1);
+  expect(endsAfter.c1.x).toBeCloseTo(endsAfter.a2.x, 3);
+  expect(endsAfter.c1.y).toBeCloseTo(endsAfter.a2.y, 3);
+
+  // Delete removes the selected measure; Clear all removes the rest.
+  const opts = page.locator('app-bando-editor .opts');
+  await opts.getByRole('button', { name: 'Delete', exact: true }).click();
+  await expect(page.locator('[data-pk^="meas:"]')).toHaveCount(1);
+  await expect(svg.locator('path[fill="#ffb3f0"]')).toHaveCount(0);
+  await opts.getByRole('button', { name: 'Clear all', exact: true }).click();
+  await expect(page.locator('[data-pk^="meas:"]')).toHaveCount(0);
+});
+
 test('an indoor measure click on a building is processed once', async ({ page }) => {
   test.setTimeout(180_000);
   await openEditor(page);
