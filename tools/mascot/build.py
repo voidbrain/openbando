@@ -2,7 +2,7 @@
 Run from repo root: python tools/mascot/build.py
 Source art stays unchanged; exports use nearest-neighbour scaling only.
 """
-import json, math
+import hashlib, json, math
 from pathlib import Path
 from PIL import Image, ImageDraw
 ROOT = Path(__file__).resolve().parents[2]
@@ -89,4 +89,6 @@ for f in frames:
     q=f.convert('RGB').quantize(palette=palette,dither=Image.Dither.NONE)
     q.paste(255,mask=f.getchannel('A').point(lambda a:255 if a<128 else 0));q.info['transparency']=255;gif.append(q)
 gif[0].save(OUT/'openbando-mascot.gif',save_all=True,append_images=gif[1:],duration=100,loop=0,transparency=255,disposal=2,optimize=False)
+# npm run check:content compares this with the timeline: a change of it needs this script again
+(ROOT/'docs/mascot/timeline.sha256').write_text(hashlib.sha256((OUT/'timeline.json').read_bytes()).hexdigest()+'\n')
 print('19 pose PNGs, poster, drone, contact sheet and shared-timeline GIF exported')

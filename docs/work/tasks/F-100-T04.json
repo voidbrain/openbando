@@ -19,7 +19,7 @@
   "id": "F-100-T04",
   "title": "The rules still open in docs/rules-enforced.json get their check, one by one",
   "goal": "No rule here is only a sentence: \"open\" in docs/rules-enforced.json is 0",
-  "status": "ready",
+  "status": "implemented",
   "acceptance": [
     "Each open rule has a check that refuses a breach and a test that shows the refusal, or is updated or removed; `note` in docs/rules-enforced.json says what the survey of 2026-12-29 found",
     "\"open\" is 0 and check:rules passes",
@@ -31,15 +31,29 @@
   ],
   "effort": {
     "size": "medium",
-    "estimate": "24 h agent",
-    "basis": "Estimated 2026-12-29 from the count: 102 open rules, about a quarter of an hour each where one check covers several. Not a measurement.",
+    "estimate": "0 h agent remaining; review by another reader left",
+    "basis": "Built 2026-12-29.",
     "reviewed": "2026-12-29",
-    "agentHours": 24
+    "agentHours": 0
   },
+  "history": [
+    {
+      "date": "2026-12-29",
+      "text": "Part done on branch coding/f-100-t04-93adf090: open rules 102 to 85. Nine are refused by check:source-rules (tools/check-source-rules.mjs, its test breaks each one, both run in ci.yml); eight outdated or doubled ones are updated, merged or removed. The step stays ready: 85 rules still need their check. Most of those need a unit or a browser test. npm test could not start in the job's sandbox (~/.angular-config.json cannot be loaded), so no unit test was added. check:maintenance fails until a maintenance review of the changed area notes is recorded: the review tool reads the primary checkout's friction log, which the sandbox refuses. Left for the owner: making 'coverage' a required check of the ruleset (rule 47b9072e). tools/check-private.mjs is copied but no script or workflow runs it; it fails here until .harness.json names the public places and the allowed placeholders."
+    },
+    {
+      "date": "2026-12-29",
+      "text": "Own open rules 85 to 0, on the same pull request. Commands' rules are broken one by one in a clone of the project and must be refused (tools/rules-proof.test.mjs). Content, colours and pictures have their own checks (check:content, check:tokens). Area rules have unit tests and browser tests; every panel is opened and passes axe (e2e/panels-a11y.e2e.ts, from the app's own list). Real defects found and repaired on the way: satellite tiles asked for a bando without real ground; a box or a lasso indoors never selected columns; the Live link field had no name for a screen reader. Known and left: the context menu cuts an opening's id with more than one colon."
+    }
+  ],
   "prs": [
     {
       "pr": 404,
       "note": "step planned"
+    },
+    {
+      "pr": 405,
+      "note": "built"
     }
   ]
 }

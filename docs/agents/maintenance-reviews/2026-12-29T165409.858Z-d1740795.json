@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "reviewed": "2026-12-29T16:54:09.858Z",
+  "inputs": {
+    "docs/agents/areas/editor.md": "990768becc456dac7a95f88f1d674ecf2e50cb0078542809dc006d95bec7a8aa",
+    "docs/agents/areas/flights.md": "fffd40eaf3284de921586015e910714f25250647965b607cc26bebfbb5b34343",
+    "docs/agents/areas/terrain.md": "e15b8d43c50ad1d111639bb8585152c3433417ea08b65894dcd98b57b5cecd0c",
+    "docs/agents/areas/ui-chrome.md": "263c41c3779e1a9732d2fcc9db93ce5685e532b61d54398f9b15761928ece202"
+  },
+  "measurements": {
+    "samples": 5,
+    "latestAt": "2026-12-29T13:07:11.341Z",
+    "operations": {
+      "adoption": {
+        "samples": 0,
+        "durationMs": {
+          "observed": 0,
+          "missing": 0,
+          "median": null
+        },
+        "conflicts": {
+          "observed": 0,
+          "missing": 0,
+          "median": null
+        },
+        "unnecessaryPrompts": {
+          "observed": 0,
+          "missing": 0,
+          "median": null
+        },
+        "repeatedContextLoads": {
+          "observed": 0,
+          "missing": 0,
+          "median": null
+        }
+      },
+      "reconciliation": {
+        "samples": 5,
+        "durationMs": {
+          "observed": 5,
+          "missing": 0,
+          "median": 283478
+        },
+        "conflicts": {
+          "observed": 4,
+          "missing": 1,
+          "median": 1.5
+        },
+        "unnecessaryPrompts": {
+          "observed": 3,
+          "missing": 2,
+          "median": 0
+        },
+        "repeatedContextLoads": {
+          "observed": 2,
+          "missing": 3,
+          "median": 0
+        }
+      }
+    }
+  },
+  "outcomes": [
+    {
+      "kind": "tool",
+      "disposition": "implemented",
+      "target": "docs/rules-enforced.json",
+      "evidence": "Each open rule of the project has a check with a test that shows the refusal, or a named person who decides"
+    }
+  ]
+}

@@ -1731,7 +1731,7 @@ export function buildSiteFromSpec(spec: SiteSpec, opts: { bare?: boolean; merge?
       col.needsUpdate = true;
       const mat = terrain.material as THREE.MeshStandardMaterial;
       mat.wireframe = style === 'wire';
-      const sat = style === 'satellite' && !spec.privacy && !opts.bare;
+      const sat = style === 'satellite' && !spec.privacy && !!spec.terrain?.base && !opts.bare;
       const t = terrain,
         grid = ground.grid;
       const apply = (tex: THREE.Texture | null): void => {

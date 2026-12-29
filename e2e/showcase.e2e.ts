@@ -9,6 +9,13 @@ test('the showcase link plays to the end', async ({ page }) => {
   const bar = page.locator('app-tour-overlay .bar');
   await expect(bar).toBeVisible({ timeout: 20_000 });
   await expect(bar).toContainText('Welcome'); // persistent tour title; the opening caption is intentionally brief
+  await expect(page.locator('html')).toHaveAttribute('lang', 'it');
+  await expect(bar.locator('.head b')).toHaveText('Welcome');
+  await expect(bar.locator('.head b')).toHaveAttribute('translate', 'no');
+  await expect(bar).toContainText('Avanti ›');
+  const watch = page.locator('app-welcome-panel [data-tour="welcome-tour"]');
+  await expect(watch).toHaveText('▶ Guarda Welcome');
+  await expect(watch.locator('span[translate="no"]')).toHaveText('Welcome');
   await expect(bar).toBeHidden({ timeout: 300_000 });
   const shown = await page
     .locator('app-panel:not([hidden])')
@@ -262,4 +269,69 @@ test('the pilot opening a panel from Views during the showcase stops it and its 
   await expect(example).toBeVisible({ timeout: 30_000 });
   await example.click();
   await expect(page.locator('app-panel[data-id=studio]')).toBeVisible();
+});
+
+test('the showcase replay screen places every panel before it shows', async ({ page }) => {
+  test.setTimeout(240_000);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  const ids = ['video', 'vpFpv', 'speed', 'attitude', 'path', 'blackbox', 'timeline'] as const;
+  type Box = { x: number; y: number; w: number; h: number; bottom: number };
+  await page.addInitScript((watched: readonly string[]) => {
+    const first: Record<string, Box> = {};
+    Object.assign(window, { showcaseFirstBoxes: first });
+    const scan = () => {
+      for (const id of watched) {
+        if (first[id]) continue;
+        const el = document.querySelector<HTMLElement>(`app-panel[data-id="${id}"]`);
+        if (!el || el.hidden) continue;
+        const r = el.getBoundingClientRect();
+        if (r.width > 0 && r.height > 0) first[id] = { x: r.x, y: r.y, w: r.width, h: r.height, bottom: r.bottom };
+      }
+    };
+    new MutationObserver(scan).observe(document, { subtree: true, attributes: true, attributeFilter: ['hidden'] });
+  }, ids);
+
+  await page.goto('/?tour=showcase&lang=en');
+  const bar = page.locator('app-tour-overlay .bar');
+  await expect(page.locator('app-timeline-panel [data-tour=play].on')).toBeVisible({ timeout: 180_000 });
+  await page.waitForTimeout(500);
+
+  const first = await page.evaluate(
+    () => (window as unknown as { showcaseFirstBoxes: Record<string, Box> }).showcaseFirstBoxes,
+  );
+  const last = await page.evaluate((watched: readonly string[]) => {
+    const out: Record<string, Box> = {};
+    for (const id of watched) {
+      const el = document.querySelector<HTMLElement>(`app-panel[data-id="${id}"]`);
+      if (!el) continue;
+      const r = el.getBoundingClientRect();
+      out[id] = { x: r.x, y: r.y, w: r.width, h: r.height, bottom: r.bottom };
+    }
+    return out;
+  }, ids);
+  const barBox = (await bar.boundingBox())!;
+
+  for (const id of ids) {
+    expect(first[id], `first frame missing for ${id}`).toBeDefined();
+    expect(last[id], `last frame missing for ${id}`).toBeDefined();
+  }
+  for (const id of ['vpFpv', 'speed', 'attitude', 'path', 'blackbox'] as const) {
+    expect(Math.abs(last[id]!.x - first[id]!.x), `${id} x`).toBeLessThanOrEqual(12);
+    expect(Math.abs(last[id]!.y - first[id]!.y), `${id} y`).toBeLessThanOrEqual(12);
+    expect(Math.abs(last[id]!.w - first[id]!.w), `${id} w`).toBeLessThanOrEqual(12);
+    expect(Math.abs(last[id]!.h - first[id]!.h), `${id} h`).toBeLessThanOrEqual(12);
+  }
+  // Video grows taller once its film loads, while its top-left place and width stay fixed from its first frame.
+  expect(Math.abs(last['video']!.x - first['video']!.x), 'video x').toBeLessThanOrEqual(12);
+  expect(Math.abs(last['video']!.y - first['video']!.y), 'video y').toBeLessThanOrEqual(12);
+  expect(Math.abs(last['video']!.w - first['video']!.w), 'video w').toBeLessThanOrEqual(12);
+
+  // Timeline opens centred above the caption bar and stays above it.
+  expect(first['timeline']!.bottom).toBeLessThanOrEqual(barBox.y);
+  expect(last['timeline']!.bottom).toBeLessThanOrEqual(barBox.y);
+  expect(Math.abs(last['timeline']!.x - first['timeline']!.x), 'timeline x').toBeLessThanOrEqual(12);
+  expect(Math.abs(last['timeline']!.bottom - first['timeline']!.bottom), 'timeline bottom').toBeLessThanOrEqual(40);
+
+  await bar.getByRole('button', { name: /Stop/ }).click();
+  await expect(bar).toBeHidden();
 });

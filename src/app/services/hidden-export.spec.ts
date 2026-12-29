@@ -7,6 +7,7 @@ import { emptySpec, type SiteSpec } from '../core/site-spec';
 import { SimRecorder } from '../core/sim/recorder';
 import { createDroneState } from '../core/sim/drone-physics';
 import { setHiddenSite } from '../core/takeoff';
+import { emptyGrid, setTerrainBase } from '../core/terrain';
 import { SiteLibraryService } from './site-library.service';
 import { SiteService } from './site.service';
 
@@ -180,6 +181,155 @@ describe('a hidden export never tells the place (B-065)', () => {
     for (const p of JSON.parse(rec.toJson()) as { lat: number; lon: number }[]) {
       expect(p.lat).toBeCloseTo(0, 5);
       expect(p.lon).toBeCloseTo(0, 5);
+    }
+  });
+
+  it('keeps only the exact expected keys on a hidden copy, dropping calibration and GPS reference', async () => {
+    const block = { id: 'local/via-inventata', v: 1, inst: 'i-keys', params: {}, at: { x: 0, z: 0 }, rot: 0 };
+    const makeFull = (hidden: boolean): SiteSpec => {
+      const s = bando(names[0]!);
+      if (hidden) s.privacy = 'hidden';
+      s.buildings = [
+        {
+          ...house(),
+          id: 'b-keys',
+          name: 'Bottega Borgo',
+          nameFromMap: true,
+          block,
+          fixtures: [{ ...s.structures![1]!, id: 'fix-keys', name: 'Camino Borgo', block }],
+        },
+      ];
+      s.walls = [{ a: { x: 0, z: 0 }, b: { x: 5, z: 0 }, height: 2, thick: 0.2, block }];
+      s.trees = [{ x: 9, z: 9, h: 4, r: 1, kind: 'd', block }];
+      s.roads = [
+        {
+          pts: [
+            { x: -10, z: 0 },
+            { x: 10, z: 0 },
+          ],
+          width: 4,
+          kind: 'road',
+        },
+      ];
+      s.surfaces = [
+        {
+          pts: [
+            { x: 0, z: 0 },
+            { x: 6, z: 0 },
+            { x: 6, z: 6 },
+          ],
+          kind: 'gravel',
+        },
+      ];
+      s.waters = [
+        {
+          pts: [
+            { x: -6, z: -6 },
+            { x: -2, z: -6 },
+            { x: -2, z: -2 },
+          ],
+          depth: 1.5,
+        },
+      ];
+      s.underground = [
+        {
+          id: 'ug-keys',
+          name: 'Rifugio Borgo',
+          outline: [
+            { x: 0, z: 0 },
+            { x: 5, z: 0 },
+            { x: 5, z: 5 },
+          ],
+          floor: -5,
+          ceiling: -2,
+          shape: 'box',
+          wall: 0.3,
+        },
+      ];
+      s.takeoffOn = { building: 'b-keys', level: 1 };
+      s.terrain = {
+        cell: 1,
+        half: { e: 20, n: 20 },
+        base: { source: 'aws-terrarium', key: 'k-keys', fetchedAt: 1, datum: 18 },
+        strokes: [],
+      };
+      setTerrainBase('k-keys', new Float32Array(emptyGrid(s.terrain).h.length).fill(1.5));
+      return s;
+    };
+
+    const expectedKeys = [
+      'bearingDeg',
+      'buildings',
+      'calibCorners',
+      'createdAt',
+      'droneStart',
+      'extent',
+      'genScale',
+      'groundColor',
+      'id',
+      'name',
+      'origin',
+      'pads',
+      'privacy',
+      'roads',
+      'seed',
+      'structures',
+      'surfaces',
+      'takeoffOn',
+      'terrain',
+      'trees',
+      'underground',
+      'version',
+      'walls',
+      'waters',
+    ];
+
+    const lib = TestBed.inject(SiteLibraryService);
+    const site = TestBed.inject(SiteService);
+    for (const [hidden, mode] of [
+      [false, 'hidden'],
+      [true, 'exact'],
+    ] as const) {
+      const s = makeFull(hidden);
+      lib.save(s);
+      const file = (await site.exportShared(s.id, mode))!;
+      const out = JSON.parse(file.text) as Record<string, unknown>;
+      expect(Object.keys(out).sort()).toEqual(expectedKeys);
+      expect(out['origin']).toEqual({ lat: 0, lon: 0 });
+      expect(Object.keys((out['terrain'] as { base: Record<string, unknown> }).base).sort()).toEqual([
+        'data',
+        'datum',
+        'fetchedAt',
+        'key',
+        'source',
+      ]);
+      const buildings = out['buildings'] as (Record<string, unknown> & { fixtures: Record<string, unknown>[] })[];
+      expect(Object.keys(buildings[0]!).sort()).toEqual([
+        'fixtures',
+        'id',
+        'length',
+        'levels',
+        'name',
+        'pos',
+        'rotDeg',
+        'width',
+      ]);
+      expect(Object.keys(buildings[0]!.fixtures[0]!).sort()).toEqual([
+        'height',
+        'id',
+        'kind',
+        'name',
+        'rotDeg',
+        'size',
+        'x',
+        'z',
+      ]);
+      const structures = out['structures'] as Record<string, unknown>[];
+      expect(Object.keys(structures[1]!).sort()).toEqual(['height', 'id', 'kind', 'name', 'rotDeg', 'size', 'x', 'z']);
+      const walls = out['walls'] as Record<string, unknown>[];
+      expect(Object.keys(walls[0]!).sort()).toEqual(['a', 'b', 'height', 'thick']);
+      const trees = out['trees'] as Record<string, unknown>[];
+      expect(Object.keys(trees[0]!).sort()).toEqual(['h', 'kind', 'r', 'x', 'z']);
     }
   });
 });
