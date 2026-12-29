@@ -15,6 +15,7 @@ import { CalibrationStore } from '../state/calibration.store';
 import { SiteLibraryService } from './site-library.service';
 import { SiteService } from './site.service';
 import { StudioService } from './studio.service';
+import { ToastService } from './toast.service';
 
 describe("SiteService: the pilot's path alignment", () => {
   beforeEach(() => localStorage.clear());
@@ -242,7 +243,7 @@ describe('SiteService: real terrain base heights', () => {
         tilePx[k + 3] = 255;
       }
     }
-    const fetchTile = vi.fn(async () => new Response(new Blob([new Uint8Array(4)])));
+    const fetchTile = vi.fn(async () => ({ ok: true, status: 200, blob: async () => new Blob(['tile']) }));
     const decodeBitmap = vi.fn(async () => ({ width: 256, height: 256 }));
     vi.stubGlobal('fetch', fetchTile);
     vi.stubGlobal('createImageBitmap', decodeBitmap);
@@ -271,7 +272,9 @@ describe('SiteService: real terrain base heights', () => {
     lib.save(spec);
     site.useStored(spec.id);
 
-    expect(await site.loadRealGround()).toBe(true);
+    const done = await site.loadRealGround();
+    expect(TestBed.inject(ToastService).message(), 'what the pilot reads').toContain('Real ground loaded');
+    expect(done).toBe(true);
 
     const loaded = site.active();
     const base = loaded.terrain?.base;
