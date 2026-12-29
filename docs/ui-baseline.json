@@ -10,7 +10,7 @@
     "tablist",
     "toolbar"
   ],
-  "total": 978,
+  "total": 977,
   "files": {
     "src/app/ui/float-box.ts": {
       "button": 2,
@@ -104,8 +104,7 @@
       "summary": 1
     },
     "src/app/ui/panels/viewport-panel.ts": {
-      "canvas": 1,
-      "look": 1
+      "canvas": 1
     },
     "src/app/ui/panels/views-panel.ts": {
       "button": 15,
