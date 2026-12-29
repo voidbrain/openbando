@@ -15,7 +15,7 @@ A test in the Evidence column proves the control beside it, not that the risk is
 | Risk | What reaches the model, a tool or a key | Control | Evidence |
 |---|---|---|---|
 | LLM01 Prompt injection | Names inside an imported bando or taken from the map go into the system message and can hold instructions | The names are not filtered. The answer can only become known commands with clamped numbers, on the open bando | `src/app/core/ai-commands.spec.ts` |
-| LLM02 Sensitive information: the provider's key | A caller of the proxy could try to get the key | The key stays on the host. The proxy refuses to run with a placeholder or short token, and refuses a wrong one. No test runs it | gap [B-082](../work/records/B-082.md) |
+| LLM02 Sensitive information: the provider's key | A caller of the proxy could try to get the key | The key stays on the host. The proxy refuses to run with a placeholder or short token, refuses a wrong one, and passes on none of the provider's error texts | `tools/ai-proxy.test.mjs` |
 | LLM02 Sensitive information: old keys | A key or token that leaked stays valid until someone changes it | None yet: no rotation date is recorded | gap [F-061](../work/records/F-061.md) |
 | LLM02 Sensitive information: the bando's place | The bando's name goes to the server the pilot chose, and can be an address | The panel says that messages and the building list are sent; it does not mention the bando's name. The in-browser model sends nothing | gap [B-083](../work/records/B-083.md) |
 | LLM03 Supply chain | Model files are downloaded from outside at run time | The WebLLM package is fixed in the lockfile; the files it downloads are not checked | gap [F-101](../work/records/F-101.md) |
@@ -23,7 +23,7 @@ A test in the Evidence column proves the control beside it, not that the risk is
 | LLM05 Improper output handling: blocks | The model's shapes become a block in the pilot's library | The answer passes the same check as a block file, with limits on count and size | `src/app/core/ai-blocks.spec.ts`, `src/app/core/blocks.spec.ts` |
 | LLM06 Excessive agency | One answer can change or remove several parts of a bando | All its commands are one undo step. An answer that arrives after an edit, or after another bando was opened, is not applied | `src/app/services/ai.service.spec.ts` |
 | LLM09 Misinformation | The model can say it made a change it did not make | The chat reports what the app did, not the model's words | `src/app/core/ai-e2e.spec.ts`, `src/app/services/ai.service.spec.ts` |
-| LLM10 Unbounded consumption | Whoever has the proxy's token spends the provider's allowance | The proxy limits the request size, the answer length and the requests per address and minute. These limits have no test and are not complete. A spending limit at the provider is the host's own task (the checklist in the proxy) | gap [B-082](../work/records/B-082.md) |
+| LLM10 Unbounded consumption | Whoever has the proxy's token spends the provider's allowance | The proxy limits the request size, the answer length, the requests per address and minute, and those of everybody together per day; with a key, the host chooses the model. A spending limit at the provider is the host's own task (the checklist in the proxy) | `tools/ai-proxy.test.mjs` |
 
 ## Risks that do not apply
 
