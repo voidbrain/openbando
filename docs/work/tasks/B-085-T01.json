@@ -6,7 +6,8 @@
   "goal": "Run the audit and maintenance gates after the code checks",
   "status": "planned",
   "acceptance": [
-    "With an overdue audit the job check still fails, and its log also shows the results of lint, unit tests, type check and build. No gate is removed or made a warning."
+    "With an overdue audit the job check still fails, and its log also shows the results of lint, unit tests, type check and build. No gate is removed or made a warning.",
+    "2026-12-29, waits on the template: the order of the gates comes from project-harness, angular/.github/workflows/ci.yml (maintenance and audit gates before lint, tests, types and build). It is repaired there first; this project takes it with the next reconcile"
   ],
   "dependsOn": [],
   "resources": [

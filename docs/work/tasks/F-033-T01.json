@@ -4,7 +4,7 @@
   "parent": "F-033",
   "title": "Agent compares the impact map with the code and lists what is missing",
   "goal": "Read docs/agents/impact-map.md and reply with what is missing or wrong, or that it is complete",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "The owner's reply is recorded with its date",
     "2026-12-23 (owner-step check): the page is a list of facts about the code, so an agent can check it: each row against the files it names, and the three examples of 2026-10-29 (a mascot animation and the films, a film that records an example bando, a theme colour)"
@@ -17,6 +17,15 @@
     "owner-check"
   ],
   "privacy": "The owner's reply is recorded without coordinates, addresses or private flight data",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "text": "Landed in a merge train",
+      "pr": 395,
+      "train": 397,
+      "commit": "6b34a69806e95ea556fc97d13c301da3f69afe7d"
+    }
+  ],
   "validation": [
     "The owner's dated reply in the record"
   ],
@@ -37,6 +46,14 @@
   "prs": [
     {
       "pr": 370,
+      "note": "recorded"
+    },
+    {
+      "pr": 385,
+      "note": "opened by NERV from coding/f-033-t01-8dca71e3"
+    },
+    {
+      "pr": 395,
       "note": "recorded"
     }
   ]
