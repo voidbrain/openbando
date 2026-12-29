@@ -146,12 +146,19 @@ test('the palette and options bar drag by their grip and Reset UI puts them back
     .toEqual([null, null]);
   await expect(palette).toHaveCSS('left', '8px');
   await expect(palette).toHaveCSS('top', '8px');
+  // one question to the page: with software WebGL three in a row can take longer than the poll waits
   await expect
-    .poll(async () => {
-      const p = await palette.boundingBox();
-      const o = await opts.boundingBox();
-      const b = await selectBtn.boundingBox();
-      return !!p && !!o && !!b && o.x >= p.x + p.width && Math.abs(o.y - b.y) < 6;
-    })
-    .toBe(true);
+    .poll(
+      () =>
+        palette.evaluate((pal) => {
+          const box = (el: Element) => el.getBoundingClientRect();
+          const bar = box(document.querySelector('app-bando-editor .opts')!);
+          return {
+            beside: bar.left >= box(pal).right,
+            level: Math.abs(bar.top - box(pal.querySelector('.pbtn.on')!).top) < 6,
+          };
+        }),
+      { timeout: 30_000 },
+    )
+    .toEqual({ beside: true, level: true });
 });
