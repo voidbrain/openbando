@@ -926,9 +926,9 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟡 Medium | 1.5 h | — | — | 🤖 | — | — |
+| 🟡 Implemented | 🔹 P3 | 🟡 Medium | 1.5 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: B-087-T01 — Check floors, walls and pads of an imported bando file (Planned).
+💻 **→** Next: B-087-T01 — Check floors, walls and pads of an imported bando file (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -940,7 +940,7 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
 |---|---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="b-087-t01"></a>B-087-T01 — Check floors, walls and pads of an imported bando file | — | 0 h | 1.5 h | Planned | editor | PR #392 recorded |
+| 🟡 Medium | <a id="b-087-t01"></a>B-087-T01 — Check floors, walls and pads of an imported bando file | — | 0 h | 1.5 h | Implemented; verification pending | editor | PR #392 recorded; PR #401 opened by NERV from coding/b-087-t01-b43aec23 |
 | 🟡 Medium | **Total** | — | 0 h (0 of 1 steps recorded) | 1.5 h | 0 of 1 completed | | |
 
 <details>
@@ -950,7 +950,7 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: B-087-T01: PR #392 recorded. — |
+| PR / evidence | Steps: B-087-T01: PR #392 recorded; PR #401 opened by NERV from coding/b-087-t01-b43aec23. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-28 |
