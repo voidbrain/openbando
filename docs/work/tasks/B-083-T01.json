@@ -33,7 +33,12 @@
     "agentHours": 0.5
   },
   "category": "code",
-  "prs": [],
+  "prs": [
+    {
+      "pr": 400,
+      "note": "opened by NERV from coding/b-083-t01-a951e6ee"
+    }
+  ],
   "areas": [
     "editor"
   ]
