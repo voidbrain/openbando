@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "open": 102,
+  "open": 85,
   "rules": {
     "18117434": {
       "rule": "The Library panel (`ui/studio/blocks-box.ts`, button \"▦ Library\") arms a placeme",
@@ -22,12 +22,6 @@
       "rule": "Welcome (`ui/panels/welcome-panel.ts`, centred with `anchor.center`): OpenBando,",
       "by": "text",
       "why": "It tells what this part of the app does today and where its code is; it asks nothing and forbids nothing, so there is no breach to refuse"
-    },
-    "90270565": {
-      "rule": "Contrast rules apply to all text and controls, not only buttons. Pair foreground",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "outdated: Written twice with rule 198 (same pairs, same probes); keep one text that names both checks. The duty stays"
     },
     "96fab050": {
       "rule": "`core/` is plain TypeScript: from Angular it imports only the signal primitives ",
@@ -59,9 +53,9 @@
     },
     "a1fda553": {
       "rule": "`SiteService.applySpec` re-applies the calibration every time (Save, every edit)",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "ESLint no-restricted-syntax: assignment to .calibration outside site.service.ts and the store"
+      "by": "check",
+      "check": "check:source-rules",
+      "proof": "tools/check-source-rules.test.mjs"
     },
     "7d1e2a87": {
       "rule": "Before any UI change (templates, styles, user-facing text) read [design-system/R",
@@ -78,9 +72,9 @@
     },
     "e4ed30cd": {
       "rule": "A lint rule is disabled only on its line, with the reason after `--`; the copied",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "ESLint eslint-comments/require-description and no-unlimited-disable, linterOptions.reportUnusedDisableDirectives: error"
+      "by": "check",
+      "check": "check:source-rules",
+      "proof": "tools/check-source-rules.test.mjs"
     },
     "47b9072e": {
       "rule": "Coverage: OpenBando sets `coverage.enforce: true` (owner, 2026-11-26), so a fold",
@@ -95,9 +89,9 @@
     },
     "07a6771d": {
       "rule": "Test coordinates are neutral (Milan centre, 45.4642, 9.1900, or open sea at 1°N ",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "One scan over tracked text (tools/check-places.mjs in ci.yml): each latitude/longitude pair must lie in a short list of allowed boxes (Milan centre, open sea, 0/0, the public example); the list names allowed places only"
+      "by": "check",
+      "check": "check:source-rules",
+      "proof": "tools/check-source-rules.test.mjs"
     },
     "82431b14": {
       "rule": "Typed coordinates are parsed locally (`parseLatLon`) and never sent to the geoco",
@@ -406,11 +400,10 @@
       "step": "F-100-T04",
       "note": "Unit test: every pick kind gives a non-empty ctxItems"
     },
-    "2e4357cf": {
-      "rule": "Repeatable blocks live in the Modules section (columns rows, façade pattern, bay",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "outdated: Contradicted by rule 161: no hard-coded presets, only library pattern blocks; applyStore is now called from core/blocks.ts:348"
+    "5289474f": {
+      "rule": "Repeatable parts of a building (column rows, façade pattern, bay) are in `core/m",
+      "by": "text",
+      "why": "It tells where the code of these parts is and who calls it; it asks nothing and forbids nothing"
     },
     "8bc41321": {
       "rule": "Floors: clicking a floor button (`pickLevel`) sets `floorFocus`: the inspector p",
@@ -467,9 +460,9 @@
     },
     "be255b7b": {
       "rule": "Lesson: panel height must be bound as `[style.height.px]`; a unit-less `[style.h",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "One pattern in the project's source rules (ESLint or check-conventions RULES): \\[style\\.(height|width|top|left)\\]= with a number"
+      "by": "check",
+      "check": "check:source-rules",
+      "proof": "tools/check-source-rules.test.mjs"
     },
     "61ff1d9a": {
       "rule": "Lesson: in an `effect`, read the signal BEFORE any `if (renderer)` guard (`const",
@@ -489,17 +482,11 @@
       "check": "src/app/ui/panel-defs.spec.ts",
       "proof": "src/app/ui/panel-defs.spec.ts"
     },
-    "c0eb4643": {
-      "rule": "Layout: the studio panel defaults to 760 × 540; \"Reset UI\" clears all remembered",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "outdated: The default width is 600 (panel-defs.ts:118) and it widens up to 900 while the editor is open (studio-panel.ts:309); the raising half is held by state.spec.ts"
-    },
-    "de8964f9": {
-      "rule": "Patches: when diffing a working copy, exclude `node_modules` (a symlink there ge",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "outdated: Work goes by branches and pull requests, and .gitignore line 1 ignores /node_modules, a symlink included"
+    "62dab158": {
+      "rule": "Layout: the studio panel is 600 px wide by default (`ui/panel-defs.ts`) and wide",
+      "by": "check",
+      "check": "src/app/state/state.spec.ts",
+      "proof": "src/app/state/state.spec.ts"
     },
     "79fce6c9": {
       "rule": "Selection: Shift-click adds trees / columns; a drag selects with a box or a lass",
@@ -572,11 +559,10 @@
       "by": "text",
       "why": "Feature description; acceptAll has no test"
     },
-    "afad8676": {
+    "1182fa1a": {
       "rule": "`ui/studio/elements-box.ts`: list of all elements with outline thumbnails; trees",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "outdated: Replaced by treeZones, single linkage at 14 m (rules 50, 51; core/elements.ts:38, elements-box.ts:458)"
+      "by": "text",
+      "why": "It tells what this list shows today and where its code is; it asks nothing and forbids nothing"
     },
     "ea9ce40f": {
       "rule": "The replay follows the video's clock smoothly (`followClock` in `core/flight/rep",
@@ -606,11 +592,11 @@
       "step": "F-100-T04",
       "note": "A service test with a fake clock on lookAround"
     },
-    "22c13aaa": {
+    "e517f538": {
       "rule": "Cameras stay above the drone's own ground (B-037): the orbit and chase cameras a",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "outdated: Contradicted by rule 141 (B-044): cameras use cameraGroundAt, never building floors; scene.service.ts:299. The clearance and tunnel half still holds (camera-rig.spec.ts)"
+      "by": "check",
+      "check": "src/app/three/camera-rig.spec.ts",
+      "proof": "src/app/three/camera-rig.spec.ts"
     },
     "b1fc0dd2": {
       "rule": "The replay and the drawn path follow a Catmull-Rom curve through the fixes (`cur",
@@ -688,9 +674,9 @@
     },
     "d2ac428a": {
       "rule": "Every seek the app asks of the video goes through `VideoService.seekVideo`, whic",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "ESLint no-restricted-syntax: assignment to .currentTime outside video.service.ts, video-scanner.ts and the Welcome films"
+      "by": "check",
+      "check": "check:source-rules",
+      "proof": "tools/check-source-rules.test.mjs"
     },
     "121105dd": {
       "rule": "Auto-sync plays the video fast to measure its motion (`scanVideo`): `scanRate` (",
@@ -777,11 +763,10 @@
       "by": "text",
       "why": "An idea for later in the list of future work, not a rule: nothing in the code has to follow it until a step is planned for it"
     },
-    "4b524346": {
-      "rule": "Roadmap: (1) stabilize: done in large part (storage failures reported, undo rest",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "outdated: 'Deploy runs every check' contradicts rule 167 and deploy-gh-pages.yml (e2e: false); PR #124's state is dated. Work order now lives in docs/work"
+    "83a19e35": {
+      "rule": "Direction (the work order is in `docs/work`): a regression matrix of the example",
+      "by": "text",
+      "why": "It names a direction for later work; the work itself is ordered and tracked in docs/work"
     },
     "90e0b46b": {
       "rule": "`.harness.json` owns OpenBando’s template version, copied/adapted provenance, im",
@@ -828,9 +813,9 @@
     },
     "d3521258": {
       "rule": "Camera constraints use `SiteCollider.cameraGroundAt`: terrain and underground fl",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "A pattern in the source rules: scene.service.ts and three/site-view.ts pass only cameraGroundAt to a camera"
+      "by": "check",
+      "check": "check:source-rules",
+      "proof": "tools/check-source-rules.test.mjs"
     },
     "9dd128e9": {
       "rule": "A newly selected video/log pair restores only its own finite saved offset; other",
@@ -893,9 +878,9 @@
     },
     "3fa7cc07": {
       "rule": "`tools/elrs_bridge.py` publishes live telemetry, GPS included, on a WebSocket bo",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "A test that starts both without options and reads the bound address; a source rule refusing listen( or serve( without a host"
+      "by": "check",
+      "check": "check:source-rules",
+      "proof": "tools/check-source-rules.test.mjs"
     },
     "43543fd8": {
       "rule": "`core/share.ts` `shareCopy(spec, 'exact' | 'hidden', heights)`: a hidden copy dr",
@@ -1144,19 +1129,13 @@
       "step": "F-100-T04",
       "note": "Assert in openings.spec.ts that placing on an edge with wallEdges false gives null"
     },
-    "cc52db53": {
-      "rule": "Overpass (map data for roads and terrain features) answers 429 / 500 without COR",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "outdated: Same rule as 30 in areas/buildings.md, and it says so; keep one, link the other"
-    },
     "f62593cf": {
       "rule": "Chrome theme: use shared indigo/purple surface tokens for panels, fields, menus ",
       "by": "open",
       "step": "F-100-T04",
       "note": "The literal-colour count of rule 6"
     },
-    "56de5a87": {
+    "cbe446bc": {
       "rule": "Shared control rules must pair fill and foreground in every state: enabled `.btn",
       "by": "open",
       "step": "F-100-T04",
@@ -1221,9 +1200,9 @@
     },
     "6d6ec739": {
       "rule": "Every panel's title bar has `?` (hover tips on / off, the same setting as Guide ",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "Source rule: no requestAnimationFrame in tour.service.ts"
+      "by": "check",
+      "check": "check:source-rules",
+      "proof": "tools/check-source-rules.test.mjs"
     },
     "54c17b69": {
       "rule": "\"Guide me\" (`ui/panels/guide-panel.ts`, opened from Welcome or Views) plays tour",
@@ -1239,9 +1218,9 @@
     },
     "36e5996f": {
       "rule": "Studio shadows are static between scene rebuilds: disable automatic shadow-map u",
-      "by": "open",
-      "step": "F-100-T04",
-      "note": "A source rule on shadowMap.autoUpdate, or an assertion in a renderer test"
+      "by": "check",
+      "check": "check:source-rules",
+      "proof": "tools/check-source-rules.test.mjs"
     },
     "8e6f5aea": {
       "rule": "`docs/mascot/README.md` is the character bible. Do not replace the approved coar",

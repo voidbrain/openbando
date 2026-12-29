@@ -31,11 +31,17 @@
   ],
   "effort": {
     "size": "medium",
-    "estimate": "24 h agent",
-    "basis": "Estimated 2026-12-29 from the count: 102 open rules, about a quarter of an hour each where one check covers several. Not a measurement.",
+    "estimate": "20 h agent remaining",
+    "basis": "Estimated 2026-12-29 from the count: 85 open rules left of 102, at the first estimate's rate of about a quarter of an hour each. Not a measurement.",
     "reviewed": "2026-12-29",
-    "agentHours": 24
+    "agentHours": 20
   },
+  "history": [
+    {
+      "date": "2026-12-29",
+      "text": "Part done on branch coding/f-100-t04-93adf090: open rules 102 to 85. Nine are refused by check:source-rules (tools/check-source-rules.mjs, its test breaks each one, both run in ci.yml); eight outdated or doubled ones are updated, merged or removed. The step stays ready: 85 rules still need their check. Most of those need a unit or a browser test. npm test could not start in the job's sandbox (~/.angular-config.json cannot be loaded), so no unit test was added. check:maintenance fails until a maintenance review of the changed area notes is recorded: the review tool reads the primary checkout's friction log, which the sandbox refuses. Left for the owner: making 'coverage' a required check of the ruleset (rule 47b9072e). tools/check-private.mjs is copied but no script or workflow runs it; it fails here until .harness.json names the public places and the allowed placeholders."
+    }
+  ],
   "prs": [
     {
       "pr": 404,
