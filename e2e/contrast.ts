@@ -44,8 +44,11 @@ export async function expectInteractionContrast(page: Page, scope: string): Prom
       const control = page.locator(`[data-contrast-probe="${id}"]`);
       for (const state of ['hover', 'focus'] as const) {
         await test.step(`${state} contrast: ${key}`, async () => {
-          if (state === 'hover') await control.hover({ timeout: 10_000 });
-          else {
+          if (state === 'hover') {
+            // the last control lets go first: a tooltip it keeps open can cover this one
+            await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+            await control.hover({ timeout: 10_000 });
+          } else {
             await page.mouse.move(0, 0);
             await page.keyboard.press('Tab');
             await control.focus({ timeout: 10_000 });

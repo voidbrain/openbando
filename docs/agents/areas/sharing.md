@@ -1,6 +1,6 @@
 # Sharing and privacy
 
-Area notes for OpenBando ([index](../areas.md)). Read before you change this area; the rules and lessons here are as binding as AGENTS.md.
+Area notes for OpenBando ([index](../areas.md)). Read before you change this area; the rules and lessons here are as binding as AGENTS.md. More: [pitfalls](sharing-pitfalls.md).
 
 ### Sharing bandos
 
@@ -15,12 +15,4 @@ Area notes for OpenBando ([index](../areas.md)). Read before you change this are
 - With `privacy` set and no pilot calibration yet, the next loaded flight is shifted so its first fix lands on the take-off pad (`autoAlignFlights`, once).
 - The inspector's Modules section lists the library's pattern blocks (`kind: 'pattern'`); there are no hard-coded presets any more. The catalogue syncs in the background at start-up.
 - Basements use separate `BuildingSpec.basement` data and `basementVolume` (core/underground.ts), added to `SiteGround.vols` for terrain cuts and floor collision. The −1 floor is editable in 2D and 3D indoor mode; its outline vertices are editable in 2D and 3D. See `docs/BACKLOG.md` for current limitations and known defects.
-- Ground styles: `SiteModel.setGroundStyle('natural' | 'height' | 'wire')` recolours the terrain mesh from `heightColor` / toggles wireframe; the editor's "ground" picker also draws the height map under the 2D plan. The 3D editor view reports `hover` ground points in draw mode (height readout, `SiteViewRenderer.setCursor` brush ring).
 - `SiteEditor.canUndo / canRedo` read the draft signal on purpose: the history lists are plain arrays. Each history step keeps the selected building too: undo / redo bring the selection back, never one that no longer exists.
-- Storage: `LibraryStore.health` counts writes the browser refused (IndexedDB errors and aborts, localStorage quota) and says why (`storageProblem`); the app tells the pilot once per kind, and the Bandos panel shows the way out (Back up all). Never swallow a failed write silently.
-- `tools/ai-proxy.php` refuses to run with the placeholder or a short token (`OPENBANDO_AI_TOKEN` / `OPENBANDO_AI_KEY` can come from the environment), and with a key but no `$FORCE_MODEL` (`OPENBANDO_AI_MODEL`). Both PHP proxies keep their counters in a private folder outside the web root and refuse a request they cannot count. Their tests run a copy against a local stand-in (`tools/ai-proxy.test.mjs`, `tools/overpass-proxy.test.mjs`); without PHP they are skipped, except in CI for the AI proxy.
-- Deploy runs fast CI checks first (`workflow_call` with `e2e: false`: unit, types, translations, examples, build). Pull requests run the complete Playwright suite in four shards and the focused racing/editor job. Browser tests do not block the deploy workflow directly; the full PR #124 browser suite passed on 28 October (see `docs/BACKLOG.md` for evidence and remaining checks).
-
-### Moved from AGENTS.md, Known pitfalls and Testing the joins (2026-11-23, F-050)
-
-- Calibration goes through the store: the rule is in AGENTS.md, Architecture (it applies to flight code too).

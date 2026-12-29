@@ -1,8 +1,11 @@
 import { Service, signal } from '@angular/core';
 import { storageProblem, type StorageProblem } from '../core/storage-errors';
+import { requestPersistence, type Persistence } from '../core/storage-persist';
 
 /** What the library keeps: bandos, the pilot's own blocks, the cached online catalogue, and small bookkeeping values. */
 export type Collection = 'sites' | 'blocks' | 'catalog' | 'meta';
+/** In `meta`: the browser was asked to keep the data. */
+const ASKED = 'asked-to-keep';
 const COLLECTIONS: readonly Collection[] = ['sites', 'blocks', 'catalog', 'meta'];
 const DB = 'abando-library';
 const LS = 'abando-lib/';
@@ -27,6 +30,9 @@ export class LibraryStore {
     failed: 0,
     problem: null,
   });
+  /** The browser's answer to "keep this data", asked once after the first saved bando; null until then. */
+  readonly persistence = signal<Persistence | null>(null);
+  private asked = false;
   private ready: Promise<void> | null = null;
 
   constructor() {
@@ -48,6 +54,7 @@ export class LibraryStore {
           for (const r of rows) this.mem.get(c)!.set(r.key, r.value);
         }
         this.revision.update((n) => n + 1);
+        if (this.get('meta', ASKED)) this.askToKeep();
       },
       () => {
         this.loadLocal(); // no database after all: work from localStorage
@@ -68,11 +75,26 @@ export class LibraryStore {
   put(c: Collection, key: string, value: unknown, afterPersist?: () => void): void {
     this.mem.get(c)!.set(key, value);
     this.revision.update((n) => n + 1);
+    const saved = (): void => {
+      if (c === 'sites') this.askToKeep();
+      afterPersist?.();
+    };
     if (this.db)
-      void this.write(c, (s) => s.put({ key, value })).then((saved) => {
-        if (saved) afterPersist?.();
+      void this.write(c, (s) => s.put({ key, value })).then((ok) => {
+        if (ok) saved();
       });
-    else if (this.lsWrite(`${LS}${c}/${key}`, value)) afterPersist?.();
+    else if (this.lsWrite(`${LS}${c}/${key}`, value)) saved();
+  }
+
+  /** After the first saved bando, ask the browser once not to delete the library; later starts only read its answer. */
+  private askToKeep(): void {
+    if (this.asked) return;
+    this.asked = true;
+    const before = this.get<boolean>('meta', ASKED) === true;
+    void requestPersistence(typeof navigator === 'undefined' ? undefined : navigator.storage, before).then((p) => {
+      this.persistence.set(p);
+      if (!before) this.put('meta', ASKED, true);
+    });
   }
 
   delete(c: Collection, key: string): void {

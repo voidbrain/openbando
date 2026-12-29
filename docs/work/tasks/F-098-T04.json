@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "parent": "F-098",
+  "dependsOn": [],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md; CI"
+  ],
+  "escalation": [
+    "A finding of the private scan that is real is told to the owner, not described in Git"
+  ],
+  "category": "code",
+  "areas": [
+    "maintenance"
+  ],
+  "id": "F-098-T04",
+  "title": "Close the finished records",
+  "goal": "The nine finished records are closed; F-021 and F-041 are within their size",
+  "status": "planned",
+  "acceptance": [
+    "The nine finished records are closed; F-021 and F-041 are within their size.",
+    "Finding audit-2026-12-28-10 of docs/audits/2026-12-28-full.md."
+  ],
+  "resources": [
+    ".harness.json",
+    "package.json",
+    "docs/rules-enforced.json",
+    "tools/check-unused.mjs",
+    "tools/check-private.mjs"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0.5 h agent",
+    "basis": "Estimated 2026-12-29. Not a measurement.",
+    "reviewed": "2026-12-29",
+    "agentHours": 0.5
+  }
+}

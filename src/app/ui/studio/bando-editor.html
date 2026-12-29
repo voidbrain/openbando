@@ -151,7 +151,7 @@
           <option value="natural" [selected]="terrain.groundStyle() === 'natural'">natural</option>
           <option value="height" [selected]="terrain.groundStyle() === 'height'">height map</option>
           <option value="wire" [selected]="terrain.groundStyle() === 'wire'">wireframe</option>
-          @if (!placeHidden()) {
+          @if (!placeHidden() && ed.draft().terrain?.base) {
             <option value="satellite" [selected]="terrain.groundStyle() === 'satellite'">satellite (3D)</option>
           }
         </select>

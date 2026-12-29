@@ -3,7 +3,7 @@
     "path": "../project-harness",
     "repo": "https://github.com/voidbrain/project-harness"
   },
-  "version": "15.0.0",
+  "version": "18.0.1",
   "stacks": [
     "core",
     "angular"
@@ -93,7 +93,15 @@
     "tools/usage-launch.mjs": "core/tools/usage-launch.mjs",
     "docs/agents/work-usage-sources.md": "core/docs/agents/work-usage-sources.md",
     "docs/agents/work-usage-effectiveness.md": "core/docs/agents/work-usage-effectiveness.md",
-    "docs/agents/work-usage-launch.md": "core/docs/agents/work-usage-launch.md"
+    "docs/agents/work-usage-launch.md": "core/docs/agents/work-usage-launch.md",
+    "tools/check-unused.mjs": "core/tools/check-unused.mjs",
+    "tools/left-processes.mjs": "core/tools/left-processes.mjs",
+    "tools/literal-colours.mjs": "angular/tools/literal-colours.mjs",
+    "tools/tighter.mjs": "core/tools/tighter.mjs",
+    "tools/check-switches.mjs": "core/tools/check-switches.mjs",
+    "tools/shell-words.mjs": "core/tools/shell-words.mjs",
+    "tools/procedures.mjs": "core/tools/procedures.mjs",
+    "tools/heavy.mjs": "core/tools/heavy.mjs"
   },
   "forked": {},
   "adapted": {
@@ -126,7 +134,8 @@
     "docs/backlog/human-action.md": "core/docs/backlog/human-action.md",
     "docs/backlog/ledger-header.md": "core/docs/backlog/ledger-header.md",
     "docs/backlog/step-fields.md": "core/docs/backlog/step-fields.md",
-    "docs/backlog/records-json.md": "core/docs/backlog/records-json.md"
+    "docs/backlog/records-json.md": "core/docs/backlog/records-json.md",
+    "docs/agents/angular-checks.md": "angular/docs/agents/angular-checks.md"
   },
   "ciStatus": {
     "workflow": "CI",
@@ -138,10 +147,9 @@
   "conventions": {
     "uiRoles": "node_modules/@voidbrain/bricks/ui-roles.json",
     "uiReconciled": {
-      "version": "15.0.0",
-      "total": 984,
-      "previous": 28,
-      "reason": "The check of 15.0.0 also counts looks, texts and plain page elements, which the one before did not; nothing was built by hand since. What stands is listed in docs/ui-baseline.json and can only become fewer"
+      "version": "18.0.1",
+      "total": 977,
+      "previous": 978
     },
     "pureDirs": [
       [
@@ -152,6 +160,56 @@
           "untracked"
         ]
       ]
+    ],
+    "tokenFiles": [
+      "src/styles.scss"
+    ],
+    "literalColours": [
+      "src/app/core/ai-blocks.ts",
+      "src/app/core/blocks.ts",
+      "src/app/core/building-ops.ts",
+      "src/app/core/drawing/blackbox.ts",
+      "src/app/core/drawing/canvas-util.ts",
+      "src/app/core/drawing/drone-model.ts",
+      "src/app/core/drawing/flight-path.ts",
+      "src/app/core/drawing/gauge.ts",
+      "src/app/core/drawing/instruments.ts",
+      "src/app/core/drawing/sync-plot.ts",
+      "src/app/core/drawing/timeline.ts",
+      "src/app/core/fences.ts",
+      "src/app/core/layers.ts",
+      "src/app/core/math.ts",
+      "src/app/core/racing/race.ts",
+      "src/app/core/shapes.ts",
+      "src/app/core/site-editor.ts",
+      "src/app/core/site-spec.ts",
+      "src/app/services/export.service.ts",
+      "src/app/services/site.service.ts",
+      "src/app/three/drone-rig.ts",
+      "src/app/three/element-preview.ts",
+      "src/app/three/measure-view.ts",
+      "src/app/three/race-renderer.ts",
+      "src/app/three/satellite-ground.ts",
+      "src/app/three/scene-host.ts",
+      "src/app/three/site-model.ts",
+      "src/app/three/structures.ts",
+      "src/app/ui/float-box.ts",
+      "src/app/ui/mascot.ts",
+      "src/app/ui/panel/panel.ts",
+      "src/app/ui/panels/path-panel.ts",
+      "src/app/ui/panels/radio-panel.ts",
+      "src/app/ui/panels/welcome-panel.ts",
+      "src/app/ui/studio/assistant-box.ts",
+      "src/app/ui/studio/bando-editor.html",
+      "src/app/ui/studio/bando-editor.scss",
+      "src/app/ui/studio/bando-editor.ts",
+      "src/app/ui/studio/blocks-box.ts",
+      "src/app/ui/studio/element-preview.ts",
+      "src/app/ui/studio/elements-box.ts",
+      "src/app/ui/studio/pick-menu.ts",
+      "src/app/ui/studio/studio-panel.ts",
+      "src/app/ui/tour-overlay.ts",
+      "src/app/ui/version-badge.ts"
     ]
   },
   "note": "OpenBando is the reference implementation extracted into the harness. Reconciled 2026-10-31 from the recorded 2.0.1 source commit 9c3abc6d0758feb445b00f82953e0a4fb2c663b1 to published v2.2.2 (0764a362d3c81d828ff6f1bf936e3a2782f19339). The former 2.0.1 stamp had no published tag; its recorded source commit was used for the comparison. Optional integration metadata/guides adopted without installing servers or skills; no solution role selected. ESLint config was a stale adapted entry with no file or lint script and is intentionally not adopted; check:conventions remains the existing checker. Reconciled next to published v3.1.1 (7a81b930c5cbd689b8db9d4c74f9dd42ec1e7031): required input-bound maintenance evidence and scheduled checks; optional scope-aware audit enforcement stays off until a full product baseline is reviewed; coverage remains warning-only. Project rules, product acceptance and existing impact/coupling mappings preserved. Reconciled 2026-11-23 from v3.1.1 to published v10.3.0, then v10.3.1 for the check-rules CodeQL fix (F-048): AGENTS split into safety rules plus procedures (docs/agents/, docs/backlog/, angular.md); completion percentages removed, human-action cues name their kind, Other changes archived; action SHAs pinned and SBOM added. Not adopted: work-items/source-owned records, task claims, work usage, push guard, archive recaps, quiet reporter, browser coverage, solution refresh, CI on push to main, reviews.skills. Prettier/ESLint (5.0.0, check:tooling) follow in F-049. Reconciled 2026-11-24 to v10.5.0 (and v10.4.0): AGENTS rebuilt on the lean template, always-loaded rules 3,454 tokens within the 3,500 budget; landing-queue guides copied. Reconciled 2026-11-24 to v10.6.1 (copied friction, rule-review, skills) and v10.7.0 (closure.md: work:close paragraph, conditional on source-owned records). Reconciled 2026-11-24 to v10.8.1 (procedure child files; work:close works without a tasks folder). Reconciled 2026-11-26 to v10.21.3: copied tools and guides; adapted ci.yml (work-items check before the maintenance check, built-views steps inert), ordering, review, pull-requests, angular and the work:pr script. Built views (workItems.views) not adopted; publishHooks and solution coordinator files not applicable. Open records gained hour-estimated steps in docs/work/tasks.",
@@ -667,7 +725,8 @@
     "estimation": {
       "since": "2026-12-10"
     },
-    "categoryRequired": true
+    "categoryRequired": true,
+    "derivedRepositories": []
   },
   "workUsage": {
     "enabled": true,
@@ -708,5 +767,80 @@
   "sourceSize": {
     "maxLines": 600,
     "exclude": []
+  },
+  "overlap": {
+    "index": "~/.coordinator-index/index.sqlite"
+  },
+  "private": {
+    "places": [
+      {
+        "name": "Chiari e Forti, the public example site",
+        "lat": 45.647,
+        "lng": 12.3,
+        "km": 5
+      },
+      {
+        "name": "Milan, city centre (tests)",
+        "lat": 45.464,
+        "lng": 9.19,
+        "km": 5
+      },
+      {
+        "name": "An invented point in the open sea (tests)",
+        "lat": 1.2346,
+        "lng": 2.3457,
+        "km": 1
+      }
+    ],
+    "allow": [
+      {
+        "file": "src/app/core/ai-server.spec.ts",
+        "kind": "tailnet name",
+        "count": 2,
+        "reason": "An invented tailnet name, no real network"
+      },
+      {
+        "file": "src/app/ui/studio/assistant-box.ts",
+        "kind": "tailnet name",
+        "count": 1,
+        "reason": "An invented tailnet name, no real network"
+      },
+      {
+        "file": "tools/ai-proxy.php",
+        "kind": "tailnet name",
+        "count": 1,
+        "reason": "An invented tailnet name, no real network"
+      },
+      {
+        "file": "tools/elrs_bridge.py",
+        "kind": "private network address",
+        "count": 1,
+        "reason": "The fixed address every ELRS module gives itself"
+      },
+      {
+        "file": "tools/i18n/keep-english.txt",
+        "kind": "tailnet name",
+        "count": 1,
+        "reason": "An invented tailnet name, no real network"
+      },
+      {
+        "file": "e2e/racing.e2e.ts",
+        "kind": "real place",
+        "count": 1,
+        "reason": "A point in the open sea, invented for the test"
+      },
+      {
+        "file": "src/app/core/geo.spec.ts",
+        "kind": "real place",
+        "count": 1,
+        "reason": "The Sydney Opera House, a landmark"
+      },
+      {
+        "file": "tools/examples/data/chiari-e-forti.water.overpass.json",
+        "kind": "real place",
+        "count": 514,
+        "reason": "Rivers and canals from OpenStreetMap around the public example site"
+      }
+    ]
   }
 }

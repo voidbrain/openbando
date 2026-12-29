@@ -155,3 +155,72 @@ test('the area frame is never cut by the map edge; zooming in refines it, nothin
   await expect.poll(inside).toBe(true);
   expect((await readout.textContent())!.split('·')[0]).toBe(size!.split('·')[0]);
 });
+
+/** A hidden bando shows "no map · place hidden", disables Area mode, and requests no map tiles. */
+test('A hidden bando shows no map controls and requests no map tiles', async ({ page }) => {
+  const tileRequests: string[] = [];
+  await page.route(/tile\.openstreetmap\.org|arcgisonline\.com/, (route) => {
+    tileRequests.push(route.request().url());
+    return route.abort();
+  });
+  await page.addInitScript(() => localStorage.setItem('openbando-welcome', JSON.stringify({ completed: true })));
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  await page.locator('app-welcome-panel footer .primary').click();
+  const studio = page.locator('app-studio-panel');
+  const fixture = {
+    version: 1,
+    id: 'hidden-no-map',
+    name: 'Hidden shed',
+    privacy: 'hidden',
+    createdAt: 0,
+    origin: { lat: 0, lon: 0 },
+    bearingDeg: 0,
+    genScale: 1,
+    extent: 40,
+    seed: 1,
+    droneStart: { x: -12, z: 0 },
+    calibCorners: { p1: { x: -20, z: -20 }, p2: { x: 20, z: 20 } },
+    trees: [],
+    pads: [],
+    buildings: [
+      {
+        id: 'b',
+        name: 'Shed',
+        pos: { x: 0, z: 0 },
+        rotDeg: 0,
+        length: 10,
+        width: 8,
+        levels: [
+          {
+            baseY: 0,
+            height: 4,
+            sides: { n: true, s: true, e: true, w: true },
+            doors: {},
+            partitions: [],
+            roof: 'flat',
+            roofRise: 0,
+          },
+        ],
+      },
+    ],
+  };
+  await studio
+    .locator('input[type=file]')
+    .first()
+    .setInputFiles({
+      name: 'hidden-shed.json',
+      mimeType: 'application/json',
+      buffer: Buffer.from(JSON.stringify(fixture)),
+    });
+  await studio
+    .locator('.card:not(.ex)')
+    .filter({ hasText: fixture.name })
+    .getByRole('button', { name: 'Edit', exact: true })
+    .click();
+  await expect(studio.getByText('no map · place hidden')).toBeVisible();
+  await expect(studio.getByRole('button', { name: '1 · Area' })).toBeDisabled();
+  await expect(studio.getByLabel('Map opacity')).toHaveCount(0);
+  await expect(studio.locator('[data-pk="building:b"]')).toBeVisible();
+  expect(tileRequests).toEqual([]);
+});

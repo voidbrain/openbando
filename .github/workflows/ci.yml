@@ -97,6 +97,17 @@ jobs:
       - name: Safety rules in AGENTS, procedures on demand
         run: npm run check:rules
 
+      - name: main and the published versions are protected
+        run: npm run check:switches
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+      - name: No secret, personal data or real place in a tracked file
+        run: npm run check:private
+
+      - name: No export or file that nothing uses
+        run: npm run check:unused
+
       - name: Source sizes (a file over the budget only gets shorter)
         run: npm run check:source-sizes
       - name: Rule load budgets (warnings only)
@@ -209,10 +220,19 @@ jobs:
         run: npm run check:freshness -- --github
 
       - name: Shared surface text contrast
-        run: node --test tools/check-css-vars.test.mjs && npm run check:contrast
+        run: node --test tools/check-css-vars.test.mjs tools/check-contrast.test.mjs && npm run check:contrast
+
+      - name: The design system names every colour and editor tool
+        run: npm run check:tokens
 
       - name: AGENTS conventions and unused exports
         run: npm run check:conventions
+
+      - name: Source rules of this project
+        run: node --test tools/check-source-rules.test.mjs && npm run check:source-rules
+
+      - name: Content rules (examples, private places, pictures, audit reports, generated pages)
+        run: node --test tools/check-content.test.mjs tools/rules-proof.test.mjs && npm run check:content
 
       - name: Type check
         if: steps.plan.outputs.records_only != 'true'
