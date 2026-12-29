@@ -17,6 +17,15 @@
     "owner-check"
   ],
   "privacy": "The owner's reply is recorded without coordinates, addresses or private flight data",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "text": "Landed in a merge train",
+      "pr": 395,
+      "train": 397,
+      "commit": "6b34a69806e95ea556fc97d13c301da3f69afe7d"
+    }
+  ],
   "validation": [
     "The owner's dated reply in the record"
   ],
