@@ -9,6 +9,13 @@ test('the showcase link plays to the end', async ({ page }) => {
   const bar = page.locator('app-tour-overlay .bar');
   await expect(bar).toBeVisible({ timeout: 20_000 });
   await expect(bar).toContainText('Welcome'); // persistent tour title; the opening caption is intentionally brief
+  await expect(page.locator('html')).toHaveAttribute('lang', 'it');
+  await expect(bar.locator('.head b')).toHaveText('Welcome');
+  await expect(bar.locator('.head b')).toHaveAttribute('translate', 'no');
+  await expect(bar).toContainText('Avanti ›');
+  const watch = page.locator('app-welcome-panel [data-tour="welcome-tour"]');
+  await expect(watch).toHaveText('▶ Guarda Welcome');
+  await expect(watch.locator('span[translate="no"]')).toHaveText('Welcome');
   await expect(bar).toBeHidden({ timeout: 300_000 });
   const shown = await page
     .locator('app-panel:not([hidden])')

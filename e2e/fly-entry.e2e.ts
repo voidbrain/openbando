@@ -5,6 +5,8 @@ test('returning pilots open bandos, Fly opens telemetry, and Views can close and
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
   await expect(page.locator('app-welcome-panel [data-tour="welcome-tour"]')).not.toHaveClass(/primary/);
+  await expect(page.locator('app-welcome-panel app-mascot')).toBeVisible();
+  await expect(page.locator('app-welcome-panel app-mascot button')).toHaveCount(0);
   await page.locator('app-welcome-panel footer .primary').click();
   const studio = page.locator('app-studio-panel');
   const fixture = {
@@ -39,6 +41,11 @@ test('returning pilots open bandos, Fly opens telemetry, and Views can close and
     await expect(page.locator(`app-panel[data-id="${id}"]`)).toBeVisible();
   }
   await expect(page.locator('app-panel[data-id="live"]')).toBeHidden();
+  await expect(page.locator('app-mascot:visible')).toHaveCount(0);
+  const strayMascots = await page
+    .locator('app-mascot')
+    .evaluateAll((els) => els.filter((el) => !el.closest('app-welcome-panel')).length);
+  expect(strayMascots).toBe(0);
   await expect
     .poll(async () => {
       const video = await page.locator('app-panel[data-id="video"]').boundingBox();

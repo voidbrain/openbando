@@ -162,6 +162,11 @@ const TOOLS: LineTool[] = EDITOR_LINE_TOOLS.map((id) => CASES[id]).filter((t): t
 const preview = (page: Page, t: LineTool): Locator =>
   plan(page).locator(`[pointer-events="none"][stroke="${t.color}"]:is(line, polyline, polygon)`);
 const made = (page: Page, t: LineTool): Locator => plan(page).locator(`[data-pk^="${t.made}:"]`);
+const undoButton = (page: Page): Locator => editor(page).locator('> .bar').getByTitle('Undo (Ctrl+Z)', { exact: true });
+const groundSelect = (page: Page): Locator =>
+  editor(page)
+    .locator('> .bar label', { hasText: /^\s*ground\b/ })
+    .locator('select');
 
 async function start(page: Page, t: LineTool): Promise<void> {
   await openEditor(page);
@@ -188,6 +193,11 @@ for (const t of TOOLS) {
     await expect(made(page, t)).toHaveCount(1);
     await expect(preview(page, t)).toHaveCount(0);
     expect(await width(made(page, t))).toBeGreaterThan((b.x - a.x) * 0.9);
+    if (t.id === 'water' || t.id === 'tunnel') await expect(groundSelect(page)).toBeVisible();
+    await undoButton(page).click();
+    await expect(made(page, t)).toHaveCount(0);
+    await expect(undoButton(page)).toBeDisabled();
+    if (t.id === 'water' || t.id === 'tunnel') await expect(groundSelect(page)).toHaveCount(0);
   });
 
   test(`${t.name} draws by two clicks with a live preview`, async ({ page }) => {
@@ -212,6 +222,9 @@ for (const t of TOOLS) {
     await page.mouse.move(c.x, c.y, { steps: 4 });
     await expect(preview(page, t)).toHaveCount(0);
     await expect(made(page, t)).toHaveCount(1);
+    await undoButton(page).click();
+    await expect(made(page, t)).toHaveCount(0);
+    await expect(undoButton(page)).toBeDisabled();
   });
 }
 
@@ -317,4 +330,9 @@ for (const t of TOOLS.filter((x) => x.id === 'fence' || x.id === 'road'))
     // both are as long as they were drawn: about half the building, which is 20 m wide
     const half = (await building(page)).width / 2;
     for (const i of [0, 1]) expect(await width(made(page, t).nth(i))).toBeGreaterThan(half * 0.7);
+    await undoButton(page).click();
+    await expect(made(page, t)).toHaveCount(1);
+    await undoButton(page).click();
+    await expect(made(page, t)).toHaveCount(0);
+    await expect(undoButton(page)).toBeDisabled();
   });
