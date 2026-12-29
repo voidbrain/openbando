@@ -454,9 +454,9 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0 h | — | — | 🤖 | — | — |
+| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0 h | — | — | — | — | — |
 
-💻 **→** Next: B-073-T01 — Space presses a focused button (Implemented; verification pending).
+💻 **→** Next: all steps closed; verify and close the record.
 
 | | |
 |---|---|
@@ -466,10 +466,17 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 **Steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
-|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="b-073-t01"></a>B-073-T01 — Space presses a focused button | 0.5 h | 0 h | 0 h | Implemented; verification pending | flying | PR #361 recorded; PR #383 first repair, by a queue job; replaced by the PR that adds the click and tap case; PR #391 recorded |
-| 🟢 Small | **Total** | 0.5 h | 0 h (0 of 1 steps recorded) | 0 h | 0 of 1 completed | | |
+| Effort | Step | Estimate | Actual | Remaining | Status | PRs |
+|---|---|---|---|---|---|---|
+| — | **Total** | 0.5 h | 0 h (0 of 1 steps recorded) | 0 h | 1 of 1 completed | |
+
+<details><summary>Done steps (1)</summary>
+
+| Effort | Step | Estimate | Actual | Status | PRs |
+|---|---|---|---|---|---|
+| — | <a id="b-073-t01"></a>B-073-T01 — Space presses a focused button | 0.5 h | 0 h | Completed | PR #361 recorded; PR #383 first repair, by a queue job; replaced by the PR that adds the click and tap case; PR #391 recorded; PR #407 derived closing 2026-12-29 |
+
+</details>
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -478,7 +485,7 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: B-073-T01: PR #361 recorded; PR #383 first repair, by a queue job; replaced by the PR that adds the click and tap case; PR #391 recorded. — |
+| PR / evidence | Steps: B-073-T01: PR #361 recorded; PR #383 first repair, by a queue job; replaced by the PR that adds the click and tap case; PR #391 recorded; PR #407 derived closing 2026-12-29. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-22 |
@@ -762,9 +769,9 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0 h | — | — | 🤖 | — | — |
+| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0 h | — | — | — | — | — |
 
-💻 **→** Next: B-083-T01 — The assistant sends the bando's name, which can be its address, to the AI server (Implemented; verification pending).
+💻 **→** Next: all steps closed; verify and close the record.
 
 | | |
 |---|---|
@@ -774,10 +781,17 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 **Steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
-|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="b-083-t01"></a>B-083-T01 — The assistant sends the bando's name, which can be its address, to the AI server | — | 0 h | 0 h | Implemented; verification pending | editor | PR #400 opened by NERV from coding/b-083-t01-a951e6ee |
-| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0 h | 0 of 1 completed | | |
+| Effort | Step | Estimate | Actual | Remaining | Status | PRs |
+|---|---|---|---|---|---|---|
+| — | **Total** | — | 0 h (0 of 1 steps recorded) | 0 h | 1 of 1 completed | |
+
+<details><summary>Done steps (1)</summary>
+
+| Effort | Step | Estimate | Actual | Status | PRs |
+|---|---|---|---|---|---|
+| — | <a id="b-083-t01"></a>B-083-T01 — The assistant sends the bando's name, which can be its address, to the AI server | — | 0 h | Completed | PR #400 opened by NERV from coding/b-083-t01-a951e6ee; PR #407 derived closing 2026-12-29 |
+
+</details>
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -786,7 +800,7 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: B-083-T01: PR #400 opened by NERV from coding/b-083-t01-a951e6ee. — |
+| PR / evidence | Steps: B-083-T01: PR #400 opened by NERV from coding/b-083-t01-a951e6ee; PR #407 derived closing 2026-12-29. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-28 |
@@ -879,6 +893,54 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 ---
 
+### <a id="b-087"></a>[🐞 B-087](#top)
+
+**A bando file with a malformed part is accepted and then cannot be drawn**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0 h | — | — | — | — | — |
+
+💻 **→** Next: all steps closed; verify and close the record.
+
+| | |
+|---|---|
+| **Issue** | sanitizeSpec (core/site-spec.ts) checks basements, structures, terrain and layers of an imported file, but takes building floors, free-standing walls and pads as they are. A file with a malformed one is imported and saved, and then building its 3D model throws each time it is opened. |
+| **Reproduce** | Checked 2026-12-28 with sanitizeSpec and buildSiteFromSpec: a building without levels, an inner wall written as { a, c }, a wall without its ends and a pad that is null are each accepted, and the model then throws a TypeError. e2e/press-after-pick.e2e.ts uses the inner wall case on purpose. |
+| **Check** | Each of the four files is either refused with the message for an invalid file or opens without its malformed part, with a test per case that fails before the fix; every example and an exported bando still import unchanged. |
+
+**Steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | PRs |
+|---|---|---|---|---|---|---|
+| — | **Total** | — | 0 h (0 of 1 steps recorded) | 0 h | 1 of 1 completed | |
+
+<details><summary>Done steps (1)</summary>
+
+| Effort | Step | Estimate | Actual | Status | PRs |
+|---|---|---|---|---|---|
+| — | <a id="b-087-t01"></a>B-087-T01 — Check floors, walls and pads of an imported bando file | — | 0 h | Completed | PR #392 recorded; PR #401 opened by NERV from coding/b-087-t01-b43aec23; PR #407 derived closing 2026-12-29 |
+
+</details>
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/B-087.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: B-087-T01: PR #392 recorded; PR #401 opened by NERV from coding/b-087-t01-b43aec23; PR #407 derived closing 2026-12-29. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-28 |
+| Verification | Pending |
+| Reviewed | 2026-12-28 |
+
+</details>
+
+---
+
 ### <a id="b-082"></a>[🐞 B-082](#top)
 
 **The AI proxy's limits have no test and are not complete**
@@ -910,47 +972,6 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 | Field | Value |
 |---|---|
 | PR / evidence | Steps: B-082-T01: PR #398 tests first, then the repair. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-12-28 |
-| Verification | Pending |
-| Reviewed | 2026-12-28 |
-
-</details>
-
----
-
-### <a id="b-087"></a>[🐞 B-087](#top)
-
-**A bando file with a malformed part is accepted and then cannot be drawn**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔹 P3 | 🟡 Medium | 1.5 h | — | — | 🤖 | — | — |
-
-💻 **→** Next: B-087-T01 — Check floors, walls and pads of an imported bando file (Implemented; verification pending).
-
-| | |
-|---|---|
-| **Issue** | sanitizeSpec (core/site-spec.ts) checks basements, structures, terrain and layers of an imported file, but takes building floors, free-standing walls and pads as they are. A file with a malformed one is imported and saved, and then building its 3D model throws each time it is opened. |
-| **Reproduce** | Checked 2026-12-28 with sanitizeSpec and buildSiteFromSpec: a building without levels, an inner wall written as { a, c }, a wall without its ends and a pad that is null are each accepted, and the model then throws a TypeError. e2e/press-after-pick.e2e.ts uses the inner wall case on purpose. |
-| **Check** | Each of the four files is either refused with the message for an invalid file or opens without its malformed part, with a test per case that fails before the fix; every example and an exported bando still import unchanged. |
-
-**Steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
-|---|---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="b-087-t01"></a>B-087-T01 — Check floors, walls and pads of an imported bando file | — | 0 h | 1.5 h | Implemented; verification pending | editor | PR #392 recorded; PR #401 opened by NERV from coding/b-087-t01-b43aec23 |
-| 🟡 Medium | **Total** | — | 0 h (0 of 1 steps recorded) | 1.5 h | 0 of 1 completed | | |
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/B-087.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: B-087-T01: PR #392 recorded; PR #401 opened by NERV from coding/b-087-t01-b43aec23. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-28 |
@@ -1059,9 +1080,9 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔶 P2 | 🟢 Small | 0.5 h | `bricks:F-062-T01` | — | 🤖 | — | — |
+| 🟡 Implemented | 🔶 P2 | 🟢 Small | 0 h | — | — | — | — | — |
 
-💻 **→** Next: F-065-T02 — Point conventions.uiRoles at Bricks' role map and write the first docs/ui-baseline.json (Implemented; verification pending).
+💻 **→** Next: all steps closed; verify and close the record.
 
 | | |
 |---|---|
@@ -1071,16 +1092,16 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 **Feature steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
-|---|---|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-065-t02"></a>F-065-T02 — Point conventions.uiRoles at Bricks' role map and write the first docs/ui-baseline.json | — | 0 h | 0.5 h | Implemented; verification pending | `bricks:F-062-T01` | — | maintenance | PR #328 Harness v14.1.0 reconcile; PR #382 recorded; PR #396 recorded |
-| 🟢 Small | **Total** | — | 0 h (0 of 2 steps recorded) | 0.5 h | 1 of 2 completed | | | | |
+| Effort | Step | Estimate | Actual | Remaining | Status | PRs |
+|---|---|---|---|---|---|---|
+| — | **Total** | — | 0 h (0 of 2 steps recorded) | 0 h | 2 of 2 completed | |
 
-<details><summary>Done steps (1)</summary>
+<details><summary>Done steps (2)</summary>
 
 | Effort | Step | Estimate | Actual | Status | PRs |
 |---|---|---|---|---|---|
 | — | <a id="f-065-t01"></a>F-065-T01 — Copy the changed files from v14.1.0, carry the adapted diffs, move the stamp | — | 0 h | Completed | PR #328 Harness v14.1.0 reconcile |
+| — | <a id="f-065-t02"></a>F-065-T02 — Point conventions.uiRoles at Bricks' role map and write the first docs/ui-baseline.json | — | 0 h | Completed | PR #328 Harness v14.1.0 reconcile; PR #382 recorded; PR #396 recorded; PR #407 derived closing 2026-12-29 |
 
 </details>
 
@@ -1091,7 +1112,7 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-065-T01: PR #328 Harness v14.1.0 reconcile · F-065-T02: PR #328 Harness v14.1.0 reconcile; PR #382 recorded; PR #396 recorded. — |
+| PR / evidence | Steps: F-065-T01: PR #328 Harness v14.1.0 reconcile · F-065-T02: PR #328 Harness v14.1.0 reconcile; PR #382 recorded; PR #396 recorded; PR #407 derived closing 2026-12-29. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-14 |
