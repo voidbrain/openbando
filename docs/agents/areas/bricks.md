@@ -9,7 +9,10 @@ The Bricks column was read on 2026-12-22 from Bricks' `main` at release 0.40.0: 
 ```bash
 node tools/bricks-counts.mjs           # every count below
 node tools/bricks-counts.mjs --files   # and the files behind each
+node tools/bricks-counts.mjs --check   # buttons and inputs against docs/controls-baseline.json
 ```
+
+`check:conventions` runs `--check` in CI (F-058-T02): Bricks' role map lists no button and no input, so `docs/ui-baseline.json` does not hold them. Their counts may only go down; a change that moves one to Bricks lowers `docs/controls-baseline.json` in the same PR. The check compares with the file in the branch, so the review refuses a PR that raises it.
 
 Counted 2026-12-22 in the source of `src/app`, tests excluded: a part written once in a loop counts once. A change that moves a part runs the command again and updates its row.
 

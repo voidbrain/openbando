@@ -209,7 +209,7 @@ jobs:
         run: node --test tools/check-css-vars.test.mjs && npm run check:contrast
 
       - name: AGENTS conventions and unused exports
-        run: npm run check:conventions
+        run: node --test tools/bricks-counts.test.mjs && npm run check:conventions
 
       - name: Type check
         if: steps.plan.outputs.records_only != 'true'
