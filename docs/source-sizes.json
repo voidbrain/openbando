@@ -1,0 +1,16 @@
+{
+  "e2e/editor-regressions.e2e.ts": 825,
+  "src/app/core/ai-commands.ts": 712,
+  "src/app/core/basement.spec.ts": 1102,
+  "src/app/core/basement.ts": 704,
+  "src/app/core/site-spec.ts": 760,
+  "src/app/i18n/it.ts": 1691,
+  "src/app/services/geo.service.ts": 624,
+  "src/app/services/scene.service.ts": 668,
+  "src/app/services/site.service.ts": 715,
+  "src/app/services/tour.service.ts": 946,
+  "src/app/three/site-model.spec.ts": 911,
+  "src/app/three/site-model.ts": 1948,
+  "src/app/ui/studio/bando-editor.html": 3246,
+  "src/app/ui/studio/bando-editor.ts": 4294
+}

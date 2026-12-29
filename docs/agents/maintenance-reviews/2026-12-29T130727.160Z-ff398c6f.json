@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "reviewed": "2026-12-29T13:07:27.160Z",
+  "inputs": {
+    "AGENTS.md": "2e9e1d6217f06d7425df86e2425d927cfe21172dace1638d8bc32ccf9639bd02",
+    "docs/agents/audit-outputs.md": "99a0fa091ab26db1ae3613a7a1f9e015b6009a01eb72b12a8ba896c91e452105",
+    "docs/agents/audit.md": "60f2dbbe1b26a516a81fb26b81494ee78b2bd00fcfdda408d39636d161775f10",
+    "docs/agents/maintenance.md": "d1b5356ce8c755179b6f9b0c683f207cd66a18df02923750ee1fededf4cf8597",
+    "docs/agents/session-start.md": "f827adfd5f8414b3e0f0bf0bccee35235bb13190101fdbb3482402947d9f48da",
+    "tools/check-audits.mjs": "52ce43128c845bab9a3440b957b7a6b0e0b8cb6ca6226039d50f7136ea8b7601",
+    "tools/check-freshness.mjs": "553cd88814c98a6db8bd9a75f17317a3b3390b0a645d2ad15cd846c38d7552c7",
+    "tools/check-rules.mjs": "faf4bbc6aa0afac5afc944f97ae08cf553b8ed409f0c28ed76bb94693a37bb1e",
+    "tools/coverage-table.mjs": "7b96337cf161764c58a386404b463c5eb0983101a532538736440e9f04d9952b",
+    "tools/maintenance.mjs": "a2cc3448afda85870945d725d2ee93f01e1f711e59ba43beaa3aa20e4fd10fe4",
+    "tools/work-items.mjs": "fde8effd61f416db94ec53d5be17e91aae752d8c044a853914d3f887856f03b7"
+  },
+  "measurements": {
+    "samples": 5,
+    "latestAt": "2026-12-29T13:07:11.341Z",
+    "operations": {
+      "adoption": {
+        "samples": 0,
+        "durationMs": {
+          "observed": 0,
+          "missing": 0,
+          "median": null
+        },
+        "conflicts": {
+          "observed": 0,
+          "missing": 0,
+          "median": null
+        },
+        "unnecessaryPrompts": {
+          "observed": 0,
+          "missing": 0,
+          "median": null
+        },
+        "repeatedContextLoads": {
+          "observed": 0,
+          "missing": 0,
+          "median": null
+        }
+      },
+      "reconciliation": {
+        "samples": 5,
+        "durationMs": {
+          "observed": 5,
+          "missing": 0,
+          "median": 283478
+        },
+        "conflicts": {
+          "observed": 4,
+          "missing": 1,
+          "median": 1.5
+        },
+        "unnecessaryPrompts": {
+          "observed": 3,
+          "missing": 2,
+          "median": 0
+        },
+        "repeatedContextLoads": {
+          "observed": 2,
+          "missing": 3,
+          "median": 0
+        }
+      }
+    }
+  },
+  "outcomes": [
+    {
+      "kind": "rule",
+      "disposition": "implemented",
+      "target": "docs/rules-enforced.json",
+      "evidence": "Harness 15.0.0 (project-harness F-173): every written rule has its answer now, a check, a person or an open step; npm run check:rules passes and CI runs it"
+    },
+    {
+      "kind": "tool",
+      "disposition": "implemented",
+      "target": ".harness.json",
+      "evidence": "Harness 15.0.0: the checks that were switched off here are on, or name the open step that switches them on; the copied files match v15.0.0 byte for byte"
+    }
+  ]
+}

@@ -3,7 +3,7 @@
     "path": "../project-harness",
     "repo": "https://github.com/voidbrain/project-harness"
   },
-  "version": "14.14.0",
+  "version": "15.0.0",
   "stacks": [
     "core",
     "angular"
@@ -82,7 +82,18 @@
     "docs/agents/parallel-work-tasks.md": "core/docs/agents/parallel-work-tasks.md",
     "tools/passed-tree.mjs": "core/tools/passed-tree.mjs",
     "docs/agents/verification-groups.md": "core/docs/agents/verification-groups.md",
-    "docs/agents/verification-main.md": "core/docs/agents/verification-main.md"
+    "docs/agents/verification-main.md": "core/docs/agents/verification-main.md",
+    "tools/ci-commands.mjs": "core/tools/ci-commands.mjs",
+    "tools/check-private.mjs": "core/tools/check-private.mjs",
+    "tools/rules-enforced.json": "core/tools/rules-enforced.json",
+    "tools/harness-files.json": "core/tools/harness-files.json",
+    "tools/convention-imports.mjs": "angular/tools/convention-imports.mjs",
+    "tools/work-usage.mjs": "core/tools/work-usage.mjs",
+    "docs/agents/work-usage.md": "core/docs/agents/work-usage.md",
+    "tools/usage-launch.mjs": "core/tools/usage-launch.mjs",
+    "docs/agents/work-usage-sources.md": "core/docs/agents/work-usage-sources.md",
+    "docs/agents/work-usage-effectiveness.md": "core/docs/agents/work-usage-effectiveness.md",
+    "docs/agents/work-usage-launch.md": "core/docs/agents/work-usage-launch.md"
   },
   "forked": {},
   "adapted": {
@@ -126,7 +137,12 @@
   },
   "conventions": {
     "uiRoles": "node_modules/@voidbrain/bricks/ui-roles.json",
-    "uiReconciled": { "version": "14.14.0", "total": 28 },
+    "uiReconciled": {
+      "version": "15.0.0",
+      "total": 984,
+      "previous": 28,
+      "reason": "The check of 15.0.0 also counts looks, texts and plain page elements, which the one before did not; nothing was built by hand since. What stands is listed in docs/ui-baseline.json and can only become fewer"
+    },
     "pureDirs": [
       [
         "src/app/core/",
@@ -622,7 +638,8 @@
   },
   "audit": {
     "days": 7,
-    "enforce": true
+    "enforce": true,
+    "dependencies": "enforce"
   },
   "rules": {
     "agents": "AGENTS.md",
@@ -681,5 +698,15 @@
       "docs/BACKLOG.md"
     ],
     "notRecords": []
+  },
+  "mainWorkflows": [
+    "backlog-views.yml",
+    "ci.yml",
+    "deploy-gh-pages.yml",
+    "maintenance.yml"
+  ],
+  "sourceSize": {
+    "maxLines": 600,
+    "exclude": []
   }
 }
