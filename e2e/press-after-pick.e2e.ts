@@ -134,11 +134,8 @@ test('typing and ticking still work when the editor cannot be drawn, and the err
   page.on('console', (m) => {
     if (m.type() === 'error') logged.push(m.text());
   });
-  // an inner wall written as { a, c } instead of a pair of points: the app opens the file, drawing it throws
-  const [building] = yard.buildings;
-  const partitions = [{ a: { x: 2, z: 2 }, c: { x: 6, z: 2 } }];
-  const levels = building!.levels.map((l) => ({ ...l, partitions }));
-  await openEditor(page, { ...yard, buildings: [{ ...building!, levels }] });
+  // a tree that is null (import does not check trees): the app opens the file, drawing it throws
+  await openEditor(page, { ...yard, trees: [null] });
   const name = page.locator('[data-tour="inspector"]').getByLabel('name', { exact: true });
   await name.press('End');
   logged.length = 0;
