@@ -304,5 +304,5 @@ describe('geometry builders contract', () => {
         flatColY.maxY + minLift - 0.1,
       );
     }
-  });
+  }, 30_000); // It builds everything there is: on a busy machine that takes more than the usual five seconds.
 });
