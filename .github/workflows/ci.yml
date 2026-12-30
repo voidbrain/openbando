@@ -228,6 +228,9 @@ jobs:
       - name: AGENTS conventions and unused exports
         run: npm run check:conventions
 
+      - name: Count of hand-built buttons and inputs, its tests
+        run: node --test tools/bricks-counts.test.mjs
+
       - name: Source rules of this project
         run: node --test tools/check-source-rules.test.mjs && npm run check:source-rules
 
