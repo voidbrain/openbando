@@ -97,54 +97,6 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 ---
 
-### <a id="b-080"></a>[🐞 B-080](#top)
-
-**Agent rules describe the project as it is on main**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔶 P2 | 🟢 Small | 0 h | — | — | — | — | — |
-
-💻 **→** Next: all steps closed; verify and close the record.
-
-| | |
-|---|---|
-| **Issue** | The harness notes say coverage only warns, but CI enforces it; the future notes list rounded exports, an option that is gone; three rules are written twice. |
-| **Reproduce** | Read the lines named in the Issue at the commit before this fix, against the files, scripts, records and GitHub settings they describe (prompt audit, 2026-12-23). |
-| **Check** | Both lines match .harness.json and src/app/core/site-spec.ts; each of the three rules stands once. |
-
-**Steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | PRs |
-|---|---|---|---|---|---|---|
-| — | **Total** | — | 0 h (0 of 1 steps recorded) | 0 h | 1 of 1 completed | |
-
-<details><summary>Done steps (1)</summary>
-
-| Effort | Step | Estimate | Actual | Status | PRs |
-|---|---|---|---|---|---|
-| — | <a id="b-080-t01"></a>B-080-T01 — Agent rules describe the project as it is on main | — | 0 h | Completed | PR #371 recorded |
-
-</details>
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/B-080.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: B-080-T01: PR #371 recorded. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-12-23 |
-| Verification | Pending |
-| Reviewed | 2026-12-23 |
-
-</details>
-
----
-
 ### <a id="b-017"></a>[🐞 B-017](#top)
 
 **Villetta replay misalignment with video**
@@ -276,9 +228,9 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0 h | — | — | — | — | — |
+| 🔴 Open | 🔹 P3 | 🟢 Small | 0.5 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: all steps closed; verify and close the record.
+💻 **→** Next: B-061-T02 — The ground-plane point has one type: Vec2 of site-spec.ts and Pt of footprint.ts (Planned).
 
 | | |
 |---|---|
@@ -288,9 +240,10 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 **Steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | PRs |
-|---|---|---|---|---|---|---|
-| — | **Total** | 1 h | 0 h (0 of 1 steps recorded) | 0 h | 1 of 1 completed | |
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="b-061-t02"></a>B-061-T02 — The ground-plane point has one type: Vec2 of site-spec.ts and Pt of footprint.ts | — | 0 h | 0.5 h | Planned | editor | PR #414 recorded |
+| 🟢 Small | **Total** | 1 h (1 of 2 steps) | 0 h (0 of 2 steps recorded) | 0.5 h | 1 of 2 completed | | |
 
 <details><summary>Done steps (1)</summary>
 
@@ -307,7 +260,7 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: B-061-T01: PR #344 opened by NERV; PR #354 derived closing 2026-12-22. — |
+| PR / evidence | Steps: B-061-T01: PR #344 opened by NERV; PR #354 derived closing 2026-12-22 · B-061-T02: PR #414 recorded. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-10 |
@@ -359,150 +312,6 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 ---
 
-### <a id="b-068"></a>[🐞 B-068](#top)
-
-**The map-data proxy keeps every area asked for on disk and lets anyone without an Origin use it**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0 h | — | — | — | — | — |
-
-💻 **→** Next: all steps closed; verify and close the record.
-
-| | |
-|---|---|
-| **Issue** | tools/overpass-proxy.php caches each answer under overpass-cache and never deletes one (an old file is only not served as fresh). Each file covers an area a pilot framed, so the host gathers the places. A request with no Origin header passes the site check and nothing limits its rate, so anyone can fill the disk or spend the host's allowance at Overpass. tools/ai-proxy.php has a token and a limit; this one has neither. Whether a copy is deployed is not known |
-| **Reproduce** | Read tools/overpass-proxy.php: the Origin test applies only when the header is set; no unlink and no counter in the file (static reading 2026-12-22, not run) |
-| **Check** | Expired cache files are deleted, the cache has a size limit, requests are limited per address like ai-proxy.php, the cache folder is not served by the web server, and the header comment says what the host stores |
-
-**Steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | PRs |
-|---|---|---|---|---|---|---|
-| — | **Total** | — | 0 h (0 of 1 steps recorded) | 0 h | 1 of 1 completed | |
-
-<details><summary>Done steps (1)</summary>
-
-| Effort | Step | Estimate | Actual | Status | PRs |
-|---|---|---|---|---|---|
-| — | <a id="b-068-t01"></a>B-068-T01 — Expire the cache, cap it and limit requests in the map-data proxy | — | 0 h | Completed | PR #350 recorded; PR #378 implemented; PR #381 recorded |
-
-</details>
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/B-068.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: B-068-T01: PR #350 recorded; PR #378 implemented; PR #381 recorded. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-12-22 |
-| Verification | Pending |
-| Reviewed | 2026-12-22 |
-
-</details>
-
----
-
-### <a id="b-073"></a>[🐞 B-073](#top)
-
-**Space does nothing on a focused button**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0 h | — | — | — | — | — |
-
-💻 **→** Next: all steps closed; verify and close the record.
-
-| | |
-|---|---|
-| **Issue** | RadioService prevents the default of every Space keydown outside a text field, because Space is the simulator's throttle, so Space does not press a focused button anywhere in the app. Keyboard users expect it to (WCAG 2.1.1; Enter works) |
-| **Reproduce** | Move the focus to any button with Tab and press Space: nothing happens (review of #361, 2026-12-22) |
-| **Check** | Space presses a focused button, and still raises the throttle when no button has the focus |
-
-**Steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | PRs |
-|---|---|---|---|---|---|---|
-| — | **Total** | 0.5 h | 0 h (0 of 1 steps recorded) | 0 h | 1 of 1 completed | |
-
-<details><summary>Done steps (1)</summary>
-
-| Effort | Step | Estimate | Actual | Status | PRs |
-|---|---|---|---|---|---|
-| — | <a id="b-073-t01"></a>B-073-T01 — Space presses a focused button | 0.5 h | 0 h | Completed | PR #361 recorded; PR #383 first repair, by a queue job; replaced by the PR that adds the click and tap case; PR #391 recorded; PR #407 derived closing 2026-12-29 |
-
-</details>
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/B-073.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: B-073-T01: PR #361 recorded; PR #383 first repair, by a queue job; replaced by the PR that adds the click and tap case; PR #391 recorded; PR #407 derived closing 2026-12-29. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-12-22 |
-| Verification | Pending |
-| Reviewed | 2026-12-22 |
-
-</details>
-
----
-
-### <a id="b-075"></a>[🐞 B-075](#top)
-
-**The basement browser test sometimes finds no debug readout**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0 h | — | — | — | — | — |
-
-💻 **→** Next: all steps closed; verify and close the record.
-
-| | |
-|---|---|
-| **Issue** | The browser test for the basement controls fails now and then: after a click on the floor with Debug coordinates on, the readout never appears. Seen on a loaded Mac only. The editor loses the click (see Notes) |
-| **Reproduce** | Run e2e/editor-regressions.e2e.ts with -g basement.controls --repeat-each=3: on 2026-12-22 one run in three failed at line 162 with main's code (bcb9e0a) and one in three with F-042-T01's change; the machine's load was above 50 |
-| **Check** | The cause is named, and the test passes 10 times in a row with its assertions and timeouts unchanged |
-
-**Steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | PRs |
-|---|---|---|---|---|---|---|
-| — | **Total** | 0.5 h | 0 h (0 of 1 steps recorded) | 0 h | 1 of 1 completed | |
-
-<details><summary>Done steps (1)</summary>
-
-| Effort | Step | Estimate | Actual | Status | PRs |
-|---|---|---|---|---|---|
-| — | <a id="b-075-t01"></a>B-075-T01 — Find why the debug readout is missing after a floor click | 0.5 h | 0 h | Completed | PR #363 recorded; PR #375 recorded |
-
-</details>
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/B-075.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: B-075-T01: PR #363 recorded; PR #375 recorded. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-12-22 |
-| Verification | Pending |
-| Reviewed | 2026-12-22 |
-
-</details>
-
----
-
 ### <a id="b-076"></a>[🐞 B-076](#top)
 
 **Six design tokens are used but never declared, so their styles have no effect**
@@ -534,102 +343,6 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 | Field | Value |
 |---|---|
 | PR / evidence | Steps: B-076-T01: PR #362 recorded; PR #389 opened by NERV from coding/b-076-t01-13d75230; PR #395 recorded; PR #413 read on main. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-12-22 |
-| Verification | Pending |
-| Reviewed | 2026-12-22 |
-
-</details>
-
----
-
-### <a id="b-077"></a>[🐞 B-077](#top)
-
-**The browser test for a column's right-click menu clicks before the 3D view has recentred**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0 h | — | — | — | — | — |
-
-💻 **→** Next: all steps closed; verify and close the record.
-
-| | |
-|---|---|
-| **Issue** | e2e/context-menu-3d.e2e.ts, the column case: after the roof is clicked the 3D view recentres on the building in the next frame, and the other column is at the test's point only in that view. A fast run right-clicks in the old picture, where that point is the building's floor, and gets the building's menu. The app acts on what it shows; the test is at fault |
-| **Reproduce** | npx playwright test context-menu-3d -g 'on a column' --repeat-each=15, one worker: on 2026-12-22 every one of 11 runs with main's code failed at the second 'Column' (Received: Shed). CI passed |
-| **Check** | The case passes 20 times in a row, alone and under load, with its assertions and timeouts unchanged |
-
-**Steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | PRs |
-|---|---|---|---|---|---|---|
-| — | **Total** | 0.5 h | 0 h (0 of 1 steps recorded) | 0 h | 1 of 1 completed | |
-
-<details><summary>Done steps (1)</summary>
-
-| Effort | Step | Estimate | Actual | Status | PRs |
-|---|---|---|---|---|---|
-| — | <a id="b-077-t01"></a>B-077-T01 — Let the column case click only in a drawn, recentred view | 0.5 h | 0 h | Completed | PR #375 implemented |
-
-</details>
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/B-077.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: B-077-T01: PR #375 implemented. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-12-22 |
-| Verification | Pending |
-| Reviewed | 2026-12-22 |
-
-</details>
-
----
-
-### <a id="b-078"></a>[🐞 B-078](#top)
-
-**The assistant cuts the height of a structure to 6 metres**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0 h | — | — | — | — | — |
-
-💻 **→** Next: all steps closed; verify and close the record.
-
-| | |
-|---|---|
-| **Issue** | normalizeCommands limits every height to 0.3 to 6 metres, a range for doors and windows, also for add_structure. A pilot who asks the assistant for a silo 12 metres high, or a chimney of 30, gets one of 6 metres, and the reply can still say 12 |
-| **Reproduce** | normalizeCommands([{ op: 'add_structure', structure: 'silo', height: 12 }]) returns height 6 (src/app/core/ai-commands.ts, the list with ['height', 0.3, 6]). Found on 2026-12-22 by the evaluation pack's builder (F-057-T02), which refuses an expected command the app would change |
-| **Check** | A structure gets the height asked for, within a range that fits structures; doors and windows keep theirs; a test covers both |
-
-**Steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | PRs |
-|---|---|---|---|---|---|---|
-| — | **Total** | 0.5 h | 0 h (0 of 1 steps recorded) | 0 h | 1 of 1 completed | |
-
-<details><summary>Done steps (1)</summary>
-
-| Effort | Step | Estimate | Actual | Status | PRs |
-|---|---|---|---|---|---|
-| — | <a id="b-078-t01"></a>B-078-T01 — Give a structure's height its own range | 0.5 h | 0 h | Completed | PR #365 recorded; PR #374 recorded |
-
-</details>
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/B-078.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: B-078-T01: PR #365 recorded; PR #374 recorded. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-22 |
@@ -676,54 +389,6 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 | Opened | 2026-12-23 |
 | Verification | Pending |
 | Reviewed | 2026-12-23 |
-
-</details>
-
----
-
-### <a id="b-083"></a>[🐞 B-083](#top)
-
-**The assistant sends the bando's name, which can be its address, to the AI server**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0 h | — | — | — | — | — |
-
-💻 **→** Next: all steps closed; verify and close the record.
-
-| | |
-|---|---|
-| **Issue** | With the provider Server / home PC, every message carries the bando's name. The name can be the street address or the clicked coordinates (B-065), and a bando's coordinates are the pilot's secret. The model does not need it, and the panel only says that messages and the building list are sent |
-| **Reproduce** | buildContext in src/app/core/ai-prompt.ts starts with the site's name; AiService.send puts it in the system message that serverChat posts. Read on 2026-12-28 |
-| **Check** | A test gives the bando an invented address as its name and finds it in no request to the server; it fails before the fix. The panel's text names what is sent: the messages, and the buildings and structures with their names |
-
-**Steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | PRs |
-|---|---|---|---|---|---|---|
-| — | **Total** | — | 0 h (0 of 1 steps recorded) | 0 h | 1 of 1 completed | |
-
-<details><summary>Done steps (1)</summary>
-
-| Effort | Step | Estimate | Actual | Status | PRs |
-|---|---|---|---|---|---|
-| — | <a id="b-083-t01"></a>B-083-T01 — The assistant sends the bando's name, which can be its address, to the AI server | — | 0 h | Completed | PR #400 opened by NERV from coding/b-083-t01-a951e6ee; PR #407 derived closing 2026-12-29 |
-
-</details>
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/B-083.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: B-083-T01: PR #400 opened by NERV from coding/b-083-t01-a951e6ee; PR #407 derived closing 2026-12-29. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-12-28 |
-| Verification | Pending |
-| Reviewed | 2026-12-28 |
 
 </details>
 
@@ -811,54 +476,6 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 ---
 
-### <a id="b-087"></a>[🐞 B-087](#top)
-
-**A bando file with a malformed part is accepted and then cannot be drawn**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0 h | — | — | — | — | — |
-
-💻 **→** Next: all steps closed; verify and close the record.
-
-| | |
-|---|---|
-| **Issue** | sanitizeSpec (core/site-spec.ts) checks basements, structures, terrain and layers of an imported file, but takes building floors, free-standing walls and pads as they are. A file with a malformed one is imported and saved, and then building its 3D model throws each time it is opened. |
-| **Reproduce** | Checked 2026-12-28 with sanitizeSpec and buildSiteFromSpec: a building without levels, an inner wall written as { a, c }, a wall without its ends and a pad that is null are each accepted, and the model then throws a TypeError. e2e/press-after-pick.e2e.ts uses the inner wall case on purpose. |
-| **Check** | Each of the four files is either refused with the message for an invalid file or opens without its malformed part, with a test per case that fails before the fix; every example and an exported bando still import unchanged. |
-
-**Steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | PRs |
-|---|---|---|---|---|---|---|
-| — | **Total** | — | 0 h (0 of 1 steps recorded) | 0 h | 1 of 1 completed | |
-
-<details><summary>Done steps (1)</summary>
-
-| Effort | Step | Estimate | Actual | Status | PRs |
-|---|---|---|---|---|---|
-| — | <a id="b-087-t01"></a>B-087-T01 — Check floors, walls and pads of an imported bando file | — | 0 h | Completed | PR #392 recorded; PR #401 opened by NERV from coding/b-087-t01-b43aec23; PR #407 derived closing 2026-12-29 |
-
-</details>
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/B-087.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: B-087-T01: PR #392 recorded; PR #401 opened by NERV from coding/b-087-t01-b43aec23; PR #407 derived closing 2026-12-29. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-12-28 |
-| Verification | Pending |
-| Reviewed | 2026-12-28 |
-
-</details>
-
----
-
 ### <a id="b-071"></a>[🐞 B-071](#top)
 
 **The push guard is not installed in the owner's clone**
@@ -901,55 +518,6 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 ---
 
 ## Features and limitations
-
-### <a id="f-001"></a>[✨ F-001](#top)
-
-**Cut/Wing for diagonal basement outlines**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔶 P2 | 🟢 Small | 0 h | — | — | — | — | — |
-
-💻 **→** Next: all steps closed; verify and close the record.
-
-| | |
-|---|---|
-| **Issue** | Cut and Wing on diagonal basement outlines. |
-| **Reproduce** | Editor: a building with a diagonal basement, Indoors −1, Cut and Wing; save, export, import. [Owner checks](owner-checks.md#f-001-cut-and-wing-on-diagonal-basements). |
-| **Check** | The edits work and the outline survives saving and importing. |
-
-**Feature steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | PRs |
-|---|---|---|---|---|---|---|
-| — | **Total** | 0.25 h (1 of 2 steps) | 0 h (0 of 2 steps recorded) | 0 h | 2 of 2 completed | |
-
-<details><summary>Done steps (2)</summary>
-
-| Effort | Step | Estimate | Actual | Status | PRs |
-|---|---|---|---|---|---|
-| — | <a id="f-001-t01"></a>F-001-T01 — Agent checks Cut and Wing on a diagonal basement, then save and import | — | 0 h | Completed | PR #370 recorded; PR #373 agent check, evidence |
-| — | <a id="f-001-t02"></a>F-001-T02 — Record the F-001 result and close or reopen | 0.25 h | 0 h | Completed | PR #373 agent check, evidence |
-
-</details>
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/F-001.md) · [Notes](work/notes/F-001/)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: F-001-T01: PR #370 recorded; PR #373 agent check, evidence · F-001-T02: PR #373 agent check, evidence. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-10-27 |
-| Verification | Pending |
-| Reviewed | 2026-10-31 |
-
-</details>
-
----
 
 ### <a id="f-033"></a>[✨ F-033](#top)
 
@@ -995,55 +563,6 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 | Opened | 2026-10-29 |
 | Verification | Pending |
 | Reviewed | 2026-10-31 |
-
-</details>
-
----
-
-### <a id="f-065"></a>[✨ F-065](#top)
-
-**Reconcile Harness v14.1.0 (hand-built UI baseline)**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔶 P2 | 🟢 Small | 0 h | — | — | — | — | — |
-
-💻 **→** Next: all steps closed; verify and close the record.
-
-| | |
-|---|---|
-| **Issue** | Harness v14.1.0 (2026-12-14) is a minor: check:conventions can report hand-built UI the shared library's role map lists (conventions.uiRoles) and hold it to docs/ui-baseline.json, which every reconcile lowers; copied tools and procedure pages changed (procedure pages split by trigger, work:close outcome fix). This repository is on 14.0.0 |
-| **Reproduce** | node tools/check-harness.mjs lists the copied files to update and the adapted pages to reconcile |
-| **Check** | check-harness --strict matches v14.1.0; checks and CI green |
-
-**Feature steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | PRs |
-|---|---|---|---|---|---|---|
-| — | **Total** | — | 0 h (0 of 2 steps recorded) | 0 h | 2 of 2 completed | |
-
-<details><summary>Done steps (2)</summary>
-
-| Effort | Step | Estimate | Actual | Status | PRs |
-|---|---|---|---|---|---|
-| — | <a id="f-065-t01"></a>F-065-T01 — Copy the changed files from v14.1.0, carry the adapted diffs, move the stamp | — | 0 h | Completed | PR #328 Harness v14.1.0 reconcile |
-| — | <a id="f-065-t02"></a>F-065-T02 — Point conventions.uiRoles at Bricks' role map and write the first docs/ui-baseline.json | — | 0 h | Completed | PR #328 Harness v14.1.0 reconcile; PR #382 recorded; PR #396 recorded; PR #407 derived closing 2026-12-29 |
-
-</details>
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/F-065.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: F-065-T01: PR #328 Harness v14.1.0 reconcile · F-065-T02: PR #328 Harness v14.1.0 reconcile; PR #382 recorded; PR #396 recorded; PR #407 derived closing 2026-12-29. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-12-14 |
-| Verification | Pending |
-| Reviewed | 2026-12-14 |
 
 </details>
 
@@ -1331,55 +850,6 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 | Opened | 2026-12-13 |
 | Verification | Pending |
 | Reviewed | 2026-12-13 |
-
-</details>
-
----
-
-### <a id="f-021"></a>[✨ F-021](#top)
-
-**Move the take-off pad in the editor**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0 h | — | — | — | — | — |
-
-💻 **→** Next: all steps closed; verify and close the record.
-
-| | |
-|---|---|
-| **Issue** | Move the take-off pad in the editor. |
-| **Reproduce** | Select and drag the take-off pad slab in editor 3D, including onto the raised greenhouse. |
-| **Check** | The slab itself drags with live preview, remains visible on drop, and moves in one undo step. |
-
-**Feature steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | PRs |
-|---|---|---|---|---|---|---|
-| — | **Total** | 4 h (1 of 2 steps) | 0 h (0 of 2 steps recorded) | 0 h | 2 of 2 completed | |
-
-<details><summary>Done steps (2)</summary>
-
-| Effort | Step | Estimate | Actual | Status | PRs |
-|---|---|---|---|---|---|
-| — | <a id="f-021-t01"></a>F-021-T01 — Three take-off pad drag fixes: live 3D preview, drag the pad itself, pad on a raised building | 4 h | 0 h | Completed | PR #356 three drag fixes; PR #360 closed |
-| — | <a id="f-021-t02"></a>F-021-T02 — Agent checks the three take-off pad fixes on the live site | — | 0 h | Completed | PR #360 recorded; PR #370 recorded; PR #373 agent check, evidence |
-
-</details>
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/F-021.md) · [Notes](work/notes/F-021/)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: F-021-T01: PR #356 three drag fixes; PR #360 closed · F-021-T02: PR #360 recorded; PR #370 recorded; PR #373 agent check, evidence. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-10-29 |
-| Verification | Pending |
-| Reviewed | 2026-10-31 |
 
 </details>
 

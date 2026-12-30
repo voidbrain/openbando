@@ -147,9 +147,9 @@
     },
     {
       "kind": "none",
-      "disposition": "backlog",
-      "target": "F-065",
-      "evidence": "conventions.uiRoles and docs/ui-baseline.json wait on Bricks' role map (Bricks:F-062-T01, Bricks#338; no ui-roles.json on npm on 2026-12-14); F-065-T02 holds the step."
+      "disposition": "implemented",
+      "target": "docs/archive/backlog-2026.md",
+      "evidence": "conventions.uiRoles and docs/ui-baseline.json wait on Bricks' role map (Bricks:F-062-T01, Bricks#338; no ui-roles.json on npm on 2026-12-14); F-065-T02 holds the step. F-065 closed 2026-12-30: Read against the Check on 2026-12-30: #328 and #396 merged on green CI: the 14.1.0 files are in and docs/ui-baseline.json is written."
     },
     {
       "kind": "rule",
