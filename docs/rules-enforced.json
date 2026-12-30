@@ -1278,6 +1278,17 @@
       "rule": "The two bugs that taught this, and their cross-part tests: [flights](flights.md)",
       "by": "text",
       "why": "Link to areas/flights.md; the tests are rule 125"
+    },
+    "8c949cf2": {
+      "rule": "Moments inside a solid: `core/flight/solid-stretches.ts` finds them, `SceneServic",
+      "by": "judgement",
+      "who": "the independent reviewer of the pull request"
+    },
+    "2fbf3336": {
+      "rule": "Export 3D (`three/mesh-export.ts`): a `.glb`, a `.stl` and a `.mesh.json`, with ",
+      "by": "check",
+      "check": "src/app/three/mesh-export.spec.ts",
+      "proof": "src/app/three/mesh-export.spec.ts"
     }
   },
   "without": {

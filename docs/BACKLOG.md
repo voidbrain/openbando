@@ -858,9 +858,9 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟢 Small | 0.5 h | — | — | 🤖 | — | — |
+| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: B-086-T01 — Describe Export 3D and the moments inside a solid (Planned).
+💻 **→** Next: B-086-T01 — Describe Export 3D and the moments inside a solid (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -872,8 +872,8 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
 |---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="b-086-t01"></a>B-086-T01 — Describe Export 3D and the moments inside a solid | — | 0 h | 0.5 h | Planned | maintenance | PR #392 recorded |
-| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0.5 h | 0 of 1 completed | | |
+| 🟢 Small | <a id="b-086-t01"></a>B-086-T01 — Describe Export 3D and the moments inside a solid | — | 0 h | 0 h | Implemented; verification pending | maintenance | PR #392 recorded; PR #412 built |
+| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0 h | 0 of 1 completed | | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -882,7 +882,7 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: B-086-T01: PR #392 recorded. — |
+| PR / evidence | Steps: B-086-T01: PR #392 recorded; PR #412 built. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-28 |
