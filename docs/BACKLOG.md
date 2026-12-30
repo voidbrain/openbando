@@ -820,7 +820,7 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟡 Medium | 2 h | `bricks:F-056-T01` | [F-060-T03](#f-060-t03) | ⏳ | — | — |
+| 🔴 Open | 🔹 P3 | 🟡 Medium | 2 h | — | [F-060-T03](#f-060-t03) | 🤖 | — | — |
 
 💻 **→** Next: F-059-T01 — Adopt bx-floating-panel for every floating panel and remove app-panel's own drag and collapse code (Planned).
 
@@ -832,10 +832,10 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 **Feature steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas |
-|---|---|---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="f-059-t01"></a>F-059-T01 — Adopt bx-floating-panel for every floating panel and remove app-panel's own drag and collapse code | — | 0 h | 2 h | Planned | `bricks:F-056-T01` | [F-060-T03](#f-060-t03) | editor |
-| 🟡 Medium | **Total** | — | 0 h (0 of 1 steps recorded) | 2 h | 0 of 1 completed | | | |
+| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
+|---|---|---|---|---|---|---|---|---|---|
+| 🟡 Medium | <a id="f-059-t01"></a>F-059-T01 — Adopt bx-floating-panel for every floating panel and remove app-panel's own drag and collapse code | — | 0 h | 2 h | Planned | — | [F-060-T03](#f-060-t03) | editor | PR #415 records its met prerequisites |
+| 🟡 Medium | **Total** | — | 0 h (0 of 1 steps recorded) | 2 h | 0 of 1 completed | | | | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -844,7 +844,7 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 | Field | Value |
 |---|---|
-| PR / evidence | — |
+| PR / evidence | Steps: F-059-T01: PR #415 records its met prerequisites. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-13 |
