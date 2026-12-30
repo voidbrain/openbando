@@ -6,9 +6,12 @@
   "goal": "The owner decides the checklist steps, order, checks and when it opens",
   "status": "planned",
   "acceptance": [
-    "The owner's reply is recorded with its date"
+    "The owner's reply is recorded with its date",
+    "2026-12-30, an agent goes first (F-025-T03): he answers a picture, not an empty form"
   ],
-  "dependsOn": [],
+  "dependsOn": [
+    "F-025-T03"
+  ],
   "resources": [
     "docs/work/records/F-025.md"
   ],
@@ -35,5 +38,11 @@
   "ownerLink": "docs/owner-checks.md#f-025-fly-checklist-rework-decision",
   "areas": [
     "flying"
+  ],
+  "prs": [
+    {
+      "pr": 416,
+      "note": "the owner's answers of 2026-12-30"
+    }
   ]
 }

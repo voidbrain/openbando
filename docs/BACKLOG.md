@@ -12,9 +12,9 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔺 P1 | 🟢 Small | 0.5 h agent + 1 h owner | — | — | ⏳ | 🧑‍🔧 | — |
+| 🔴 Open | 🔺 P1 | 🟢 Small | 0.5 h agent + 1 h owner | — | — | ⏳ | ⏳ 🧑‍🔧 | — |
 
-🧑 **→** Next: [🧑‍🔧](owner-checks.md#b-018-hidden-bando-flight-paths-and-live-gps) B-018-T01 — Owner checks the corrected path against a real flight and a live GPS device (Planned).
+💻 **→** Next: B-018-T01 — Owner checks the corrected path against a real flight and a live GPS device (Planned).
 
 | | |
 |---|---|
@@ -24,11 +24,11 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 **Steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | Who |
-|---|---|---|---|---|---|---|---|---|:---:|
-| 🟢 Small | <a id="b-018-t01"></a>B-018-T01 — Owner checks the corrected path against a real flight and a live GPS device | — | 0 h | 0 h agent + 1 h owner | Planned | — | [B-018-T02](#b-018-t02) | replay | [🧑‍🔧](owner-checks.md#b-018-hidden-bando-flight-paths-and-live-gps) |
-| 🟢 Small | <a id="b-018-t02"></a>B-018-T02 — Record the B-018 result and close or reopen | 0.5 h | 0 h | 0.5 h | Planned | [B-018-T01](#b-018-t01) | — | replay | ⏳ 🤖 |
-| 🟢 Small | **Total** | 0.5 h (1 of 2 steps) | 0 h (0 of 2 steps recorded) | 0.5 h agent + 1 h owner | 0 of 2 completed | | | | |
+| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | Who | PRs |
+|---|---|---|---|---|---|---|---|---|:---:|---|
+| 🟢 Small | <a id="b-018-t01"></a>B-018-T01 — Owner checks the corrected path against a real flight and a live GPS device | — | 0 h | 0 h agent + 1 h owner | Planned | not before 2027-03-15 | [B-018-T02](#b-018-t02) | replay | ⏳ 🧑‍🔧 | PR #416 the owner's answers of 2026-12-30 |
+| 🟢 Small | <a id="b-018-t02"></a>B-018-T02 — Record the B-018 result and close or reopen | 0.5 h | 0 h | 0.5 h | Planned | [B-018-T01](#b-018-t01) | — | replay | ⏳ 🤖 | — |
+| 🟢 Small | **Total** | 0.5 h (1 of 2 steps) | 0 h (0 of 2 steps recorded) | 0.5 h agent + 1 h owner | 0 of 2 completed | | | | | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -37,7 +37,7 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 | Field | Value |
 |---|---|
-| PR / evidence | — |
+| PR / evidence | Steps: B-018-T01: PR #416 the owner's answers of 2026-12-30. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-10-27 |
@@ -54,9 +54,9 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔺 P1 | 🟢 Small | 0.25 h owner | — | — | — | — | 🤔 |
+| 🔴 Open | 🔺 P1 | 🟢 Small | 0.75 h | — | — | 🤖 | — | — |
 
-🧑 **→** Next: [🤔](work/records/B-065.md) B-065-T02 — Owner decides whether Alt+click may send the clicked coordinates to the geocoder (Planned).
+💻 **→** Next: B-065-T03 — Alt+click names the new bando "New bando" and asks no outside service (Planned).
 
 | | |
 |---|---|
@@ -68,14 +68,15 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas | Who | PRs |
 |---|---|---|---|---|---|---|:---:|---|
-| 🟢 Small | <a id="b-065-t02"></a>B-065-T02 — Owner decides whether Alt+click may send the clicked coordinates to the geocoder | — | 0 h | 0 h agent + 0.25 h owner | Planned | editor | [🤔](work/records/B-065.md) | PR #350 recorded |
-| 🟢 Small | **Total** | — | 0 h (0 of 2 steps recorded) | 0.25 h owner | 1 of 2 completed | | | |
+| 🟢 Small | <a id="b-065-t03"></a>B-065-T03 — Alt+click names the new bando "New bando" and asks no outside service | — | 0 h | 0.75 h | Planned | editor | 🤖 | PR #416 the owner's answers of 2026-12-30 |
+| 🟢 Small | **Total** | — | 0 h (0 of 3 steps recorded) | 0.75 h | 2 of 3 completed | | | |
 
-<details><summary>Done steps (1)</summary>
+<details><summary>Done steps (2)</summary>
 
 | Effort | Step | Estimate | Actual | Status | PRs |
 |---|---|---|---|---|---|
 | — | <a id="b-065-t01"></a>B-065-T01 — Drop the bando's name from every hidden export and its file name | — | 0 h | Completed | PR #350 recorded; PR #348 fix: shared copy and simulator log; PR #342 fix: 3D export; PR #369 closing sweep 2026-12-23 |
+| — | <a id="b-065-t02"></a>B-065-T02 — Owner decides whether Alt+click may send the clicked coordinates to the geocoder | — | 0 h | Completed | PR #350 recorded; PR #416 the owner's answers of 2026-12-30 |
 
 </details>
 
@@ -86,12 +87,54 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: B-065-T01: PR #350 recorded; PR #348 fix: shared copy and simulator log; PR #342 fix: 3D export; PR #369 closing sweep 2026-12-23 · B-065-T02: PR #350 recorded. — |
+| PR / evidence | Steps: B-065-T01: PR #350 recorded; PR #348 fix: shared copy and simulator log; PR #342 fix: 3D export; PR #369 closing sweep 2026-12-23 · B-065-T02: PR #350 recorded; PR #416 the owner's answers of 2026-12-30 · B-065-T03: PR #416 the owner's answers of 2026-12-30. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-22 |
 | Verification | Pending |
 | Reviewed | 2026-12-22 |
+
+</details>
+
+---
+
+### <a id="b-045"></a>[🐞 B-045](#top)
+
+**After a timeline click the video can stay stuck on an old frame**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🟠 Investigate | 🔶 P2 | 🟡 Medium | 3 h agent + 0.25 h owner | — | — | ⏳ | ⏳ 🧑‍🔧 | — |
+
+💻 **→** Next: B-045-T01 — Reproduce the stuck video after a timeline click, find the cause and fix it (Planned).
+
+| | |
+|---|---|
+| **Issue** | After a timeline click the video can stay stuck on an old frame. |
+| **Reproduce** | Load a flight and video; click the timeline repeatedly while paused and playing in Safari and Chromium. [Owner checks](owner-checks.md#b-045-stuck-video-after-a-timeline-click). |
+| **Check** | Each seek presents the matching video frame; Play resumes without returning to the first frame. |
+
+**Steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | Who | PRs |
+|---|---|---|---|---|---|---|---|---|:---:|---|
+| 🟢 Small | <a id="b-045-t02"></a>B-045-T02 — Owner tries the stuck video on the machine where it happened | — | 0 h | 0 h agent + 0.25 h owner | Planned | not before 2027-03-31 | [B-045-T01](#b-045-t01) | replay | ⏳ 🧑‍🔧 | PR #416 the owner's answers of 2026-12-30 |
+| 🟡 Medium | <a id="b-045-t01"></a>B-045-T01 — Reproduce the stuck video after a timeline click, find the cause and fix it | 3 h | 0 h | 3 h | Planned | [B-045-T02](#b-045-t02) | — | replay | ⏳ 🤖 | — |
+| 🟡 Medium | **Total** | 3 h (1 of 2 steps) | 0 h (0 of 2 steps recorded) | 3 h agent + 0.25 h owner | 0 of 2 completed | | | | | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/B-045.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: B-045-T02: PR #416 the owner's answers of 2026-12-30. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-10-31 |
+| Verification | Pending |
+| Reviewed | 2026-11-27 |
 
 </details>
 
@@ -105,7 +148,7 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 |---|---|---|---|---|---|:---:|:---:|:---:|
 | 🔴 Open | 🔶 P2 | 🟢 Small | 0.25 h agent + 0.25 h owner | — | [F-040-T03](#f-040-t03) | ⏳ | 🧑‍🔧 | — |
 
-🧑 **→** Next: [🧑‍🔧](owner-checks.md#b-017-villetta-replay-pinned-to-the-video) B-017-T01 — Owner pins the demo flight at three moments, corrects one height, and compares with the video (Planned).
+🧑 **→** Next: [🧑‍🔧](https://github.com/voidbrain/nerv/blob/main/docs/acceptance/owner-list-2026-12-30.md#sitting-browser) B-017-T01 — Owner pins the demo flight at three moments, corrects one height, and compares with the video (Planned).
 
 | | |
 |---|---|
@@ -117,7 +160,7 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | Who | PRs |
 |---|---|---|---|---|---|---|---|---|:---:|---|
-| 🟢 Small | <a id="b-017-t01"></a>B-017-T01 — Owner pins the demo flight at three moments, corrects one height, and compares with the video | — | 0 h | 0 h agent + 0.25 h owner | Planned | — | [B-017-T02](#b-017-t02), [F-040-T03](#f-040-t03) | replay | [🧑‍🔧](owner-checks.md#b-017-villetta-replay-pinned-to-the-video) | PR #370 recorded |
+| 🟢 Small | <a id="b-017-t01"></a>B-017-T01 — Owner pins the demo flight at three moments, corrects one height, and compares with the video | — | 0 h | 0 h agent + 0.25 h owner | Planned | — | [B-017-T02](#b-017-t02), [F-040-T03](#f-040-t03) | replay | [🧑‍🔧](https://github.com/voidbrain/nerv/blob/main/docs/acceptance/owner-list-2026-12-30.md#sitting-browser) | PR #370 recorded; PR #416 the owner's answers of 2026-12-30 |
 | 🟢 Small | <a id="b-017-t02"></a>B-017-T02 — Record the B-017 result and close or reopen | 0.25 h | 0 h | 0.25 h | Planned | [B-017-T01](#b-017-t01) | — | replay | ⏳ 🤖 | — |
 | 🟢 Small | **Total** | 0.25 h (1 of 2 steps) | 0 h (0 of 2 steps recorded) | 0.25 h agent + 0.25 h owner | 0 of 2 completed | | | | | |
 
@@ -128,7 +171,7 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: B-017-T01: PR #370 recorded. — |
+| PR / evidence | Steps: B-017-T01: PR #370 recorded; PR #416 the owner's answers of 2026-12-30. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-10-27 |
@@ -175,48 +218,6 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 | Opened | 2026-12-22 |
 | Verification | Pending |
 | Reviewed | 2026-12-22 |
-
-</details>
-
----
-
-### <a id="b-045"></a>[🐞 B-045](#top)
-
-**After a timeline click the video can stay stuck on an old frame**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟠 Investigate | 🔶 P2 | 🟡 Medium | 3 h agent + 0.25 h owner | — | — | ⏳ | 🧑‍🔧 | — |
-
-🧑 **→** Next: [🧑‍🔧](owner-checks.md#b-045-stuck-video-after-a-timeline-click) B-045-T02 — Owner tries the stuck video on the machine where it happened (Planned).
-
-| | |
-|---|---|
-| **Issue** | After a timeline click the video can stay stuck on an old frame. |
-| **Reproduce** | Load a flight and video; click the timeline repeatedly while paused and playing in Safari and Chromium. [Owner checks](owner-checks.md#b-045-stuck-video-after-a-timeline-click). |
-| **Check** | Each seek presents the matching video frame; Play resumes without returning to the first frame. |
-
-**Steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | Who |
-|---|---|---|---|---|---|---|---|---|:---:|
-| 🟢 Small | <a id="b-045-t02"></a>B-045-T02 — Owner tries the stuck video on the machine where it happened | — | 0 h | 0 h agent + 0.25 h owner | Planned | — | [B-045-T01](#b-045-t01) | replay | [🧑‍🔧](owner-checks.md#b-045-stuck-video-after-a-timeline-click) |
-| 🟡 Medium | <a id="b-045-t01"></a>B-045-T01 — Reproduce the stuck video after a timeline click, find the cause and fix it | 3 h | 0 h | 3 h | Planned | [B-045-T02](#b-045-t02) | — | replay | ⏳ 🤖 |
-| 🟡 Medium | **Total** | 3 h (1 of 2 steps) | 0 h (0 of 2 steps recorded) | 3 h agent + 0.25 h owner | 0 of 2 completed | | | | |
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/B-045.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-10-31 |
-| Verification | Pending |
-| Reviewed | 2026-11-27 |
 
 </details>
 
@@ -307,6 +308,47 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 | Opened | 2026-12-13 |
 | Verification | Pending |
 | Reviewed | 2026-12-13 |
+
+</details>
+
+---
+
+### <a id="b-071"></a>[🐞 B-071](#top)
+
+**The push guard is not installed in the owner's clone**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔹 P3 | 🟢 Small | 0.25 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: B-071-T01 — The push guard is installed in this clone (Planned).
+
+| | |
+|---|---|
+| **Issue** | OpenBando's clone on the owner's Mac has no pre-push hook, so git there does not refuse a push to main, a forced push or an archive rewrite; 11 of the 13 project clones have it (2026-12-22). The tool, tools/guard.mjs, is in the repository, and check:freshness reports the missing hook. Hooks belong to a clone, so no PR can bring it. Related: project-harness:F-166 (the guard's Claude Code adapter, also the owner's decision) |
+| **Reproduce** | node tools/guard.mjs status in the clone says: Guard not installed |
+| **Check** | The owner's answer and its date are recorded; after a yes, node tools/guard.mjs status in the clone says it is installed (undo: delete .git/hooks/pre-push) |
+
+**Steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="b-071-t01"></a>B-071-T01 — The push guard is installed in this clone | — | 0 h | 0.25 h | Planned | maintenance | PR #360 recorded; PR #416 the owner's answers of 2026-12-30 |
+| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0.25 h | 0 of 1 completed | | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/B-071.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: B-071-T01: PR #360 recorded; PR #416 the owner's answers of 2026-12-30. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-22 |
+| Verification | Pending |
+| Reviewed | 2026-12-22 |
 
 </details>
 
@@ -476,48 +518,49 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 ---
 
-### <a id="b-071"></a>[🐞 B-071](#top)
+## Features and limitations
 
-**The push guard is not installed in the owner's clone**
+### <a id="f-009"></a>[✨ F-009](#top)
+
+**Racing on real devices**
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟢 Small | 0.25 h owner | — | — | — | — | 🤔 |
+| 🔴 Open | 🔶 P2 | 🟢 Small | 0.5 h agent + 3 h owner | — | — | ⏳ | ⏳ 🧑‍🔧 | — |
 
-🧑 **→** Next: [🤔](owner-checks.md#b-071-push-guard-in-this-clone-decision) B-071-T01 — Owner decides whether the push guard is installed in this clone (Planned).
+💻 **→** Next: F-009-T01 — Owner runs the two-device racing field checklist (Planned).
 
 | | |
 |---|---|
-| **Issue** | OpenBando's clone on the owner's Mac has no pre-push hook, so git there does not refuse a push to main, a forced push or an archive rewrite; 11 of the 13 project clones have it (2026-12-22). The tool, tools/guard.mjs, is in the repository, and check:freshness reports the missing hook. Hooks belong to a clone, so no PR can bring it. Related: project-harness:F-166 (the guard's Claude Code adapter, also the owner's decision) |
-| **Reproduce** | node tools/guard.mjs status in the clone says: Guard not installed |
-| **Check** | The owner's answer and its date are recorded; after a yes, node tools/guard.mjs status in the clone says it is installed (undo: delete .git/hooks/pre-push) |
+| **Issue** | Racing on real devices has never been checked in the field. |
+| **Reproduce** | Two devices with real telemetry, following docs/racing/README.md (field checklist). [Owner checks](owner-checks.md#f-009-racing-on-two-real-devices). |
+| **Check** | Timing, GPS loss, relay disconnect and rejoin, crowded paths in every camera behave as the checklist says. |
 
-**Steps**
+**Feature steps**
 
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas | Who | PRs |
-|---|---|---|---|---|---|---|:---:|---|
-| 🟢 Small | <a id="b-071-t01"></a>B-071-T01 — Owner decides whether the push guard is installed in this clone | — | 0 h | 0 h agent + 0.25 h owner | Planned | maintenance | [🤔](owner-checks.md#b-071-push-guard-in-this-clone-decision) | PR #360 recorded |
-| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0.25 h owner | 0 of 1 completed | | | |
+| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | Who | PRs |
+|---|---|---|---|---|---|---|---|---|:---:|---|
+| 🟢 Small | <a id="f-009-t01"></a>F-009-T01 — Owner runs the two-device racing field checklist | — | 0 h | 0 h agent + 3 h owner | Planned | not before 2027-03-15 | [F-009-T02](#f-009-t02) | flying | ⏳ 🧑‍🔧 | PR #416 the owner's answers of 2026-12-30 |
+| 🟢 Small | <a id="f-009-t02"></a>F-009-T02 — Record the field results and open fixes for failures | 0.5 h | 0 h | 0.5 h | Planned | [F-009-T01](#f-009-t01) | — | flying | ⏳ 🤖 | — |
+| 🟢 Small | **Total** | 0.5 h (1 of 2 steps) | 0 h (0 of 2 steps recorded) | 0.5 h agent + 3 h owner | 0 of 2 completed | | | | | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
 
-[Full notes & evidence](work/records/B-071.md)
+[Full notes & evidence](work/records/F-009.md)
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: B-071-T01: PR #360 recorded. — |
+| PR / evidence | Steps: F-009-T01: PR #416 the owner's answers of 2026-12-30. — |
 | Components | — |
 | Decisions | — |
-| Opened | 2026-12-22 |
+| Opened | 2026-10-27 |
 | Verification | Pending |
-| Reviewed | 2026-12-22 |
+| Reviewed | 2026-10-31 |
 
 </details>
 
 ---
-
-## Features and limitations
 
 ### <a id="f-033"></a>[✨ F-033](#top)
 
@@ -563,6 +606,57 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 | Opened | 2026-10-29 |
 | Verification | Pending |
 | Reviewed | 2026-10-31 |
+
+</details>
+
+---
+
+### <a id="f-057"></a>[✨ F-057](#top)
+
+**Gauntlet pack for the site-edit assistant (openbando-v1), Italian and English**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔶 P2 | 🟢 Small | 0.5 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: F-057-T04 — First run and the recommended entry in AI&#95;MODELS (Planned).
+
+| | |
+|---|---|
+| **Issue** | The assistant offers six models (`AI_MODELS`, `src/app/services/ai.service.ts:21`; the review counted four) and any OpenAI-compatible server, and no case says which of them turns a request into the right commands (`{reply, commands}`, at most 8 of about 40 operations). The pilot types requests in Italian too, so every case set includes Italian phrasings. Owner decision 2026-11-26 in chat: "ok to all" (accepts proposal 1 of the shared-asset review, coordinator:F-016-T07); same message: "nerv and all modules will need to work with Italian". |
+| **Reproduce** | `ls evals/gauntlet` finds nothing; no pin of `@voidbrain/gauntlet-protocol`; `src/app/core/ai-prompt.ts` has English examples only. |
+| **Check** | `evals/gauntlet/openbando-v1.json`, model layer, regression and holdout splits, Italian and English requests over invented sites, graded on the normalised commands with `reply` ignored and positions within a tolerance (json-match, gauntlet-protocol:F-032, or a project runner that applies `normalizeCommands` then compares); `gauntlet validate` in CI from a pinned devDependency; the block-from-description skip recorded (the pilot reviews every block and `sanitizeBlock` bounds it); an owner-approved first run of the base models through Ollama sets the recommended entry in `AI_MODELS`, the page saying the quantisation differs from WebLLM's 4-bit MLC builds. |
+
+**Feature steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | Who | PRs |
+|---|---|---|---|---|---|---|:---:|---|
+| 🟢 Small | <a id="f-057-t04"></a>F-057-T04 — First run and the recommended entry in AI&#95;MODELS | 0.5 h | 0 h | 0.5 h | Planned | maintenance | 🤖 | — |
+| 🟢 Small | **Total** | 3 h | 0 h (0 of 4 steps recorded) | 0.5 h | 3 of 4 completed | | | |
+
+<details><summary>Done steps (3)</summary>
+
+| Effort | Step | Estimate | Actual | Status | PRs |
+|---|---|---|---|---|---|
+| — | <a id="f-057-t01"></a>F-057-T01 — Pin gauntlet-protocol, validate in CI, record the skip and the grader route | 1 h | 0 h | Completed | PR #364 implemented |
+| — | <a id="f-057-t02"></a>F-057-T02 — Command and clarification cases, Italian and English | 1.5 h | 0 h | Completed | PR #365 implemented; PR #369 closing sweep 2026-12-23 |
+| — | <a id="f-057-t03"></a>F-057-T03 — Owner approves the first model run | 0 h | 0 h | Completed | PR #324 2026-12-13 gap review proposals 7, 16; PR #416 the owner's answers of 2026-12-30 |
+
+</details>
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/F-057.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: F-057-T01: PR #364 implemented · F-057-T02: PR #365 implemented; PR #369 closing sweep 2026-12-23 · F-057-T03: PR #324 2026-12-13 gap review proposals 7, 16; PR #416 the owner's answers of 2026-12-30. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-11-26 |
+| Verification | Pending |
+| Reviewed | 2026-11-27 |
 
 </details>
 
@@ -721,99 +815,6 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 ---
 
-### <a id="f-009"></a>[✨ F-009](#top)
-
-**Racing on real devices**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔶 P2 | 🟢 Small | 0.5 h agent + 3 h owner | — | — | ⏳ | 🧑‍🔧 | — |
-
-🧑 **→** Next: [🧑‍🔧](owner-checks.md#f-009-racing-on-two-real-devices) F-009-T01 — Owner runs the two-device racing field checklist (Planned).
-
-| | |
-|---|---|
-| **Issue** | Racing on real devices has never been checked in the field. |
-| **Reproduce** | Two devices with real telemetry, following docs/racing/README.md (field checklist). [Owner checks](owner-checks.md#f-009-racing-on-two-real-devices). |
-| **Check** | Timing, GPS loss, relay disconnect and rejoin, crowded paths in every camera behave as the checklist says. |
-
-**Feature steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | Who |
-|---|---|---|---|---|---|---|---|---|:---:|
-| 🟢 Small | <a id="f-009-t01"></a>F-009-T01 — Owner runs the two-device racing field checklist | — | 0 h | 0 h agent + 3 h owner | Planned | — | [F-009-T02](#f-009-t02) | flying | [🧑‍🔧](owner-checks.md#f-009-racing-on-two-real-devices) |
-| 🟢 Small | <a id="f-009-t02"></a>F-009-T02 — Record the field results and open fixes for failures | 0.5 h | 0 h | 0.5 h | Planned | [F-009-T01](#f-009-t01) | — | flying | ⏳ 🤖 |
-| 🟢 Small | **Total** | 0.5 h (1 of 2 steps) | 0 h (0 of 2 steps recorded) | 0.5 h agent + 3 h owner | 0 of 2 completed | | | | |
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/F-009.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-10-27 |
-| Verification | Pending |
-| Reviewed | 2026-10-31 |
-
-</details>
-
----
-
-### <a id="f-057"></a>[✨ F-057](#top)
-
-**Gauntlet pack for the site-edit assistant (openbando-v1), Italian and English**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔶 P2 | 🟢 Small | 0.5 h agent + 0.25 h owner | — | — | ⏳ | — | 🤔 |
-
-🧑 **→** Next: [🤔](work/records/F-057.md) F-057-T03 — Owner approves the first model run (Planned).
-
-| | |
-|---|---|
-| **Issue** | The assistant offers six models (`AI_MODELS`, `src/app/services/ai.service.ts:21`; the review counted four) and any OpenAI-compatible server, and no case says which of them turns a request into the right commands (`{reply, commands}`, at most 8 of about 40 operations). The pilot types requests in Italian too, so every case set includes Italian phrasings. Owner decision 2026-11-26 in chat: "ok to all" (accepts proposal 1 of the shared-asset review, coordinator:F-016-T07); same message: "nerv and all modules will need to work with Italian". |
-| **Reproduce** | `ls evals/gauntlet` finds nothing; no pin of `@voidbrain/gauntlet-protocol`; `src/app/core/ai-prompt.ts` has English examples only. |
-| **Check** | `evals/gauntlet/openbando-v1.json`, model layer, regression and holdout splits, Italian and English requests over invented sites, graded on the normalised commands with `reply` ignored and positions within a tolerance (json-match, gauntlet-protocol:F-032, or a project runner that applies `normalizeCommands` then compares); `gauntlet validate` in CI from a pinned devDependency; the block-from-description skip recorded (the pilot reviews every block and `sanitizeBlock` bounds it); an owner-approved first run of the base models through Ollama sets the recommended entry in `AI_MODELS`, the page saying the quantisation differs from WebLLM's 4-bit MLC builds. |
-
-**Feature steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | Who | PRs |
-|---|---|---|---|---|---|---|---|---|:---:|---|
-| 🟢 Small | <a id="f-057-t03"></a>F-057-T03 — Owner approves the first model run | 0 h | 0 h | 0 h agent + 0.25 h owner | Planned | — | [F-057-T04](#f-057-t04) | maintenance | [🤔](work/records/F-057.md) | PR #324 2026-12-13 gap review proposals 7, 16 |
-| 🟢 Small | <a id="f-057-t04"></a>F-057-T04 — First run and the recommended entry in AI&#95;MODELS | 0.5 h | 0 h | 0.5 h | Planned | [F-057-T03](#f-057-t03) | — | maintenance | ⏳ 🤖 | — |
-| 🟢 Small | **Total** | 3 h | 0 h (0 of 4 steps recorded) | 0.5 h agent + 0.25 h owner | 2 of 4 completed | | | | | |
-
-<details><summary>Done steps (2)</summary>
-
-| Effort | Step | Estimate | Actual | Status | PRs |
-|---|---|---|---|---|---|
-| — | <a id="f-057-t01"></a>F-057-T01 — Pin gauntlet-protocol, validate in CI, record the skip and the grader route | 1 h | 0 h | Completed | PR #364 implemented |
-| — | <a id="f-057-t02"></a>F-057-T02 — Command and clarification cases, Italian and English | 1.5 h | 0 h | Completed | PR #365 implemented; PR #369 closing sweep 2026-12-23 |
-
-</details>
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/F-057.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: F-057-T01: PR #364 implemented · F-057-T02: PR #365 implemented; PR #369 closing sweep 2026-12-23 · F-057-T03: PR #324 2026-12-13 gap review proposals 7, 16. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-11-26 |
-| Verification | Pending |
-| Reviewed | 2026-11-27 |
-
-</details>
-
----
-
 ### <a id="f-059"></a>[✨ F-059](#top)
 
 **Replace app-panel with 🧱 Bricks' bx-floating-panel**
@@ -896,6 +897,55 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 | Components | — |
 | Decisions | — |
 | Opened | 2026-10-31 |
+| Verification | Pending |
+| Reviewed | 2026-10-31 |
+
+</details>
+
+---
+
+### <a id="f-026"></a>[✨ F-026](#top)
+
+**Rework the panels' "?" tips: what they cover, checked automatically**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔹 P3 | 🟡 Medium | 4 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: F-026-T02 — Implement the chosen tips option with an automated check in CI (Planned).
+
+| | |
+|---|---|
+| **Issue** | The panels' "?" tips explain 9 of 407 controls. |
+| **Reproduce** | docs/agents/element-map.md, Tips per file; the "?" in any panel title. [Owner checks](owner-checks.md#f-026--tips-decision). |
+| **Check** | Choose A (titles as tips, recommended), B (a tip for every control) or C (drop "?"). |
+
+**Feature steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | Who | PRs |
+|---|---|---|---|---|---|---|:---:|---|
+| 🟡 Medium | <a id="f-026-t02"></a>F-026-T02 — Implement the chosen tips option with an automated check in CI | 4 h | 0 h | 4 h | Planned | flying | 🤖 | — |
+| 🟡 Medium | **Total** | 4 h (1 of 2 steps) | 0 h (0 of 2 steps recorded) | 4 h | 1 of 2 completed | | | |
+
+<details><summary>Done steps (1)</summary>
+
+| Effort | Step | Estimate | Actual | Status | PRs |
+|---|---|---|---|---|---|
+| — | <a id="f-026-t01"></a>F-026-T01 — Owner chooses A, B or C for the panels' "?" tips | — | 0 h | Completed | PR #416 the owner's answers of 2026-12-30 |
+
+</details>
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/F-026.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: F-026-T01: PR #416 the owner's answers of 2026-12-30. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-10-29 |
 | Verification | Pending |
 | Reviewed | 2026-10-31 |
 
@@ -1036,6 +1086,100 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 ---
 
+### <a id="f-025"></a>[✨ F-025](#top)
+
+**Rework the Fly checklist**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔹 P3 | 🔴 Large | 5 h agent + 0.5 h owner | — | — | 🤖 | — | ⏳ 🤔 |
+
+💻 **→** Next: F-025-T03 — Draw a proposal for the Fly checklist (Planned).
+
+| | |
+|---|---|
+| **Issue** | The Fly checklist needs a rework. |
+| **Reproduce** | Live site: Fly panel, the checklist. [Owner checks](owner-checks.md#f-025-fly-checklist-rework-decision). |
+| **Check** | Say what it should do differently: steps, order, checks, when it opens. |
+
+**Feature steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | Who | PRs |
+|---|---|---|---|---|---|---|---|---|:---:|---|
+| 🟢 Small | <a id="f-025-t03"></a>F-025-T03 — Draw a proposal for the Fly checklist | — | 0 h | 1 h | Planned | — | [F-025-T01](#f-025-t01) | flying | 🤖 | PR #416 the owner's answers of 2026-12-30 |
+| 🟢 Small | <a id="f-025-t01"></a>F-025-T01 — Owner says what the Fly checklist should do differently | — | 0 h | 0 h agent + 0.5 h owner | Planned | [F-025-T03](#f-025-t03) | [F-025-T02](#f-025-t02) | flying | ⏳ 🤔 | PR #416 the owner's answers of 2026-12-30 |
+| 🟡 Medium | <a id="f-025-t02"></a>F-025-T02 — Rework the Fly checklist as decided | 4 h | 0 h | 4 h | Planned | [F-025-T01](#f-025-t01) | — | flying | ⏳ 🤖 | — |
+| 🔴 Large | **Total** | 4 h (1 of 3 steps) | 0 h (0 of 3 steps recorded) | 5 h agent + 0.5 h owner | 0 of 3 completed | | | | | |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/F-025.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: F-025-T01: PR #416 the owner's answers of 2026-12-30 · F-025-T03: PR #416 the owner's answers of 2026-12-30. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-10-29 |
+| Verification | Pending |
+| Reviewed | 2026-10-31 |
+
+</details>
+
+---
+
+### <a id="f-053"></a>[✨ F-053](#top)
+
+**Rebuild a bando as a point cloud from a flight's video, placed by its blackbox and GPS**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔹 P3 | 🔴 Large | 7.5 h agent + 1 h owner | — | — | ⏳ | ⏳ 🧑‍🔧 | — |
+
+💻 **→** Next: F-053-T02 — Owner flies one survey pass with video, blackbox and GPS (Planned).
+
+| | |
+|---|---|
+| **Issue** | Measured bandos are modelled by hand from photos and top views; a flight's video already holds the geometry, and its blackbox and GPS hold the camera's attitude, scale and place. |
+| **Reproduce** | Fly the [survey flight](../tools/prototypes/video-cloud/README.md#survey-flight-the-owners-step) over a bando, then run `colmap.sh` on its video and log (auto-sync, COLMAP, placement by the log, score). |
+| **Check** | The survey flight gives one connected model placed by the log, walls spreading under about 0.5 m and parallel walls at the bando's measured sizes; only then an editor reference layer is built. |
+
+**Feature steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | Who | PRs |
+|---|---|---|---|---|---|---|---|---|:---:|---|
+| 🟢 Small | <a id="f-053-t02"></a>F-053-T02 — Owner flies one survey pass with video, blackbox and GPS | — | 0 h | 0 h agent + 1 h owner | Planned | not before 2027-03-15 | [F-053-T03](#f-053-t03) | replay | ⏳ 🧑‍🔧 | PR #416 the owner's answers of 2026-12-30 |
+| 🟡 Medium | <a id="f-053-t03"></a>F-053-T03 — Run COLMAP on the survey flight and score it | 1.5 h | 0 h | 1.5 h | Planned | [F-053-T02](#f-053-t02) | [F-053-T04](#f-053-t04) | replay | ⏳ 🤖 | PR #290 the script takes any flight |
+| 🔴 Large | <a id="f-053-t04"></a>F-053-T04 — Import tool and editor reference layer for a scored point cloud | 6 h | 0 h | 6 h | Planned | [F-053-T03](#f-053-t03) | — | replay | ⏳ 🤖 | — |
+| 🔴 Large | **Total** | 7.5 h (2 of 4 steps) | 0 h (0 of 4 steps recorded) | 7.5 h agent + 1 h owner | 1 of 4 completed | | | | | |
+
+<details><summary>Done steps (1)</summary>
+
+| Effort | Step | Estimate | Actual | Status | PRs |
+|---|---|---|---|---|---|
+| — | <a id="f-053-t01"></a>F-053-T01 — Owner chooses survey pass and import tool, in-app reconstruction, or stop | — | 0 h | Completed | — |
+
+</details>
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/F-053.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: F-053-T02: PR #416 the owner's answers of 2026-12-30 · F-053-T03: PR #290 the script takes any flight. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-11-24 |
+| Verification | Pending |
+| Reviewed | 2026-12-22 |
+
+</details>
+
+---
+
 ### <a id="f-060"></a>[✨ F-060](#top)
 
 **OpenBando moves to 🧱 Bricks, part by part**
@@ -1098,7 +1242,7 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 |---|---|---|---|---|---|:---:|:---:|:---:|
 | 🔴 Open | 🔹 P3 | 🟢 Small | 0.25 h agent + 0.5 h owner | — | — | ⏳ | 🧑‍🔧 | — |
 
-🧑 **→** Next: [🧑‍🔧](work/records/F-061.md) F-061-T01 — Owner reads the creation dates and rotates the AI key and the proxy token (Planned).
+🧑 **→** Next: [🧑‍🔧](https://github.com/voidbrain/nerv/blob/main/docs/acceptance/owner-list-2026-12-30.md#sitting-accounts) F-061-T01 — Owner reads the creation dates and rotates the AI key and the proxy token (Planned).
 
 | | |
 |---|---|
@@ -1110,7 +1254,7 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | Who | PRs |
 |---|---|---|---|---|---|---|---|---|:---:|---|
-| 🟢 Small | <a id="f-061-t01"></a>F-061-T01 — Owner reads the creation dates and rotates the AI key and the proxy token | — | 0 h | 0 h agent + 0.25 h owner | Planned | — | [F-061-T02](#f-061-t02) | maintenance | [🧑‍🔧](work/records/F-061.md) | PR #324 2026-12-13 gap review proposals 7, 16 |
+| 🟢 Small | <a id="f-061-t01"></a>F-061-T01 — Owner reads the creation dates and rotates the AI key and the proxy token | — | 0 h | 0 h agent + 0.25 h owner | Planned | — | [F-061-T02](#f-061-t02) | maintenance | [🧑‍🔧](https://github.com/voidbrain/nerv/blob/main/docs/acceptance/owner-list-2026-12-30.md#sitting-accounts) | PR #324 2026-12-13 gap review proposals 7, 16; PR #416 the owner's answers of 2026-12-30 |
 | 🟢 Small | <a id="f-061-t02"></a>F-061-T02 — Record the rotation dates and move the next reminder | — | 0 h | 0.25 h | Planned | [F-061-T01](#f-061-t01) | [F-061-T03](#f-061-t03) | maintenance | ⏳ 🤖 | PR #324 2026-12-13 gap review proposals 7, 16 |
 | 🟢 Small | <a id="f-061-t03"></a>F-061-T03 — Owner rotates the AI key and the proxy token again (90-day reminder) | — | 0 h | 0 h agent + 0.25 h owner | Planned | [F-061-T02](#f-061-t02), not before 2027-03-13 | — | maintenance | ⏳ 🧑‍🔧 | PR #324 2026-12-13 gap review proposals 7, 16 |
 | 🟢 Small | **Total** | — | 0 h (0 of 3 steps recorded) | 0.25 h agent + 0.5 h owner | 0 of 3 completed | | | | | |
@@ -1122,7 +1266,7 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-061-T01: PR #324 2026-12-13 gap review proposals 7, 16 · F-061-T02: PR #324 2026-12-13 gap review proposals 7, 16 · F-061-T03: PR #324 2026-12-13 gap review proposals 7, 16. — |
+| PR / evidence | Steps: F-061-T01: PR #324 2026-12-13 gap review proposals 7, 16; PR #416 the owner's answers of 2026-12-30 · F-061-T02: PR #324 2026-12-13 gap review proposals 7, 16 · F-061-T03: PR #324 2026-12-13 gap review proposals 7, 16. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-13 |
@@ -1141,7 +1285,7 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 |---|---|---|---|---|---|:---:|:---:|:---:|
 | 🟡 Implemented | 🔹 P3 | 🟢 Small | 0.25 h owner | — | — | — | 🧑‍🔧 | — |
 
-🧑 **→** Next: [🧑‍🔧](work/records/F-100.md) F-100-T05 — The pilot is told when the browser may delete the bandos, and the app asks it not to (Implemented; verification pending).
+🧑 **→** Next: [🧑‍🔧](https://github.com/voidbrain/nerv/blob/main/docs/acceptance/owner-list-2026-12-30.md#sitting-browser) F-100-T05 — The pilot is told when the browser may delete the bandos, and the app asks it not to (Implemented; verification pending).
 
 | | |
 |---|---|
@@ -1153,7 +1297,7 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas | Who | PRs |
 |---|---|---|---|---|---|---|:---:|---|
-| 🟢 Small | <a id="f-100-t05"></a>F-100-T05 — The pilot is told when the browser may delete the bandos, and the app asks it not to | — | 0 h | 0 h agent + 0.25 h owner | Implemented; verification pending | maintenance | [🧑‍🔧](work/records/F-100.md) | PR #406 opened by NERV from coding/f-100-t05-d393318a; PR #413 read on main |
+| 🟢 Small | <a id="f-100-t05"></a>F-100-T05 — The pilot is told when the browser may delete the bandos, and the app asks it not to | — | 0 h | 0 h agent + 0.25 h owner | Implemented; verification pending | maintenance | [🧑‍🔧](https://github.com/voidbrain/nerv/blob/main/docs/acceptance/owner-list-2026-12-30.md#sitting-browser) | PR #406 opened by NERV from coding/f-100-t05-d393318a; PR #413 read on main; PR #416 the owner's answers of 2026-12-30 |
 | 🟢 Small | **Total** | — | 0 h (0 of 8 steps recorded) | 0.25 h owner | 7 of 8 completed | | | |
 
 <details><summary>Done steps (7)</summary>
@@ -1177,147 +1321,12 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-100-T01: PR #355 recorded; PR #366 derived closing 2026-12-23 · F-100-T02: PR #368 recorded; PR #369 closing sweep 2026-12-23 · F-100-T03: PR #404 built; PR #413 read on main · F-100-T04: PR #404 step planned; PR #405 built; PR #413 read on main · F-100-T05: PR #406 opened by NERV from coding/f-100-t05-d393318a; PR #413 read on main · F-100-T06: PR #408 built; PR #413 read on main · F-100-T07: PR #409 built; PR #413 read on main · F-100-T08: PR #410 built; PR #413 read on main. — |
+| PR / evidence | Steps: F-100-T01: PR #355 recorded; PR #366 derived closing 2026-12-23 · F-100-T02: PR #368 recorded; PR #369 closing sweep 2026-12-23 · F-100-T03: PR #404 built; PR #413 read on main · F-100-T04: PR #404 step planned; PR #405 built; PR #413 read on main · F-100-T05: PR #406 opened by NERV from coding/f-100-t05-d393318a; PR #413 read on main; PR #416 the owner's answers of 2026-12-30 · F-100-T06: PR #408 built; PR #413 read on main · F-100-T07: PR #409 built; PR #413 read on main · F-100-T08: PR #410 built; PR #413 read on main. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-22 |
 | Verification | Pending |
 | Reviewed | 2026-12-30 |
-
-</details>
-
----
-
-### <a id="f-025"></a>[✨ F-025](#top)
-
-**Rework the Fly checklist**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟡 Medium | 4 h agent + 0.5 h owner | — | — | ⏳ | — | 🤔 |
-
-🧑 **→** Next: [🤔](owner-checks.md#f-025-fly-checklist-rework-decision) F-025-T01 — Owner says what the Fly checklist should do differently (Planned).
-
-| | |
-|---|---|
-| **Issue** | The Fly checklist needs a rework. |
-| **Reproduce** | Live site: Fly panel, the checklist. [Owner checks](owner-checks.md#f-025-fly-checklist-rework-decision). |
-| **Check** | Say what it should do differently: steps, order, checks, when it opens. |
-
-**Feature steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | Who |
-|---|---|---|---|---|---|---|---|---|:---:|
-| 🟢 Small | <a id="f-025-t01"></a>F-025-T01 — Owner says what the Fly checklist should do differently | — | 0 h | 0 h agent + 0.5 h owner | Planned | — | [F-025-T02](#f-025-t02) | flying | [🤔](owner-checks.md#f-025-fly-checklist-rework-decision) |
-| 🟡 Medium | <a id="f-025-t02"></a>F-025-T02 — Rework the Fly checklist as decided | 4 h | 0 h | 4 h | Planned | [F-025-T01](#f-025-t01) | — | flying | ⏳ 🤖 |
-| 🟡 Medium | **Total** | 4 h (1 of 2 steps) | 0 h (0 of 2 steps recorded) | 4 h agent + 0.5 h owner | 0 of 2 completed | | | | |
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/F-025.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-10-29 |
-| Verification | Pending |
-| Reviewed | 2026-10-31 |
-
-</details>
-
----
-
-### <a id="f-026"></a>[✨ F-026](#top)
-
-**Rework the panels' "?" tips: what they cover, checked automatically**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟡 Medium | 4 h agent + 0.25 h owner | — | — | ⏳ | — | 🤔 |
-
-🧑 **→** Next: [🤔](owner-checks.md#f-026--tips-decision) F-026-T01 — Owner chooses A, B or C for the panels' "?" tips (Planned).
-
-| | |
-|---|---|
-| **Issue** | The panels' "?" tips explain 9 of 407 controls. |
-| **Reproduce** | docs/agents/element-map.md, Tips per file; the "?" in any panel title. [Owner checks](owner-checks.md#f-026--tips-decision). |
-| **Check** | Choose A (titles as tips, recommended), B (a tip for every control) or C (drop "?"). |
-
-**Feature steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | Who |
-|---|---|---|---|---|---|---|---|---|:---:|
-| 🟢 Small | <a id="f-026-t01"></a>F-026-T01 — Owner chooses A, B or C for the panels' "?" tips | — | 0 h | 0 h agent + 0.25 h owner | Planned | — | [F-026-T02](#f-026-t02) | flying | [🤔](owner-checks.md#f-026--tips-decision) |
-| 🟡 Medium | <a id="f-026-t02"></a>F-026-T02 — Implement the chosen tips option with an automated check in CI | 4 h | 0 h | 4 h | Planned | [F-026-T01](#f-026-t01) | — | flying | ⏳ 🤖 |
-| 🟡 Medium | **Total** | 4 h (1 of 2 steps) | 0 h (0 of 2 steps recorded) | 4 h agent + 0.25 h owner | 0 of 2 completed | | | | |
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/F-026.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-10-29 |
-| Verification | Pending |
-| Reviewed | 2026-10-31 |
-
-</details>
-
----
-
-### <a id="f-053"></a>[✨ F-053](#top)
-
-**Rebuild a bando as a point cloud from a flight's video, placed by its blackbox and GPS**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🔴 Large | 7.5 h agent + 1 h owner | — | — | ⏳ | 🧑‍🔧 | — |
-
-🧑 **→** Next: [🧑‍🔧](../tools/prototypes/video-cloud/README.md#survey-flight-the-owners-step) F-053-T02 — Owner flies one survey pass with video, blackbox and GPS (Planned).
-
-| | |
-|---|---|
-| **Issue** | Measured bandos are modelled by hand from photos and top views; a flight's video already holds the geometry, and its blackbox and GPS hold the camera's attitude, scale and place. |
-| **Reproduce** | Fly the [survey flight](../tools/prototypes/video-cloud/README.md#survey-flight-the-owners-step) over a bando, then run `colmap.sh` on its video and log (auto-sync, COLMAP, placement by the log, score). |
-| **Check** | The survey flight gives one connected model placed by the log, walls spreading under about 0.5 m and parallel walls at the bando's measured sizes; only then an editor reference layer is built. |
-
-**Feature steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | Who | PRs |
-|---|---|---|---|---|---|---|---|---|:---:|---|
-| 🟢 Small | <a id="f-053-t02"></a>F-053-T02 — Owner flies one survey pass with video, blackbox and GPS | — | 0 h | 0 h agent + 1 h owner | Planned | — | [F-053-T03](#f-053-t03) | replay | [🧑‍🔧](../tools/prototypes/video-cloud/README.md#survey-flight-the-owners-step) | — |
-| 🟡 Medium | <a id="f-053-t03"></a>F-053-T03 — Run COLMAP on the survey flight and score it | 1.5 h | 0 h | 1.5 h | Planned | [F-053-T02](#f-053-t02) | [F-053-T04](#f-053-t04) | replay | ⏳ 🤖 | PR #290 the script takes any flight |
-| 🔴 Large | <a id="f-053-t04"></a>F-053-T04 — Import tool and editor reference layer for a scored point cloud | 6 h | 0 h | 6 h | Planned | [F-053-T03](#f-053-t03) | — | replay | ⏳ 🤖 | — |
-| 🔴 Large | **Total** | 7.5 h (2 of 4 steps) | 0 h (0 of 4 steps recorded) | 7.5 h agent + 1 h owner | 1 of 4 completed | | | | | |
-
-<details><summary>Done steps (1)</summary>
-
-| Effort | Step | Estimate | Actual | Status | PRs |
-|---|---|---|---|---|---|
-| — | <a id="f-053-t01"></a>F-053-T01 — Owner chooses survey pass and import tool, in-app reconstruction, or stop | — | 0 h | Completed | — |
-
-</details>
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/F-053.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: F-053-T03: PR #290 the script takes any flight. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-11-24 |
-| Verification | Pending |
-| Reviewed | 2026-12-22 |
 
 </details>
 

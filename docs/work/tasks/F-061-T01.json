@@ -10,7 +10,8 @@
     "2) New AI key: create one at the provider, set OPENBANDO_AI_KEY to it on the proxy host, then delete the old key at the provider. Expected: the provider lists only the new key for the proxy",
     "3) New proxy token: run `openssl rand -hex 24` on your computer; set OPENBANDO_AI_TOKEN to the printed value on the proxy host, and in the app open AI assistant, \"Server / home PC\", and put the same value in token. Expected: 48 hexadecimal characters printed once",
     "4) Check: `curl -s -o /dev/null -w '%{http_code}\\n' -X POST -H 'Authorization: Bearer not-the-token' https://YOUR-DOMAIN/ai-proxy.php` (YOUR-DOMAIN is the proxy host). Expected: 401; then ask the app's assistant \"aggiungi due finestre sul lato nord\" and get an answer with commands",
-    "5) Paste in chat: `F-061-T01 done: OpenBando AI key and proxy token rotated on <YYYY-MM-DD>`, or `F-061-T01: not rotated, key created <date>, token <date or unknown>`, or `F-061-T01: no proxy deployed`. Expected result: an agent records the dates in F-061 (F-061-T02) and moves the next reminder (F-061-T03) to 90 days after them; with no proxy deployed, the record says so and the reminder waits for a deployment"
+    "5) Paste in chat: `F-061-T01 done: OpenBando AI key and proxy token rotated on <YYYY-MM-DD>`, or `F-061-T01: not rotated, key created <date>, token <date or unknown>`, or `F-061-T01: no proxy deployed`. Expected result: an agent records the dates in F-061 (F-061-T02) and moves the next reminder (F-061-T03) to 90 days after them; with no proxy deployed, the record says so and the reminder waits for a deployment",
+    "2026-12-30: part of one sitting, https://github.com/voidbrain/nerv/blob/main/docs/acceptance/owner-list-2026-12-30.md#sitting-accounts; its result is recorded here from that one answer. The steps themselves: docs/work/records/F-061.md"
   ],
   "dependsOn": [],
   "resources": [
@@ -40,10 +41,14 @@
     {
       "pr": 324,
       "note": "2026-12-13 gap review proposals 7, 16"
+    },
+    {
+      "pr": 416,
+      "note": "the owner's answers of 2026-12-30"
     }
   ],
   "areas": [
     "maintenance"
   ],
-  "ownerLink": "docs/work/records/F-061.md"
+  "ownerLink": "https://github.com/voidbrain/nerv/blob/main/docs/acceptance/owner-list-2026-12-30.md#sitting-accounts"
 }
