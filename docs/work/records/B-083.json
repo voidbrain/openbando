@@ -1,9 +1,0 @@
-{
-  "version": 1,
-  "id": "B-083",
-  "kind": "bug",
-  "title": "The assistant sends the bando's name, which can be its address, to the AI server",
-  "priority": "P3",
-  "opened": "2026-12-28",
-  "reviewed": "2026-12-28"
-}
