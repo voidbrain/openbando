@@ -35,5 +35,8 @@
   "category": "code",
   "areas": [
     "editor"
+  ],
+  "externalMet": [
+    "bricks:F-056-T01"
   ]
 }
