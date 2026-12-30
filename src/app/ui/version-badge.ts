@@ -58,22 +58,23 @@ import { APP_COMMIT, APP_VERSION } from '../version';
       gap: 4px;
       pointer-events: none;
     }
+    .ver,
+    .flag {
+      border-radius: 10px;
+      background: var(--badge);
+    }
     .ver {
       pointer-events: auto; /* its title (the commit) shows on hover and the text can be copied */
       user-select: text;
       font: 600 11px monospace;
       color: var(--badge-ink);
-      background: var(--badge);
       padding: 2px 7px;
-      border-radius: 10px;
     }
     .flag {
       pointer-events: auto;
       display: flex;
       padding: 3px 5px;
       border: 0;
-      border-radius: 10px;
-      background: var(--badge);
       cursor: pointer;
     }
     .views path {

@@ -10,7 +10,7 @@
     "tablist",
     "toolbar"
   ],
-  "total": 977,
+  "total": 975,
   "files": {
     "src/app/ui/float-box.ts": {
       "button": 2,
@@ -236,7 +236,7 @@
     },
     "src/app/ui/version-badge.ts": {
       "button": 3,
-      "look": 12,
+      "look": 10,
       "menu": 1,
       "path": 5,
       "rect": 4,

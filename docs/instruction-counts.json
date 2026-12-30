@@ -1,0 +1,74 @@
+{
+  "audit-baseline": {},
+  "axe-per-route": {},
+  "bounded-tests": {
+    "package.json": 2
+  },
+  "broad-claim": {
+    "docs/work/tasks/B-045-T01.json": 1,
+    "docs/work/tasks/F-025-T02.json": 1,
+    "docs/work/tasks/F-026-T02.json": 1,
+    "docs/work/tasks/F-031-T02.json": 1,
+    "docs/work/tasks/F-053-T04.json": 1,
+    "docs/work/tasks/F-057-T04.json": 1
+  },
+  "doc-length": {
+    "README.md": 87
+  },
+  "doc-shipped-only": {
+    "README.md": 3
+  },
+  "effect-reads-first": {
+    "src/app/ui/studio/site-view.ts": 1
+  },
+  "full-marker": {},
+  "impact-page": {},
+  "length-unit": {},
+  "mock-named": {},
+  "mock-owner-check": {},
+  "one-run-per-head": {},
+  "outside-skill-command": {},
+  "own-folder-path": {},
+  "page-after-code": {
+    "docs/work/tasks/F-031-T03.json": 1,
+    "docs/work/tasks/F-061-T03.json": 1
+  },
+  "planner-step": {
+    ".github/workflows/ci.yml": 1
+  },
+  "printed-token": {},
+  "record-links": {},
+  "record-size": {
+    "docs/work/records/F-041.md": 395
+  },
+  "root-service": {
+    "src/app/services/alignment-position.service.ts": 1,
+    "src/app/services/download.service.ts": 1,
+    "src/app/services/export.service.ts": 1,
+    "src/app/services/flight.service.ts": 1,
+    "src/app/services/frame-loop.service.ts": 1,
+    "src/app/services/geo.service.ts": 1,
+    "src/app/services/live-link.service.ts": 1,
+    "src/app/services/mascot-progress.service.ts": 1,
+    "src/app/services/playback.service.ts": 1,
+    "src/app/services/race-links.service.ts": 1,
+    "src/app/services/race.service.ts": 1,
+    "src/app/services/radio.service.ts": 1,
+    "src/app/services/scene.service.ts": 1,
+    "src/app/services/shortcuts.service.ts": 1,
+    "src/app/services/simulator.service.ts": 1,
+    "src/app/services/site-library.service.ts": 1,
+    "src/app/services/site.service.ts": 1,
+    "src/app/services/storage.service.ts": 1,
+    "src/app/services/toast.service.ts": 1,
+    "src/app/services/video.service.ts": 1
+  },
+  "skill-source": {},
+  "step-area": {},
+  "template-forms": {
+    "src/app/ui/studio/bando-editor.html": 1,
+    "src/app/ui/studio/bando-editor.ts": 1,
+    "src/app/ui/studio/studio-panel.ts": 1
+  },
+  "two-way-model": {}
+}
