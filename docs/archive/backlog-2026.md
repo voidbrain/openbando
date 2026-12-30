@@ -11,6 +11,7 @@ Closed records in this archive, grouped by closing date (Monday–Sunday). Links
 
 | Closing week | Features closed | Bugs closed |
 |---|---:|---:|
+| [2026-12-28 – 2027-01-03](#archive-week-2026-12-28) | 2 | 3 |
 | [2026-12-21 – 2026-12-27](#archive-week-2026-12-21) | 6 | 8 |
 | [2026-12-14 – 2026-12-20](#archive-week-2026-12-14) | 5 | 1 |
 | [2026-11-23 – 2026-11-29](#archive-week-2026-11-23) | 6 | 5 |
@@ -2647,6 +2648,189 @@ Earlier: Add a deferred-scan service/browser test to confirm or refute stale pai
 | Opened | 2026-12-22 |
 | Verification | Pending |
 | Reviewed | 2026-12-22 |
+
+</details>
+
+---
+
+<a id="archive-week-2026-12-28"></a>
+## Closed 2026-12-30
+
+### B-074
+
+**Panels open partly off a narrow screen**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-30: every step read on main and closed. Test: src/app/ui/panel-defs.spec.ts. B-074-T01: e2e/panel-narrow.e2e.ts opens every panel at 390 px and checks its box and Close; src/app/ui/panel-defs.spec.ts; green in CI run 52647322002 (e16d67bf, the same files as main 289b89c5).
+
+| | |
+|---|---|
+| **Issue** | Panels open at a fixed distance from the left or right edge (panel-defs.ts anchors, such as left 280 or right 360), so on a 390 px wide screen some open partly outside it |
+| **Reproduce** | At 390 px wide open Flight path and the other panels from Views: some are partly outside the screen (review of #361, 2026-12-22) |
+| **Check** | Every panel opens fully inside a 390 px wide screen, with its title bar and Close reachable |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-30: every step read on main and closed. Test: src/app/ui/panel-defs.spec.ts. B-074-T01: e2e/panel-narrow.e2e.ts opens every panel at 390 px and checks its box and Close; src/app/ui/panel-defs.spec.ts; green in CI run 52647322002 (e16d67bf, the same files as main 289b89c5). 2026-12-22: opened; first step B-074-T01. 2026-12-28: B-074-T01 implemented on branch coding/b-074-t01-c7cf23d4 (#384): `firstBox` (panel-defs.ts) pulls a panel's first place and width inside the window, and Panel uses it, so every panel opens inside 390 px (unit test per panel). Review on the same day: `e2e/panel-narrow.e2e.ts` opens every panel at 390 px in a browser; a panel on the right edge or in the middle follows the window again when its size changes, which the first version had lost. A panel dragged on a wide screen keeps its remembered place on a narrow one, as before. A look on a real phone is left to the owner.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-22 |
+| Verification | Pending |
+| Reviewed | 2026-12-22 |
+
+</details>
+
+---
+
+### B-082
+
+**The AI proxy's limits have no test and are not complete**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-30: every step read on main and closed. Test: tools/ai-proxy.test.mjs, tools/overpass-proxy.test.mjs. B-082-T01: tools/ai-proxy.test.mjs:125-234 (each limit and refusal, the whole day at :172, a block's length at :149) and tools/overpass-proxy.test.mjs, both against a local stand-in; green in CI run 52647322002 (e16d67bf, the same files as main 289b89c5).
+
+| | |
+|---|---|
+| **Issue** | tools/ai-proxy.php adds a paid key to each request. No test runs its limits, and they are not complete. The exact points are in the owner's private note, not here. Also, a block description asks for a longer answer than the proxy allows, so the answer can be cut |
+| **Reproduce** | No test file names tools/ai-proxy.php. Read in the code on 2026-12-28; not run |
+| **Check** | A test runs the proxy against a local stand-in, like tools/overpass-proxy.test.mjs, and proves each limit and refusal the page docs/security/threats.md names, one of them for the whole day, and that a block answer of the length the app asks for arrives whole. The owner's private note lists the exact cases; each defect's test fails before its fix |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-30: every step read on main and closed. Test: tools/ai-proxy.test.mjs, tools/overpass-proxy.test.mjs. B-082-T01: tools/ai-proxy.test.mjs:125-234 (each limit and refusal, the whole day at :172, a block's length at :149) and tools/overpass-proxy.test.mjs, both against a local stand-in; green in CI run 52647322002 (e16d67bf, the same files as main 289b89c5). 2026-12-28: opened; first step B-082-T01. 2026-12-29: repaired. The proxy has a test for each limit and refusal, a limit for the whole day, and room for the longest answer the app asks for. tools/overpass-proxy.php was read for the same forms: its storage folder, its counter and the size of an answer got the same care. A host who runs a copy has to upload the new file; the steps are at its top.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-28 |
+| Verification | Pending |
+| Reviewed | 2026-12-28 |
+
+</details>
+
+---
+
+### B-084
+
+**One stray GPS fix in a log freezes the page while the Path panel is open**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P2 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-30: every step read on main and closed. Test: src/app/core/flight/solid-stretches.spec.ts. B-084-T01: src/app/core/flight/solid-stretches.spec.ts:54: a log with one fix far away takes under 2,000 checks and lists the same moments; green in CI run 52647322002 (e16d67bf, the same files as main 289b89c5).
+
+| | |
+|---|---|
+| **Issue** | The Path panel checks the replayed path against the model's solids every 0.25 m, on the page's own thread and with no upper limit (core/flight/solid-stretches.ts, F-041). A log with one fix far away makes that path hundreds of kilometres long, so the page does not answer while it is checked. The log readers keep such a fix; only a CSV row whose latitude or longitude is 0 is dropped. |
+| **Reproduce** | Measured 2026-12-28 in Node with 300 solids and an invented flight of 600 fixes: 8 ms as it is, 2.1 s with one fix 1 degree away, 18.4 s with one fix 10 degrees away. In the app: load such a log with the Path panel open. |
+| **Check** | A log with one fix 10 degrees away keeps the page answering, and the moments of the rest of the path are still listed; a test with that log fails before the fix. The moments of the demo flight stay the same. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-30: every step read on main and closed. Test: src/app/core/flight/solid-stretches.spec.ts. B-084-T01: src/app/core/flight/solid-stretches.spec.ts:54: a log with one fix far away takes under 2,000 checks and lists the same moments; green in CI run 52647322002 (e16d67bf, the same files as main 289b89c5). 2026-12-28: opened; first step B-084-T01.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-28 |
+| Verification | Pending |
+| Reviewed | 2026-12-28 |
+
+</details>
+
+---
+
+### F-039
+
+**Coverage of the browser tests in the coverage table**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-30: every step read on main and closed. F-039-T01: docs/agents/coverage.md has "Browser tests" and "Combined", built by tools/coverage-table.mjs and tools/browser-coverage.mjs in the coverage job; green in CI run 52647322002 (e16d67bf, the same files as main 289b89c5).
+
+| | |
+|---|---|
+| **Issue** | Coverage of the browser tests in the coverage table. |
+| **Reproduce** | Run unit and Chromium browser coverage, then generate the coverage table; repeat without browser coverage configured. |
+| **Check** | Configured projects show unit/browser/combined coverage; unconfigured projects retain current output and warning-only behaviour. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-30: every step read on main and closed. F-039-T01: docs/agents/coverage.md has "Browser tests" and "Combined", built by tools/coverage-table.mjs and tools/browser-coverage.mjs in the coverage job; green in CI run 52647322002 (e16d67bf, the same files as main 289b89c5). Adopt the harness browser coverage collector (shipped in 3.3.0): Playwright fixture, shard artifacts merged in CI. 2026-11-26: unblocked; the upstream support shipped in project-harness v3.3.0 (`tools/browser-coverage.mjs`, coverage guide "Browser and combined coverage"), so the step F-039-T01 can start. Earlier: blocked on published optional browser/combined coverage support tracked by [project-harness F-032, PR #59](https://github.com/voidbrain/project-harness/pull/59). After its compatible release, reconcile the helper here, integrate the OpenBando Playwright fixture, upload per-shard artifacts, merge them in CI and refresh the optional summary. The template owns generic contracts, collectors and its own acceptance; this record owns only OpenBando integration. Historical plan split from F-038 on 30 October; the former foreign implementation steps have been moved to their owner. 2026-12-26 (F-039-T01, branch `coding/f-039-t01-8f8b0fdd`): the browser tests take `test` from `e2e/coverage.ts` (lint refuses Playwright's own), each e2e shard uploads what its tests ran, and the new CI job `coverage` merges the four shards with the unit run into the Unit, Browser and Combined tables. - First CI run read on 2026-12-28 (PR #382): browser lines 73.6 %, combined 85.4 %, and `docs/agents/coverage.md` and `coverage.json` are committed from its `coverage-page` artifact. The six sources it could not match (`main.ts`, `app.ts`, `app.config.ts`, `version.ts`, `i18n/it.ts`, the mascot's timeline) lie outside the table's five folders. The e2e shards took 16 to 25 minutes, against 9 to 25 in five earlier runs; their limit is 40. - Open question for the owner: the coverage drop check moved from the required job `check` to `coverage`, because it needs the shards. The lander stops on any failing check, but the ruleset "protect main" does not require `coverage` yet: add it to the required checks? Verification: Unit/integration 2026-12-26: `tools/compact-browser-coverage.test.mjs` passes (two shards with inline source maps, merged into browser and combined figures), and Playwright lists all 108 tests. Browser and unit: passed in CI on 2026-12-28 (#382). PR / evidence: Split from F-038, 2026-10-30; [#292](https://github.com/voidbrain/openbando/pull/292)
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-10-30 |
+| Verification | Pending |
+| Reviewed | 2026-12-26 |
+
+</details>
+
+---
+
+### F-056
+
+**Threat map with the NERV checker**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-30: every step read on main and closed. F-056-T02: docs/security/threats.md: ten rows, each gap with its record (B-082, B-083, F-061, F-101); its checker and tests, green in CI run 52647322002 (e16d67bf, the same files as main 289b89c5).
+
+| | |
+|---|---|
+| **Issue** | openbando: `tools/ai-proxy.php` adds a paid key server-side, so a visitor's input reaches a model through a key the visitor never sees. NERV keeps a threat map (OWASP LLM top 10 rows, each citing a test or a gap record) and a checker (`tools/check-threat-map.mjs`, `docs/security/agentic-threats.md`); no other repository has either. NERV's map still cites closed records as gaps (report N6), so the checker here also fails on a gap that cites a closed record. Evidence: [NERV practices transfer report](https://github.com/voidbrain/coordinator/blob/main/docs/reviews/2026-11-26-nerv-practices-transfer.md), inventory 10; class B item B1; N6. Owner decision 2026-11-26 in chat: "NERV practices inventory accept all" (all 22 proposals of the [report](https://github.com/voidbrain/coordinator/blob/main/docs/reviews/2026-11-26-nerv-practices-transfer.md); this record is proposal 18). |
+| **Reproduce** | Search openbando for a threat map or a security page naming prompt injection, tool or key misuse: none. |
+| **Check** | A short threat map lists each applicable LLM top 10 risk with the test or the gap record that covers it, and a checker in CI fails on a row without either and on a gap that cites a closed record (F-056-T01, F-056-T02). The map covers the proxy first: input limits, key exposure, cost abuse and output handling. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-30: every step read on main and closed. F-056-T02: docs/security/threats.md: ten rows, each gap with its record (B-082, B-083, F-061, F-101); its checker and tests, green in CI run 52647322002 (e16d67bf, the same files as main 289b89c5). 2026-12-28: F-056-T02 implemented on the NERV job branch coding/f-056-t02-65e043c2 (Q-03, batch 77): [docs/security/threats.md](../security/threats.md), ten rows for seven of the ten risks and the reason the other three do not apply. Five rows cite tests, five cite gaps: B-082 (the proxy's limits, two rows), B-083 (the bando's name sent to the server), F-101 (model files unchecked) and F-061 (key rotation). The first three were opened with the map. A missing map now fails the checker, and its fixture changed on purpose, as the note of 2026-12-21 says. The risks were read in the code; the proxy was not run. Next: F-056-T02's PR merges, then the record can close. 2026-12-22: F-056-T01 closed, merged with #357. 2026-12-21, F-056-T01 implemented on the NERV job branch (Q-03, batch 31), commits 3a23128 (failing test) and 1d53989 (checker): - `npm run check:threat-map` (in `check:fast` and CI) reads every table of `docs/security/threats.md` that has an `Evidence` column. That cell cites a test file (`….spec.ts`, `….test.mjs`, `….e2e.ts`; in backticks, plain, with a line number or as a link), a gap record of this repository, or both. - It fails on a row with neither, a test file that does not exist, a gap record that is not open (its status is closed, or it is not in `docs/work/records`), and a map with no row. A record of another repository (`coordinator:F-016`) is no evidence here. - `npm run test:threat-map` (in CI) runs eleven tests on invented maps. The first six were committed failing before the checker, the other five before the changes the review of 2026-12-22 asked for (closed records that stay in place, uncited forms of a missing test, foreign records, skipped rows). All eleven pass. - Written from the acceptance, not copied: the NERV source was not readable from the job. - For F-056-T02: while the map does not exist the checker says so and passes. The change that adds the map makes a missing map fail, and updates its fixture on purpose. - Project-only change to `package.json` and `ci.yml` (adapted harness files): the shared form stays with coordinator:F-016. 2026-11-26: opened from the NERV practices transfer report, accepted by the owner in chat. Planning only: no code, tool or template text changed. Source to port: nerv `tools/check-threat-map.mjs`, its test and `docs/security/agentic-threats.md` at origin/main (read only); a shared form may later become a coordinator:F-016 asset. Next: F-056-T01. PR / evidence: [#299](https://github.com/voidbrain/openbando/pull/299) (plan, CI 45807006746 green); [report](https://github.com/voidbrain/coordinator/blob/main/docs/reviews/2026-11-26-nerv-practices-transfer.md); owner decision 2026-11-26
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-11-26 |
+| Verification | Pending |
+| Reviewed | 2026-12-21 |
 
 </details>
 

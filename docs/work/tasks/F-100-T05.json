@@ -24,7 +24,8 @@
     "Acceptance: after the first saved bando the app asks the browser once to keep its data; tests, failing first, cover yes, no and a browser without the function; when the answer is no, the Bandos panel says in Italian and English that the browser may delete them and points to \"Back up all\"; on Safari it names the seven days whatever the answer is; an owner check on a real Safari.",
     "Why: finding 1.",
     "Found by the review of 2026-12-29: docs/reviews/architecture/2026-12-29.md",
-    "2026-12-29, implemented (PR #406): src/app/core/storage-persist.ts, LibraryStore asks once after the first saved bando and remembers it, later starts only read the browser's answer, the Bandos panel shows the notice in English and Italian. Test: src/app/core/storage-persist.spec.ts. Left: a look on a real Safari by the owner"
+    "2026-12-29, implemented (PR #406): src/app/core/storage-persist.ts, LibraryStore asks once after the first saved bando and remembers it, later starts only read the browser's answer, the Bandos panel shows the notice in English and Italian. Test: src/app/core/storage-persist.spec.ts. Left: a look on a real Safari by the owner",
+    "2026-12-30, read on main by a reader who did not build it: only the owner's word is missing. Question: in Safari, save a bando in OpenBando and open the Bandos panel. Does it say that Safari may delete it after seven days, and point to \"Back up all\"? (yes/no)"
   ],
   "resources": [
     "src/**",
@@ -32,16 +33,23 @@
     "test/**"
   ],
   "effort": {
-    "size": "medium",
-    "estimate": "3 h agent",
+    "size": "small",
+    "estimate": "0 h agent, 0.25 h owner",
     "basis": "Estimated 2026-12-29 from the review. Not a measurement.",
-    "reviewed": "2026-12-29",
-    "agentHours": 0
+    "reviewed": "2026-12-30",
+    "agentHours": 0,
+    "ownerHours": 0.25,
+    "ownerKind": "procedure"
   },
   "prs": [
     {
       "pr": 406,
       "note": "opened by NERV from coding/f-100-t05-d393318a"
+    },
+    {
+      "pr": 413,
+      "note": "read on main"
     }
-  ]
+  ],
+  "ownerLink": "docs/work/records/F-100.md"
 }
