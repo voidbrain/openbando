@@ -4,9 +4,10 @@
   "parent": "B-086",
   "title": "Describe Export 3D and the moments inside a solid",
   "goal": "Describe Export 3D and the moments inside a solid",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
-    "The README says what both do, and the sharing and flights area notes name core/flight/solid-stretches.ts and three/mesh-export.ts, with what a hidden bando's export leaves out."
+    "The README says what both do, and the sharing and flights area notes name core/flight/solid-stretches.ts and three/mesh-export.ts, with what a hidden bando's export leaves out.",
+    "2026-12-30: README and the sharing and flights area notes describe both, each claim checked against the code by a second reader. Written by Antigravity (Gemini 4 Neon), reviewed by Claude. Nothing is left to check."
   ],
   "dependsOn": [],
   "resources": [
@@ -29,7 +30,7 @@
     "estimate": "0.5 h agent",
     "basis": "Estimated 2026-12-28 at agent speed. Not a measurement.",
     "reviewed": "2026-12-28",
-    "agentHours": 0.5
+    "agentHours": 0
   },
   "category": "docs",
   "prs": [
