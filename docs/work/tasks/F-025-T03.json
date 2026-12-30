@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "id": "F-025-T03",
+  "parent": "F-025",
+  "title": "Draw a proposal for the Fly checklist",
+  "goal": "Draw a proposal for the Fly checklist",
+  "status": "planned",
+  "acceptance": [
+    "One picture of the checklist as it is and one as proposed, at 1440 and 390 px, from what the app can check by itself today; no code",
+    "The question to the owner becomes one yes or no (F-025-T01)"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "AGENTS.md"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "1 h agent",
+    "basis": "Estimated 2026-12-30 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-30",
+    "agentHours": 1
+  },
+  "category": "docs",
+  "prs": [
+    {
+      "pr": 416,
+      "note": "the owner's answers of 2026-12-30"
+    }
+  ],
+  "areas": [
+    "flying"
+  ]
+}
