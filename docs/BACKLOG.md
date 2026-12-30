@@ -910,7 +910,7 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0.25 h | — | — | 🤖 | — | — |
+| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0.5 h | — | — | 🤖 | — | — |
 
 💻 **→** Next: F-100-T05 — The pilot is told when the browser may delete the bandos, and the app asks it not to (Implemented; verification pending).
 
@@ -925,7 +925,8 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
 |---|---|---|---|---|---|---|---|
 | 🟢 Small | <a id="f-100-t05"></a>F-100-T05 — The pilot is told when the browser may delete the bandos, and the app asks it not to | — | 0 h | 0.25 h | Implemented; verification pending | maintenance | PR #406 opened by NERV from coding/f-100-t05-d393318a; PR #413 read on main; PR #416 the owner's answers of 2026-12-30; PR #418 an agent's step now |
-| 🟢 Small | **Total** | — | 0 h (0 of 8 steps recorded) | 0.25 h | 7 of 8 completed | | |
+| 🟢 Small | <a id="f-100-t09"></a>F-100-T09 — Harness 18.2.0 and 18.3.0: written instructions are counted, the lander can ask first, the switches have their own job | — | 0 h | 0.25 h | Implemented; verification pending | maintenance | PR #419 built |
+| 🟢 Small | **Total** | — | 0 h (0 of 9 steps recorded) | 0.5 h | 7 of 9 completed | | |
 
 <details><summary>Done steps (7)</summary>
 
@@ -948,7 +949,7 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-100-T01: PR #355 recorded; PR #366 derived closing 2026-12-23 · F-100-T02: PR #368 recorded; PR #369 closing sweep 2026-12-23 · F-100-T03: PR #404 built; PR #413 read on main · F-100-T04: PR #404 step planned; PR #405 built; PR #413 read on main · F-100-T05: PR #406 opened by NERV from coding/f-100-t05-d393318a; PR #413 read on main; PR #416 the owner's answers of 2026-12-30; PR #418 an agent's step now · F-100-T06: PR #408 built; PR #413 read on main · F-100-T07: PR #409 built; PR #413 read on main · F-100-T08: PR #410 built; PR #413 read on main. — |
+| PR / evidence | Steps: F-100-T01: PR #355 recorded; PR #366 derived closing 2026-12-23 · F-100-T02: PR #368 recorded; PR #369 closing sweep 2026-12-23 · F-100-T03: PR #404 built; PR #413 read on main · F-100-T04: PR #404 step planned; PR #405 built; PR #413 read on main · F-100-T05: PR #406 opened by NERV from coding/f-100-t05-d393318a; PR #413 read on main; PR #416 the owner's answers of 2026-12-30; PR #418 an agent's step now · F-100-T06: PR #408 built; PR #413 read on main · F-100-T07: PR #409 built; PR #413 read on main · F-100-T08: PR #410 built; PR #413 read on main · F-100-T09: PR #419 built. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-22 |
