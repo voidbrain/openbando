@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "id": "B-061-T02",
+  "parent": "B-061",
+  "title": "The ground-plane point has one type: Vec2 of site-spec.ts and Pt of footprint.ts",
+  "goal": "One concept has one type",
+  "status": "planned",
+  "acceptance": [
+    "Vec2 and Pt, the same { x, z }, are one type imported everywhere, or the entry in docs/entities.json says why there are two",
+    "check:conventions refuses a second declaration of the kept type",
+    "docs/entities.json no longer lists Pt and Vec3 as still declared in more than one file (B-061-T01 did that)"
+  ],
+  "resources": [
+    "src/app/core/**",
+    "docs/entities.json"
+  ],
+  "dependsOn": [],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0.5 h agent",
+    "basis": "Estimated 2026-12-30 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-30",
+    "agentHours": 0.5
+  },
+  "category": "code",
+  "areas": [
+    "editor"
+  ],
+  "prs": []
+}
