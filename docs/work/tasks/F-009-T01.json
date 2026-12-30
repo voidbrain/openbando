@@ -6,7 +6,8 @@
   "goal": "Run the racing field checklist with two devices and real telemetry and report each item",
   "status": "planned",
   "acceptance": [
-    "Each field checklist item is reported pass or fail by the owner"
+    "Each field checklist item is reported pass or fail by the owner",
+    "2026-12-30, not the owner's turn yet: it needs a day of flying with two devices. Looked at again on 2027-03-15, or sooner when it is there"
   ],
   "dependsOn": [],
   "resources": [
@@ -35,5 +36,12 @@
   "ownerLink": "docs/owner-checks.md#f-009-racing-on-two-real-devices",
   "areas": [
     "flying"
+  ],
+  "notBefore": "2027-03-15",
+  "prs": [
+    {
+      "pr": 416,
+      "note": "the owner's answers of 2026-12-30"
+    }
   ]
 }

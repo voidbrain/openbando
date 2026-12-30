@@ -2,18 +2,19 @@
   "version": 1,
   "id": "B-071-T01",
   "parent": "B-071",
-  "title": "Owner decides whether the push guard is installed in this clone",
+  "title": "The push guard is installed in this clone",
   "goal": "Owner decides whether the push guard is installed in this clone",
   "status": "planned",
   "acceptance": [
-    "The owner's answer and its date are recorded; after a yes, node tools/guard.mjs status in the clone says it is installed (undo: delete .git/hooks/pre-push)"
+    "The owner's answer and its date are recorded; after a yes, node tools/guard.mjs status in the clone says it is installed (undo: delete .git/hooks/pre-push)",
+    "2026-12-30, the owner said yes in chat: \"groups 1 and 2 ok\" (question 22 of https://github.com/voidbrain/nerv/blob/main/docs/acceptance/owner-list-2026-12-30.md). The coordinator session installs the guard in the clone; the step closes when `node tools/guard.mjs status` there says it is installed"
   ],
   "dependsOn": [],
   "resources": [
     "docs/work/records/B-071.md"
   ],
   "capabilities": [
-    "owner-check"
+    "bounded-edit"
   ],
   "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
   "validation": [
@@ -24,22 +25,23 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "0.25 h owner",
-    "basis": "One yes or no. Estimated 2026-12-22. Not a measurement.",
-    "reviewed": "2026-12-22",
-    "agentHours": 0,
-    "ownerHours": 0.25,
-    "ownerKind": "decision"
+    "estimate": "0.25 h agent",
+    "basis": "Estimated 2026-12-30 at agent speed. Not a measurement.",
+    "reviewed": "2026-12-30",
+    "agentHours": 0.25
   },
-  "category": "owner-check",
+  "category": "docs",
   "prs": [
     {
       "pr": 360,
       "note": "recorded"
+    },
+    {
+      "pr": 416,
+      "note": "the owner's answers of 2026-12-30"
     }
   ],
   "areas": [
     "maintenance"
-  ],
-  "ownerLink": "docs/owner-checks.md#b-071-push-guard-in-this-clone-decision"
+  ]
 }
