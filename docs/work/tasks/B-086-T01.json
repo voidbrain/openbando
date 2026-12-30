@@ -7,7 +7,8 @@
   "status": "implemented",
   "acceptance": [
     "The README says what both do, and the sharing and flights area notes name core/flight/solid-stretches.ts and three/mesh-export.ts, with what a hidden bando's export leaves out.",
-    "2026-12-30: README and the sharing and flights area notes describe both, each claim checked against the code by a second reader. Written by Antigravity (Gemini 4 Neon), reviewed by Claude. Nothing is left to check."
+    "2026-12-30: README and the sharing and flights area notes describe both, each claim checked against the code by a second reader. Written by Antigravity (Gemini 4 Neon), reviewed by Claude. Nothing is left to check.",
+    "No test: it changes only documents; the code they describe has its own specs."
   ],
   "dependsOn": [],
   "resources": [
