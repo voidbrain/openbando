@@ -4,11 +4,12 @@
   "parent": "F-058",
   "title": "The axe pass per route in the browser suite",
   "goal": "Each main route gets its own axe pass in CI",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "NERV owner 2026-12-10 \"yes\" to the axe pass per route (Harness 12.0.0, tools/axe-routes.mjs)",
     "tools/axe-routes.mjs copied and listed in .harness.json; one @axe browser test with the main ROUTES; the sharded browser job runs the @axe tests as their own step before the others (Harness angular ci.yml), keeping the four shards",
-    "Found 2026-12-10 (F-058-T01): the browser tests already run axe inside contrast.ts and the guide tests; the per-route pass is added, not swapped for them"
+    "Found 2026-12-10 (F-058-T01): the browser tests already run axe inside contrast.ts and the guide tests; the per-route pass is added, not swapped for them",
+    "2026-12-30, read on main by a reader who did not build it, closed: e2e/axe-routes.e2e.ts, run as its own step before the four parts in .github/workflows/ci.yml:286-300; green in CI run 52647322002 (e16d67bf, the same files as main 289b89c5)"
   ],
   "dependsOn": [
     "F-058-T01"
@@ -41,8 +42,8 @@
   "effort": {
     "size": "small",
     "estimate": "0 remaining",
-    "basis": "Estimated 2026-12-10 at agent speed. Not a measurement. Implemented 2026-12-28.",
-    "reviewed": "2026-12-28",
+    "basis": "Estimated 2026-12-10 at agent speed. Not a measurement. Implemented 2026-12-28. No actual: the job's own time was not recorded when it was built. Closed 2026-12-30.",
+    "reviewed": "2026-12-30",
     "agentHours": 0,
     "baselineAgentHours": 2,
     "estimateAgentHours": 2,
@@ -60,6 +61,10 @@
     {
       "pr": 395,
       "note": "recorded"
+    },
+    {
+      "pr": 413,
+      "note": "read on main"
     }
   ]
 }
