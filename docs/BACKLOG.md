@@ -145,47 +145,6 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 ---
 
-### <a id="b-084"></a>[🐞 B-084](#top)
-
-**One stray GPS fix in a log freezes the page while the Path panel is open**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔶 P2 | 🟢 Small | 1 h | — | — | 🤖 | — | — |
-
-💻 **→** Next: B-084-T01 — Keep the solids check short when a fix is far away (Implemented; verification pending).
-
-| | |
-|---|---|
-| **Issue** | The Path panel checks the replayed path against the model's solids every 0.25 m, on the page's own thread and with no upper limit (core/flight/solid-stretches.ts, F-041). A log with one fix far away makes that path hundreds of kilometres long, so the page does not answer while it is checked. The log readers keep such a fix; only a CSV row whose latitude or longitude is 0 is dropped. |
-| **Reproduce** | Measured 2026-12-28 in Node with 300 solids and an invented flight of 600 fixes: 8 ms as it is, 2.1 s with one fix 1 degree away, 18.4 s with one fix 10 degrees away. In the app: load such a log with the Path panel open. |
-| **Check** | A log with one fix 10 degrees away keeps the page answering, and the moments of the rest of the path are still listed; a test with that log fails before the fix. The moments of the demo flight stay the same. |
-
-**Steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
-|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="b-084-t01"></a>B-084-T01 — Keep the solids check short when a fix is far away | — | 0 h | 1 h | Implemented; verification pending | replay | PR #392 recorded; PR #393 recorded |
-| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 1 h | 0 of 1 completed | | |
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/B-084.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: B-084-T01: PR #392 recorded; PR #393 recorded. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-12-28 |
-| Verification | Pending |
-| Reviewed | 2026-12-28 |
-
-</details>
-
----
-
 ### <a id="b-017"></a>[🐞 B-017](#top)
 
 **Villetta replay misalignment with video**
@@ -496,47 +455,6 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 ---
 
-### <a id="b-074"></a>[🐞 B-074](#top)
-
-**Panels open partly off a narrow screen**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔹 P3 | 🟢 Small | 1 h | — | — | 🤖 | — | — |
-
-💻 **→** Next: B-074-T01 — Panels open inside a narrow screen (Implemented; verification pending).
-
-| | |
-|---|---|
-| **Issue** | Panels open at a fixed distance from the left or right edge (panel-defs.ts anchors, such as left 280 or right 360), so on a 390 px wide screen some open partly outside it |
-| **Reproduce** | At 390 px wide open Flight path and the other panels from Views: some are partly outside the screen (review of #361, 2026-12-22) |
-| **Check** | Every panel opens fully inside a 390 px wide screen, with its title bar and Close reachable |
-
-**Steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
-|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="b-074-t01"></a>B-074-T01 — Panels open inside a narrow screen | — | 0 h | 1 h | Implemented; verification pending | replay | PR #361 recorded; PR #384 implemented |
-| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 1 h | 0 of 1 completed | | |
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/B-074.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: B-074-T01: PR #361 recorded; PR #384 implemented. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-12-22 |
-| Verification | Pending |
-| Reviewed | 2026-12-22 |
-
-</details>
-
----
-
 ### <a id="b-075"></a>[🐞 B-075](#top)
 
 **The basement browser test sometimes finds no debug readout**
@@ -591,9 +509,9 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0.5 h | — | — | 🤖 | — | — |
+| 🔴 Open | 🔹 P3 | 🟢 Small | 0.25 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: B-076-T01 — Declare the six tokens and check that every used token is declared (Implemented; verification pending).
+💻 **→** Next: B-076-T01 — Declare the six tokens and check that every used token is declared (Planned).
 
 | | |
 |---|---|
@@ -605,8 +523,8 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
 |---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="b-076-t01"></a>B-076-T01 — Declare the six tokens and check that every used token is declared | — | 0 h | 0.5 h | Implemented; verification pending | maintenance | PR #362 recorded; PR #389 opened by NERV from coding/b-076-t01-13d75230; PR #395 recorded |
-| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0.5 h | 0 of 1 completed | | |
+| 🟢 Small | <a id="b-076-t01"></a>B-076-T01 — Declare the six tokens and check that every used token is declared | — | 0 h | 0.25 h | Planned | maintenance | PR #362 recorded; PR #389 opened by NERV from coding/b-076-t01-13d75230; PR #395 recorded; PR #413 read on main |
+| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0.25 h | 0 of 1 completed | | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -615,7 +533,7 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: B-076-T01: PR #362 recorded; PR #389 opened by NERV from coding/b-076-t01-13d75230; PR #395 recorded. — |
+| PR / evidence | Steps: B-076-T01: PR #362 recorded; PR #389 opened by NERV from coding/b-076-t01-13d75230; PR #395 recorded; PR #413 read on main. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-22 |
@@ -728,9 +646,9 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔹 P3 | 🟢 Small | 1 h | — | — | 🤖 | — | — |
+| 🔴 Open | 🔹 P3 | 🟢 Small | 0.5 h | — | — | 🤖 | — | — |
 
-💻 **→** Next: B-081-T01 — Share the browser tests over the four parts by their time (Implemented; verification pending).
+💻 **→** Next: B-081-T01 — Share the browser tests over the four parts by their time (Planned).
 
 | | |
 |---|---|
@@ -742,8 +660,8 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
 |---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="b-081-t01"></a>B-081-T01 — Share the browser tests over the four parts by their time | — | 0 h | 1 h | Implemented; verification pending | maintenance | PR #372 recorded; PR #386 opened by NERV from coding/b-081-t01-5d53640a; PR #395 recorded |
-| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 1 h | 0 of 1 completed | | |
+| 🟢 Small | <a id="b-081-t01"></a>B-081-T01 — Share the browser tests over the four parts by their time | — | 0 h | 0.5 h | Planned | maintenance | PR #372 recorded; PR #386 opened by NERV from coding/b-081-t01-5d53640a; PR #395 recorded; PR #413 read on main |
+| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0.5 h | 0 of 1 completed | | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -752,7 +670,7 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: B-081-T01: PR #372 recorded; PR #386 opened by NERV from coding/b-081-t01-5d53640a; PR #395 recorded. — |
+| PR / evidence | Steps: B-081-T01: PR #372 recorded; PR #386 opened by NERV from coding/b-081-t01-5d53640a; PR #395 recorded; PR #413 read on main. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-23 |
@@ -941,47 +859,6 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 ---
 
-### <a id="b-082"></a>[🐞 B-082](#top)
-
-**The AI proxy's limits have no test and are not complete**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔹 P3 | 🟡 Medium | 1.5 h | — | — | 🤖 | — | — |
-
-💻 **→** Next: B-082-T01 — The AI proxy's limits have no test and are not complete (Implemented; verification pending).
-
-| | |
-|---|---|
-| **Issue** | tools/ai-proxy.php adds a paid key to each request. No test runs its limits, and they are not complete. The exact points are in the owner's private note, not here. Also, a block description asks for a longer answer than the proxy allows, so the answer can be cut |
-| **Reproduce** | No test file names tools/ai-proxy.php. Read in the code on 2026-12-28; not run |
-| **Check** | A test runs the proxy against a local stand-in, like tools/overpass-proxy.test.mjs, and proves each limit and refusal the page docs/security/threats.md names, one of them for the whole day, and that a block answer of the length the app asks for arrives whole. The owner's private note lists the exact cases; each defect's test fails before its fix |
-
-**Steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
-|---|---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="b-082-t01"></a>B-082-T01 — The AI proxy's limits have no test and are not complete | — | 0 h | 1.5 h | Implemented; verification pending | maintenance | PR #398 tests first, then the repair |
-| 🟡 Medium | **Total** | — | 0 h (0 of 1 steps recorded) | 1.5 h | 0 of 1 completed | | |
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/B-082.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: B-082-T01: PR #398 tests first, then the repair. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-12-28 |
-| Verification | Pending |
-| Reviewed | 2026-12-28 |
-
-</details>
-
----
-
 ### <a id="b-071"></a>[🐞 B-071](#top)
 
 **The push guard is not installed in the owner's clone**
@@ -1074,6 +951,55 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 ---
 
+### <a id="f-033"></a>[✨ F-033](#top)
+
+**Full impact map: chains, content, couplings, outside the repository, as a readable page**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔶 P2 | 🟢 Small | 1 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: F-033-T02 — Apply the owner's impact map corrections (Planned).
+
+| | |
+|---|---|
+| **Issue** | The impact map is meant to list everything that follows a change. |
+| **Reproduce** | docs/agents/impact-map.md. |
+| **Check** | Say what is missing or wrong. |
+
+**Feature steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="f-033-t02"></a>F-033-T02 — Apply the owner's impact map corrections | 1 h | 0 h | 1 h | Planned | maintenance | — |
+| 🟢 Small | **Total** | 1 h (1 of 2 steps) | 0 h (0 of 2 steps recorded) | 1 h | 1 of 2 completed | | |
+
+<details><summary>Done steps (1)</summary>
+
+| Effort | Step | Estimate | Actual | Status | PRs |
+|---|---|---|---|---|---|
+| — | <a id="f-033-t01"></a>F-033-T01 — Agent compares the impact map with the code and lists what is missing | — | 0 h | Completed | PR #370 recorded; PR #385 opened by NERV from coding/f-033-t01-8dca71e3; PR #395 recorded; PR #413 read on main |
+
+</details>
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/F-033.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: F-033-T01: PR #370 recorded; PR #385 opened by NERV from coding/f-033-t01-8dca71e3; PR #395 recorded; PR #413 read on main. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-10-29 |
+| Verification | Pending |
+| Reviewed | 2026-10-31 |
+
+</details>
+
+---
+
 ### <a id="f-065"></a>[✨ F-065](#top)
 
 **Reconcile Harness v14.1.0 (hand-built UI baseline)**
@@ -1118,48 +1044,6 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 | Opened | 2026-12-14 |
 | Verification | Pending |
 | Reviewed | 2026-12-14 |
-
-</details>
-
----
-
-### <a id="f-033"></a>[✨ F-033](#top)
-
-**Full impact map: chains, content, couplings, outside the repository, as a readable page**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔶 P2 | 🟡 Medium | 1.5 h | — | — | 🤖 | — | — |
-
-💻 **→** Next: F-033-T01 — Agent compares the impact map with the code and lists what is missing (Implemented; verification pending).
-
-| | |
-|---|---|
-| **Issue** | The impact map is meant to list everything that follows a change. |
-| **Reproduce** | docs/agents/impact-map.md. |
-| **Check** | Say what is missing or wrong. |
-
-**Feature steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
-|---|---|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-033-t01"></a>F-033-T01 — Agent compares the impact map with the code and lists what is missing | — | 0 h | 0.5 h | Implemented; verification pending | — | [F-033-T02](#f-033-t02) | maintenance | PR #370 recorded; PR #385 opened by NERV from coding/f-033-t01-8dca71e3; PR #395 recorded |
-| 🟢 Small | <a id="f-033-t02"></a>F-033-T02 — Apply the owner's impact map corrections | 1 h | 0 h | 1 h | Planned | [F-033-T01](#f-033-t01) | — | maintenance | — |
-| 🟡 Medium | **Total** | 1 h (1 of 2 steps) | 0 h (0 of 2 steps recorded) | 1.5 h | 0 of 2 completed | | | | |
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/F-033.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: F-033-T01: PR #370 recorded; PR #385 opened by NERV from coding/f-033-t01-8dca71e3; PR #395 recorded. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-10-29 |
-| Verification | Pending |
-| Reviewed | 2026-10-31 |
 
 </details>
 
@@ -1221,9 +1105,9 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔶 P2 | 🟡 Medium | 1.5 h | `bricks:F-062-T01` | — | 🤖 | — | — |
+| 🔴 Open | 🔶 P2 | 🟡 Medium | 1.5 h | `bricks:F-062-T01` | — | ⏳ | — | — |
 
-💻 **→** Next: F-058-T04 — The axe pass per route in the browser suite (Implemented; verification pending).
+💻 **→** Next: F-058-T02 — Built backlog views and the UI baseline (Planned).
 
 | | |
 |---|---|
@@ -1235,16 +1119,16 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
 |---|---|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-058-t04"></a>F-058-T04 — The axe pass per route in the browser suite | 2 h | 0 h | 0 h | Implemented; verification pending | — | — | maintenance | PR #390 opened by NERV from coding/f-058-t04-4e80ad99; PR #395 recorded |
 | 🟡 Medium | <a id="f-058-t02"></a>F-058-T02 — Built backlog views and the UI baseline | 1.5 h | 0 h | 1.5 h | Planned | `bricks:F-062-T01` | — | maintenance | PR #320 reconciled to 13.1.1: records as JSON, built views, required checks; UI baseline waits on project-harness:F-139-T04; PR #343 closing sweep 2026-12-21; PR #396 recorded |
-| 🟡 Medium | **Total** | 8.5 h | 0 h (0 of 4 steps recorded) | 1.5 h | 2 of 4 completed | | | | |
+| 🟡 Medium | **Total** | 8.5 h | 0 h (0 of 4 steps recorded) | 1.5 h | 3 of 4 completed | | | | |
 
-<details><summary>Done steps (2)</summary>
+<details><summary>Done steps (3)</summary>
 
 | Effort | Step | Estimate | Actual | Status | PRs |
 |---|---|---|---|---|---|
 | — | <a id="f-058-t01"></a>F-058-T01 — Reconcile to Harness 12.7.0 | 2 h | 0 h | Completed | PR #334 closing sweep |
 | — | <a id="f-058-t03"></a>F-058-T03 — Records as JSON and prose, with feature plans and the queue order | 3 h | 0 h | Completed | PR #320 featurePlans on, records migrated to JSON and prose, order: queue with backlog-queue adopted |
+| — | <a id="f-058-t04"></a>F-058-T04 — The axe pass per route in the browser suite | 2 h | 0 h | Completed | PR #390 opened by NERV from coding/f-058-t04-4e80ad99; PR #395 recorded; PR #413 read on main |
 
 </details>
 
@@ -1255,7 +1139,7 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-058-T01: PR #334 closing sweep · F-058-T02: PR #320 reconciled to 13.1.1: records as JSON, built views, required checks; UI baseline waits on project-harness:F-139-T04; PR #343 closing sweep 2026-12-21; PR #396 recorded · F-058-T03: PR #320 featurePlans on, records migrated to JSON and prose, order: queue with backlog-queue adopted · F-058-T04: PR #390 opened by NERV from coding/f-058-t04-4e80ad99; PR #395 recorded. — |
+| PR / evidence | Steps: F-058-T01: PR #334 closing sweep · F-058-T02: PR #320 reconciled to 13.1.1: records as JSON, built views, required checks; UI baseline waits on project-harness:F-139-T04; PR #343 closing sweep 2026-12-21; PR #396 recorded · F-058-T03: PR #320 featurePlans on, records migrated to JSON and prose, order: queue with backlog-queue adopted · F-058-T04: PR #390 opened by NERV from coding/f-058-t04-4e80ad99; PR #395 recorded; PR #413 read on main. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-10 |
@@ -1272,7 +1156,7 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔶 P2 | 🟡 Medium | 2 h | — | — | 🤖 | — | — |
+| 🔴 Open | 🔶 P2 | 🟡 Medium | 1.75 h | — | — | 🤖 | — | — |
 
 💻 **→** Next: F-098-T02 — Bring the always-loaded rules and the procedure files under their rule-load budgets (Planned).
 
@@ -1289,14 +1173,14 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 | 🟢 Small | <a id="f-098-t02"></a>F-098-T02 — Bring the always-loaded rules and the procedure files under their rule-load budgets | — | 0 h | 1 h | Planned | maintenance | PR #343 recorded (audit 2026-12-21) |
 | 🟢 Small | <a id="f-098-t03"></a>F-098-T03 — Update domutils in the lock | — | 0 h | 0.25 h | Planned | maintenance | — |
 | 🟢 Small | <a id="f-098-t04"></a>F-098-T04 — Close the finished records | — | 0 h | 0.5 h | Planned | maintenance | — |
-| 🟢 Small | <a id="f-098-t05"></a>F-098-T05 — Export 3D says when a file could not be written | — | 0 h | 0.25 h | Implemented; verification pending | maintenance | PR #411 built |
-| 🟡 Medium | **Total** | 1.5 h (1 of 5 steps) | 0 h (0 of 5 steps recorded) | 2 h | 1 of 5 completed | | |
+| 🟡 Medium | **Total** | 1.5 h (1 of 5 steps) | 0 h (0 of 5 steps recorded) | 1.75 h | 2 of 5 completed | | |
 
-<details><summary>Done steps (1)</summary>
+<details><summary>Done steps (2)</summary>
 
 | Effort | Step | Estimate | Actual | Status | PRs |
 |---|---|---|---|---|---|
 | — | <a id="f-098-t01"></a>F-098-T01 — Copy the changed files from v14.9.0, reconcile the adapted ones and move the stamp | 1.5 h | 0 h | Completed | PR #343 recorded (audit 2026-12-21); PR #347 recorded; PR #369 closing sweep 2026-12-23 |
+| — | <a id="f-098-t05"></a>F-098-T05 — Export 3D says when a file could not be written | — | 0 h | Completed | PR #411 built; PR #413 read on main |
 
 </details>
 
@@ -1307,7 +1191,7 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-098-T01: PR #343 recorded (audit 2026-12-21); PR #347 recorded; PR #369 closing sweep 2026-12-23 · F-098-T02: PR #343 recorded (audit 2026-12-21) · F-098-T05: PR #411 built. — |
+| PR / evidence | Steps: F-098-T01: PR #343 recorded (audit 2026-12-21); PR #347 recorded; PR #369 closing sweep 2026-12-23 · F-098-T02: PR #343 recorded (audit 2026-12-21) · F-098-T05: PR #411 built; PR #413 read on main. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-21 |
@@ -1501,47 +1385,6 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 ---
 
-### <a id="f-039"></a>[✨ F-039](#top)
-
-**Coverage of the browser tests in the coverage table**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0.5 h | — | — | 🤖 | — | — |
-
-💻 **→** Next: F-039-T01 — Browser and combined coverage in the coverage table (Implemented; verification pending).
-
-| | |
-|---|---|
-| **Issue** | Coverage of the browser tests in the coverage table. |
-| **Reproduce** | Run unit and Chromium browser coverage, then generate the coverage table; repeat without browser coverage configured. |
-| **Check** | Configured projects show unit/browser/combined coverage; unconfigured projects retain current output and warning-only behaviour. |
-
-**Feature steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
-|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-039-t01"></a>F-039-T01 — Browser and combined coverage in the coverage table | 4 h | 0 h | 0.5 h | Implemented; verification pending | maintenance | PR #382 recorded |
-| 🟢 Small | **Total** | 4 h | 0 h (0 of 1 steps recorded) | 0.5 h | 0 of 1 completed | | |
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/F-039.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: F-039-T01: PR #382 recorded. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-10-30 |
-| Verification | Pending |
-| Reviewed | 2026-12-26 |
-
-</details>
-
----
-
 ### <a id="f-043"></a>[✨ F-043](#top)
 
 **Line tools also draw by click A, live preview, click B (keeping the drag)**
@@ -1585,55 +1428,6 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 | Opened | 2026-10-31 |
 | Verification | Pending |
 | Reviewed | 2026-10-31 |
-
-</details>
-
----
-
-### <a id="f-056"></a>[✨ F-056](#top)
-
-**Threat map with the NERV checker**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0 h | — | — | 🤖 | — | — |
-
-💻 **→** Next: F-056-T02 — Write the threat map (Implemented; verification pending).
-
-| | |
-|---|---|
-| **Issue** | openbando: `tools/ai-proxy.php` adds a paid key server-side, so a visitor's input reaches a model through a key the visitor never sees. NERV keeps a threat map (OWASP LLM top 10 rows, each citing a test or a gap record) and a checker (`tools/check-threat-map.mjs`, `docs/security/agentic-threats.md`); no other repository has either. NERV's map still cites closed records as gaps (report N6), so the checker here also fails on a gap that cites a closed record. Evidence: [NERV practices transfer report](https://github.com/voidbrain/coordinator/blob/main/docs/reviews/2026-11-26-nerv-practices-transfer.md), inventory 10; class B item B1; N6. Owner decision 2026-11-26 in chat: "NERV practices inventory accept all" (all 22 proposals of the [report](https://github.com/voidbrain/coordinator/blob/main/docs/reviews/2026-11-26-nerv-practices-transfer.md); this record is proposal 18). |
-| **Reproduce** | Search openbando for a threat map or a security page naming prompt injection, tool or key misuse: none. |
-| **Check** | A short threat map lists each applicable LLM top 10 risk with the test or the gap record that covers it, and a checker in CI fails on a row without either and on a gap that cites a closed record (F-056-T01, F-056-T02). The map covers the proxy first: input limits, key exposure, cost abuse and output handling. |
-
-**Feature steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
-|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-056-t02"></a>F-056-T02 — Write the threat map | 1.5 h | 0 h | 0 h | Implemented; verification pending | maintenance | PR #387 opened by NERV from coding/f-056-t02-65e043c2; PR #395 recorded |
-| 🟢 Small | **Total** | 2.5 h | 0 h (0 of 2 steps recorded) | 0 h | 1 of 2 completed | | |
-
-<details><summary>Done steps (1)</summary>
-
-| Effort | Step | Estimate | Actual | Status | PRs |
-|---|---|---|---|---|---|
-| — | <a id="f-056-t01"></a>F-056-T01 — Threat-map checker with the closed-gap rule | 1 h | 0 h | Completed | PR #357 checker; PR #360 closed |
-
-</details>
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/F-056.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: F-056-T01: PR #357 checker; PR #360 closed · F-056-T02: PR #387 opened by NERV from coding/f-056-t02-65e043c2; PR #395 recorded. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-11-26 |
-| Verification | Pending |
-| Reviewed | 2026-12-21 |
 
 </details>
 
@@ -1778,7 +1572,7 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟣 Very large | 11.5 h agent + 0.5 h owner | [F-059-T01](#f-059-t01) | — | 🤖 | ⏳ 🧑‍🔧 | — |
+| 🔴 Open | 🔹 P3 | 🟣 Very large | 10.5 h agent + 0.5 h owner | [F-059-T01](#f-059-t01) | — | 🤖 | ⏳ 🧑‍🔧 | — |
 
 💻 **→** Next: F-060-T02 — OpenBando's look on Bricks tokens (Planned).
 
@@ -1793,18 +1587,18 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | Who | PRs |
 |---|---|---|---|---|---|---|---|---|:---:|---|
 | 🟡 Medium | <a id="f-060-t02"></a>F-060-T02 — OpenBando's look on Bricks tokens | — | 0 h | 3 h | Planned | — | [F-060-T03](#f-060-t03) | maintenance | 🤖 | — |
-| 🟢 Small | <a id="f-060-t07"></a>F-060-T07 — three and its types to 0.187 | — | 0 h | 1 h | Implemented; verification pending | — | — | maintenance | 🤖 | PR #394 recorded |
 | 🟡 Medium | <a id="f-060-t03"></a>F-060-T03 — Buttons and icon buttons move to Bricks | — | 0 h | 3 h | Planned | [F-060-T02](#f-060-t02), [F-059-T01](#f-059-t01) | [F-060-T04](#f-060-t04) | maintenance | ⏳ 🤖 | — |
 | 🟡 Medium | <a id="f-060-t04"></a>F-060-T04 — Inputs, selects, toggles and checkboxes move to Bricks | — | 0 h | 3 h | Planned | [F-060-T03](#f-060-t03) | [F-060-T05](#f-060-t05) | maintenance | ⏳ 🤖 | — |
 | 🟡 Medium | <a id="f-060-t05"></a>F-060-T05 — Tabs and toasts move to Bricks | — | 0 h | 1.5 h | Planned | [F-060-T04](#f-060-t04) | [F-060-T06](#f-060-t06) | maintenance | ⏳ 🤖 | — |
 | 🟢 Small | <a id="f-060-t06"></a>F-060-T06 — Owner: the app looks and works as before | — | 0 h | 0 h agent + 0.5 h owner | Planned | [F-060-T05](#f-060-t05) | — | maintenance | ⏳ 🧑‍🔧 | — |
-| 🟣 Very large | **Total** | — | 0 h (0 of 7 steps recorded) | 11.5 h agent + 0.5 h owner | 1 of 7 completed | | | | | |
+| 🟣 Very large | **Total** | — | 0 h (0 of 7 steps recorded) | 10.5 h agent + 0.5 h owner | 2 of 7 completed | | | | | |
 
-<details><summary>Done steps (1)</summary>
+<details><summary>Done steps (2)</summary>
 
 | Effort | Step | Estimate | Actual | Status | PRs |
 |---|---|---|---|---|---|
 | — | <a id="f-060-t01"></a>F-060-T01 — Map OpenBando's hand-built parts and tokens to Bricks | — | 0 h | Completed | PR #362 opened by NERV |
+| — | <a id="f-060-t07"></a>F-060-T07 — three and its types to 0.187 | — | 0 h | Completed | PR #394 recorded; PR #413 read on main |
 
 </details>
 
@@ -1815,7 +1609,7 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-060-T01: PR #362 opened by NERV · F-060-T07: PR #394 recorded. — |
+| PR / evidence | Steps: F-060-T01: PR #362 opened by NERV · F-060-T07: PR #394 recorded; PR #413 read on main. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-13 |
@@ -1864,6 +1658,61 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 | Opened | 2026-12-13 |
 | Verification | Pending |
 | Reviewed | 2026-12-13 |
+
+</details>
+
+---
+
+### <a id="f-100"></a>[✨ F-100](#top)
+
+**Reconcile 🦺 Harness 14.11.0 to 14.13.0**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0.25 h owner | — | — | — | 🧑‍🔧 | — |
+
+🧑 **→** Next: [🧑‍🔧](work/records/F-100.md) F-100-T05 — The pilot is told when the browser may delete the bandos, and the app asks it not to (Implemented; verification pending).
+
+| | |
+|---|---|
+| **Issue** | 🦺 Harness 14.13.0 is prepared: a safer lander and sweep, records-only PRs that skip the heavy CI steps, and a check:freshness that knows an old checkout. OpenBando is on 14.11.0. |
+| **Reproduce** | Once v14.13.0 is tagged, npm run check:freshness lists the template files changed since v14.11.0. |
+| **Check** | check-harness --strict matches v14.13.0: every copied file byte-identical with the tag, adapted files carry the template diff with every project line kept; checks and CI green. |
+
+**Feature steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | Who | PRs |
+|---|---|---|---|---|---|---|:---:|---|
+| 🟢 Small | <a id="f-100-t05"></a>F-100-T05 — The pilot is told when the browser may delete the bandos, and the app asks it not to | — | 0 h | 0 h agent + 0.25 h owner | Implemented; verification pending | maintenance | [🧑‍🔧](work/records/F-100.md) | PR #406 opened by NERV from coding/f-100-t05-d393318a; PR #413 read on main |
+| 🟢 Small | **Total** | — | 0 h (0 of 8 steps recorded) | 0.25 h owner | 7 of 8 completed | | | |
+
+<details><summary>Done steps (7)</summary>
+
+| Effort | Step | Estimate | Actual | Status | PRs |
+|---|---|---|---|---|---|
+| — | <a id="f-100-t01"></a>F-100-T01 — Copy the changed files from v14.13.0, reconcile the adapted ones and move the stamp | — | 0 h | Completed | PR #355 recorded; PR #366 derived closing 2026-12-23 |
+| — | <a id="f-100-t02"></a>F-100-T02 — Harness 14.13.0 to 14.14.0: cleaning up worktrees loses no commit | — | 0 h | Completed | PR #368 recorded; PR #369 closing sweep 2026-12-23 |
+| — | <a id="f-100-t03"></a>F-100-T03 — Harness 14.14.0 to 15.0.0: every rule has something behind it, and every check is on | — | 0 h | Completed | PR #404 built; PR #413 read on main |
+| — | <a id="f-100-t04"></a>F-100-T04 — The rules still open in docs/rules-enforced.json get their check, one by one | — | 0 h | Completed | PR #404 step planned; PR #405 built; PR #413 read on main |
+| — | <a id="f-100-t06"></a>F-100-T06 — Harness 16.0.1: dead code, literal colours and private data stop the pull request | — | 0 h | Completed | PR #408 built; PR #413 read on main |
+| — | <a id="f-100-t07"></a>F-100-T07 — Harness 17.0.0: a reading limit that refuses, and no way round the checks | — | 0 h | Completed | PR #409 built; PR #413 read on main |
+| — | <a id="f-100-t08"></a>F-100-T08 — Harness 18.0.1: procedure pages and findings have answers, heavy runs wait their turn | — | 0 h | Completed | PR #410 built; PR #413 read on main |
+
+</details>
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/F-100.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: F-100-T01: PR #355 recorded; PR #366 derived closing 2026-12-23 · F-100-T02: PR #368 recorded; PR #369 closing sweep 2026-12-23 · F-100-T03: PR #404 built; PR #413 read on main · F-100-T04: PR #404 step planned; PR #405 built; PR #413 read on main · F-100-T05: PR #406 opened by NERV from coding/f-100-t05-d393318a; PR #413 read on main · F-100-T06: PR #408 built; PR #413 read on main · F-100-T07: PR #409 built; PR #413 read on main · F-100-T08: PR #410 built; PR #413 read on main. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-22 |
+| Verification | Pending |
+| Reviewed | 2026-12-30 |
 
 </details>
 
