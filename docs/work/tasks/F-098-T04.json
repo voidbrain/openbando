@@ -44,5 +44,12 @@
       "pr": 417,
       "note": "read against newer work"
     }
+  ],
+  "relates": [
+    {
+      "step": "bricks:F-040-T03",
+      "kind": "distinct",
+      "why": "Each closes the finished records of its own repository."
+    }
   ]
 }
