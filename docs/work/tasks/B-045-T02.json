@@ -6,7 +6,8 @@
   "goal": "Run the B-045 owner check and reply with the browser, the click pattern and the console line, or not reproduced",
   "status": "planned",
   "acceptance": [
-    "The owner replies not reproduced, or names the browser, the click pattern and the console line"
+    "The owner replies not reproduced, or names the browser, the click pattern and the console line",
+    "2026-12-30, not the owner's turn yet: the stuck video did not come back and tests did not find it. Looked at again on 2027-03-31, or sooner when it is there"
   ],
   "dependsOn": [],
   "resources": [
@@ -36,5 +37,6 @@
   "ownerLink": "docs/owner-checks.md#b-045-stuck-video-after-a-timeline-click",
   "areas": [
     "replay"
-  ]
+  ],
+  "notBefore": "2027-03-31"
 }

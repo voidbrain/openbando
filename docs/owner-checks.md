@@ -93,6 +93,8 @@ F-025: steps: <add, drop or rename>; order: <new order>; checks: <what each step
 
 ## F-026 "?" tips (decision)
 
+**Answered** 2026-12-30 in chat, "groups 1 and 2 ok": A.
+
 With **?** on, tips explain 9 of 407 controls (inventory in [element map](agents/element-map.md), "Tips per file"). Options:
 
 - **A (recommended)**: a control no guide step explains shows its title (or accessible name) in the same tip box; titles are added where missing; the element-map check fails on an icon-only control with neither.
@@ -145,6 +147,8 @@ On the live site, open Villetta with the demo flight and its video:
 Message to send: `F-040: the corrected height holds after 0:28` (or the moment where it jumps back).
 
 ## B-071 push guard in this clone (decision)
+
+**Answered** 2026-12-30 in chat, "groups 1 and 2 ok": yes. The coordinator installs it; nothing is to be typed.
 
 The guard makes git on this Mac refuse a push to `main`, a forced push and an archive rewrite in OpenBando's clone. Eleven of the thirteen project clones have it. If you want it here too, run in the OpenBando folder:
 

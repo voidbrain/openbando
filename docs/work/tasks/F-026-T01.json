@@ -4,9 +4,10 @@
   "parent": "F-026",
   "title": "Owner chooses A, B or C for the panels' \"?\" tips",
   "goal": "The owner chooses title-based tips (A), a tip per control (B) or removing the tips (C)",
-  "status": "planned",
+  "status": "closed",
   "acceptance": [
-    "The owner's choice is recorded with its date"
+    "The owner's choice is recorded with its date",
+    "2026-12-30, answered by the owner in chat: \"groups 1 and 2 ok\" (question 7 of https://github.com/voidbrain/nerv/blob/main/docs/acceptance/owner-list-2026-12-30.md: \"Should OpenBando's \"?\" show a control's own title where no tip is written?\"; recommended: yes). Choice A."
   ],
   "dependsOn": [],
   "resources": [
@@ -26,9 +27,9 @@
     "size": "small",
     "estimate": "0.25 h owner",
     "basis": "One choice from three written options. Estimated 2026-11-26 from the record's scope at the harness 10.21.3 reconcile; no calibration samples exist yet (first hour estimates here). Estimate, not a measurement.",
-    "reviewed": "2026-11-26",
+    "reviewed": "2026-12-30",
     "agentHours": 0,
-    "ownerHours": 0.25,
+    "ownerHours": 0,
     "ownerKind": "decision"
   },
   "category": "owner-check",

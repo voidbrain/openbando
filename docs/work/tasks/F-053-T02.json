@@ -6,7 +6,8 @@
   "goal": "Fly a survey pass over a bando and hand the agent the folder",
   "status": "planned",
   "acceptance": [
-    "The survey flight's video, log and GPS are available to the agent"
+    "The survey flight's video, log and GPS are available to the agent",
+    "2026-12-30, not the owner's turn yet: it needs a day of flying. Looked at again on 2027-03-15, or sooner when it is there"
   ],
   "dependsOn": [
     "F-053-T01"
@@ -37,5 +38,6 @@
   "ownerLink": "tools/prototypes/video-cloud/README.md#survey-flight-the-owners-step",
   "areas": [
     "replay"
-  ]
+  ],
+  "notBefore": "2027-03-15"
 }

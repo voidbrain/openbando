@@ -4,10 +4,12 @@
   "parent": "B-065",
   "title": "Owner decides whether Alt+click may send the clicked coordinates to the geocoder",
   "goal": "Owner decides whether Alt+click may send the clicked coordinates to the geocoder",
-  "status": "planned",
+  "status": "closed",
   "acceptance": [
     "The owner answers \"allow\" or \"stop\"; the answer and its date are recorded here",
-    "Allow: nothing changes, Alt+click on the 3D scene sends the clicked latitude and longitude to Nominatim, which returns the address used as the new bando's name; the rule in AGENTS.md (typed coordinates never go to the geocoder) gets this exception. Stop: no lookup, the new bando is called \"New bando\" and the pilot renames it; a code step is opened for it"
+    "Allow: nothing changes, Alt+click on the 3D scene sends the clicked latitude and longitude to Nominatim, which returns the address used as the new bando's name; the rule in AGENTS.md (typed coordinates never go to the geocoder) gets this exception. Stop: no lookup, the new bando is called \"New bando\" and the pilot renames it; a code step is opened for it",
+    "2026-12-30, answered by the owner in chat: \"groups 1 and 2 ok\" (question 20 of https://github.com/voidbrain/nerv/blob/main/docs/acceptance/owner-list-2026-12-30.md: \"Should OpenBando stop sending the point you Alt+click to an outside address service?\"; recommended: yes). Stop.",
+    "No test: it records the owner's answer and changes no code"
   ],
   "dependsOn": [],
   "resources": [
@@ -27,9 +29,9 @@
     "size": "small",
     "estimate": "0.25 h owner",
     "basis": "One choice between two written options. Estimated 2026-12-22. Not a measurement.",
-    "reviewed": "2026-12-22",
+    "reviewed": "2026-12-30",
     "agentHours": 0,
-    "ownerHours": 0.25,
+    "ownerHours": 0,
     "ownerKind": "decision"
   },
   "category": "owner-check",
