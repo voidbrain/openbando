@@ -278,7 +278,7 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟢 Small | 0.5 h | — | — | 🤖 | — | — |
+| 🔴 Open | 🔹 P3 | 🟢 Small | 0.25 h | — | — | 🤖 | — | — |
 
 💻 **→** Next: B-062-T01 — Copy the work-usage tools and pages from the release that fixes project-harness:B-142 (Planned).
 
@@ -292,8 +292,8 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
 |---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="b-062-t01"></a>B-062-T01 — Copy the work-usage tools and pages from the release that fixes project-harness:B-142 | — | 0 h | 0.5 h | Planned | maintenance | PR #320 opened at the 13.1.1 reconcile; PR #343 closing sweep 2026-12-21; PR #382 recorded |
-| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0.5 h | 0 of 1 completed | | |
+| 🟢 Small | <a id="b-062-t01"></a>B-062-T01 — Copy the work-usage tools and pages from the release that fixes project-harness:B-142 | — | 0 h | 0.25 h | Planned | maintenance | PR #320 opened at the 13.1.1 reconcile; PR #343 closing sweep 2026-12-21; PR #382 recorded; PR #417 read against newer work |
+| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0.25 h | 0 of 1 completed | | |
 
 <details>
 <summary>Next action, estimates and evidence</summary>
@@ -302,7 +302,7 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: B-062-T01: PR #320 opened at the 13.1.1 reconcile; PR #343 closing sweep 2026-12-21; PR #382 recorded. — |
+| PR / evidence | Steps: B-062-T01: PR #320 opened at the 13.1.1 reconcile; PR #343 closing sweep 2026-12-21; PR #382 recorded; PR #417 read against newer work. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-13 |
@@ -769,7 +769,7 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔶 P2 | 🟡 Medium | 1.75 h | — | — | 🤖 | — | — |
+| 🔴 Open | 🔶 P2 | 🟡 Medium | 1.5 h | — | — | 🤖 | — | — |
 
 💻 **→** Next: F-098-T02 — Bring the always-loaded rules and the procedure files under their rule-load budgets (Planned).
 
@@ -785,8 +785,8 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 |---|---|---|---|---|---|---|---|
 | 🟢 Small | <a id="f-098-t02"></a>F-098-T02 — Bring the always-loaded rules and the procedure files under their rule-load budgets | — | 0 h | 1 h | Planned | maintenance | PR #343 recorded (audit 2026-12-21) |
 | 🟢 Small | <a id="f-098-t03"></a>F-098-T03 — Update domutils in the lock | — | 0 h | 0.25 h | Planned | maintenance | — |
-| 🟢 Small | <a id="f-098-t04"></a>F-098-T04 — Close the finished records | — | 0 h | 0.5 h | Planned | maintenance | — |
-| 🟡 Medium | **Total** | 1.5 h (1 of 5 steps) | 0 h (0 of 5 steps recorded) | 1.75 h | 2 of 5 completed | | |
+| 🟢 Small | <a id="f-098-t04"></a>F-098-T04 — Close the finished records | — | 0 h | 0.25 h | Planned | maintenance | PR #417 read against newer work |
+| 🟡 Medium | **Total** | 1.5 h (1 of 5 steps) | 0 h (0 of 5 steps recorded) | 1.5 h | 2 of 5 completed | | |
 
 <details><summary>Done steps (2)</summary>
 
@@ -804,7 +804,7 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-098-T01: PR #343 recorded (audit 2026-12-21); PR #347 recorded; PR #369 closing sweep 2026-12-23 · F-098-T02: PR #343 recorded (audit 2026-12-21) · F-098-T05: PR #411 built; PR #413 read on main. — |
+| PR / evidence | Steps: F-098-T01: PR #343 recorded (audit 2026-12-21); PR #347 recorded; PR #369 closing sweep 2026-12-23 · F-098-T02: PR #343 recorded (audit 2026-12-21) · F-098-T04: PR #417 read against newer work · F-098-T05: PR #411 built; PR #413 read on main. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-21 |
