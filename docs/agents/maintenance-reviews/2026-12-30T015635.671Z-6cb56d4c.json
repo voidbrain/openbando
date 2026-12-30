@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "reviewed": "2026-12-30T01:56:35.671Z",
+  "inputs": {
+    "docs/agents/areas/flights.md": "9a186e0dd86e0461b9143cc46c21fbbb51a479d19159ec6506be70de3e61572d",
+    "docs/agents/areas/sharing.md": "b758ecaa5ab0c3ebf7d3bae4bdb673679c471f0e29bd9728de213edab9fe2bf3"
+  },
+  "measurements": {
+    "samples": 7,
+    "latestAt": "2026-12-30T01:56:34.641Z",
+    "operations": {
+      "adoption": {
+        "samples": 0,
+        "durationMs": {
+          "observed": 0,
+          "missing": 0,
+          "median": null
+        },
+        "conflicts": {
+          "observed": 0,
+          "missing": 0,
+          "median": null
+        },
+        "unnecessaryPrompts": {
+          "observed": 0,
+          "missing": 0,
+          "median": null
+        },
+        "repeatedContextLoads": {
+          "observed": 0,
+          "missing": 0,
+          "median": null
+        }
+      },
+      "reconciliation": {
+        "samples": 7,
+        "durationMs": {
+          "observed": 7,
+          "missing": 0,
+          "median": 283478
+        },
+        "conflicts": {
+          "observed": 4,
+          "missing": 3,
+          "median": 1.5
+        },
+        "unnecessaryPrompts": {
+          "observed": 3,
+          "missing": 4,
+          "median": 0
+        },
+        "repeatedContextLoads": {
+          "observed": 2,
+          "missing": 5,
+          "median": 0
+        }
+      }
+    }
+  },
+  "outcomes": [
+    {
+      "kind": "rule",
+      "disposition": "implemented",
+      "target": "docs/agents/areas/flights.md",
+      "evidence": "One line on the moments inside a solid (B-086-T01), read against scene.service.ts and path-panel.ts; no other page says it; the page fits its reading limit"
+    },
+    {
+      "kind": "rule",
+      "disposition": "implemented",
+      "target": "docs/agents/areas/sharing.md",
+      "evidence": "One line on Export 3D and what a hidden bando's export leaves out (B-086-T01), read against mesh-export.ts and its spec; the page fits its reading limit"
+    }
+  ]
+}

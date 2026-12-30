@@ -81,6 +81,15 @@ for (const p of files(join(root, 'src/app'))) {
     }
   }
 }
+// a guide step points at a control that is there: a mark that moved or went leaves the step pointing at nothing
+const src = files(join(root, 'src/app')).filter((p) => !p.endsWith('core/tour.ts')).map((p) => templates(p, readFileSync(p, 'utf8')).map(noComments).join('\n')).join('\n');
+const marks = new Set([...src.matchAll(/(?<![\w.\]])data-tour="([^"]*)"/g)].flatMap((m) => m[1].split(/\s+/)));
+const begins = [...src.matchAll(/\[attr\.data-tour\]="([^"]*)"/g)].flatMap((m) => [...m[1].matchAll(/'([^']+)'/g)].map((l) => l[1]));
+const gone = [...new Set([...tips.keys(), ...uses.keys()])].filter((t) => !/^[#.[]|^app-/.test(t) && !marks.has(t) && !begins.some((b) => t.startsWith(b)));
+if (gone.length) {
+  console.error(`src/app/core/tour.ts points at no control: ${gone.join(', ')}`);
+  process.exit(1);
+}
 rows.sort((a, b) => a.file.localeCompare(b.file) || a.label.localeCompare(b.label));
 
 if (process.argv.includes('--json')) {

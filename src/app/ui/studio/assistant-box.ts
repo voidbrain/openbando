@@ -26,7 +26,7 @@ const EXAMPLES: readonly string[] = [
         <div class="dim small">Guided tour: the answers are scripted, the changes are real.</div>
       }
       @if (!ai.demo() && ai.provider() === 'server' && (ai.status() === 'idle' || ai.status() === 'error')) {
-        <div class="dim small">Any OpenAI-compatible server: Ollama or LM Studio on your PC (over HTTPS, e.g. Tailscale), a proxy on your hosting, or a cloud API. Your messages and the building list are sent to it.</div>
+        <div class="dim small">Any OpenAI-compatible server: Ollama or LM Studio on your PC (over HTTPS, e.g. Tailscale), a proxy on your hosting, or a cloud API. What is sent to it: your messages, and the buildings and structures with their names and sizes (not the bando's own name).</div>
         <label class="f">address <input type="text" [value]="ai.server().url" placeholder="https://my-pc.tailnet.ts.net  or  https://site.it/ai-proxy.php" (change)="srv({ url: val($event) })" /></label>
         <label class="f">model <input type="text" [value]="ai.server().model" placeholder="qwen2.5:7b" (change)="srv({ model: val($event) })" /></label>
         <label class="f">token (optional) <input type="password" [value]="ai.server().token" autocomplete="off" aria-describedby="ai-token-storage" (change)="srv({ token: val($event) })" /></label>
@@ -61,7 +61,7 @@ const EXAMPLES: readonly string[] = [
         <div class="msgs" #msgs>
           @if (ai.messages().length === 0) {
             <div class="dim small">Tell me what to change in the selected building, or name it. Try:</div>
-            <div class="chips">
+            <div class="chips col">
               @for (e of examples; track e) {
                 <button class="chip" (click)="send(e)">{{ e }}</button>
               }
@@ -249,11 +249,6 @@ const EXAMPLES: readonly string[] = [
       align-self: flex-end;
       background: #223329;
       max-width: 90%;
-    }
-    .chips {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
     }
     .chip {
       text-align: left;

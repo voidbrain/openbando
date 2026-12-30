@@ -32,7 +32,6 @@ const PANEL_IDS: Record<ViewportType, PanelId> = { orbit: 'vpOrbit', chase: 'vpC
       height: 100%;
       display: block;
       touch-action: none;
-      border-radius: 6px;
     }
   `,
 })

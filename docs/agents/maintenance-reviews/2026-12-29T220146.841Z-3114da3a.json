@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "reviewed": "2026-12-29T22:01:46.841Z",
+  "inputs": {
+    "docs/BACKLOG-RULES.md": "637a39e115d1748782028a62a3afdeb9c28806fc55a0a02136eb3536bcfb719f",
+    "docs/agents/angular.md": "1a20e54a42c0f7088a262463d273f6b53ed7e777c6c865dadbc259f773be8d29",
+    "docs/agents/audit-outputs.md": "665171cdd5cc672dfec7e6281b848394340b4c1eeaac716585c02048a5de40f5",
+    "docs/agents/maintenance.md": "346604412bcda34c37e7d2ac50b958e97967d151843dccf61c52fdb1ddc4491c",
+    "docs/agents/pull-requests.md": "bec5a881371c02bd282029183f2bc4bb4f00af38d6e365f2a8eda801d120b923",
+    "docs/backlog/documentation.md": "4967e35caae44fc793554e92456ba2db75a74cfe3d2949a32f72b521bf2b5eb1",
+    "docs/backlog/records.md": "4518f6b0b0dd0c3624feb7c9aedf24e8a7e80398cd7ea862f988daebfd91eb08",
+    "docs/backlog/review.md": "1b81ec936d71a1a3e28f53ba81c0f72340fbb95790c8709751fcfd01def2bf6c",
+    "tools/check-audits.mjs": "00e9a9413b98b478f4fad5b34a6421defad36497849d102722d9a9534172dcbc",
+    "tools/check-rules.mjs": "eca493de865e343520834217023669fb7438c688af38aa1d963375bca6f47ba7",
+    "tools/work-items.mjs": "0f4d8fd46d90012fe0e1d33b0c020771d3402330f24068f984fc04cf165dc508"
+  },
+  "measurements": {
+    "samples": 5,
+    "latestAt": "2026-12-29T13:07:11.341Z",
+    "operations": {
+      "adoption": {
+        "samples": 0,
+        "durationMs": {
+          "observed": 0,
+          "missing": 0,
+          "median": null
+        },
+        "conflicts": {
+          "observed": 0,
+          "missing": 0,
+          "median": null
+        },
+        "unnecessaryPrompts": {
+          "observed": 0,
+          "missing": 0,
+          "median": null
+        },
+        "repeatedContextLoads": {
+          "observed": 0,
+          "missing": 0,
+          "median": null
+        }
+      },
+      "reconciliation": {
+        "samples": 5,
+        "durationMs": {
+          "observed": 5,
+          "missing": 0,
+          "median": 283478
+        },
+        "conflicts": {
+          "observed": 4,
+          "missing": 1,
+          "median": 1.5
+        },
+        "unnecessaryPrompts": {
+          "observed": 3,
+          "missing": 2,
+          "median": 0
+        },
+        "repeatedContextLoads": {
+          "observed": 2,
+          "missing": 3,
+          "median": 0
+        }
+      }
+    }
+  },
+  "outcomes": [
+    {
+      "kind": "tool",
+      "disposition": "implemented",
+      "target": ".harness.json",
+      "evidence": "Harness 18.0.1 (project-harness F-173): instructions of procedure pages and audit findings have answers, and heavy runs wait their turn"
+    }
+  ]
+}

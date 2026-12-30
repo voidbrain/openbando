@@ -69,14 +69,27 @@ test('Expand studio fills the window in 2D and 3D, keeps the docked inspector an
   expect(before.x).toBeGreaterThanOrEqual(0);
   expect(before.x + before.width).toBeLessThanOrEqual(viewport.width);
 
-  // the inspector stays docked inside the panel and never covers the editing area
-  const docked = async (): Promise<void> => {
+  // the inspector stays docked inside the panel and never covers the editing area (map, plan and 3D canvas end where it starts)
+  const map = page.locator('app-bando-editor .map');
+  const plan = page.locator('app-bando-editor svg.ov');
+  const docked = async (mode: '2d' | '3d'): Promise<void> => {
+    await expect(inspector).toHaveClass(/docked/);
     const p = (await panel.boundingBox())!,
       i = (await inspector.boundingBox())!,
       w = (await work.boundingBox())!;
     expect(i.x + i.width).toBeLessThanOrEqual(p.x + p.width + 1);
     expect(w.x + w.width).toBeLessThanOrEqual(i.x + 1);
+    const endsAtInspector = (box: { x: number; width: number }, label: string): void => {
+      expect(box.width, label).toBeGreaterThan(0);
+      expect(box.x + box.width, label).toBeLessThanOrEqual(i.x + 1);
+      expect(i.x - (box.x + box.width), label).toBeLessThanOrEqual(8);
+    };
+    endsAtInspector(w, 'work');
+    endsAtInspector(await map.evaluate((el) => el.getBoundingClientRect().toJSON()), 'map');
+    if (mode === '2d') endsAtInspector((await plan.boundingBox())!, 'plan');
+    else endsAtInspector((await page.locator('app-site-view canvas').boundingBox())!, '3d canvas');
   };
+  await docked('2d');
 
   await page.getByRole('button', { name: 'Expand studio', exact: true }).click();
   await expect(page.getByRole('button', { name: 'Restore studio size', exact: true })).toHaveAttribute(
@@ -84,7 +97,7 @@ test('Expand studio fills the window in 2D and 3D, keeps the docked inspector an
     'true',
   );
   await expect.poll(async () => (await panel.boundingBox())!.width).toBeGreaterThan(viewport.width * 0.9);
-  await docked();
+  await docked('2d');
 
   // 3D while expanded: the canvas fills the editing area and the compass sits at its bottom-left corner
   await page.locator('[data-tour="view-3d"]').click();
@@ -108,7 +121,7 @@ test('Expand studio fills the window in 2D and 3D, keeps the docked inspector an
     })
     .toBeGreaterThan(workBefore + 100);
   await corner();
-  await docked();
+  await docked('3d');
   await page.screenshot({ path: testInfo.outputPath('expanded-3d.png') });
 
   // restore: the panel returns to its size, the 3D view and compass follow it
@@ -124,7 +137,7 @@ test('Expand studio fills the window in 2D and 3D, keeps the docked inspector an
     .poll(async () => Math.abs((await panel.boundingBox())!.height - before.height), { timeout: 60_000 })
     .toBeLessThan(2);
   await corner();
-  await docked();
+  await docked('3d');
   await page.screenshot({ path: testInfo.outputPath('restored-3d.png') });
   expect(errors).toEqual([]);
 });

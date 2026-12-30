@@ -113,7 +113,8 @@ export function buildContext(spec: SiteSpec, selectedId: string): string {
     };
   });
   const structs = (spec.structures ?? []).slice(0, 30).map((s) => ({ name: s.name, kind: s.kind, height: s.height }));
-  return `Site "${spec.name}", ${spec.buildings.length} building(s):\n${JSON.stringify(items)}${structs.length ? `\nStructures: ${JSON.stringify(structs)}` : ''}`;
+  // The bando's own name is left out on purpose: it can be a street address or coordinates (B-083).
+  return `Site with ${spec.buildings.length} building(s):\n${JSON.stringify(items)}${structs.length ? `\nStructures: ${JSON.stringify(structs)}` : ''}`;
 }
 
 export interface AiReply {

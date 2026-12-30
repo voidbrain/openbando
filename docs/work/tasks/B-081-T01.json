@@ -4,11 +4,12 @@
   "parent": "B-081",
   "title": "Share the browser tests over the four parts by their time",
   "goal": "Share the browser tests over the four parts by their time",
-  "status": "implemented",
+  "status": "planned",
   "acceptance": [
     "In three full runs in a row no part takes more than 1.5 times the shortest one, and the four parts together still run every test once.",
     "2026-12-23, a check fails when a test file belongs to no part or to two; the tests and their time limits stay as they are",
-    "2026-12-23, the jobs e2e (1) to e2e (4) keep their names, because GitHub requires them before a merge"
+    "2026-12-23, the jobs e2e (1) to e2e (4) keep their names, because GitHub requires them before a merge",
+    "2026-12-30, read on main by a reader who did not build it, back to planned. Missing: an even share: in the last three full runs the longest part took 1.9, 1.6 and 1.6 times the shortest (52647322002: 13 to 25 minutes). Share e2e/parts.json again by the times of these runs"
   ],
   "dependsOn": [],
   "resources": [
@@ -39,10 +40,10 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "1 h agent",
-    "basis": "Estimated 2026-12-23 at agent speed. Not a measurement.",
-    "reviewed": "2026-12-23",
-    "agentHours": 1
+    "estimate": "0.5 h agent",
+    "basis": "Estimated 2026-12-23 at agent speed. Not a measurement. 2026-12-30: what is left, estimated at agent speed. Not a measurement.",
+    "reviewed": "2026-12-30",
+    "agentHours": 0.5
   },
   "category": "code",
   "prs": [
@@ -57,6 +58,10 @@
     {
       "pr": 395,
       "note": "recorded"
+    },
+    {
+      "pr": 413,
+      "note": "read on main"
     }
   ],
   "areas": [
