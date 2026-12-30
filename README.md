@@ -23,7 +23,9 @@ stay in the browser (IndexedDB); videos and logs are read from your disk and nev
 ## What it does
 
 - **Flights**: load blackbox / telemetry logs, replay them in several camera views (orbit, top, chase, FPV), with instruments
-  (speed, attitude, compass, timeline, radio sticks). The path is coloured by speed; the part already flown is dimmed.
+  (speed, attitude, compass, timeline, radio sticks). The path is coloured by speed; the part already flown is dimmed. When
+  the replayed path passes through a solid of the model, the Path panel lists those moments under the drawing. Clicking one
+  seeks there and opens Adjust position so you can move the drone into place.
 - **Simulator**: fly the same site with a physics model and a radio / gamepad; collisions use the real model.
 - **Take-off pad**: select and drag it in the plan, or right-click the ground: Move the take-off pad here; inside a building it can stand on an upper floor or a flat roof, and the drone takes off and lands there.
 - **Bandos** (the map and model editor): create a site from OpenStreetMap, then edit it.
@@ -47,6 +49,10 @@ stay in the browser (IndexedDB); videos and logs are read from your disk and nev
 - **Examples**: ready bandos to open as a copy: Chiari e Forti; Villetta and Bardwell House, shared without their place; and Playground, a made-up works with every block of the library, hills, water and a tunnel.
 - **Sharing**: export a bando with its exact place or hidden (no coordinates, plain names for the bando and its parts; its real
   ground travels inside the file); a bando whose place is hidden stays hidden. Flights on a bando without its place start on its take-off pad; pins fit them.
+- **Export 3D**: save the open bando's 3D model for a simulator as a binary glTF (`.glb`, Y up), a binary STL (`.stl`, Z up)
+  and a `.mesh.json` sidecar. Visible meshes are exported with plain colours (no textures) in metres with the origin on the
+  ground under the take-off pad; the JSON lists the units, origin, pad height and axes, and adds coordinates and bearing only
+  when the bando's place is not hidden.
 - **Backup**: save every bando and your own blocks in one file, and restore it (the newer copy of a bando wins).
 - **Video**: load the flight's video, sync it with the log automatically, replay both together, render an MP4.
 - **AI assistant** (optional): a chat that turns sentences like "3 rooms with doors, close the north windows, add a crane"
