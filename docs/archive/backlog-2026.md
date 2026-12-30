@@ -2844,7 +2844,7 @@ Earlier: Add a deferred-scan service/browser test to confirm or refute stale pai
 |:---:|---|---|---|
 | 🔵 | ◻️ P3 | Closed | 🟢 Small |
 
-💻 **→ Human action required: No**<br />Closed 2026-12-30: Read against the Check on 2026-12-30: #378 merged, read on main 2026-12-26 by a reader who did not build it: expiry, size limit, limit per address and the header comment.
+💻 **→ Human action required: No**<br />Closed 2026-12-30: Read against the Check on 2026-12-30: #378 merged, read on main 2026-12-26 by a reader who did not build it: expiry, size limit, limit per address and the header comment. Test: tools/overpass-proxy.test.mjs.
 
 | | |
 |---|---|
@@ -2855,7 +2855,7 @@ Earlier: Add a deferred-scan service/browser test to confirm or refute stale pai
 <details>
 <summary>Next action, estimates and evidence</summary>
 
-**Next action / closure evidence:** Closed 2026-12-30: Read against the Check on 2026-12-30: #378 merged, read on main 2026-12-26 by a reader who did not build it: expiry, size limit, limit per address and the header comment. 2026-12-22: opened; first step B-068-T01.
+**Next action / closure evidence:** Closed 2026-12-30: Read against the Check on 2026-12-30: #378 merged, read on main 2026-12-26 by a reader who did not build it: expiry, size limit, limit per address and the header comment. Test: tools/overpass-proxy.test.mjs. 2026-12-22: opened; first step B-068-T01.
 
 **Estimates:** No remaining effort.
 
@@ -2880,7 +2880,7 @@ Earlier: Add a deferred-scan service/browser test to confirm or refute stale pai
 |:---:|---|---|---|
 | 🔵 | ◻️ P3 | Closed | 🟢 Small |
 
-💻 **→ Human action required: No**<br />Closed 2026-12-30: Read against the Check on 2026-12-30: #383 and #391 merged on green CI: Space presses a button that has the focus by keyboard, and raises the throttle otherwise.
+💻 **→ Human action required: No**<br />Closed 2026-12-30: Read against the Check on 2026-12-30: #383 and #391 merged on green CI: Space presses a button that has the focus by keyboard, and raises the throttle otherwise. Test: e2e/space-throttle.e2e.ts.
 
 | | |
 |---|---|
@@ -2891,7 +2891,7 @@ Earlier: Add a deferred-scan service/browser test to confirm or refute stale pai
 <details>
 <summary>Next action, estimates and evidence</summary>
 
-**Next action / closure evidence:** Closed 2026-12-30: Read against the Check on 2026-12-30: #383 and #391 merged on green CI: Space presses a button that has the focus by keyboard, and raises the throttle otherwise. 2026-12-22: opened; first step B-073-T01. 2026-12-28: the first repair (#383) let every focused button take Space. The case it missed: a button keeps the focus after a mouse click or a tap, so after a click on Arm or Reset, Space pressed that button again instead of raising the throttle. Now Space presses a button only when the focus came by keyboard; after a click or a tap it is the throttle. `e2e/space-throttle.e2e.ts` checks click, tap and Tab in Chromium (click and tap failed before the repair); Firefox and Safari were not tried.
+**Next action / closure evidence:** Closed 2026-12-30: Read against the Check on 2026-12-30: #383 and #391 merged on green CI: Space presses a button that has the focus by keyboard, and raises the throttle otherwise. Test: e2e/space-throttle.e2e.ts. 2026-12-22: opened; first step B-073-T01. 2026-12-28: the first repair (#383) let every focused button take Space. The case it missed: a button keeps the focus after a mouse click or a tap, so after a click on Arm or Reset, Space pressed that button again instead of raising the throttle. Now Space presses a button only when the focus came by keyboard; after a click or a tap it is the throttle. `e2e/space-throttle.e2e.ts` checks click, tap and Tab in Chromium (click and tap failed before the repair); Firefox and Safari were not tried.
 
 **Estimates:** No remaining effort.
 
@@ -2916,7 +2916,7 @@ Earlier: Add a deferred-scan service/browser test to confirm or refute stale pai
 |:---:|---|---|---|
 | 🔵 | ◻️ P3 | Closed | 🟢 Small |
 
-💻 **→ Human action required: No**<br />Closed 2026-12-30: Read against the Check on 2026-12-30: #375 merged, read on main 2026-12-26 by a reader who did not build it: the cause is named and the unchanged test passed 10 times in a row.
+💻 **→ Human action required: No**<br />Closed 2026-12-30: Read against the Check on 2026-12-30: #375 merged, read on main 2026-12-26 by a reader who did not build it: the cause is named and the unchanged test passed 10 times in a row. Test: e2e/press-after-pick.e2e.ts.
 
 | | |
 |---|---|
@@ -2927,7 +2927,7 @@ Earlier: Add a deferred-scan service/browser test to confirm or refute stale pai
 <details>
 <summary>Next action, estimates and evidence</summary>
 
-**Next action / closure evidence:** Closed 2026-12-30: Read against the Check on 2026-12-30: #375 merged, read on main 2026-12-26 by a reader who did not build it: the cause is named and the unchanged test passed 10 times in a row. 2026-12-23: B-075-T01 implemented. The editor was at fault, not the test. A tool or mode just picked reached the page only with the next redraw, and a press goes to what the page shows; a press faster than the redraw was lost or went to the element below. With Debug coordinates just ticked, a press on a building selected it and one on open ground went to the map; the first point of Measure was lost too, in the plan and in the 3D view. The editor now redraws right after a click, a change or a key press inside it, so a click on any tool is covered; Space or Enter that returns to Select still waits for the normal redraw. `e2e/press-after-pick.e2e.ts` picks and presses in one task, so it does not depend on the machine's speed; its four cases were committed failing first. If that redraw throws, the error is logged and the event goes through: otherwise one malformed element in a bando stopped typing and ticking (review of #375, with a test). The basement test is unchanged. It passed 10 times in a row (load 27 to 50); in an earlier series 9 of 10, the last one stopped by its 180 seconds in a later part, with the load above 100. 2026-12-22: opened; first step B-075-T01.
+**Next action / closure evidence:** Closed 2026-12-30: Read against the Check on 2026-12-30: #375 merged, read on main 2026-12-26 by a reader who did not build it: the cause is named and the unchanged test passed 10 times in a row. Test: e2e/press-after-pick.e2e.ts. 2026-12-23: B-075-T01 implemented. The editor was at fault, not the test. A tool or mode just picked reached the page only with the next redraw, and a press goes to what the page shows; a press faster than the redraw was lost or went to the element below. With Debug coordinates just ticked, a press on a building selected it and one on open ground went to the map; the first point of Measure was lost too, in the plan and in the 3D view. The editor now redraws right after a click, a change or a key press inside it, so a click on any tool is covered; Space or Enter that returns to Select still waits for the normal redraw. `e2e/press-after-pick.e2e.ts` picks and presses in one task, so it does not depend on the machine's speed; its four cases were committed failing first. If that redraw throws, the error is logged and the event goes through: otherwise one malformed element in a bando stopped typing and ticking (review of #375, with a test). The basement test is unchanged. It passed 10 times in a row (load 27 to 50); in an earlier series 9 of 10, the last one stopped by its 180 seconds in a later part, with the load above 100. 2026-12-22: opened; first step B-075-T01.
 
 **Estimates:** No remaining effort.
 
@@ -2952,7 +2952,7 @@ Earlier: Add a deferred-scan service/browser test to confirm or refute stale pai
 |:---:|---|---|---|
 | 🔵 | ◻️ P3 | Closed | 🟢 Small |
 
-💻 **→ Human action required: No**<br />Closed 2026-12-30: Read against the Check on 2026-12-30: #375 merged, read on main 2026-12-26 by a reader who did not build it: 20 of 20 alone and 20 of 20 under load.
+💻 **→ Human action required: No**<br />Closed 2026-12-30: Read against the Check on 2026-12-30: #375 merged, read on main 2026-12-26 by a reader who did not build it: 20 of 20 alone and 20 of 20 under load. Test: e2e/context-menu-3d.e2e.ts.
 
 | | |
 |---|---|
@@ -2963,7 +2963,7 @@ Earlier: Add a deferred-scan service/browser test to confirm or refute stale pai
 <details>
 <summary>Next action, estimates and evidence</summary>
 
-**Next action / closure evidence:** Closed 2026-12-30: Read against the Check on 2026-12-30: #375 merged, read on main 2026-12-26 by a reader who did not build it: 20 of 20 alone and 20 of 20 under load. 2026-12-23: B-077-T01 implemented ([#375](https://github.com/voidbrain/openbando/pull/375)). The test was too fast in two places. Until the building is drawn a right click counts as open ground and clears the selection, so the view is framed differently and every retry misses too; it now waits until the canvas shows the drag cursor over one of the building's handles. After the click on the roof it waits for the next drawn frame, because the view recentres there. With the drawing delayed on purpose by 0.7 seconds the old test failed 4 of 4 (Received: Ground) and the new one passed 4 of 4. On a production build the new one passed 20 of 20 alone and 20 of 20 under load (four at once, load 55). The old one passed 20 of 20 under that load too on this Mac, so only the delayed drawing tells them apart here; the review of #375 saw the old one pass 1 of 10. 2026-12-22: opened; first step B-077-T01.
+**Next action / closure evidence:** Closed 2026-12-30: Read against the Check on 2026-12-30: #375 merged, read on main 2026-12-26 by a reader who did not build it: 20 of 20 alone and 20 of 20 under load. Test: e2e/context-menu-3d.e2e.ts. 2026-12-23: B-077-T01 implemented ([#375](https://github.com/voidbrain/openbando/pull/375)). The test was too fast in two places. Until the building is drawn a right click counts as open ground and clears the selection, so the view is framed differently and every retry misses too; it now waits until the canvas shows the drag cursor over one of the building's handles. After the click on the roof it waits for the next drawn frame, because the view recentres there. With the drawing delayed on purpose by 0.7 seconds the old test failed 4 of 4 (Received: Ground) and the new one passed 4 of 4. On a production build the new one passed 20 of 20 alone and 20 of 20 under load (four at once, load 55). The old one passed 20 of 20 under that load too on this Mac, so only the delayed drawing tells them apart here; the review of #375 saw the old one pass 1 of 10. 2026-12-22: opened; first step B-077-T01.
 
 **Estimates:** No remaining effort.
 
@@ -2988,7 +2988,7 @@ Earlier: Add a deferred-scan service/browser test to confirm or refute stale pai
 |:---:|---|---|---|
 | 🔵 | ◻️ P3 | Closed | 🟢 Small |
 
-💻 **→ Human action required: No**<br />Closed 2026-12-30: Read against the Check on 2026-12-30: #374 merged, read on main 2026-12-26 by a reader who did not build it: a structure up to 300 m, doors and windows as before.
+💻 **→ Human action required: No**<br />Closed 2026-12-30: Read against the Check on 2026-12-30: #374 merged, read on main 2026-12-26 by a reader who did not build it: a structure up to 300 m, doors and windows as before. Test: src/app/core/ai-commands.spec.ts.
 
 | | |
 |---|---|
@@ -2999,7 +2999,7 @@ Earlier: Add a deferred-scan service/browser test to confirm or refute stale pai
 <details>
 <summary>Next action, estimates and evidence</summary>
 
-**Next action / closure evidence:** Closed 2026-12-30: Read against the Check on 2026-12-30: #374 merged, read on main 2026-12-26 by a reader who did not build it: a structure up to 300 m, doors and windows as before. 2026-12-23: B-078-T01 implemented. A structure's height may be 0.3 to 300 metres; doors and windows keep 0.3 to 6. The upper limit is a choice: the editor sets none, and the tallest default is a crane of 40. The test was committed failing first. 2026-12-22: opened; first step B-078-T01.
+**Next action / closure evidence:** Closed 2026-12-30: Read against the Check on 2026-12-30: #374 merged, read on main 2026-12-26 by a reader who did not build it: a structure up to 300 m, doors and windows as before. Test: src/app/core/ai-commands.spec.ts. 2026-12-23: B-078-T01 implemented. A structure's height may be 0.3 to 300 metres; doors and windows keep 0.3 to 6. The upper limit is a choice: the editor sets none, and the tallest default is a crane of 40. The test was committed failing first. 2026-12-22: opened; first step B-078-T01.
 
 **Estimates:** No remaining effort.
 
@@ -3024,7 +3024,7 @@ Earlier: Add a deferred-scan service/browser test to confirm or refute stale pai
 |:---:|---|---|---|
 | 🔵 | ◻️ P2 | Closed | 🟢 Small |
 
-💻 **→ Human action required: No**<br />Closed 2026-12-30: Read against the Check on 2026-12-30: #371 merged, read on main 2026-12-26 by a reader who did not build it: the rules match main and stand once.
+💻 **→ Human action required: No**<br />Closed 2026-12-30: Read against the Check on 2026-12-30: #371 merged, read on main 2026-12-26 by a reader who did not build it: the rules match main and stand once. No test: the fault was in the words of a page, which no test reads.
 
 | | |
 |---|---|
@@ -3035,7 +3035,7 @@ Earlier: Add a deferred-scan service/browser test to confirm or refute stale pai
 <details>
 <summary>Next action, estimates and evidence</summary>
 
-**Next action / closure evidence:** Closed 2026-12-30: Read against the Check on 2026-12-30: #371 merged, read on main 2026-12-26 by a reader who did not build it: the rules match main and stand once. 2026-12-23: opened; first step B-080-T01.
+**Next action / closure evidence:** Closed 2026-12-30: Read against the Check on 2026-12-30: #371 merged, read on main 2026-12-26 by a reader who did not build it: the rules match main and stand once. No test: the fault was in the words of a page, which no test reads. 2026-12-23: opened; first step B-080-T01.
 
 **Estimates:** No remaining effort.
 
@@ -3060,7 +3060,7 @@ Earlier: Add a deferred-scan service/browser test to confirm or refute stale pai
 |:---:|---|---|---|
 | 🔵 | ◻️ P3 | Closed | 🟢 Small |
 
-💻 **→ Human action required: No**<br />Closed 2026-12-30: Read against the Check on 2026-12-30: #400 merged on green CI with the test first: the name is in no request and the panel says what is sent.
+💻 **→ Human action required: No**<br />Closed 2026-12-30: Read against the Check on 2026-12-30: #400 merged on green CI with the test first: the name is in no request and the panel says what is sent. Test: src/app/core/ai-prompt.spec.ts.
 
 | | |
 |---|---|
@@ -3071,7 +3071,7 @@ Earlier: Add a deferred-scan service/browser test to confirm or refute stale pai
 <details>
 <summary>Next action, estimates and evidence</summary>
 
-**Next action / closure evidence:** Closed 2026-12-30: Read against the Check on 2026-12-30: #400 merged on green CI with the test first: the name is in no request and the panel says what is sent. 2026-12-28: opened; first step B-083-T01. 2026-12-29: B-083-T01 implemented on branch coding/job-b-083-t01-a951e6ee: the test first (ai-prompt.spec.ts), then buildContext without the site name and the panel text. CI has yet to run the new test.
+**Next action / closure evidence:** Closed 2026-12-30: Read against the Check on 2026-12-30: #400 merged on green CI with the test first: the name is in no request and the panel says what is sent. Test: src/app/core/ai-prompt.spec.ts. 2026-12-28: opened; first step B-083-T01. 2026-12-29: B-083-T01 implemented on branch coding/job-b-083-t01-a951e6ee: the test first (ai-prompt.spec.ts), then buildContext without the site name and the panel text. CI has yet to run the new test.
 
 **Estimates:** No remaining effort.
 
@@ -3096,7 +3096,7 @@ Earlier: Add a deferred-scan service/browser test to confirm or refute stale pai
 |:---:|---|---|---|
 | 🔵 | ◻️ P3 | Closed | 🟢 Small |
 
-💻 **→ Human action required: No**<br />Closed 2026-12-30: Read against the Check on 2026-12-30: #401 merged on green CI with the tests first: the four malformed files are refused or cleaned.
+💻 **→ Human action required: No**<br />Closed 2026-12-30: Read against the Check on 2026-12-30: #401 merged on green CI with the tests first: the four malformed files are refused or cleaned. Test: src/app/core/site-spec-import.spec.ts.
 
 | | |
 |---|---|
@@ -3107,7 +3107,7 @@ Earlier: Add a deferred-scan service/browser test to confirm or refute stale pai
 <details>
 <summary>Next action, estimates and evidence</summary>
 
-**Next action / closure evidence:** Closed 2026-12-30: Read against the Check on 2026-12-30: #401 merged on green CI with the tests first: the four malformed files are refused or cleaned. 2026-12-28: opened; first step B-087-T01. 2026-12-29: B-087-T01 implemented on the job branch coding/job-b-087-t01-b43aec23: sanitizeSpec drops a building without levels, an inner wall that is not a pair of points, a free-standing wall without both ends and a pad that is not an object (tests in src/app/core/site-spec-import.spec.ts, committed first). The unit runner could not start in the job's sandbox (ng cannot read its home config), so neither the failing run nor the passing run was seen here; CI runs them. e2e/press-after-pick.e2e.ts now makes the app throw with a floor without sides, since the { a, c } wall is cleaned; that case was not run here either.
+**Next action / closure evidence:** Closed 2026-12-30: Read against the Check on 2026-12-30: #401 merged on green CI with the tests first: the four malformed files are refused or cleaned. Test: src/app/core/site-spec-import.spec.ts. 2026-12-28: opened; first step B-087-T01. 2026-12-29: B-087-T01 implemented on the job branch coding/job-b-087-t01-b43aec23: sanitizeSpec drops a building without levels, an inner wall that is not a pair of points, a free-standing wall without both ends and a pad that is not an object (tests in src/app/core/site-spec-import.spec.ts, committed first). The unit runner could not start in the job's sandbox (ng cannot read its home config), so neither the failing run nor the passing run was seen here; CI runs them. e2e/press-after-pick.e2e.ts now makes the app throw with a floor without sides, since the { a, c } wall is cleaned; that case was not run here either.
 
 **Estimates:** No remaining effort.
 
