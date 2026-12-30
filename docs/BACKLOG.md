@@ -148,7 +148,7 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 |---|---|---|---|---|---|:---:|:---:|:---:|
 | 🔴 Open | 🔶 P2 | 🟢 Small | 0.25 h agent + 0.25 h owner | — | [F-040-T03](#f-040-t03) | ⏳ | 🧑‍🔧 | — |
 
-🧑 **→** Next: [🧑‍🔧](https://github.com/voidbrain/nerv/blob/main/docs/acceptance/owner-list-2026-12-30.md#sitting-browser) B-017-T01 — Owner pins the demo flight at three moments, corrects one height, and compares with the video (Planned).
+🧑 **→** Next: [🧑‍🔧](https://github.com/voidbrain/nerv/blob/main/docs/acceptance/owner-list-2026-12-30.md#sitting-browser) B-017-T01 — Owner: pin the demo flight at three moments and correct one height, 15 minutes (Planned).
 
 | | |
 |---|---|
@@ -160,7 +160,7 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | Who | PRs |
 |---|---|---|---|---|---|---|---|---|:---:|---|
-| 🟢 Small | <a id="b-017-t01"></a>B-017-T01 — Owner pins the demo flight at three moments, corrects one height, and compares with the video | — | 0 h | 0 h agent + 0.25 h owner | Planned | — | [B-017-T02](#b-017-t02), [F-040-T03](#f-040-t03) | replay | [🧑‍🔧](https://github.com/voidbrain/nerv/blob/main/docs/acceptance/owner-list-2026-12-30.md#sitting-browser) | PR #370 recorded; PR #416 the owner's answers of 2026-12-30 |
+| 🟢 Small | <a id="b-017-t01"></a>B-017-T01 — Owner: pin the demo flight at three moments and correct one height, 15 minutes | — | 0 h | 0 h agent + 0.25 h owner | Planned | — | [B-017-T02](#b-017-t02), [F-040-T03](#f-040-t03) | replay | [🧑‍🔧](https://github.com/voidbrain/nerv/blob/main/docs/acceptance/owner-list-2026-12-30.md#sitting-browser) | PR #370 recorded; PR #416 the owner's answers of 2026-12-30; PR #418 what is left for the owner |
 | 🟢 Small | <a id="b-017-t02"></a>B-017-T02 — Record the B-017 result and close or reopen | 0.25 h | 0 h | 0.25 h | Planned | [B-017-T01](#b-017-t01) | — | replay | ⏳ 🤖 | — |
 | 🟢 Small | **Total** | 0.25 h (1 of 2 steps) | 0 h (0 of 2 steps recorded) | 0.25 h agent + 0.25 h owner | 0 of 2 completed | | | | | |
 
@@ -171,7 +171,7 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: B-017-T01: PR #370 recorded; PR #416 the owner's answers of 2026-12-30. — |
+| PR / evidence | Steps: B-017-T01: PR #370 recorded; PR #416 the owner's answers of 2026-12-30; PR #418 what is left for the owner. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-10-27 |
@@ -190,7 +190,7 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 |---|---|---|---|---|---|:---:|:---:|:---:|
 | 🔴 Open | 🔶 P2 | 🟢 Small | 0.25 h owner | — | — | — | — | 🤔 |
 
-🧑 **→** Next: [🤔](work/records/B-066.md) B-066-T01 — Owner makes the maintenance choice described in the owner's own note (Planned).
+🧑 **→** Next: [🤔](work/records/B-066.md) B-066-T01 — Owner: one choice about maintenance, written in your own note, 5 minutes (Planned).
 
 | | |
 |---|---|
@@ -202,7 +202,7 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas | Who | PRs |
 |---|---|---|---|---|---|---|:---:|---|
-| 🟢 Small | <a id="b-066-t01"></a>B-066-T01 — Owner makes the maintenance choice described in the owner's own note | — | 0 h | 0 h agent + 0.25 h owner | Planned | maintenance | [🤔](work/records/B-066.md) | PR #350 recorded |
+| 🟢 Small | <a id="b-066-t01"></a>B-066-T01 — Owner: one choice about maintenance, written in your own note, 5 minutes | — | 0 h | 0 h agent + 0.25 h owner | Planned | maintenance | [🤔](work/records/B-066.md) | PR #350 recorded; PR #418 what is left for the owner |
 | 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0.25 h owner | 0 of 1 completed | | | |
 
 <details>
@@ -212,7 +212,7 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: B-066-T01: PR #350 recorded. — |
+| PR / evidence | Steps: B-066-T01: PR #350 recorded; PR #418 what is left for the owner. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-22 |
@@ -904,6 +904,61 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 ---
 
+### <a id="f-100"></a>[✨ F-100](#top)
+
+**Reconcile 🦺 Harness 14.11.0 to 14.13.0**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0.25 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: F-100-T05 — The pilot is told when the browser may delete the bandos, and the app asks it not to (Implemented; verification pending).
+
+| | |
+|---|---|
+| **Issue** | 🦺 Harness 14.13.0 is prepared: a safer lander and sweep, records-only PRs that skip the heavy CI steps, and a check:freshness that knows an old checkout. OpenBando is on 14.11.0. |
+| **Reproduce** | Once v14.13.0 is tagged, npm run check:freshness lists the template files changed since v14.11.0. |
+| **Check** | check-harness --strict matches v14.13.0: every copied file byte-identical with the tag, adapted files carry the template diff with every project line kept; checks and CI green. |
+
+**Feature steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="f-100-t05"></a>F-100-T05 — The pilot is told when the browser may delete the bandos, and the app asks it not to | — | 0 h | 0.25 h | Implemented; verification pending | maintenance | PR #406 opened by NERV from coding/f-100-t05-d393318a; PR #413 read on main; PR #416 the owner's answers of 2026-12-30; PR #418 an agent's step now |
+| 🟢 Small | **Total** | — | 0 h (0 of 8 steps recorded) | 0.25 h | 7 of 8 completed | | |
+
+<details><summary>Done steps (7)</summary>
+
+| Effort | Step | Estimate | Actual | Status | PRs |
+|---|---|---|---|---|---|
+| — | <a id="f-100-t01"></a>F-100-T01 — Copy the changed files from v14.13.0, reconcile the adapted ones and move the stamp | — | 0 h | Completed | PR #355 recorded; PR #366 derived closing 2026-12-23 |
+| — | <a id="f-100-t02"></a>F-100-T02 — Harness 14.13.0 to 14.14.0: cleaning up worktrees loses no commit | — | 0 h | Completed | PR #368 recorded; PR #369 closing sweep 2026-12-23 |
+| — | <a id="f-100-t03"></a>F-100-T03 — Harness 14.14.0 to 15.0.0: every rule has something behind it, and every check is on | — | 0 h | Completed | PR #404 built; PR #413 read on main |
+| — | <a id="f-100-t04"></a>F-100-T04 — The rules still open in docs/rules-enforced.json get their check, one by one | — | 0 h | Completed | PR #404 step planned; PR #405 built; PR #413 read on main |
+| — | <a id="f-100-t06"></a>F-100-T06 — Harness 16.0.1: dead code, literal colours and private data stop the pull request | — | 0 h | Completed | PR #408 built; PR #413 read on main |
+| — | <a id="f-100-t07"></a>F-100-T07 — Harness 17.0.0: a reading limit that refuses, and no way round the checks | — | 0 h | Completed | PR #409 built; PR #413 read on main |
+| — | <a id="f-100-t08"></a>F-100-T08 — Harness 18.0.1: procedure pages and findings have answers, heavy runs wait their turn | — | 0 h | Completed | PR #410 built; PR #413 read on main |
+
+</details>
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/F-100.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: F-100-T01: PR #355 recorded; PR #366 derived closing 2026-12-23 · F-100-T02: PR #368 recorded; PR #369 closing sweep 2026-12-23 · F-100-T03: PR #404 built; PR #413 read on main · F-100-T04: PR #404 step planned; PR #405 built; PR #413 read on main · F-100-T05: PR #406 opened by NERV from coding/f-100-t05-d393318a; PR #413 read on main; PR #416 the owner's answers of 2026-12-30; PR #418 an agent's step now · F-100-T06: PR #408 built; PR #413 read on main · F-100-T07: PR #409 built; PR #413 read on main · F-100-T08: PR #410 built; PR #413 read on main. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-22 |
+| Verification | Pending |
+| Reviewed | 2026-12-30 |
+
+</details>
+
+---
+
 ### <a id="f-026"></a>[✨ F-026](#top)
 
 **Rework the panels' "?" tips: what they cover, checked automatically**
@@ -1242,7 +1297,7 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 |---|---|---|---|---|---|:---:|:---:|:---:|
 | 🔴 Open | 🔹 P3 | 🟢 Small | 0.25 h agent + 0.5 h owner | — | — | ⏳ | 🧑‍🔧 | — |
 
-🧑 **→** Next: [🧑‍🔧](https://github.com/voidbrain/nerv/blob/main/docs/acceptance/owner-list-2026-12-30.md#sitting-accounts) F-061-T01 — Owner reads the creation dates and rotates the AI key and the proxy token (Planned).
+🧑 **→** Next: [🧑‍🔧](https://github.com/voidbrain/nerv/blob/main/docs/acceptance/owner-list-2026-12-30.md#sitting-accounts) F-061-T01 — Owner: make a new AI key and proxy token, or answer "no proxy", 15 minutes (Planned).
 
 | | |
 |---|---|
@@ -1254,7 +1309,7 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | Who | PRs |
 |---|---|---|---|---|---|---|---|---|:---:|---|
-| 🟢 Small | <a id="f-061-t01"></a>F-061-T01 — Owner reads the creation dates and rotates the AI key and the proxy token | — | 0 h | 0 h agent + 0.25 h owner | Planned | — | [F-061-T02](#f-061-t02) | maintenance | [🧑‍🔧](https://github.com/voidbrain/nerv/blob/main/docs/acceptance/owner-list-2026-12-30.md#sitting-accounts) | PR #324 2026-12-13 gap review proposals 7, 16; PR #416 the owner's answers of 2026-12-30 |
+| 🟢 Small | <a id="f-061-t01"></a>F-061-T01 — Owner: make a new AI key and proxy token, or answer "no proxy", 15 minutes | — | 0 h | 0 h agent + 0.25 h owner | Planned | — | [F-061-T02](#f-061-t02) | maintenance | [🧑‍🔧](https://github.com/voidbrain/nerv/blob/main/docs/acceptance/owner-list-2026-12-30.md#sitting-accounts) | PR #324 2026-12-13 gap review proposals 7, 16; PR #416 the owner's answers of 2026-12-30; PR #418 what is left for the owner |
 | 🟢 Small | <a id="f-061-t02"></a>F-061-T02 — Record the rotation dates and move the next reminder | — | 0 h | 0.25 h | Planned | [F-061-T01](#f-061-t01) | [F-061-T03](#f-061-t03) | maintenance | ⏳ 🤖 | PR #324 2026-12-13 gap review proposals 7, 16 |
 | 🟢 Small | <a id="f-061-t03"></a>F-061-T03 — Owner rotates the AI key and the proxy token again (90-day reminder) | — | 0 h | 0 h agent + 0.25 h owner | Planned | [F-061-T02](#f-061-t02), not before 2027-03-13 | — | maintenance | ⏳ 🧑‍🔧 | PR #324 2026-12-13 gap review proposals 7, 16 |
 | 🟢 Small | **Total** | — | 0 h (0 of 3 steps recorded) | 0.25 h agent + 0.5 h owner | 0 of 3 completed | | | | | |
@@ -1266,67 +1321,12 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-061-T01: PR #324 2026-12-13 gap review proposals 7, 16; PR #416 the owner's answers of 2026-12-30 · F-061-T02: PR #324 2026-12-13 gap review proposals 7, 16 · F-061-T03: PR #324 2026-12-13 gap review proposals 7, 16. — |
+| PR / evidence | Steps: F-061-T01: PR #324 2026-12-13 gap review proposals 7, 16; PR #416 the owner's answers of 2026-12-30; PR #418 what is left for the owner · F-061-T02: PR #324 2026-12-13 gap review proposals 7, 16 · F-061-T03: PR #324 2026-12-13 gap review proposals 7, 16. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-13 |
 | Verification | Pending |
 | Reviewed | 2026-12-13 |
-
-</details>
-
----
-
-### <a id="f-100"></a>[✨ F-100](#top)
-
-**Reconcile 🦺 Harness 14.11.0 to 14.13.0**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0.25 h owner | — | — | — | 🧑‍🔧 | — |
-
-🧑 **→** Next: [🧑‍🔧](https://github.com/voidbrain/nerv/blob/main/docs/acceptance/owner-list-2026-12-30.md#sitting-browser) F-100-T05 — The pilot is told when the browser may delete the bandos, and the app asks it not to (Implemented; verification pending).
-
-| | |
-|---|---|
-| **Issue** | 🦺 Harness 14.13.0 is prepared: a safer lander and sweep, records-only PRs that skip the heavy CI steps, and a check:freshness that knows an old checkout. OpenBando is on 14.11.0. |
-| **Reproduce** | Once v14.13.0 is tagged, npm run check:freshness lists the template files changed since v14.11.0. |
-| **Check** | check-harness --strict matches v14.13.0: every copied file byte-identical with the tag, adapted files carry the template diff with every project line kept; checks and CI green. |
-
-**Feature steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas | Who | PRs |
-|---|---|---|---|---|---|---|:---:|---|
-| 🟢 Small | <a id="f-100-t05"></a>F-100-T05 — The pilot is told when the browser may delete the bandos, and the app asks it not to | — | 0 h | 0 h agent + 0.25 h owner | Implemented; verification pending | maintenance | [🧑‍🔧](https://github.com/voidbrain/nerv/blob/main/docs/acceptance/owner-list-2026-12-30.md#sitting-browser) | PR #406 opened by NERV from coding/f-100-t05-d393318a; PR #413 read on main; PR #416 the owner's answers of 2026-12-30 |
-| 🟢 Small | **Total** | — | 0 h (0 of 8 steps recorded) | 0.25 h owner | 7 of 8 completed | | | |
-
-<details><summary>Done steps (7)</summary>
-
-| Effort | Step | Estimate | Actual | Status | PRs |
-|---|---|---|---|---|---|
-| — | <a id="f-100-t01"></a>F-100-T01 — Copy the changed files from v14.13.0, reconcile the adapted ones and move the stamp | — | 0 h | Completed | PR #355 recorded; PR #366 derived closing 2026-12-23 |
-| — | <a id="f-100-t02"></a>F-100-T02 — Harness 14.13.0 to 14.14.0: cleaning up worktrees loses no commit | — | 0 h | Completed | PR #368 recorded; PR #369 closing sweep 2026-12-23 |
-| — | <a id="f-100-t03"></a>F-100-T03 — Harness 14.14.0 to 15.0.0: every rule has something behind it, and every check is on | — | 0 h | Completed | PR #404 built; PR #413 read on main |
-| — | <a id="f-100-t04"></a>F-100-T04 — The rules still open in docs/rules-enforced.json get their check, one by one | — | 0 h | Completed | PR #404 step planned; PR #405 built; PR #413 read on main |
-| — | <a id="f-100-t06"></a>F-100-T06 — Harness 16.0.1: dead code, literal colours and private data stop the pull request | — | 0 h | Completed | PR #408 built; PR #413 read on main |
-| — | <a id="f-100-t07"></a>F-100-T07 — Harness 17.0.0: a reading limit that refuses, and no way round the checks | — | 0 h | Completed | PR #409 built; PR #413 read on main |
-| — | <a id="f-100-t08"></a>F-100-T08 — Harness 18.0.1: procedure pages and findings have answers, heavy runs wait their turn | — | 0 h | Completed | PR #410 built; PR #413 read on main |
-
-</details>
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/F-100.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: F-100-T01: PR #355 recorded; PR #366 derived closing 2026-12-23 · F-100-T02: PR #368 recorded; PR #369 closing sweep 2026-12-23 · F-100-T03: PR #404 built; PR #413 read on main · F-100-T04: PR #404 step planned; PR #405 built; PR #413 read on main · F-100-T05: PR #406 opened by NERV from coding/f-100-t05-d393318a; PR #413 read on main; PR #416 the owner's answers of 2026-12-30 · F-100-T06: PR #408 built; PR #413 read on main · F-100-T07: PR #409 built; PR #413 read on main · F-100-T08: PR #410 built; PR #413 read on main. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-12-22 |
-| Verification | Pending |
-| Reviewed | 2026-12-30 |
 
 </details>
 

@@ -2,7 +2,7 @@
   "version": 1,
   "id": "F-061-T01",
   "parent": "F-061",
-  "title": "Owner reads the creation dates and rotates the AI key and the proxy token",
+  "title": "Owner: make a new AI key and proxy token, or answer \"no proxy\", 15 minutes",
   "goal": "Owner reads the creation dates and rotates the AI key and the proxy token",
   "status": "planned",
   "acceptance": [
@@ -45,6 +45,10 @@
     {
       "pr": 416,
       "note": "the owner's answers of 2026-12-30"
+    },
+    {
+      "pr": 418,
+      "note": "what is left for the owner"
     }
   ],
   "areas": [
