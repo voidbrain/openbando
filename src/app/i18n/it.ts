@@ -13,13 +13,14 @@ export const IT: Readonly<Record<string, string>> = {
   "Save the open bando's 3D model for a simulator: a .glb, an .stl and a JSON with its units, origin (the take-off pad) and axes. A bando with a place writes its exact coordinates in the JSON":
     'Salva il modello 3D del bando aperto per un simulatore: un .glb, un .stl e un JSON con unità, origine (la piazzola di decollo) e assi. Un bando con il luogo scrive le sue coordinate esatte nel JSON',
   'Exported {0}, {1} and {2}.': 'Esportati {0}, {1} e {2}.',
+  'The 3D files could not be written. Try again; if it keeps happening, free some space or use another browser.':
+    'Non è stato possibile scrivere i file 3D. Riprova; se continua, libera spazio o usa un altro browser.',
   'Perimeter edge {0}': 'Lato perimetrale {0}',
   'Cannot reshape basement: check its outline, wall openings and floor items.':
     'Impossibile modificare il seminterrato: controlla perimetro, aperture e oggetti del piano.',
   'Click through buildings to read ground coordinates in metres':
     'Clicca attraverso gli edifici per leggere le coordinate del terreno in metri',
   'Debug coordinates': 'Coordinate di debug',
-
   'Vegetation': 'Vegetazione',
   'Plant vegetation here': 'Pianta vegetazione qui',
   'New building here': 'Nuovo edificio qui',

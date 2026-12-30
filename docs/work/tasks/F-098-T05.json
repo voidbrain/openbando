@@ -19,10 +19,11 @@
   "id": "F-098-T05",
   "title": "Export 3D says when a file could not be written",
   "goal": "A failed write shows a message with what to do; a failing test first",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "A failed write shows a message with what to do; a failing test first.",
-    "Finding audit-2026-12-28-11 of docs/audits/2026-12-28-full.md."
+    "Finding audit-2026-12-28-11 of docs/audits/2026-12-28-full.md.",
+    "2026-12-30, implemented. Test: src/app/ui/studio/studio-panel.spec.ts"
   ],
   "resources": [
     ".harness.json",
@@ -37,5 +38,11 @@
     "basis": "Estimated 2026-12-29. Not a measurement.",
     "reviewed": "2026-12-29",
     "agentHours": 0.25
-  }
+  },
+  "prs": [
+    {
+      "pr": 411,
+      "note": "built"
+    }
+  ]
 }

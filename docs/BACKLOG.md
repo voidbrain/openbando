@@ -1289,7 +1289,7 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 | 🟢 Small | <a id="f-098-t02"></a>F-098-T02 — Bring the always-loaded rules and the procedure files under their rule-load budgets | — | 0 h | 1 h | Planned | maintenance | PR #343 recorded (audit 2026-12-21) |
 | 🟢 Small | <a id="f-098-t03"></a>F-098-T03 — Update domutils in the lock | — | 0 h | 0.25 h | Planned | maintenance | — |
 | 🟢 Small | <a id="f-098-t04"></a>F-098-T04 — Close the finished records | — | 0 h | 0.5 h | Planned | maintenance | — |
-| 🟢 Small | <a id="f-098-t05"></a>F-098-T05 — Export 3D says when a file could not be written | — | 0 h | 0.25 h | Planned | maintenance | — |
+| 🟢 Small | <a id="f-098-t05"></a>F-098-T05 — Export 3D says when a file could not be written | — | 0 h | 0.25 h | Implemented; verification pending | maintenance | PR #411 built |
 | 🟡 Medium | **Total** | 1.5 h (1 of 5 steps) | 0 h (0 of 5 steps recorded) | 2 h | 1 of 5 completed | | |
 
 <details><summary>Done steps (1)</summary>
@@ -1307,7 +1307,7 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-098-T01: PR #343 recorded (audit 2026-12-21); PR #347 recorded; PR #369 closing sweep 2026-12-23 · F-098-T02: PR #343 recorded (audit 2026-12-21). — |
+| PR / evidence | Steps: F-098-T01: PR #343 recorded (audit 2026-12-21); PR #347 recorded; PR #369 closing sweep 2026-12-23 · F-098-T02: PR #343 recorded (audit 2026-12-21) · F-098-T05: PR #411 built. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-21 |
