@@ -1350,6 +1350,21 @@
     "9e13b5d9": {
       "by": "judgement",
       "who": "the pull request reviewer"
+    },
+    "1e2fe08b": {
+      "by": "open",
+      "step": "F-100-T11",
+      "why": "no pageCheck in .harness.json and no browser test runs tools/page-check.mjs yet"
+    },
+    "fbe08f56": {
+      "by": "open",
+      "step": "F-100-T11",
+      "why": "no pageCheck in .harness.json and no browser test runs tools/page-check.mjs yet"
+    },
+    "b9eab51d": {
+      "by": "text",
+      "why": "says that a check does not run yet, and which step brings it"
     }
-  }
+  },
+  "openProcedures": 2
 }
