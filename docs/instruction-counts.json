@@ -21,9 +21,41 @@
   "effect-reads-first": {
     "src/app/ui/studio/site-view.ts": 1
   },
+  "fixed-wait": {
+    "e2e/autosync-pair.e2e.ts": 2,
+    "e2e/clips.record.ts": 1,
+    "e2e/context-menu-3d.e2e.ts": 2,
+    "e2e/new-bando.e2e.ts": 2,
+    "e2e/showcase.e2e.ts": 5,
+    "e2e/space-throttle.e2e.ts": 1,
+    "e2e/timeline-video.e2e.ts": 2,
+    "e2e/warehouse-visual.e2e.ts": 3,
+    "e2e/welcome-films.record.ts": 9,
+    "tools/ai-proxy.test.mjs": 1,
+    "tools/elrs-bridge.test.mjs": 3,
+    "tools/overpass-proxy.test.mjs": 1,
+    "tools/prototypes/visual-probe.e2e.ts": 2
+  },
   "full-marker": {},
   "impact-page": {},
   "length-unit": {},
+  "lost-error": {
+    "src/app/services/ai.service.ts": 5,
+    "src/app/services/export.service.ts": 2,
+    "src/app/services/geo.service.ts": 1,
+    "src/app/services/library-store.service.ts": 1,
+    "src/app/services/storage.service.ts": 1,
+    "src/app/services/tour.service.ts": 2,
+    "src/app/services/video.service.ts": 2,
+    "src/app/state/layout.store.ts": 1,
+    "src/app/ui/float-box.ts": 1,
+    "src/app/ui/panels/guide-panel.ts": 1,
+    "src/app/ui/panels/views-panel.ts": 1,
+    "src/app/ui/panels/welcome-panel.ts": 1,
+    "src/app/ui/studio/bando-editor.ts": 1,
+    "src/app/ui/studio/editor/toolbar-dock.ts": 1,
+    "src/app/ui/studio/element-preview.ts": 2
+  },
   "mock-named": {},
   "mock-owner-check": {},
   "one-run-per-head": {},
@@ -33,6 +65,18 @@
     "docs/work/tasks/F-031-T03.json": 1,
     "docs/work/tasks/F-061-T03.json": 1
   },
+  "page-names-exist": {
+    "AGENTS.md": 2,
+    "docs/agents/angular-checks.md": 2,
+    "docs/agents/areas/bricks-tokens.md": 1,
+    "docs/agents/areas/bricks.md": 1,
+    "docs/agents/areas/terrain-regressions.md": 1,
+    "docs/backlog/documentation.md": 6,
+    "docs/backlog/ordering.md": 2,
+    "docs/backlog/records-json.md": 1,
+    "docs/backlog/step-fields.md": 1
+  },
+  "pages-checked": {},
   "planner-step": {
     ".github/workflows/ci.yml": 1
   },
@@ -62,6 +106,9 @@
     "src/app/services/storage.service.ts": 1,
     "src/app/services/toast.service.ts": 1,
     "src/app/services/video.service.ts": 1
+  },
+  "routes-read": {
+    "src/main.ts": 1
   },
   "skill-source": {},
   "step-area": {},

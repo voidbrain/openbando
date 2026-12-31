@@ -10,7 +10,7 @@
     "tablist",
     "toolbar"
   ],
-  "total": 975,
+  "total": 973,
   "files": {
     "src/app/ui/float-box.ts": {
       "button": 2,
@@ -211,7 +211,7 @@
       "canvas": 1,
       "copy": 1,
       "disclosure": 1,
-      "look": 10,
+      "look": 8,
       "path": 2,
       "summary": 1,
       "svg": 2
