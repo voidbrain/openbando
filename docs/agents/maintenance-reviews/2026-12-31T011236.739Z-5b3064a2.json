@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "reviewed": "2026-12-31T01:12:36.739Z",
+  "inputs": {
+    "docs/agents/angular.md": "8dead76da01954f358b309850c5ae116f5c66215cf354a4f08180319ed68e68e"
+  },
+  "measurements": {
+    "samples": 7,
+    "latestAt": "2026-12-30T01:56:34.641Z",
+    "operations": {
+      "adoption": {
+        "samples": 0,
+        "durationMs": {
+          "observed": 0,
+          "missing": 0,
+          "median": null
+        },
+        "conflicts": {
+          "observed": 0,
+          "missing": 0,
+          "median": null
+        },
+        "unnecessaryPrompts": {
+          "observed": 0,
+          "missing": 0,
+          "median": null
+        },
+        "repeatedContextLoads": {
+          "observed": 0,
+          "missing": 0,
+          "median": null
+        }
+      },
+      "reconciliation": {
+        "samples": 7,
+        "durationMs": {
+          "observed": 7,
+          "missing": 0,
+          "median": 283478
+        },
+        "conflicts": {
+          "observed": 4,
+          "missing": 3,
+          "median": 1.5
+        },
+        "unnecessaryPrompts": {
+          "observed": 3,
+          "missing": 4,
+          "median": 0
+        },
+        "repeatedContextLoads": {
+          "observed": 2,
+          "missing": 5,
+          "median": 0
+        }
+      }
+    }
+  },
+  "outcomes": [
+    {
+      "kind": "rule",
+      "disposition": "implemented",
+      "target": "docs/agents/angular.md",
+      "evidence": "The page asked for a page check that nothing runs here; it now says so in one line, and docs/rules-enforced.json answers the two instructions open with the planned step F-100-T11"
+    }
+  ]
+}

@@ -904,63 +904,6 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 ---
 
-### <a id="f-100"></a>[✨ F-100](#top)
-
-**Reconcile 🦺 Harness 14.11.0 to 14.13.0**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0.5 h | — | — | 🤖 | — | — |
-
-💻 **→** Next: F-100-T05 — The pilot is told when the browser may delete the bandos, and the app asks it not to (Implemented; verification pending).
-
-| | |
-|---|---|
-| **Issue** | 🦺 Harness 14.13.0 is prepared: a safer lander and sweep, records-only PRs that skip the heavy CI steps, and a check:freshness that knows an old checkout. OpenBando is on 14.11.0. |
-| **Reproduce** | Once v14.13.0 is tagged, npm run check:freshness lists the template files changed since v14.11.0. |
-| **Check** | check-harness --strict matches v14.13.0: every copied file byte-identical with the tag, adapted files carry the template diff with every project line kept; checks and CI green. |
-
-**Feature steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
-|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-100-t05"></a>F-100-T05 — The pilot is told when the browser may delete the bandos, and the app asks it not to | — | 0 h | 0.25 h | Implemented; verification pending | maintenance | PR #406 opened by NERV from coding/f-100-t05-d393318a; PR #413 read on main; PR #416 the owner's answers of 2026-12-30; PR #418 an agent's step now |
-| 🟢 Small | <a id="f-100-t09"></a>F-100-T09 — Harness 18.2.0 and 18.3.0: written instructions are counted, the lander can ask first, the switches have their own job | — | 0 h | 0.25 h | Implemented; verification pending | maintenance | PR #419 built |
-| 🟢 Small | <a id="f-100-t10"></a>F-100-T10 — Harness 18.4.0 and 18.5.0: dropped errors, fixed waits and names that do not exist are counted, a repair answers eight lines | — | 0 h | 0 h | Implemented; verification pending | maintenance | PR #420 built |
-| 🟢 Small | **Total** | — | 0 h (0 of 10 steps recorded) | 0.5 h | 7 of 10 completed | | |
-
-<details><summary>Done steps (7)</summary>
-
-| Effort | Step | Estimate | Actual | Status | PRs |
-|---|---|---|---|---|---|
-| — | <a id="f-100-t01"></a>F-100-T01 — Copy the changed files from v14.13.0, reconcile the adapted ones and move the stamp | — | 0 h | Completed | PR #355 recorded; PR #366 derived closing 2026-12-23 |
-| — | <a id="f-100-t02"></a>F-100-T02 — Harness 14.13.0 to 14.14.0: cleaning up worktrees loses no commit | — | 0 h | Completed | PR #368 recorded; PR #369 closing sweep 2026-12-23 |
-| — | <a id="f-100-t03"></a>F-100-T03 — Harness 14.14.0 to 15.0.0: every rule has something behind it, and every check is on | — | 0 h | Completed | PR #404 built; PR #413 read on main |
-| — | <a id="f-100-t04"></a>F-100-T04 — The rules still open in docs/rules-enforced.json get their check, one by one | — | 0 h | Completed | PR #404 step planned; PR #405 built; PR #413 read on main |
-| — | <a id="f-100-t06"></a>F-100-T06 — Harness 16.0.1: dead code, literal colours and private data stop the pull request | — | 0 h | Completed | PR #408 built; PR #413 read on main |
-| — | <a id="f-100-t07"></a>F-100-T07 — Harness 17.0.0: a reading limit that refuses, and no way round the checks | — | 0 h | Completed | PR #409 built; PR #413 read on main |
-| — | <a id="f-100-t08"></a>F-100-T08 — Harness 18.0.1: procedure pages and findings have answers, heavy runs wait their turn | — | 0 h | Completed | PR #410 built; PR #413 read on main |
-
-</details>
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/F-100.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: F-100-T01: PR #355 recorded; PR #366 derived closing 2026-12-23 · F-100-T02: PR #368 recorded; PR #369 closing sweep 2026-12-23 · F-100-T03: PR #404 built; PR #413 read on main · F-100-T04: PR #404 step planned; PR #405 built; PR #413 read on main · F-100-T05: PR #406 opened by NERV from coding/f-100-t05-d393318a; PR #413 read on main; PR #416 the owner's answers of 2026-12-30; PR #418 an agent's step now · F-100-T06: PR #408 built; PR #413 read on main · F-100-T07: PR #409 built; PR #413 read on main · F-100-T08: PR #410 built; PR #413 read on main · F-100-T09: PR #419 built · F-100-T10: PR #420 built. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-12-22 |
-| Verification | Pending |
-| Reviewed | 2026-12-30 |
-
-</details>
-
----
-
 ### <a id="f-026"></a>[✨ F-026](#top)
 
 **Rework the panels' "?" tips: what they cover, checked automatically**
@@ -1097,6 +1040,64 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 | Opened | 2026-10-30 |
 | Verification | Pending |
 | Reviewed | 2026-12-22 |
+
+</details>
+
+---
+
+### <a id="f-100"></a>[✨ F-100](#top)
+
+**Reconcile 🦺 Harness 14.11.0 to 14.13.0**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔹 P3 | 🟡 Medium | 3.5 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: F-100-T05 — The pilot is told when the browser may delete the bandos, and the app asks it not to (Implemented; verification pending).
+
+| | |
+|---|---|
+| **Issue** | 🦺 Harness 14.13.0 is prepared: a safer lander and sweep, records-only PRs that skip the heavy CI steps, and a check:freshness that knows an old checkout. OpenBando is on 14.11.0. |
+| **Reproduce** | Once v14.13.0 is tagged, npm run check:freshness lists the template files changed since v14.11.0. |
+| **Check** | check-harness --strict matches v14.13.0: every copied file byte-identical with the tag, adapted files carry the template diff with every project line kept; checks and CI green. |
+
+**Feature steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="f-100-t05"></a>F-100-T05 — The pilot is told when the browser may delete the bandos, and the app asks it not to | — | 0 h | 0.25 h | Implemented; verification pending | maintenance | PR #406 opened by NERV from coding/f-100-t05-d393318a; PR #413 read on main; PR #416 the owner's answers of 2026-12-30; PR #418 an agent's step now |
+| 🟢 Small | <a id="f-100-t09"></a>F-100-T09 — Harness 18.2.0 and 18.3.0: written instructions are counted, the lander can ask first, the switches have their own job | — | 0 h | 0.25 h | Implemented; verification pending | maintenance | PR #419 built |
+| 🟢 Small | <a id="f-100-t10"></a>F-100-T10 — Harness 18.4.0 and 18.5.0: dropped errors, fixed waits and names that do not exist are counted, a repair answers eight lines | — | 0 h | 0 h | Implemented; verification pending | maintenance | PR #420 built; PR #421 correction |
+| 🟡 Medium | <a id="f-100-t11"></a>F-100-T11 — The page check runs: pageCheck and its browser test | — | 0 h | 3 h | Planned | maintenance | — |
+| 🟡 Medium | **Total** | — | 0 h (0 of 11 steps recorded) | 3.5 h | 7 of 11 completed | | |
+
+<details><summary>Done steps (7)</summary>
+
+| Effort | Step | Estimate | Actual | Status | PRs |
+|---|---|---|---|---|---|
+| — | <a id="f-100-t01"></a>F-100-T01 — Copy the changed files from v14.13.0, reconcile the adapted ones and move the stamp | — | 0 h | Completed | PR #355 recorded; PR #366 derived closing 2026-12-23 |
+| — | <a id="f-100-t02"></a>F-100-T02 — Harness 14.13.0 to 14.14.0: cleaning up worktrees loses no commit | — | 0 h | Completed | PR #368 recorded; PR #369 closing sweep 2026-12-23 |
+| — | <a id="f-100-t03"></a>F-100-T03 — Harness 14.14.0 to 15.0.0: every rule has something behind it, and every check is on | — | 0 h | Completed | PR #404 built; PR #413 read on main |
+| — | <a id="f-100-t04"></a>F-100-T04 — The rules still open in docs/rules-enforced.json get their check, one by one | — | 0 h | Completed | PR #404 step planned; PR #405 built; PR #413 read on main |
+| — | <a id="f-100-t06"></a>F-100-T06 — Harness 16.0.1: dead code, literal colours and private data stop the pull request | — | 0 h | Completed | PR #408 built; PR #413 read on main |
+| — | <a id="f-100-t07"></a>F-100-T07 — Harness 17.0.0: a reading limit that refuses, and no way round the checks | — | 0 h | Completed | PR #409 built; PR #413 read on main |
+| — | <a id="f-100-t08"></a>F-100-T08 — Harness 18.0.1: procedure pages and findings have answers, heavy runs wait their turn | — | 0 h | Completed | PR #410 built; PR #413 read on main |
+
+</details>
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/F-100.md)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: F-100-T01: PR #355 recorded; PR #366 derived closing 2026-12-23 · F-100-T02: PR #368 recorded; PR #369 closing sweep 2026-12-23 · F-100-T03: PR #404 built; PR #413 read on main · F-100-T04: PR #404 step planned; PR #405 built; PR #413 read on main · F-100-T05: PR #406 opened by NERV from coding/f-100-t05-d393318a; PR #413 read on main; PR #416 the owner's answers of 2026-12-30; PR #418 an agent's step now · F-100-T06: PR #408 built; PR #413 read on main · F-100-T07: PR #409 built; PR #413 read on main · F-100-T08: PR #410 built; PR #413 read on main · F-100-T09: PR #419 built · F-100-T10: PR #420 built; PR #421 correction. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-22 |
+| Verification | Pending |
+| Reviewed | 2026-12-30 |
 
 </details>
 
