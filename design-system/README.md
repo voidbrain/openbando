@@ -102,6 +102,10 @@ From the components above (`components/`); OpenBando does not use a shared libra
 | Instrument value | Readout | — | — |
 | Version mark | VersionBadge | — | — |
 
+## Errors in code
+
+- A program says what it could not do. Never catch an error and drop it: answer it (show it, return it, throw it on) or leave a comment beside it that says why nothing is done. `check:rules` refuses a new one in JavaScript and TypeScript and counts those that stand; the list only gets shorter.
+
 ## Keeping it in step
 
 - A new colour, radius or shadow: prefer an existing token. If one is really needed, add it to `:root` in
