@@ -11,6 +11,7 @@ Closed records in this archive, grouped by closing date (Monday–Sunday). Links
 
 | Closing week | Features closed | Bugs closed |
 |---|---:|---:|
+| [2026-12-28 – 2027-01-03](#archive-week-2026-12-28) | 5 | 11 |
 | [2026-12-21 – 2026-12-27](#archive-week-2026-12-21) | 6 | 8 |
 | [2026-12-14 – 2026-12-20](#archive-week-2026-12-14) | 5 | 1 |
 | [2026-11-23 – 2026-11-29](#archive-week-2026-11-23) | 6 | 5 |
@@ -2647,6 +2648,585 @@ Earlier: Add a deferred-scan service/browser test to confirm or refute stale pai
 | Opened | 2026-12-22 |
 | Verification | Pending |
 | Reviewed | 2026-12-22 |
+
+</details>
+
+---
+
+<a id="archive-week-2026-12-28"></a>
+## Closed 2026-12-30
+
+### B-074
+
+**Panels open partly off a narrow screen**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-30: every step read on main and closed. Test: src/app/ui/panel-defs.spec.ts. B-074-T01: e2e/panel-narrow.e2e.ts opens every panel at 390 px and checks its box and Close; src/app/ui/panel-defs.spec.ts; green in CI run 52647322002 (e16d67bf, the same files as main 289b89c5).
+
+| | |
+|---|---|
+| **Issue** | Panels open at a fixed distance from the left or right edge (panel-defs.ts anchors, such as left 280 or right 360), so on a 390 px wide screen some open partly outside it |
+| **Reproduce** | At 390 px wide open Flight path and the other panels from Views: some are partly outside the screen (review of #361, 2026-12-22) |
+| **Check** | Every panel opens fully inside a 390 px wide screen, with its title bar and Close reachable |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-30: every step read on main and closed. Test: src/app/ui/panel-defs.spec.ts. B-074-T01: e2e/panel-narrow.e2e.ts opens every panel at 390 px and checks its box and Close; src/app/ui/panel-defs.spec.ts; green in CI run 52647322002 (e16d67bf, the same files as main 289b89c5). 2026-12-22: opened; first step B-074-T01. 2026-12-28: B-074-T01 implemented on branch coding/b-074-t01-c7cf23d4 (#384): `firstBox` (panel-defs.ts) pulls a panel's first place and width inside the window, and Panel uses it, so every panel opens inside 390 px (unit test per panel). Review on the same day: `e2e/panel-narrow.e2e.ts` opens every panel at 390 px in a browser; a panel on the right edge or in the middle follows the window again when its size changes, which the first version had lost. A panel dragged on a wide screen keeps its remembered place on a narrow one, as before. A look on a real phone is left to the owner.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-22 |
+| Verification | Pending |
+| Reviewed | 2026-12-22 |
+
+</details>
+
+---
+
+### B-082
+
+**The AI proxy's limits have no test and are not complete**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-30: every step read on main and closed. Test: tools/ai-proxy.test.mjs, tools/overpass-proxy.test.mjs. B-082-T01: tools/ai-proxy.test.mjs:125-234 (each limit and refusal, the whole day at :172, a block's length at :149) and tools/overpass-proxy.test.mjs, both against a local stand-in; green in CI run 52647322002 (e16d67bf, the same files as main 289b89c5).
+
+| | |
+|---|---|
+| **Issue** | tools/ai-proxy.php adds a paid key to each request. No test runs its limits, and they are not complete. The exact points are in the owner's private note, not here. Also, a block description asks for a longer answer than the proxy allows, so the answer can be cut |
+| **Reproduce** | No test file names tools/ai-proxy.php. Read in the code on 2026-12-28; not run |
+| **Check** | A test runs the proxy against a local stand-in, like tools/overpass-proxy.test.mjs, and proves each limit and refusal the page docs/security/threats.md names, one of them for the whole day, and that a block answer of the length the app asks for arrives whole. The owner's private note lists the exact cases; each defect's test fails before its fix |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-30: every step read on main and closed. Test: tools/ai-proxy.test.mjs, tools/overpass-proxy.test.mjs. B-082-T01: tools/ai-proxy.test.mjs:125-234 (each limit and refusal, the whole day at :172, a block's length at :149) and tools/overpass-proxy.test.mjs, both against a local stand-in; green in CI run 52647322002 (e16d67bf, the same files as main 289b89c5). 2026-12-28: opened; first step B-082-T01. 2026-12-29: repaired. The proxy has a test for each limit and refusal, a limit for the whole day, and room for the longest answer the app asks for. tools/overpass-proxy.php was read for the same forms: its storage folder, its counter and the size of an answer got the same care. A host who runs a copy has to upload the new file; the steps are at its top.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-28 |
+| Verification | Pending |
+| Reviewed | 2026-12-28 |
+
+</details>
+
+---
+
+### B-084
+
+**One stray GPS fix in a log freezes the page while the Path panel is open**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P2 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-30: every step read on main and closed. Test: src/app/core/flight/solid-stretches.spec.ts. B-084-T01: src/app/core/flight/solid-stretches.spec.ts:54: a log with one fix far away takes under 2,000 checks and lists the same moments; green in CI run 52647322002 (e16d67bf, the same files as main 289b89c5).
+
+| | |
+|---|---|
+| **Issue** | The Path panel checks the replayed path against the model's solids every 0.25 m, on the page's own thread and with no upper limit (core/flight/solid-stretches.ts, F-041). A log with one fix far away makes that path hundreds of kilometres long, so the page does not answer while it is checked. The log readers keep such a fix; only a CSV row whose latitude or longitude is 0 is dropped. |
+| **Reproduce** | Measured 2026-12-28 in Node with 300 solids and an invented flight of 600 fixes: 8 ms as it is, 2.1 s with one fix 1 degree away, 18.4 s with one fix 10 degrees away. In the app: load such a log with the Path panel open. |
+| **Check** | A log with one fix 10 degrees away keeps the page answering, and the moments of the rest of the path are still listed; a test with that log fails before the fix. The moments of the demo flight stay the same. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-30: every step read on main and closed. Test: src/app/core/flight/solid-stretches.spec.ts. B-084-T01: src/app/core/flight/solid-stretches.spec.ts:54: a log with one fix far away takes under 2,000 checks and lists the same moments; green in CI run 52647322002 (e16d67bf, the same files as main 289b89c5). 2026-12-28: opened; first step B-084-T01.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-28 |
+| Verification | Pending |
+| Reviewed | 2026-12-28 |
+
+</details>
+
+---
+
+### F-039
+
+**Coverage of the browser tests in the coverage table**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-30: every step read on main and closed. F-039-T01: docs/agents/coverage.md has "Browser tests" and "Combined", built by tools/coverage-table.mjs and tools/browser-coverage.mjs in the coverage job; green in CI run 52647322002 (e16d67bf, the same files as main 289b89c5).
+
+| | |
+|---|---|
+| **Issue** | Coverage of the browser tests in the coverage table. |
+| **Reproduce** | Run unit and Chromium browser coverage, then generate the coverage table; repeat without browser coverage configured. |
+| **Check** | Configured projects show unit/browser/combined coverage; unconfigured projects retain current output and warning-only behaviour. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-30: every step read on main and closed. F-039-T01: docs/agents/coverage.md has "Browser tests" and "Combined", built by tools/coverage-table.mjs and tools/browser-coverage.mjs in the coverage job; green in CI run 52647322002 (e16d67bf, the same files as main 289b89c5). Adopt the harness browser coverage collector (shipped in 3.3.0): Playwright fixture, shard artifacts merged in CI. 2026-11-26: unblocked; the upstream support shipped in project-harness v3.3.0 (`tools/browser-coverage.mjs`, coverage guide "Browser and combined coverage"), so the step F-039-T01 can start. Earlier: blocked on published optional browser/combined coverage support tracked by [project-harness F-032, PR #59](https://github.com/voidbrain/project-harness/pull/59). After its compatible release, reconcile the helper here, integrate the OpenBando Playwright fixture, upload per-shard artifacts, merge them in CI and refresh the optional summary. The template owns generic contracts, collectors and its own acceptance; this record owns only OpenBando integration. Historical plan split from F-038 on 30 October; the former foreign implementation steps have been moved to their owner. 2026-12-26 (F-039-T01, branch `coding/f-039-t01-8f8b0fdd`): the browser tests take `test` from `e2e/coverage.ts` (lint refuses Playwright's own), each e2e shard uploads what its tests ran, and the new CI job `coverage` merges the four shards with the unit run into the Unit, Browser and Combined tables. - First CI run read on 2026-12-28 (PR #382): browser lines 73.6 %, combined 85.4 %, and `docs/agents/coverage.md` and `coverage.json` are committed from its `coverage-page` artifact. The six sources it could not match (`main.ts`, `app.ts`, `app.config.ts`, `version.ts`, `i18n/it.ts`, the mascot's timeline) lie outside the table's five folders. The e2e shards took 16 to 25 minutes, against 9 to 25 in five earlier runs; their limit is 40. - Open question for the owner: the coverage drop check moved from the required job `check` to `coverage`, because it needs the shards. The lander stops on any failing check, but the ruleset "protect main" does not require `coverage` yet: add it to the required checks? Verification: Unit/integration 2026-12-26: `tools/compact-browser-coverage.test.mjs` passes (two shards with inline source maps, merged into browser and combined figures), and Playwright lists all 108 tests. Browser and unit: passed in CI on 2026-12-28 (#382). PR / evidence: Split from F-038, 2026-10-30; [#292](https://github.com/voidbrain/openbando/pull/292)
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-10-30 |
+| Verification | Pending |
+| Reviewed | 2026-12-26 |
+
+</details>
+
+---
+
+### F-056
+
+**Threat map with the NERV checker**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-30: every step read on main and closed. F-056-T02: docs/security/threats.md: ten rows, each gap with its record (B-082, B-083, F-061, F-101); its checker and tests, green in CI run 52647322002 (e16d67bf, the same files as main 289b89c5).
+
+| | |
+|---|---|
+| **Issue** | openbando: `tools/ai-proxy.php` adds a paid key server-side, so a visitor's input reaches a model through a key the visitor never sees. NERV keeps a threat map (OWASP LLM top 10 rows, each citing a test or a gap record) and a checker (`tools/check-threat-map.mjs`, `docs/security/agentic-threats.md`); no other repository has either. NERV's map still cites closed records as gaps (report N6), so the checker here also fails on a gap that cites a closed record. Evidence: [NERV practices transfer report](https://github.com/voidbrain/coordinator/blob/main/docs/reviews/2026-11-26-nerv-practices-transfer.md), inventory 10; class B item B1; N6. Owner decision 2026-11-26 in chat: "NERV practices inventory accept all" (all 22 proposals of the [report](https://github.com/voidbrain/coordinator/blob/main/docs/reviews/2026-11-26-nerv-practices-transfer.md); this record is proposal 18). |
+| **Reproduce** | Search openbando for a threat map or a security page naming prompt injection, tool or key misuse: none. |
+| **Check** | A short threat map lists each applicable LLM top 10 risk with the test or the gap record that covers it, and a checker in CI fails on a row without either and on a gap that cites a closed record (F-056-T01, F-056-T02). The map covers the proxy first: input limits, key exposure, cost abuse and output handling. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-30: every step read on main and closed. F-056-T02: docs/security/threats.md: ten rows, each gap with its record (B-082, B-083, F-061, F-101); its checker and tests, green in CI run 52647322002 (e16d67bf, the same files as main 289b89c5). 2026-12-28: F-056-T02 implemented on the NERV job branch coding/f-056-t02-65e043c2 (Q-03, batch 77): [docs/security/threats.md](../security/threats.md), ten rows for seven of the ten risks and the reason the other three do not apply. Five rows cite tests, five cite gaps: B-082 (the proxy's limits, two rows), B-083 (the bando's name sent to the server), F-101 (model files unchecked) and F-061 (key rotation). The first three were opened with the map. A missing map now fails the checker, and its fixture changed on purpose, as the note of 2026-12-21 says. The risks were read in the code; the proxy was not run. Next: F-056-T02's PR merges, then the record can close. 2026-12-22: F-056-T01 closed, merged with #357. 2026-12-21, F-056-T01 implemented on the NERV job branch (Q-03, batch 31), commits 3a23128 (failing test) and 1d53989 (checker): - `npm run check:threat-map` (in `check:fast` and CI) reads every table of `docs/security/threats.md` that has an `Evidence` column. That cell cites a test file (`….spec.ts`, `….test.mjs`, `….e2e.ts`; in backticks, plain, with a line number or as a link), a gap record of this repository, or both. - It fails on a row with neither, a test file that does not exist, a gap record that is not open (its status is closed, or it is not in `docs/work/records`), and a map with no row. A record of another repository (`coordinator:F-016`) is no evidence here. - `npm run test:threat-map` (in CI) runs eleven tests on invented maps. The first six were committed failing before the checker, the other five before the changes the review of 2026-12-22 asked for (closed records that stay in place, uncited forms of a missing test, foreign records, skipped rows). All eleven pass. - Written from the acceptance, not copied: the NERV source was not readable from the job. - For F-056-T02: while the map does not exist the checker says so and passes. The change that adds the map makes a missing map fail, and updates its fixture on purpose. - Project-only change to `package.json` and `ci.yml` (adapted harness files): the shared form stays with coordinator:F-016. 2026-11-26: opened from the NERV practices transfer report, accepted by the owner in chat. Planning only: no code, tool or template text changed. Source to port: nerv `tools/check-threat-map.mjs`, its test and `docs/security/agentic-threats.md` at origin/main (read only); a shared form may later become a coordinator:F-016 asset. Next: F-056-T01. PR / evidence: [#299](https://github.com/voidbrain/openbando/pull/299) (plan, CI 45807006746 green); [report](https://github.com/voidbrain/coordinator/blob/main/docs/reviews/2026-11-26-nerv-practices-transfer.md); owner decision 2026-11-26
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-11-26 |
+| Verification | Pending |
+| Reviewed | 2026-12-21 |
+
+</details>
+
+---
+
+### B-068
+
+**The map-data proxy keeps every area asked for on disk and lets anyone without an Origin use it**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-30: Read against the Check on 2026-12-30: #378 merged, read on main 2026-12-26 by a reader who did not build it: expiry, size limit, limit per address and the header comment. Test: tools/overpass-proxy.test.mjs.
+
+| | |
+|---|---|
+| **Issue** | tools/overpass-proxy.php caches each answer under overpass-cache and never deletes one (an old file is only not served as fresh). Each file covers an area a pilot framed, so the host gathers the places. A request with no Origin header passes the site check and nothing limits its rate, so anyone can fill the disk or spend the host's allowance at Overpass. tools/ai-proxy.php has a token and a limit; this one has neither. Whether a copy is deployed is not known |
+| **Reproduce** | Read tools/overpass-proxy.php: the Origin test applies only when the header is set; no unlink and no counter in the file (static reading 2026-12-22, not run) |
+| **Check** | Expired cache files are deleted, the cache has a size limit, requests are limited per address like ai-proxy.php, the cache folder is not served by the web server, and the header comment says what the host stores |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-30: Read against the Check on 2026-12-30: #378 merged, read on main 2026-12-26 by a reader who did not build it: expiry, size limit, limit per address and the header comment. Test: tools/overpass-proxy.test.mjs. 2026-12-22: opened; first step B-068-T01.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-22 |
+| Verification | Pending |
+| Reviewed | 2026-12-22 |
+
+</details>
+
+---
+
+### B-073
+
+**Space does nothing on a focused button**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-30: Read against the Check on 2026-12-30: #383 and #391 merged on green CI: Space presses a button that has the focus by keyboard, and raises the throttle otherwise. Test: e2e/space-throttle.e2e.ts.
+
+| | |
+|---|---|
+| **Issue** | RadioService prevents the default of every Space keydown outside a text field, because Space is the simulator's throttle, so Space does not press a focused button anywhere in the app. Keyboard users expect it to (WCAG 2.1.1; Enter works) |
+| **Reproduce** | Move the focus to any button with Tab and press Space: nothing happens (review of #361, 2026-12-22) |
+| **Check** | Space presses a focused button, and still raises the throttle when no button has the focus |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-30: Read against the Check on 2026-12-30: #383 and #391 merged on green CI: Space presses a button that has the focus by keyboard, and raises the throttle otherwise. Test: e2e/space-throttle.e2e.ts. 2026-12-22: opened; first step B-073-T01. 2026-12-28: the first repair (#383) let every focused button take Space. The case it missed: a button keeps the focus after a mouse click or a tap, so after a click on Arm or Reset, Space pressed that button again instead of raising the throttle. Now Space presses a button only when the focus came by keyboard; after a click or a tap it is the throttle. `e2e/space-throttle.e2e.ts` checks click, tap and Tab in Chromium (click and tap failed before the repair); Firefox and Safari were not tried.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-22 |
+| Verification | Pending |
+| Reviewed | 2026-12-22 |
+
+</details>
+
+---
+
+### B-075
+
+**The basement browser test sometimes finds no debug readout**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-30: Read against the Check on 2026-12-30: #375 merged, read on main 2026-12-26 by a reader who did not build it: the cause is named and the unchanged test passed 10 times in a row. Test: e2e/press-after-pick.e2e.ts.
+
+| | |
+|---|---|
+| **Issue** | The browser test for the basement controls fails now and then: after a click on the floor with Debug coordinates on, the readout never appears. Seen on a loaded Mac only. The editor loses the click (see Notes) |
+| **Reproduce** | Run e2e/editor-regressions.e2e.ts with -g basement.controls --repeat-each=3: on 2026-12-22 one run in three failed at line 162 with main's code (bcb9e0a) and one in three with F-042-T01's change; the machine's load was above 50 |
+| **Check** | The cause is named, and the test passes 10 times in a row with its assertions and timeouts unchanged |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-30: Read against the Check on 2026-12-30: #375 merged, read on main 2026-12-26 by a reader who did not build it: the cause is named and the unchanged test passed 10 times in a row. Test: e2e/press-after-pick.e2e.ts. 2026-12-23: B-075-T01 implemented. The editor was at fault, not the test. A tool or mode just picked reached the page only with the next redraw, and a press goes to what the page shows; a press faster than the redraw was lost or went to the element below. With Debug coordinates just ticked, a press on a building selected it and one on open ground went to the map; the first point of Measure was lost too, in the plan and in the 3D view. The editor now redraws right after a click, a change or a key press inside it, so a click on any tool is covered; Space or Enter that returns to Select still waits for the normal redraw. `e2e/press-after-pick.e2e.ts` picks and presses in one task, so it does not depend on the machine's speed; its four cases were committed failing first. If that redraw throws, the error is logged and the event goes through: otherwise one malformed element in a bando stopped typing and ticking (review of #375, with a test). The basement test is unchanged. It passed 10 times in a row (load 27 to 50); in an earlier series 9 of 10, the last one stopped by its 180 seconds in a later part, with the load above 100. 2026-12-22: opened; first step B-075-T01.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-22 |
+| Verification | Pending |
+| Reviewed | 2026-12-22 |
+
+</details>
+
+---
+
+### B-077
+
+**The browser test for a column's right-click menu clicks before the 3D view has recentred**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-30: Read against the Check on 2026-12-30: #375 merged, read on main 2026-12-26 by a reader who did not build it: 20 of 20 alone and 20 of 20 under load. Test: e2e/context-menu-3d.e2e.ts.
+
+| | |
+|---|---|
+| **Issue** | e2e/context-menu-3d.e2e.ts, the column case: after the roof is clicked the 3D view recentres on the building in the next frame, and the other column is at the test's point only in that view. A fast run right-clicks in the old picture, where that point is the building's floor, and gets the building's menu. The app acts on what it shows; the test is at fault |
+| **Reproduce** | npx playwright test context-menu-3d -g 'on a column' --repeat-each=15, one worker: on 2026-12-22 every one of 11 runs with main's code failed at the second 'Column' (Received: Shed). CI passed |
+| **Check** | The case passes 20 times in a row, alone and under load, with its assertions and timeouts unchanged |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-30: Read against the Check on 2026-12-30: #375 merged, read on main 2026-12-26 by a reader who did not build it: 20 of 20 alone and 20 of 20 under load. Test: e2e/context-menu-3d.e2e.ts. 2026-12-23: B-077-T01 implemented ([#375](https://github.com/voidbrain/openbando/pull/375)). The test was too fast in two places. Until the building is drawn a right click counts as open ground and clears the selection, so the view is framed differently and every retry misses too; it now waits until the canvas shows the drag cursor over one of the building's handles. After the click on the roof it waits for the next drawn frame, because the view recentres there. With the drawing delayed on purpose by 0.7 seconds the old test failed 4 of 4 (Received: Ground) and the new one passed 4 of 4. On a production build the new one passed 20 of 20 alone and 20 of 20 under load (four at once, load 55). The old one passed 20 of 20 under that load too on this Mac, so only the delayed drawing tells them apart here; the review of #375 saw the old one pass 1 of 10. 2026-12-22: opened; first step B-077-T01.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-22 |
+| Verification | Pending |
+| Reviewed | 2026-12-22 |
+
+</details>
+
+---
+
+### B-078
+
+**The assistant cuts the height of a structure to 6 metres**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-30: Read against the Check on 2026-12-30: #374 merged, read on main 2026-12-26 by a reader who did not build it: a structure up to 300 m, doors and windows as before. Test: src/app/core/ai-commands.spec.ts.
+
+| | |
+|---|---|
+| **Issue** | normalizeCommands limits every height to 0.3 to 6 metres, a range for doors and windows, also for add_structure. A pilot who asks the assistant for a silo 12 metres high, or a chimney of 30, gets one of 6 metres, and the reply can still say 12 |
+| **Reproduce** | normalizeCommands([{ op: 'add_structure', structure: 'silo', height: 12 }]) returns height 6 (src/app/core/ai-commands.ts, the list with ['height', 0.3, 6]). Found on 2026-12-22 by the evaluation pack's builder (F-057-T02), which refuses an expected command the app would change |
+| **Check** | A structure gets the height asked for, within a range that fits structures; doors and windows keep theirs; a test covers both |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-30: Read against the Check on 2026-12-30: #374 merged, read on main 2026-12-26 by a reader who did not build it: a structure up to 300 m, doors and windows as before. Test: src/app/core/ai-commands.spec.ts. 2026-12-23: B-078-T01 implemented. A structure's height may be 0.3 to 300 metres; doors and windows keep 0.3 to 6. The upper limit is a choice: the editor sets none, and the tallest default is a crane of 40. The test was committed failing first. 2026-12-22: opened; first step B-078-T01.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-22 |
+| Verification | Pending |
+| Reviewed | 2026-12-22 |
+
+</details>
+
+---
+
+### B-080
+
+**Agent rules describe the project as it is on main**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P2 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-30: Read against the Check on 2026-12-30: #371 merged, read on main 2026-12-26 by a reader who did not build it: the rules match main and stand once. No test: the fault was in the words of a page, which no test reads.
+
+| | |
+|---|---|
+| **Issue** | The harness notes say coverage only warns, but CI enforces it; the future notes list rounded exports, an option that is gone; three rules are written twice. |
+| **Reproduce** | Read the lines named in the Issue at the commit before this fix, against the files, scripts, records and GitHub settings they describe (prompt audit, 2026-12-23). |
+| **Check** | Both lines match .harness.json and src/app/core/site-spec.ts; each of the three rules stands once. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-30: Read against the Check on 2026-12-30: #371 merged, read on main 2026-12-26 by a reader who did not build it: the rules match main and stand once. No test: the fault was in the words of a page, which no test reads. 2026-12-23: opened; first step B-080-T01.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-23 |
+| Verification | Pending |
+| Reviewed | 2026-12-23 |
+
+</details>
+
+---
+
+### B-083
+
+**The assistant sends the bando's name, which can be its address, to the AI server**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-30: Read against the Check on 2026-12-30: #400 merged on green CI with the test first: the name is in no request and the panel says what is sent. Test: src/app/core/ai-prompt.spec.ts.
+
+| | |
+|---|---|
+| **Issue** | With the provider Server / home PC, every message carries the bando's name. The name can be the street address or the clicked coordinates (B-065), and a bando's coordinates are the pilot's secret. The model does not need it, and the panel only says that messages and the building list are sent |
+| **Reproduce** | buildContext in src/app/core/ai-prompt.ts starts with the site's name; AiService.send puts it in the system message that serverChat posts. Read on 2026-12-28 |
+| **Check** | A test gives the bando an invented address as its name and finds it in no request to the server; it fails before the fix. The panel's text names what is sent: the messages, and the buildings and structures with their names |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-30: Read against the Check on 2026-12-30: #400 merged on green CI with the test first: the name is in no request and the panel says what is sent. Test: src/app/core/ai-prompt.spec.ts. 2026-12-28: opened; first step B-083-T01. 2026-12-29: B-083-T01 implemented on branch coding/job-b-083-t01-a951e6ee: the test first (ai-prompt.spec.ts), then buildContext without the site name and the panel text. CI has yet to run the new test.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-28 |
+| Verification | Pending |
+| Reviewed | 2026-12-28 |
+
+</details>
+
+---
+
+### B-087
+
+**A bando file with a malformed part is accepted and then cannot be drawn**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-30: Read against the Check on 2026-12-30: #401 merged on green CI with the tests first: the four malformed files are refused or cleaned. Test: src/app/core/site-spec-import.spec.ts.
+
+| | |
+|---|---|
+| **Issue** | sanitizeSpec (core/site-spec.ts) checks basements, structures, terrain and layers of an imported file, but takes building floors, free-standing walls and pads as they are. A file with a malformed one is imported and saved, and then building its 3D model throws each time it is opened. |
+| **Reproduce** | Checked 2026-12-28 with sanitizeSpec and buildSiteFromSpec: a building without levels, an inner wall written as { a, c }, a wall without its ends and a pad that is null are each accepted, and the model then throws a TypeError. e2e/press-after-pick.e2e.ts uses the inner wall case on purpose. |
+| **Check** | Each of the four files is either refused with the message for an invalid file or opens without its malformed part, with a test per case that fails before the fix; every example and an exported bando still import unchanged. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-30: Read against the Check on 2026-12-30: #401 merged on green CI with the tests first: the four malformed files are refused or cleaned. Test: src/app/core/site-spec-import.spec.ts. 2026-12-28: opened; first step B-087-T01. 2026-12-29: B-087-T01 implemented on the job branch coding/job-b-087-t01-b43aec23: sanitizeSpec drops a building without levels, an inner wall that is not a pair of points, a free-standing wall without both ends and a pad that is not an object (tests in src/app/core/site-spec-import.spec.ts, committed first). The unit runner could not start in the job's sandbox (ng cannot read its home config), so neither the failing run nor the passing run was seen here; CI runs them. e2e/press-after-pick.e2e.ts now makes the app throw with a floor without sides, since the { a, c } wall is cleaned; that case was not run here either.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-28 |
+| Verification | Pending |
+| Reviewed | 2026-12-28 |
+
+</details>
+
+---
+
+### F-001
+
+**Cut/Wing for diagonal basement outlines**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P2 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-30: Read against the Check on 2026-12-30: checked in the editor 2026-12-23 (F-001-T01, #373): Cut and Wing follow the diagonal and the outline survives export and import.
+
+| | |
+|---|---|
+| **Issue** | Cut and Wing on diagonal basement outlines. |
+| **Reproduce** | Editor: a building with a diagonal basement, Indoors −1, Cut and Wing; save, export, import. [Owner checks](../owner-checks.md#f-001-cut-and-wing-on-diagonal-basements). |
+| **Check** | The edits work and the outline survives saving and importing. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-30: Read against the Check on 2026-12-30: checked in the editor 2026-12-23 (F-001-T01, #373): Cut and Wing follow the diagonal and the outline survives export and import. Review diagonal Cut/Wing editing and saved/imported outlines: [steps and expected results](../owner-checks.md#f-001-cut-and-wing-on-diagonal-basements). Recovered #117 onto current main: its merge into the former feature branch did not reach main. Diagonal Cut/Wing and 3D floor-height previews are implemented; verify browser editing and persistence. Open perimeter edges remain guarded for Cut/Wing (F-004). Verification: Unit/integration · 2026-10-28 · 504 tests passed locally; Browser/accessibility + Human · Pending PR / evidence: [#101](https://github.com/voidbrain/openbando/pull/101) (context); [#117](https://github.com/voidbrain/openbando/pull/117) (merged to former feature branch); [#121](https://github.com/voidbrain/openbando/pull/121) (recovery targeting main); owner check page [#291](https://github.com/voidbrain/openbando/pull/291) 2026-12-23: F-001-T01 passed on the live site, [evidence](../acceptance/editor-checks-2026-12-23.md); F-001-T02 closed with it.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-10-27 |
+| Verification | Pending |
+| Reviewed | 2026-10-31 |
+
+</details>
+
+---
+
+### F-021
+
+**Move the take-off pad in the editor**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-30: Read against the Check on 2026-12-30: #356 merged; checked on the live site 2026-12-23 (F-021-T02): the pad drags with a live preview, stays visible, one Undo takes it back.
+
+| | |
+|---|---|
+| **Issue** | Move the take-off pad in the editor. |
+| **Reproduce** | Select and drag the take-off pad slab in editor 3D, including onto the raised greenhouse. |
+| **Check** | The slab itself drags with live preview, remains visible on drop, and moves in one undo step. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-30: Read against the Check on 2026-12-30: #356 merged; checked on the live site 2026-12-23 (F-021-T02): the pad drags with a live preview, stays visible, one Undo takes it back. 2026-12-23: F-021-T02 passed on the live site, [evidence](../acceptance/editor-checks-2026-12-23.md). 2026-12-22: F-021-T01 closed, merged with [#356](https://github.com/voidbrain/openbando/pull/356). Next: F-021-T02, the owner checks the three fixes on the live site ([steps](../owner-checks.md#f-021-take-off-pad-dragged-in-3d)). F-021-T01 built 2026-12-21, failing tests committed first. (1) The 3D view waited for a 220 ms pause before it rebuilt, so a moving drag showed nothing: it now rebuilds at a steady pace, for every 3D drag: 60 ms after an edit, or later on a slow site, where the view rests as long as the last rebuild took, counted from its end (review of 2026-12-22: an edit after a pause does not wait for it). (2) The pad's blue box is gone: a press on the visible pad or start marker drags it once the pointer moves, a plain click selects it. (3) The raised greenhouse's solid platform covered the pad: with no floor chosen the pad now stands on the platform, which is the ground there (F-024 unchanged), and the drone can rest on it. Limit: under a glazed greenhouse the glass is in front, so a 3D press takes the building; the plan still drags the pad. The owner 2026-10-31, on the live site: it works, but (1) dragging in 3D shows no preview: the result appears only on release (the same issue other drags had; the rule: every drag previews its result live); (2) only the blue box on top of the pad can be grabbed: the pad itself should be what drags (and the box avoided); (3) dragging it onto the greenhouse, which stands above the ground, makes the pad disappear. Next: each one fixed with a browser case (the 3D drag previews; a press on the pad slab drags it; a drop on a raised building keeps it visible, on the ground or its roof as F-024 decides). Done 2026-10-30 ([#254](https://github.com/voidbrain/openbando/pull/254)): (1) `takeoffPadIndex` (core/site-spec.ts) is the one source: the pad under the start, or none, then the start marker (`START_MARKER`, 4 m, shared by 2D and 3D) is the take-off spot; `moveTakeoff`, the 3D pick and box, the 2D drawing (`takeoffRect`), the take-off height and area trimming read it; a new browser case (start off every pad) picks and drags the marker in 2D and 3D and keeps the slab where it is; (3) and (4) the inspector preview has a `pad` target, checked before the selected building (a screenshot of Playground shows the marker); (5) one `at (x, z) m` field with its Italian. A bare start marker is drawn under the buildings, a real pad over them: on the first CI run the marker covered the centre of buildings in three editor tests and took their click. (2) not reproduced: in Chromium and WebKit headless one pad element exists during a drag and no trail shows; left to the owner's Safari check. `areas.spec.ts` set up its take-off pad by the old rule (a pad away from the start): the fixture now puts the start on it. Reopened 2026-10-30 (owner, live site, with two screenshots): (1) in 3D the selection box is much bigger than the pad and the pad cannot be dragged; (2) in 2D a drag leaves a trail of pad copies; (3) the inspector shows no 3D preview of the pad; (4) selecting the pad sometimes leaves the previous object in the inspector's preview; (5) the two x / z fields are verbose. Cause of (1), found: the code takes the last pad as the take-off pad and assumes it stands at `droneStart`, but in Playground (pad at −14, 0; start at −30, 128) and Villetta (pad at 0, 0; start at 40, −50) it does not, and Chiari e Forti has no pad: the box spans a slab and the far start marker. Plan: (1) the take-off pad is the pad under `droneStart`, or none (then the start marker alone is the take-off spot); `moveTakeoff`, the 3D pick and box, the 2D drawing and the take-off height use that one source; (2) reproduce the trail (not seen in Chromium or WebKit headless; maybe a Safari repaint of the moved SVG rect); (3) and (4) the inspector preview gets a pad target and follows the pick; (5) a compact position readout with a Move to coordinates action instead of two fields. History: Requested 2026-10-29: the take-off pad (where flights start, `droneStart`, drawn as the last pad) could not be selected or moved in the editor; a never-called `SiteService.setTakeoffAt` moved the start without the drawn pad. Now `moveTakeoff` (core) moves the last pad and the drone start together, keeping their offset (older bandos' road pads stay). In 2D the pad has a red outline; Select picks it (the inspector shows x / z in metres) and drags it in one undo step; its right-click menu has "Move to coordinates…", and the ground's right-click menu has "Move the take-off pad here". `setTakeoffAt` removed. Covered by a `layers.spec.ts` case and `e2e/takeoff-pad.e2e.ts` (drag, ground menu: the pad lands under the click, export has pad and start together). Not done: moving it in the 3D editor view. Verification: Unit/browser · 2026-10-29 · `layers.spec.ts` and `takeoff-pad.e2e.ts` passed locally; live-site check · Pending; Unit + Browser · 2026-10-30 · 591 unit (take-off pad choice, move off a pad, pad preview); `takeoff-pad.e2e.ts` 4/4 and `editor-regressions.e2e.ts` 11/11 locally; inspector screenshot on Playground; Human · 2026-10-31 · the owner: works; no 3D preview, only the box drags, vanishes over the greenhouse; Unit · 2026-12-21 · F-021-T01: `site-view.spec.ts`, `site-pick.spec.ts`, `site-model.spec.ts` and `takeoff-place.spec.ts` fail before and pass after (run with Vitest directly, `ng test` could not start in the job's sandbox); Browser · 2026-12-22 · `e2e/takeoff-pad-3d.e2e.ts`, one case per defect: the three fail on main's code and pass with the fixes, with `takeoff-pad.e2e.ts` and `building-handles.e2e.ts` passing beside them (local Chrome, main merged in); CI · Pending. Test: `e2e/takeoff-pad-3d.e2e.ts` PR / evidence: [#210](https://github.com/voidbrain/openbando/pull/210) (replaces [#207](https://github.com/voidbrain/openbando/pull/207): green CI, then a backlog conflict with #206); request 2026-10-29
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-10-29 |
+| Verification | Pending |
+| Reviewed | 2026-10-31 |
+
+</details>
+
+---
+
+### F-065
+
+**Reconcile Harness v14.1.0 (hand-built UI baseline)**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P2 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-30: Read against the Check on 2026-12-30: #328 and #396 merged on green CI: the 14.1.0 files are in and docs/ui-baseline.json is written.
+
+| | |
+|---|---|
+| **Issue** | Harness v14.1.0 (2026-12-14) is a minor: check:conventions can report hand-built UI the shared library's role map lists (conventions.uiRoles) and hold it to docs/ui-baseline.json, which every reconcile lowers; copied tools and procedure pages changed (procedure pages split by trigger, work:close outcome fix). This repository is on 14.0.0 |
+| **Reproduce** | node tools/check-harness.mjs lists the copied files to update and the adapted pages to reconcile |
+| **Check** | check-harness --strict matches v14.1.0; checks and CI green |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-30: Read against the Check on 2026-12-30: #328 and #396 merged on green CI: the 14.1.0 files are in and docs/ui-baseline.json is written. 2026-12-28: bricks:F-062-T01 is closed: `ui-roles.json` ships since Bricks 0.41.0, so that part of F-065-T02 is met. What is left first is Bricks installed here (F-060-T02, or whichever step adds it first). 2026-12-26: F-065-T02 checked against main (job branch `coding/f-065-t02-abc15592`) and left planned: none of its acceptance is met. PR #347 is the F-098-T01 reconcile and did none of it: `@voidbrain/bricks` is not a dependency, `.harness.json` has no `conventions.uiRoles` or `conventions.uiReconciled`, and `docs/ui-baseline.json` does not exist. It needs a published Bricks release that ships `ui-roles.json` (bricks:F-062-T01, now in its dependsOn, as in F-058-T02) and Bricks installed here (F-060-T02, or whichever step adds it first). Whether a published release has the file was not checked: the job could not read npm. 2026-12-14: opened; first step F-065-T01.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-14 |
+| Verification | Pending |
+| Reviewed | 2026-12-14 |
 
 </details>
 

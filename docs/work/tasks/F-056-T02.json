@@ -4,12 +4,14 @@
   "parent": "F-056",
   "title": "Write the threat map",
   "goal": "The risks of openbando are listed with their evidence",
-  "status": "planned",
+  "status": "closed",
   "acceptance": [
     "`docs/security/threats.md` has one row per applicable LLM top 10 risk: what reaches the model, a tool or a key, the control, the test that proves it or the gap record (a real record id) that owns the fix",
     "Every gap opens or cites a record with an owner; the checker passes in CI",
     "No secret values or personal data in the page",
-    "A record of another repository is always written `repo:ID` (`coordinator:F-016`): without the colon the checker reads the ID as this repository's"
+    "A record of another repository is always written `repo:ID` (`coordinator:F-016`): without the colon the checker reads the ID as this repository's",
+    "2026-12-28, implemented on coding/f-056-t02-65e043c2: ten rows for seven risks, three more named as not applicable. Gaps: B-082 (proxy limits), B-083 (the bando's name sent to the server), F-101 (model files unchecked), opened here, and F-061. A missing map now fails the checker; its eleven tests pass. #357 had merged only the checker (F-056-T01). Nothing is left to check.",
+    "2026-12-30, read on main by a reader who did not build it, closed: docs/security/threats.md: ten rows, each gap with its record (B-082, B-083, F-061, F-101); its checker and tests, green in CI run 52647322002 (e16d67bf, the same files as main 289b89c5)"
   ],
   "dependsOn": [
     "F-056-T01"
@@ -23,6 +25,15 @@
     "bounded-edit"
   ],
   "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "text": "Landed in a merge train",
+      "pr": 395,
+      "train": 397,
+      "commit": "6b34a69806e95ea556fc97d13c301da3f69afe7d"
+    }
+  ],
   "validation": [
     "npm run check:fast; final applicable CI"
   ],
@@ -30,16 +41,30 @@
     "Material scope growth or effort increase goes to the owner before adoption"
   ],
   "effort": {
-    "size": "medium",
-    "estimate": "1.5 h agent",
-    "basis": "Reading the repository once for external input, tools and keys, then 8 to 12 rows. Estimated 2026-11-26 at agent speed from the report's effort column. Not a measurement.",
-    "reviewed": "2026-11-26",
-    "agentHours": 1.5,
+    "size": "small",
+    "estimate": "0 remaining",
+    "basis": "Reading the repository once for external input, tools and keys, then 8 to 12 rows. Estimated 2026-11-26 at agent speed from the report's effort column. Not a measurement. Implemented 2026-12-28; the PR's CI and merge remain. No actual: the job's own time was not recorded when it was built. Closed 2026-12-30.",
+    "reviewed": "2026-12-30",
+    "agentHours": 0,
     "baselineAgentHours": 1.5,
     "estimateAgentHours": 1.5
   },
   "category": "code",
   "areas": [
     "maintenance"
+  ],
+  "prs": [
+    {
+      "pr": 387,
+      "note": "opened by NERV from coding/f-056-t02-65e043c2"
+    },
+    {
+      "pr": 395,
+      "note": "recorded"
+    },
+    {
+      "pr": 413,
+      "note": "read on main"
+    }
   ]
 }

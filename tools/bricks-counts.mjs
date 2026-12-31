@@ -1,5 +1,6 @@
 // F-060: counts OpenBando's hand-built UI parts and design tokens, for docs/agents/areas/bricks.md.
 // Usage: node tools/bricks-counts.mjs [--files]   (--files also names the files behind each count)
+//        node tools/bricks-counts.mjs --check     (holds buttons and inputs to docs/controls-baseline.json; in CI)
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 
@@ -66,6 +67,28 @@ const PARTS = {
   Spinners: count(/\sclass="spin\b/g),
   'Browser dialogs (confirm, prompt)': count(/(?<![\w.])(?:confirm|prompt)\(/g),
 };
+
+// F-058-T02: Bricks' role map lists no button and no input, so docs/ui-baseline.json does not hold them. This does.
+if (process.argv.includes('--check')) {
+  const baseline = JSON.parse(readFileSync('docs/controls-baseline.json', 'utf8'));
+  const problems = [];
+  const counted = Object.entries({ 'Buttons, all': 'bx-button', 'Inputs, all': 'bx-input or bx-checkbox' }).map(
+    ([name, part]) => {
+      const n = files.reduce((sum, f) => sum + PARTS[name](f.text), 0);
+      const held = baseline[name];
+      if (n < held) problems.push(`${name} went down to ${n} (baseline ${held}): lower it in docs/controls-baseline.json`);
+      else if (n !== held)
+        problems.push(`${name}: ${n}, baseline ${held}: use ${part} (docs/agents/areas/bricks.md), the count only goes down`);
+      return `${n} ${name.replace(', all', '').toLowerCase()}`;
+    },
+  );
+  if (problems.length) {
+    console.error(problems.join('\n'));
+    process.exit(1);
+  }
+  console.log(`Hand-built controls at their baseline: ${counted.join(', ')}.`);
+  process.exit(0);
+}
 
 const showFiles = process.argv.includes('--files');
 console.log('Hand-built parts in src/app');

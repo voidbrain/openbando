@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "parent": "F-100",
+  "dependsOn": [],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md; CI"
+  ],
+  "escalation": [
+    "An outdated rule is the owner's to remove"
+  ],
+  "category": "code",
+  "areas": [
+    "maintenance"
+  ],
+  "id": "F-100-T05",
+  "title": "The pilot is told when the browser may delete the bandos, and the app asks it not to",
+  "goal": "The pilot is told when the browser may delete the bandos, and the app asks it not to",
+  "status": "implemented",
+  "acceptance": [
+    "Acceptance: after the first saved bando the app asks the browser once to keep its data; tests, failing first, cover yes, no and a browser without the function; when the answer is no, the Bandos panel says in Italian and English that the browser may delete them and points to \"Back up all\"; on Safari it names the seven days whatever the answer is; an owner check on a real Safari.",
+    "Why: finding 1.",
+    "Found by the review of 2026-12-29: docs/reviews/architecture/2026-12-29.md",
+    "2026-12-29, implemented (PR #406): src/app/core/storage-persist.ts, LibraryStore asks once after the first saved bando and remembers it, later starts only read the browser's answer, the Bandos panel shows the notice in English and Italian. Test: src/app/core/storage-persist.spec.ts. Left: a look on a real Safari by the owner",
+    "2026-12-30, read on main by a reader who did not build it: only the owner's word is missing. Question: in Safari, save a bando in OpenBando and open the Bandos panel. Does it say that Safari may delete it after seven days, and point to \"Back up all\"? (yes/no)",
+    "2026-12-30: part of one sitting, https://github.com/voidbrain/nerv/blob/main/docs/acceptance/owner-list-2026-12-30.md#sitting-browser; its result is recorded here from that one answer. The steps themselves: docs/work/records/F-100.md",
+    "2026-12-30, not the owner's step any more: the text for Safari is tested (src/app/core/storage-persist.spec.ts), and WebKit, the engine of Safari, runs without him. An agent opens the built page in Playwright's WebKit at 1440 and 390 px, saves an invented bando, opens Bandos and reads the seven days and \"Back up all\" in English and Italian, with a picture of each. This takes the place of \"an owner check on a real Safari\": nothing in it needs his account, his device or his taste"
+  ],
+  "resources": [
+    "src/**",
+    "docs/**",
+    "test/**"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0.25 h agent",
+    "basis": "Estimated 2026-12-29 from the review. Not a measurement.",
+    "reviewed": "2026-12-30",
+    "agentHours": 0.25,
+    "ownerHours": 0
+  },
+  "prs": [
+    {
+      "pr": 406,
+      "note": "opened by NERV from coding/f-100-t05-d393318a"
+    },
+    {
+      "pr": 413,
+      "note": "read on main"
+    },
+    {
+      "pr": 416,
+      "note": "the owner's answers of 2026-12-30"
+    },
+    {
+      "pr": 418,
+      "note": "an agent's step now"
+    }
+  ]
+}

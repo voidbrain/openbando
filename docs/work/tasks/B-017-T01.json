@@ -2,12 +2,13 @@
   "version": 1,
   "id": "B-017-T01",
   "parent": "B-017",
-  "title": "Owner pins the demo flight at three moments, corrects one height, and compares with the video",
+  "title": "Owner: pin the demo flight at three moments and correct one height, 15 minutes",
   "goal": "Run the B-017 check on the live site and reply pass or the failing step",
   "status": "planned",
   "acceptance": [
     "The owner replies pass, or names the failing step and what was seen",
-    "2026-12-23 (owner-step check): one sitting with F-040-T03, because both need the same private demo flight and video: do both sections of docs/owner-checks.md, \"B-017 Villetta replay pinned to the video\" and \"F-040 a corrected height holds\""
+    "2026-12-23 (owner-step check): one sitting with F-040-T03, because both need the same private demo flight and video: do both sections of docs/owner-checks.md, \"B-017 Villetta replay pinned to the video\" and \"F-040 a corrected height holds\"",
+    "2026-12-30: part of one sitting, https://github.com/voidbrain/nerv/blob/main/docs/acceptance/owner-list-2026-12-30.md#sitting-browser; its result is recorded here from that one answer. The steps themselves: docs/owner-checks.md#b-017-villetta-replay-pinned-to-the-video"
   ],
   "dependsOn": [],
   "resources": [
@@ -33,7 +34,7 @@
     "ownerKind": "procedure"
   },
   "category": "owner-check",
-  "ownerLink": "docs/owner-checks.md#b-017-villetta-replay-pinned-to-the-video",
+  "ownerLink": "https://github.com/voidbrain/nerv/blob/main/docs/acceptance/owner-list-2026-12-30.md#sitting-browser",
   "areas": [
     "replay"
   ],
@@ -41,6 +42,14 @@
     {
       "pr": 370,
       "note": "recorded"
+    },
+    {
+      "pr": 416,
+      "note": "the owner's answers of 2026-12-30"
+    },
+    {
+      "pr": 418,
+      "note": "what is left for the owner"
     }
   ]
 }

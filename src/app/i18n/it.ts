@@ -1,3 +1,5 @@
+import { IT_STORAGE } from './it-storage';
+
 /**
  * Italian. Keys are the English text exactly as the page shows it (trimmed); `{0}`, `{1}` ... are the parts that change
  * and may move in the translation. A " · " list is also translated part by part, so short labels go here once. To find
@@ -5,18 +7,20 @@
  * Voice as in English: short, direct, "tu", no exclamation marks. "Bando" stays (it is the app's word).
  */
 export const IT: Readonly<Record<string, string>> = {
+  ...IT_STORAGE,
   'About this bando': 'Informazioni sul bando',
   'Export 3D': 'Esporta 3D',
   "Save the open bando's 3D model for a simulator: a .glb, an .stl and a JSON with its units, origin (the take-off pad) and axes. A bando with a place writes its exact coordinates in the JSON":
     'Salva il modello 3D del bando aperto per un simulatore: un .glb, un .stl e un JSON con unità, origine (la piazzola di decollo) e assi. Un bando con il luogo scrive le sue coordinate esatte nel JSON',
   'Exported {0}, {1} and {2}.': 'Esportati {0}, {1} e {2}.',
+  'The 3D files could not be written. Try again; if it keeps happening, free some space or use another browser.':
+    'Non è stato possibile scrivere i file 3D. Riprova; se continua, libera spazio o usa un altro browser.',
   'Perimeter edge {0}': 'Lato perimetrale {0}',
   'Cannot reshape basement: check its outline, wall openings and floor items.':
     'Impossibile modificare il seminterrato: controlla perimetro, aperture e oggetti del piano.',
   'Click through buildings to read ground coordinates in metres':
     'Clicca attraverso gli edifici per leggere le coordinate del terreno in metri',
   'Debug coordinates': 'Coordinate di debug',
-
   'Vegetation': 'Vegetazione',
   'Plant vegetation here': 'Pianta vegetazione qui',
   'New building here': 'Nuovo edificio qui',
@@ -1342,8 +1346,8 @@ export const IT: Readonly<Record<string, string>> = {
   'Show': 'Mostra',
   'Free the GPU memory': 'Libera la memoria della GPU',
   'Unload': 'Scarica dalla memoria',
-  'Any OpenAI-compatible server: Ollama or LM Studio on your PC (over HTTPS, e.g. Tailscale), a proxy on your hosting, or a cloud API. Your messages and the building list are sent to it.':
-    'Qualsiasi server compatibile con OpenAI: Ollama o LM Studio sul tuo PC (via HTTPS, ad es. Tailscale), un proxy sul tuo hosting o un’API cloud. I tuoi messaggi e l’elenco degli edifici gli vengono inviati.',
+  "Any OpenAI-compatible server: Ollama or LM Studio on your PC (over HTTPS, e.g. Tailscale), a proxy on your hosting, or a cloud API. What is sent to it: your messages, and the buildings and structures with their names and sizes (not the bando's own name).":
+    'Qualsiasi server compatibile con OpenAI: Ollama o LM Studio sul tuo PC (via HTTPS, ad es. Tailscale), un proxy sul tuo hosting o un’API cloud. Gli vengono inviati i tuoi messaggi, e gli edifici e le strutture con i loro nomi e le loro misure (non il nome del bando).',
   '{0} (~{1} GB GPU)': '{0} (~{1} GB di GPU)',
   '(a small model on a laptop GPU can take 10–40 s)':
     '(un modello piccolo sulla GPU di un portatile può metterci 10–40 s)',
@@ -1464,10 +1468,6 @@ export const IT: Readonly<Record<string, string>> = {
     'Lo spazio del browser per questo sito è pieno: le ultime modifiche restano solo finché questa scheda è aperta. Fai Backup di tutto (pannello Bando), poi elimina i bando che non ti servono o libera spazio nel browser.',
   'This browser does not let OpenBando keep data (a private window, or storage blocked for this site): changes last only until this tab closes. Back up all (Bandos panel) to keep them.':
     'Questo browser non lascia a OpenBando conservare dati (finestra privata, o spazio bloccato per questo sito): le modifiche durano finché questa scheda è aperta. Fai Backup di tutto (pannello Bando) per tenerle.',
-  'A change could not be saved (the browser interrupted the write). It is still here: save again, or Back up all (Bandos panel) to be safe.':
-    'Una modifica non è stata salvata (il browser ha interrotto la scrittura). È ancora qui: salva di nuovo, o fai Backup di tutto (pannello Bando) per sicurezza.',
-  'A change could not be saved in the browser. It is still here until this tab closes: Back up all (Bandos panel) to keep it.':
-    'Una modifica non è stata salvata nel browser. Resta qui finché questa scheda è aperta: fai Backup di tutto (pannello Bando) per tenerla.',
   'OpenBando: your bandos in 3D, and your flights back inside them.':
     'OpenBando: i tuoi bando in 3D, e i tuoi voli di nuovo lì dentro.',
   'Build the place. Fly it again. Share it, or keep it secret.':

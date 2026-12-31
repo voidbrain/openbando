@@ -49,4 +49,27 @@ describe('stretches of a replay inside a solid (F-041)', () => {
     const [s] = solidStretches(flight(7), site(wall(5, 20)));
     expect(s!.to).toBe(6);
   });
+
+  // B-084: the way to a stray fix far away is hundreds of kilometres long; only its part near the solids can hit one
+  it('stays quick when a fix is far away, and finds the same moments', () => {
+    const f = flight(40);
+    f.loc[20] = new Vec3(1_100_000, 80_000, 700_000);
+    let checks = 0;
+    class Counting extends SiteCollider {
+      override hit(p: Vec3): boolean {
+        checks++;
+        return super.hit(p);
+      }
+    }
+    const found = solidStretches(f, new Counting([wall(5, 8), wall(30, 33)], [[14, 0, 1, 6]]));
+    expect(checks).toBeLessThan(2000);
+    expect(found.map((s) => Math.round(s.at))).toEqual([7, 14, 32]);
+  });
+
+  it('finds a wall on the way to a fix far away and none in one it passes above', () => {
+    const f = flight(2);
+    f.loc[1] = new Vec3(4000, 2, 0);
+    expect(solidStretches(f, site(wall(1000, 1010)))).toHaveLength(1);
+    expect(solidStretches(f, site([1000, 1010, 0, 1, -5, 5, false]))).toEqual([]);
+  });
 });

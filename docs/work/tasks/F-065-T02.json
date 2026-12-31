@@ -4,11 +4,15 @@
   "parent": "F-065",
   "title": "Point conventions.uiRoles at Bricks' role map and write the first docs/ui-baseline.json",
   "goal": "Hold hand-built UI to a baseline that every reconcile lowers (Harness F-139-T04)",
-  "status": "planned",
+  "status": "closed",
   "acceptance": [
-    "OpenBando adopts Bricks first (its adoption guide). Once the installed @voidbrain/bricks ships ui-roles.json (🧱 Bricks:F-062-T01, Bricks#338, not on npm on 2026-12-14): conventions.uiRoles is node_modules/@voidbrain/bricks/ui-roles.json; node tools/check-conventions.mjs --baseline writes docs/ui-baseline.json from that day's counts; .harness.json records conventions.uiReconciled { version, total } (no previous at the first); check:conventions and check:freshness pass"
+    "OpenBando adopts Bricks first (its adoption guide). Once the installed @voidbrain/bricks ships ui-roles.json (🧱 Bricks:F-062-T01, Bricks#338, not on npm on 2026-12-14): conventions.uiRoles is node_modules/@voidbrain/bricks/ui-roles.json; node tools/check-conventions.mjs --baseline writes docs/ui-baseline.json from that day's counts; .harness.json records conventions.uiReconciled { version, total } (no previous at the first); check:conventions and check:freshness pass",
+    "2026-12-28, implemented: @voidbrain/bricks 0.41.0 is a dependency (no other package came with it), conventions.uiRoles names its ui-roles.json, docs/ui-baseline.json is written by the tool: 28 hand-built parts in 11 files (21 fold-outs, 2 tab lists, 2 toolbars, 1 list box, 1 dialog, 1 menu), and conventions.uiReconciled records 14.14.0 with 28",
+    "2026-12-29, closed (derived closing, F-034-T02): #328 merged 2026-12-14, #382 merged 2026-12-28, and #396 merged 2026-12-29, on green CI; validation automated"
   ],
-  "dependsOn": [],
+  "dependsOn": [
+    "bricks:F-062-T01"
+  ],
   "resources": [
     "AGENTS.md"
   ],
@@ -16,6 +20,15 @@
     "bounded-edit"
   ],
   "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "text": "Landed in a merge train",
+      "pr": 396,
+      "train": 397,
+      "commit": "6d1239f6c6e79b4aeb39994d3eb08a1b626c616b"
+    }
+  ],
   "validation": [
     "The checks in AGENTS.md, \"Checks before you finish\"; CI"
   ],
@@ -27,13 +40,29 @@
     "estimate": "0.5 h agent",
     "basis": "Estimated 2026-12-14 at agent speed. Not a measurement.",
     "reviewed": "2026-12-14",
-    "agentHours": 0.5
+    "agentHours": 0
   },
   "category": "code",
   "prs": [
     {
       "pr": 328,
       "note": "Harness v14.1.0 reconcile"
+    },
+    {
+      "pr": 382,
+      "note": "recorded"
+    },
+    {
+      "pr": 396,
+      "note": "recorded"
+    },
+    {
+      "pr": 407,
+      "note": "derived closing 2026-12-29"
+    },
+    {
+      "pr": 414,
+      "note": "closed its record"
     }
   ],
   "areas": [

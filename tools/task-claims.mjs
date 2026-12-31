@@ -66,6 +66,16 @@ export function validateState(value) {
   }
   return value;
 }
+/** Why an agent may not take this step, or '': the order never skips what the owner decides or does (F-173-T26). */
+export const notYours = (task) =>
+  task.effort?.ownerKind || task.runner === 'owner'
+    ? `waits for the owner${task.effort?.ownerKind ? ` (${task.effort.ownerKind})` : ''}: no agent claims it`
+    : '';
+/** Everybody needs the next number and the generated views, so a claim on them is short. */
+const shortHold = (resources, minutes) => {
+  const shared = resources.find((r) => /^(?:contract:backlog-ids|generated:backlog-views)$/.test(r));
+  if (shared && minutes > 30) throw Error(`${shared} is held at most 30 minutes: renew, or release it after the push`);
+};
 export function transition(input, operation, request, now = Date.now()) {
   const state = structuredClone(validateState(input)),
     old = state.claims.find((c) => c.task === request.task);
@@ -84,6 +94,7 @@ export function transition(input, operation, request, now = Date.now()) {
     )
       throw Error('Invalid acquisition');
     request.resources.forEach(resource);
+    shortHold(request.resources, request.minutes);
     const held = (list) => list.filter((r) => r !== PLACEHOLDER_RESOURCE);
     for (const c of state.claims.filter((c) => c.state === 'active'))
       if (c.task === request.task || held(c.resources).some((a) => held(request.resources).some((b) => overlaps(a, b))))
@@ -135,6 +146,7 @@ export function transition(input, operation, request, now = Date.now()) {
   if (operation === 'renew') {
     if (!Number.isInteger(request.minutes) || request.minutes < 1 || request.minutes > 120)
       throw Error('Invalid lease duration');
+    shortHold(old.resources, request.minutes);
     old.expires = now + request.minutes * 60000;
     return { state, claim: old };
   }
@@ -204,14 +216,36 @@ export function claimOperation(root, operation, request, { remote = 'origin', be
   throw Error('Claim registry remained busy; no ownership acquired');
 }
 // A step an agent may claim: ready, every prerequisite verified or closed, and its notBefore date (F-126-T01), if any,
-// today or earlier (UTC).
-export function readyToClaim(task, tasks, now = Date.now()) {
+// today or earlier (UTC). A planned or implemented step is claimable too while one of its PRs is open (B-230-T02): the
+// agent that fixes a PR sent back holds a claim others can see.
+export function readyToClaim(task, tasks, now = Date.now(), prState = 'none') {
   const date = notBeforeOf(task);
   return (
-    task.status === 'ready' &&
+    (task.status === 'ready' || (['planned', 'implemented'].includes(task.status) && prState === 'open')) &&
     waitsOn(task).every((d) => ['verified', 'closed'].includes(tasks.find((t) => t.id === d)?.status)) &&
     !(date && date > new Date(now).toISOString().slice(0, 10))
   );
+}
+function ghPrState(number) {
+  const p = spawnSync('gh', ['pr', 'view', String(number), '--json', 'state', '-q', '.state'], {
+    encoding: 'utf8',
+    timeout: 20000,
+    maxBuffer: 1024 * 1024,
+  });
+  if (p.error || p.status !== 0) throw Error('gh could not read PR ' + number);
+  return p.stdout.trim();
+}
+// 'open' when one of the PRs is open, 'none' when every one was read and none is, else 'unknown' (never guessed).
+export function openPrState(prs, gh = ghPrState) {
+  let unknown = false;
+  for (const { pr } of prs ?? []) {
+    try {
+      if (gh(pr) === 'OPEN') return 'open';
+    } catch {
+      unknown = true;
+    }
+  }
+  return unknown ? 'unknown' : 'none';
 }
 export function parseClaimArgs(args) {
   const [operation, ...rest] = args;
@@ -265,7 +299,14 @@ if (isMain()) {
     if (operation === 'acquire') {
       const catalog = taskCatalog(root, config),
         task = catalog.tasks.find((t) => t.id === request.task);
-      if (!task || !readyToClaim(task, catalog.tasks))
+      const started = ['planned', 'implemented'].includes(task?.status) && task.prs?.length;
+      const prState = started ? openPrState(task.prs) : 'none';
+      if (prState === 'unknown' && readyToClaim(task, catalog.tasks, Date.now(), 'open'))
+        throw Error(
+          "The state of the step's PR cannot be read (gh), so the step is not claimed; retry when gh answers",
+        );
+      if (task && notYours(task)) throw Error(`${task.id} ${notYours(task)}`);
+      if (!task || !readyToClaim(task, catalog.tasks, Date.now(), prState))
         throw Error('Task is not ready, prerequisites remain, or its notBefore date has not come');
       // F-125-T03: a record kept as JSON is read in its rendered Markdown form, its hold and verification included.
       const parent = recordText(root, config, task.parent + '.md', catalog.tasks);

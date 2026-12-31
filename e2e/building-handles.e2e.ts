@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './coverage';
 import { readFile } from 'node:fs/promises';
 import type { SiteSpec } from '../src/app/core/site-spec';
 
@@ -129,5 +129,120 @@ test('3D building handles show a drag cursor, move and resize the building, one 
   expect(Math.hypot(b.pos.x, b.pos.z)).toBeGreaterThan(1); // moved
   expect(b.length * b.width).toBeGreaterThan(24 * 16); // resized outwards
   expect(b.rotDeg).toBe(37);
+  expect(errors).toEqual([]);
+});
+
+test('Magnet snaps a dragged building flush in cyan while Alt drags freely', async ({ page }) => {
+  test.setTimeout(180_000);
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Open the bandos', exact: true }).click();
+  const level = {
+    baseY: 0,
+    height: 4,
+    sides: { n: true, s: true, e: true, w: true },
+    doors: {},
+    partitions: [],
+    roof: 'flat',
+    roofRise: 0,
+  };
+  const fixture = {
+    version: 1,
+    id: 'magnet',
+    name: 'Magnet yard',
+    createdAt: 0,
+    privacy: 'hidden',
+    origin: { lat: 0, lon: 0 },
+    bearingDeg: 0,
+    genScale: 1,
+    extent: 60,
+    seed: 1,
+    droneStart: { x: -40, z: 40 },
+    trees: [],
+    pads: [],
+    buildings: [
+      { id: 'a', name: 'West shed', pos: { x: -10, z: 0 }, rotDeg: 0, length: 10, width: 8, levels: [level] },
+      { id: 'b', name: 'East shed', pos: { x: 10, z: 0 }, rotDeg: 0, length: 10, width: 8, levels: [level] },
+    ],
+  };
+  const studio = page.locator('app-studio-panel');
+  await studio
+    .locator('input[type=file]')
+    .first()
+    .setInputFiles({
+      name: 'magnet.json',
+      mimeType: 'application/json',
+      buffer: Buffer.from(JSON.stringify(fixture)),
+    });
+  await studio
+    .locator('.card')
+    .filter({ hasText: fixture.name })
+    .getByRole('button', { name: 'Edit', exact: true })
+    .click();
+
+  const plan = page.locator('app-bando-editor svg.ov');
+  const west = plan.locator('[data-pk="building:a"]').first();
+  const east = plan.locator('[data-pk="building:b"]').first();
+  const bar = page.locator('app-bando-editor > .bar');
+  await expect(west).toBeVisible();
+  await expect(east).toBeVisible();
+  await expect(page.locator('app-bando-editor .opts').getByLabel('magnet', { exact: true })).toBeChecked();
+
+  const beforeW = (await west.boundingBox())!.width;
+  // half a zoom level at a time: a click while the map still moves is lost
+  for (const times of [1.4, 2, 2.8, 4]) {
+    await page.getByRole('button', { name: 'Zoom in', exact: true }).click();
+    await expect.poll(async () => (await west.boundingBox())!.width).toBeGreaterThan(beforeW * times * 0.97);
+  }
+
+  const toScreen = (x: number, z: number) =>
+    plan.evaluate(
+      (el, [mx, mz]) => {
+        const p = new DOMPoint(mx!, mz!).matrixTransform((el as SVGSVGElement).getScreenCTM()!);
+        return { x: p.x, y: p.y };
+      },
+      [x, z],
+    );
+  const eastX = () =>
+    east.evaluate((el) => {
+      const m = /translate\(([-.\d]+)/.exec(el.closest('g[transform]')?.getAttribute('transform') ?? '');
+      return m ? Number(m[1]) : NaN;
+    });
+
+  const from = await toScreen(10, 0);
+  const near = await toScreen(0.5, 0);
+
+  // Without Alt: Magnet pulls the east shed flush against the west shed (x = 0) and turns its outline cyan while held.
+  await page.mouse.move(from.x, from.y);
+  await page.mouse.down();
+  try {
+    await page.mouse.move(near.x, near.y, { steps: 8 });
+    await expect(east).toHaveAttribute('stroke', '#38d6ff');
+  } finally {
+    await page.mouse.up();
+  }
+  await expect(east).toHaveAttribute('stroke', '#b7ed83');
+  await expect.poll(eastX).toBe(0);
+
+  await bar.getByTitle('Undo (Ctrl+Z)', { exact: true }).click();
+  await expect.poll(eastX).toBe(10);
+
+  // With Alt held: drags freely to the same spot (0.5 m gap), without snapping flush or turning cyan.
+  await page.keyboard.down('Alt');
+  try {
+    await page.mouse.move(from.x, from.y);
+    await page.mouse.down();
+    try {
+      await page.mouse.move(near.x, near.y, { steps: 8 });
+      await expect(east).toHaveAttribute('stroke', '#b7ed83');
+    } finally {
+      await page.mouse.up();
+    }
+  } finally {
+    await page.keyboard.up('Alt');
+  }
+  await expect.poll(eastX).toBeCloseTo(0.5, 1);
   expect(errors).toEqual([]);
 });

@@ -1,0 +1,47 @@
+{
+  "1": [
+    "showcase",
+    "warehouse-visual",
+    "racing",
+    "autosync-pair",
+    "basement-vertices-3d",
+    "space-throttle",
+    "axe-routes",
+    "indoor-placement",
+    "panels-a11y"
+  ],
+  "2": [
+    "takeoff-pad-3d",
+    "guide",
+    "editor-regressions",
+    "building-handles",
+    "context-menu-3d"
+  ],
+  "3": [
+    "takeoff-pad",
+    "studio-layout",
+    "a11y",
+    "courtyard",
+    "example-info",
+    "fly-entry",
+    "inside-solid",
+    "vegetation",
+    "fly-guide",
+    "moment-pins",
+    "timeline-video",
+    "panel-narrow"
+  ],
+  "4": [
+    "new-bando",
+    "line-tools",
+    "panel-fit",
+    "pick-menu-clip",
+    "pick-menu",
+    "press-after-pick",
+    "tool-palette",
+    "elements-box",
+    "floor-focus",
+    "plan-selection",
+    "views-panel"
+  ]
+}

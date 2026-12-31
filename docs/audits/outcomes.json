@@ -1,0 +1,60 @@
+{
+  "2026-12-28-full.audit.json": {
+    "audit-2026-12-28-1": {
+      "by": "fixed",
+      "ref": "#393",
+      "date": "2026-12-29"
+    },
+    "audit-2026-12-28-2": {
+      "by": "fixed",
+      "ref": "#401",
+      "date": "2026-12-29"
+    },
+    "audit-2026-12-28-3": {
+      "by": "step",
+      "ref": "B-085-T01",
+      "date": "2026-12-29"
+    },
+    "audit-2026-12-28-4": {
+      "by": "step",
+      "ref": "B-086-T01",
+      "date": "2026-12-29"
+    },
+    "audit-2026-12-28-6": {
+      "by": "nothing",
+      "why": "passed to the owner privately, report only here",
+      "date": "2026-12-29",
+      "confirmed": "Claude Opus, reading after the Sonnet agent that proposed it"
+    },
+    "audit-2026-12-28-7": {
+      "by": "fixed",
+      "ref": "#404",
+      "date": "2026-12-29"
+    },
+    "audit-2026-12-28-8": {
+      "by": "step",
+      "ref": "F-098-T02",
+      "date": "2026-12-29"
+    },
+    "audit-2026-12-28-9": {
+      "by": "step",
+      "ref": "F-031-T01",
+      "date": "2026-12-29"
+    },
+    "audit-2026-12-28-5": {
+      "by": "step",
+      "ref": "F-098-T03",
+      "date": "2026-12-29"
+    },
+    "audit-2026-12-28-10": {
+      "by": "step",
+      "ref": "F-098-T04",
+      "date": "2026-12-29"
+    },
+    "audit-2026-12-28-11": {
+      "by": "step",
+      "ref": "F-098-T05",
+      "date": "2026-12-29"
+    }
+  }
+}

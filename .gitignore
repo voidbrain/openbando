@@ -9,6 +9,7 @@ public/demo/
 
 # end-to-end runs
 /test-results/
+page-pictures/
 /playwright-report/
 
 # macOS folder metadata

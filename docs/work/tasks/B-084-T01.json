@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "id": "B-084-T01",
+  "parent": "B-084",
+  "title": "Keep the solids check short when a fix is far away",
+  "goal": "Keep the solids check short when a fix is far away",
+  "status": "closed",
+  "acceptance": [
+    "A log with one fix 10 degrees away keeps the page answering, and the moments of the rest of the path are still listed; a test with that log fails before the fix. The moments of the demo flight stay the same.",
+    "2026-12-28, implemented: the path is checked only where it runs near the solids. The same three logs in Node: 4 ms, 1.8 s and 18.0 s before; 5 ms, 2 ms and 2 ms after. 240 invented paths over the four library bandos (2,655 moments) give the same list as before. Not tried in a browser",
+    "2026-12-30, read on main by a reader who did not build it, closed: src/app/core/flight/solid-stretches.spec.ts:54: a log with one fix far away takes under 2,000 checks and lists the same moments; green in CI run 52647322002 (e16d67bf, the same files as main 289b89c5)"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "src/app/core/flight/solid-stretches.ts",
+    "src/app/core/flight/solid-stretches.spec.ts"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "small",
+    "estimate": "0 remaining",
+    "basis": "Estimated 2026-12-28 at agent speed. Not a measurement. No actual: the job's own time was not recorded when it was built. Closed 2026-12-30.",
+    "reviewed": "2026-12-30",
+    "agentHours": 0
+  },
+  "category": "code",
+  "prs": [
+    {
+      "pr": 392,
+      "note": "recorded"
+    },
+    {
+      "pr": 393,
+      "note": "recorded"
+    },
+    {
+      "pr": 413,
+      "note": "read on main"
+    }
+  ],
+  "areas": [
+    "replay"
+  ]
+}

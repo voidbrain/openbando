@@ -62,30 +62,6 @@ const CAMERA_ICON: Record<CameraView, string> = { orbit: 'camOrbit', chase: 'cam
       align-items: center;
       gap: 4px;
     }
-    .fold {
-      flex: 1 1 auto;
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      background: none;
-      border: 0;
-      padding: 2px 0;
-      cursor: pointer;
-      color: var(--dim);
-      font-size: 10px;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      font-weight: 600;
-      text-align: left;
-    }
-    .fold .chev {
-      display: inline-block;
-      width: 10px;
-      transition: transform 0.12s;
-    }
-    .fold[aria-expanded='false'] .chev {
-      transform: rotate(-90deg);
-    }
     .eye {
       background: none;
       border: 0;

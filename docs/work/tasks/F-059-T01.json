@@ -35,5 +35,14 @@
   "category": "code",
   "areas": [
     "editor"
+  ],
+  "externalMet": [
+    "bricks:F-056-T01"
+  ],
+  "prs": [
+    {
+      "pr": 415,
+      "note": "records its met prerequisites"
+    }
   ]
 }

@@ -4,10 +4,11 @@
   "parent": "F-039",
   "title": "Browser and combined coverage in the coverage table",
   "goal": "Adopt the harness browser coverage collector (released in 3.3.0): Playwright fixture, per-shard artifacts merged in CI, Browser and Combined tables",
-  "status": "ready",
+  "status": "closed",
   "acceptance": [
     "The coverage page shows Browser and Combined tables built in CI from all e2e shards",
-    "Unit coverage figures are unchanged"
+    "Unit coverage figures are unchanged",
+    "2026-12-30, read on main by a reader who did not build it, closed: docs/agents/coverage.md has \"Browser tests\" and \"Combined\", built by tools/coverage-table.mjs and tools/browser-coverage.mjs in the coverage job; green in CI run 52647322002 (e16d67bf, the same files as main 289b89c5)"
   ],
   "dependsOn": [],
   "resources": [
@@ -34,10 +35,10 @@
   ],
   "effort": {
     "size": "medium",
-    "estimate": "4 h agent",
-    "basis": "The upstream contract shipped in harness 3.3.0, so the blocker is gone; fixture, CI artifact merge across four shards and the page. CI round trips dominate. Estimated 2026-11-26 from the record's scope at the harness 10.21.3 reconcile; no calibration samples exist yet (first hour estimates here). Estimate, not a measurement.",
-    "reviewed": "2026-11-26",
-    "agentHours": 4,
+    "estimate": "0 remaining",
+    "basis": "The upstream contract shipped in harness 3.3.0, so the blocker is gone; fixture, CI artifact merge across four shards and the page. CI round trips dominate. Estimated 2026-11-26 from the record's scope at the harness 10.21.3 reconcile; no calibration samples exist yet (first hour estimates here). Estimate, not a measurement. 2026-12-26: built; what remains is reading the first CI run and committing the page it builds. No actual: the job's own time was not recorded when it was built. Closed 2026-12-30.",
+    "reviewed": "2026-12-30",
+    "agentHours": 0,
     "ownerHours": 0,
     "baselineAgentHours": 4,
     "estimateAgentHours": 4
@@ -45,5 +46,15 @@
   "category": "code",
   "areas": [
     "maintenance"
+  ],
+  "prs": [
+    {
+      "pr": 382,
+      "note": "recorded"
+    },
+    {
+      "pr": 413,
+      "note": "read on main"
+    }
   ]
 }

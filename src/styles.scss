@@ -19,7 +19,13 @@
   --badge: rgba(15, 13, 28, 0.9);
   --badge-ink: #f1eff8;
   --frame-shade: rgba(12, 10, 25, 0.5);
+  --danger-text: #ff8a8a;
+  --space-4: 4px;
+  --space-8: 8px;
   --radius: 10px;
+  --radius-box: 8px;
+  --radius-control: 6px;
+  --shadow-box: 0 4px 16px rgba(0, 0, 0, 0.4);
   --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
   color-scheme: dark;
 }
@@ -247,4 +253,32 @@ app-video-panel .slot video {
       transform: translate(-50%, 0);
     }
   }
+}
+
+/* The heading that folds a part of a side panel (Guides, Views). */
+button.fold {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: none;
+  border: 0;
+  padding: 2px 0;
+  cursor: pointer;
+  color: var(--dim);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-weight: 600;
+  text-align: left;
+}
+
+button.fold .chev {
+  display: inline-block;
+  width: 10px;
+  transition: transform 0.12s;
+}
+
+button.fold[aria-expanded='false'] .chev {
+  transform: rotate(-90deg);
 }

@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Page } from './coverage';
 import { SNIPPETS } from '../src/app/core/tour';
 
 /** What went wrong on the page: uncaught errors, console errors (not failed downloads of map tiles) and tour warnings. */
@@ -22,6 +22,11 @@ for (const s of SNIPPETS.filter((x) => x.section !== 'showcase')) {
     await page.getByRole('button', { name: `Play: ${s.title}`, exact: true }).click();
     const bar = page.locator('app-tour-overlay .bar');
     await expect(bar).toBeVisible();
+    const clock = bar.getByRole('img', { name: 'Step time remaining (estimated for guides)', exact: true });
+    await expect(clock).toBeVisible();
+    const offset = Number(await clock.locator('.clock-left').getAttribute('stroke-dashoffset'));
+    expect(offset).toBeGreaterThanOrEqual(0);
+    expect(offset).toBeLessThan(1);
     try {
       await expect(bar).toBeHidden({ timeout: 240_000 }); // software WebGL in a headless browser is slow
     } catch (e) {

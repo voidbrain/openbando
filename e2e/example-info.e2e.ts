@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './coverage';
 import AxeBuilder from '@axe-core/playwright';
 
 test('example descriptions stay compact and work with hover, keyboard and tap', async ({ page }) => {
@@ -30,4 +30,24 @@ test('example descriptions stay compact and work with hover, keyboard and tap', 
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
     .analyze();
   expect(a11y.violations).toEqual([]);
+});
+
+test('example card titles show only the bando name, without place-hidden status', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('openbando-welcome', JSON.stringify({ completed: true })));
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  await page.locator('app-welcome-panel footer .primary').click();
+  const catalog = (await (await page.request.get('/library/bandos.json')).json()) as {
+    bandos: { name: string; privacy?: string }[];
+  };
+  const cards = page.locator('app-studio-panel .card.ex');
+  await expect(cards).toHaveCount(catalog.bandos.length);
+  for (let i = 0; i < catalog.bandos.length; i++) {
+    const entry = catalog.bandos[i]!;
+    const card = cards.nth(i);
+    const title = await card.locator('.example-name > b').innerText();
+    expect(title).toBe(entry.name);
+    expect(title).not.toMatch(/place hidden|\([^)]*\)/i);
+    if (entry.privacy === 'hidden') await expect(card.locator('.title .dim')).toContainText('place hidden');
+  }
 });

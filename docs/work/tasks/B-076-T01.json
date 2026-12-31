@@ -6,17 +6,32 @@
   "goal": "Declare the six tokens and check that every used token is declared",
   "status": "planned",
   "acceptance": [
-    "Every var() in src names a declared token or has a fallback, a check fails on a new one, and a before and after picture of the five places is in the PR"
+    "Every var() in src names a declared token or has a fallback, a check fails on a new one, and a before and after picture of the five places is in the PR",
+    "2026-12-29, implemented: the check has a failing case in tools/check-css-vars.test.mjs, run in CI; the picture of the five places is taken",
+    "2026-12-30, read on main by a reader who did not build it, back to planned. Missing: the before and after picture of the five places. The builder looked at them in a browser and kept none; the tokens and the check are proven by tools/check-css-vars.test.mjs"
   ],
   "dependsOn": [],
   "resources": [
     "src/styles.scss",
-    "design-system/tokens.json"
+    "design-system/tokens.json",
+    "tools/check-css-vars.mjs",
+    "package.json",
+    "tools/check-css-vars.test.mjs",
+    ".github/workflows/ci.yml"
   ],
   "capabilities": [
     "bounded-edit"
   ],
   "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "history": [
+    {
+      "date": "2026-12-29",
+      "text": "Landed in a merge train",
+      "pr": 395,
+      "train": 397,
+      "commit": "6b34a69806e95ea556fc97d13c301da3f69afe7d"
+    }
+  ],
   "validation": [
     "The checks in AGENTS.md, \"Checks before you finish\"; CI"
   ],
@@ -25,16 +40,28 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "0.5 h agent",
-    "basis": "Estimated 2026-12-22 at agent speed. Not a measurement.",
-    "reviewed": "2026-12-22",
-    "agentHours": 0.5
+    "estimate": "0.25 h agent",
+    "basis": "Estimated 2026-12-22 at agent speed. Not a measurement. 2026-12-30: what is left, estimated at agent speed. Not a measurement.",
+    "reviewed": "2026-12-30",
+    "agentHours": 0.25
   },
   "category": "code",
   "prs": [
     {
       "pr": 362,
       "note": "recorded"
+    },
+    {
+      "pr": 389,
+      "note": "opened by NERV from coding/b-076-t01-13d75230"
+    },
+    {
+      "pr": 395,
+      "note": "recorded"
+    },
+    {
+      "pr": 413,
+      "note": "read on main"
     }
   ],
   "areas": [

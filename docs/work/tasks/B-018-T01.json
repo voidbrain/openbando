@@ -6,7 +6,8 @@
   "goal": "Run the B-018 check with an own flight and a live GPS device and reply pass or the failing step",
   "status": "planned",
   "acceptance": [
-    "The owner replies pass, or names the failing step and what was seen, with no coordinates"
+    "The owner replies pass, or names the failing step and what was seen, with no coordinates",
+    "2026-12-30, not the owner's turn yet: it needs a day of flying. Looked at again on 2027-03-15, or sooner when it is there"
   ],
   "dependsOn": [],
   "resources": [
@@ -35,5 +36,12 @@
   "ownerLink": "docs/owner-checks.md#b-018-hidden-bando-flight-paths-and-live-gps",
   "areas": [
     "replay"
+  ],
+  "notBefore": "2027-03-15",
+  "prs": [
+    {
+      "pr": 416,
+      "note": "the owner's answers of 2026-12-30"
+    }
   ]
 }

@@ -7,7 +7,9 @@
   "status": "planned",
   "acceptance": [
     "tools/work-usage.mjs, usage-launch.mjs and the four work-usage pages copied from a template release that has project-harness:B-142 fixed, listed in .harness.json copied with the work:usage and work:launch scripts; CodeQL passes on the PR.",
-    "2026-12-21: project-harness:B-142-T01 met (externalMet): closed, fixed in project-harness#483, first released in Harness v13.2.0; openbando runs v14.2.2 (2026-12-21 Coordinator gap review, checked in the closing sweep). The copy itself is not done: tools/work-usage.mjs is not in .harness.json's copied list; it can go with F-098-T01"
+    "2026-12-21: project-harness:B-142-T01 met (externalMet): closed, fixed in project-harness#483, first released in Harness v13.2.0; openbando runs v14.2.2 (2026-12-21 Coordinator gap review, checked in the closing sweep). The copy itself is not done: tools/work-usage.mjs is not in .harness.json's copied list; it can go with F-098-T01",
+    "2026-12-26 (branch coding/b-062-t01-ed317295): still not done. #347 (F-098-T01) did not copy the files: neither the two tools, the four pages (docs/agents/work-usage.md, work-usage-effectiveness.md, work-usage-launch.md, work-usage-sources.md), their .harness.json copied entries nor the two scripts are on main. A coding job cannot do it: its sandbox cannot read the project-harness clone, and the only copy in this repository's history (removed in 0a2370a) is the 13.1.1 one with the CodeQL alert. It needs a session that can read the template at the tag .harness.json names (v14.14.0)",
+    "2026-12-30, read on main: the two tools and the four pages are there since c3394e0 (Harness 15) and are in .harness.json's copied list; GitHub names no open code-scanning alert. Left: the scripts work:usage and work:launch in package.json, which the other projects have"
   ],
   "dependsOn": [
     "project-harness:B-142-T01"
@@ -27,10 +29,10 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "0.5 h agent",
-    "basis": "Estimated 2026-12-13 at agent speed. Not a measurement.",
-    "reviewed": "2026-12-13",
-    "agentHours": 0.5
+    "estimate": "0.25 h agent",
+    "basis": "Estimated 2026-12-13 at agent speed. Not a measurement. Lowered 2026-12-30 from 0.5 h: only two script lines are left.",
+    "reviewed": "2026-12-30",
+    "agentHours": 0.25
   },
   "category": "code",
   "prs": [
@@ -41,6 +43,14 @@
     {
       "pr": 343,
       "note": "closing sweep 2026-12-21"
+    },
+    {
+      "pr": 382,
+      "note": "recorded"
+    },
+    {
+      "pr": 417,
+      "note": "read against newer work"
     }
   ],
   "areas": [

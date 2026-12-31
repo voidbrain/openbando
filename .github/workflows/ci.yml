@@ -96,7 +96,16 @@ jobs:
 
       - name: Safety rules in AGENTS, procedures on demand
         run: npm run check:rules
-      - name: Rule load budgets (warnings only)
+
+      - name: No secret, personal data or real place in a tracked file
+        run: npm run check:private
+
+      - name: No export or file that nothing uses
+        run: npm run check:unused
+
+      - name: Source sizes (a file over the budget only gets shorter)
+        run: npm run check:source-sizes
+      - name: Rule load budgets
         run: npm run check:rule-load
 
       - name: Build the block catalogue
@@ -137,11 +146,19 @@ jobs:
       - name: Test, with coverage
         if: steps.plan.outputs.records_only != 'true'
         # every source file is included, so a file no test runs shows at 0 % instead of being left out
-        run: npx ng test --watch=false --coverage --coverage-reporters=json-summary --coverage-include='src/**/*.ts' --coverage-exclude='**/*.spec.ts'
+        run: npx ng test --watch=false --coverage --coverage-reporters=json-summary --coverage-reporters=lcovonly --coverage-include='src/**/*.ts' --coverage-exclude='**/*.spec.ts'
 
-      - name: Code coverage table (enforced since 2026-11-26)
+      - name: Unit coverage, for the coverage job
         if: steps.plan.outputs.records_only != 'true'
-        run: node tools/coverage-table.mjs --check --github
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: unit-coverage
+          path: coverage/openbando/
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: The browser coverage of the shards merges into the table's figures (F-039)
+        run: node --test tools/compact-browser-coverage.test.mjs
 
       - name: Race relay integration
         if: steps.plan.outputs.records_only != 'true'
@@ -150,8 +167,8 @@ jobs:
       - name: Telemetry bridge answers only OpenBando's pages (B-067)
         run: node --test tools/elrs-bridge.test.mjs
 
-      - name: The map-data proxy limits its requests and its cache (B-068)
-        run: node --test tools/overpass-proxy.test.mjs
+      - name: The map-data proxy and the AI proxy keep their limits (B-068, B-082)
+        run: node --test tools/overpass-proxy.test.mjs tools/ai-proxy.test.mjs
 
       - name: Every UI text has its Italian
         run: npm run check:i18n
@@ -167,6 +184,9 @@ jobs:
 
       - name: No merge conflict markers in tracked files
         run: npm run check:conflict-markers
+
+      - name: Every browser test file is in exactly one part (B-081)
+        run: node --test tools/e2e-parts.test.mjs && npm run check:e2e-parts
 
       - name: Threat map rows cite a test or an open gap record (F-056)
         run: npm run test:threat-map && npm run check:threat-map
@@ -195,10 +215,22 @@ jobs:
         run: npm run check:freshness -- --github
 
       - name: Shared surface text contrast
-        run: npm run check:contrast
+        run: node --test tools/check-css-vars.test.mjs tools/check-contrast.test.mjs && npm run check:contrast
+
+      - name: The design system names every colour and editor tool
+        run: npm run check:tokens
 
       - name: AGENTS conventions and unused exports
         run: npm run check:conventions
+
+      - name: Count of hand-built buttons and inputs, its tests
+        run: node --test tools/bricks-counts.test.mjs
+
+      - name: Source rules of this project
+        run: node --test tools/check-source-rules.test.mjs && npm run check:source-rules
+
+      - name: Content rules (examples, private places, pictures, audit reports, generated pages)
+        run: node --test tools/check-content.test.mjs tools/rules-proof.test.mjs && npm run check:content
 
       - name: Type check
         if: steps.plan.outputs.records_only != 'true'
@@ -249,11 +281,30 @@ jobs:
         if: steps.plan.outputs.records_only != 'true'
         run: npx playwright install --with-deps chromium
 
+      # F-058-T04: one axe pass per main route, before the others. It is a single test, so one part runs it.
+      - name: Axe pass per route
+        if: steps.plan.outputs.records_only != 'true' && matrix.shard == 1
+        env:
+          E2E_COVERAGE: '1'
+        run: npx playwright test --grep @axe --workers=1
+
       # WebGL uses software rendering on GitHub runners. Give each browser its own runner while distributing
       # the complete suite across shards; the tests and their timeouts remain unchanged.
       - name: Guide steps and accessibility
         if: steps.plan.outputs.records_only != 'true'
-        run: npx playwright test --shard=${{ matrix.shard }}/4 --workers=1
+        env:
+          E2E_COVERAGE: '1' # e2e/coverage.ts saves what each test ran
+        # the part's files come from e2e/parts.json (B-081-T01); check:e2e-parts fails when a file is in no part or two
+        run: npx playwright test $(node tools/e2e-parts.mjs ${{ matrix.shard }}) --grep-invert @axe --workers=1
+
+      - name: This shard's browser coverage, for the coverage job
+        if: steps.plan.outputs.records_only != 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: browser-coverage-${{ matrix.shard }}
+          path: coverage/browser/
+          if-no-files-found: error
+          retention-days: 7
 
       # Keep the warehouse angle captures on success too, so the terrain seam can be visually reviewed.
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -262,6 +313,54 @@ jobs:
           name: playwright-report-${{ matrix.shard }}
           path: playwright-report/
           retention-days: 7
+
+      # Every page in every view (tools/page-check.mjs), for the reviewer who compares it with the approved picture.
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: page-pictures-${{ matrix.shard }}
+          path: page-pictures/
+          if-no-files-found: ignore
+          retention-days: 7
+
+  coverage:
+    # Unit, Browser and Combined tables from the unit run and every e2e shard (F-039). Enforced since 2026-11-26: a folder
+    # that drops more than coverage.drop points fails here, no longer in check, which ends before the shards do.
+    if: ${{ (github.event_name == 'pull_request' || inputs.e2e == true) && needs.check.outputs.records_only != 'true' }}
+    needs: [check, e2e]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # the baseline is read from origin/main
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: unit-coverage
+          path: coverage/openbando
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: browser-coverage-*
+          merge-multiple: true
+          path: coverage/browser
+      - name: Browser and combined coverage
+        run: node tools/browser-coverage.mjs
+      - name: Coverage page and baseline
+        run: node tools/coverage-table.mjs --write
+      # The page to commit when coverage changes on purpose (the coverage row in .harness.json).
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: coverage-page
+          path: |
+            docs/agents/coverage.md
+            docs/agents/coverage.json
+          if-no-files-found: error
+          retention-days: 30
+      - name: Code coverage table
+        run: node tools/coverage-table.mjs --check --github
 
   race-browser:
     # Focused racing/editor UI checks supplement the complete sharded browser suite on PRs.
@@ -288,3 +387,20 @@ jobs:
           name: race-browser-report
           path: playwright-report/
           retention-days: 7
+
+  # A job of its own, as in the harness (F-173-T32): it reads this repository's settings on GitHub, not the code, so every
+  # other check can be green before the owner has set them. Never `continue-on-error`: check:rules refuses it.
+  switches:
+    if: ${{ github.event_name == 'pull_request' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+
+      - name: The switches outside this repository that its rules rest on are on (F-173)
+        env:
+          GH_TOKEN: ${{ github.token }} # reads this repository's branch protection
+        run: npm run check:switches

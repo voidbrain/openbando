@@ -1,0 +1,256 @@
+{
+  "version": 2,
+  "kinds": [
+    "combobox",
+    "dialog",
+    "disclosure",
+    "listbox",
+    "menu",
+    "switch",
+    "tablist",
+    "toolbar"
+  ],
+  "total": 973,
+  "files": {
+    "src/app/ui/float-box.ts": {
+      "button": 2,
+      "header": 1,
+      "look": 7
+    },
+    "src/app/ui/mascot.ts": {
+      "canvas": 1,
+      "img": 1
+    },
+    "src/app/ui/panel/canvas-widget.ts": {
+      "canvas": 1
+    },
+    "src/app/ui/panel/panel.ts": {
+      "button": 4,
+      "header": 1,
+      "look": 8
+    },
+    "src/app/ui/panels/features-panel.ts": {
+      "button": 1,
+      "look": 4
+    },
+    "src/app/ui/panels/flights-panel.ts": {
+      "button": 2,
+      "input": 1,
+      "look": 2
+    },
+    "src/app/ui/panels/fly-panel.ts": {
+      "button": 5,
+      "copy": 1,
+      "look": 8
+    },
+    "src/app/ui/panels/guide-panel.ts": {
+      "button": 4,
+      "copy": 1,
+      "input": 1,
+      "look": 3
+    },
+    "src/app/ui/panels/live-panel.ts": {
+      "button": 2,
+      "input": 1
+    },
+    "src/app/ui/panels/path-panel.ts": {
+      "[role=slider]": 1,
+      "button": 8,
+      "circle": 1,
+      "copy": 1,
+      "input": 3,
+      "line": 1,
+      "look": 9,
+      "path": 9,
+      "svg": 8
+    },
+    "src/app/ui/panels/racing-controls.ts": {
+      "button": 9,
+      "copy": 4,
+      "disclosure": 3,
+      "input": 20,
+      "look": 2,
+      "summary": 3
+    },
+    "src/app/ui/panels/radio-panel.ts": {
+      "button": 2,
+      "copy": 5,
+      "input": 4,
+      "option": 2,
+      "select": 1
+    },
+    "src/app/ui/panels/render-panel.ts": {
+      "button": 4,
+      "option": 5,
+      "select": 3
+    },
+    "src/app/ui/panels/simulator-panel.ts": {
+      "button": 7,
+      "copy": 1
+    },
+    "src/app/ui/panels/timeline-panel.ts": {
+      "button": 8,
+      "copy": 1,
+      "input": 1,
+      "option": 1,
+      "select": 1
+    },
+    "src/app/ui/panels/video-panel.ts": {
+      "button": 11,
+      "copy": 3,
+      "disclosure": 1,
+      "input": 6,
+      "look": 4,
+      "summary": 1
+    },
+    "src/app/ui/panels/viewport-panel.ts": {
+      "canvas": 1
+    },
+    "src/app/ui/panels/views-panel.ts": {
+      "button": 15,
+      "copy": 2,
+      "disclosure": 1,
+      "input": 1,
+      "look": 5,
+      "summary": 1
+    },
+    "src/app/ui/panels/welcome-panel.ts": {
+      "button": 5,
+      "copy": 2,
+      "footer": 1,
+      "header": 1,
+      "img": 1,
+      "look": 6,
+      "video": 1
+    },
+    "src/app/ui/stage/stage.ts": {
+      "look": 2
+    },
+    "src/app/ui/studio/assistant-box.ts": {
+      "button": 11,
+      "copy": 2,
+      "disclosure": 2,
+      "input": 4,
+      "look": 18,
+      "option": 1,
+      "select": 1,
+      "summary": 2,
+      "textarea": 1
+    },
+    "src/app/ui/studio/bando-editor.html": {
+      "[role=button]": 2,
+      "button": 77,
+      "circle": 25,
+      "copy": 1,
+      "disclosure": 1,
+      "g": 6,
+      "image": 1,
+      "input": 77,
+      "line": 20,
+      "option": 17,
+      "output": 1,
+      "path": 13,
+      "polygon": 16,
+      "polyline": 6,
+      "rect": 20,
+      "select": 8,
+      "summary": 1,
+      "svg": 2,
+      "text": 14,
+      "toolbar": 2
+    },
+    "src/app/ui/studio/bando-editor.scss": {
+      "copy": 6,
+      "look": 56
+    },
+    "src/app/ui/studio/blocks-box.ts": {
+      "[role=tab]": 1,
+      "button": 13,
+      "copy": 6,
+      "disclosure": 1,
+      "img": 1,
+      "input": 5,
+      "look": 14,
+      "option": 1,
+      "select": 1,
+      "summary": 1,
+      "tablist": 1,
+      "textarea": 1
+    },
+    "src/app/ui/studio/element-preview.ts": {
+      "button": 3,
+      "canvas": 1,
+      "copy": 1,
+      "look": 9,
+      "option": 2,
+      "select": 1
+    },
+    "src/app/ui/studio/elements-box.ts": {
+      "[role=tab]": 2,
+      "button": 18,
+      "circle": 4,
+      "copy": 4,
+      "disclosure": 11,
+      "input": 2,
+      "line": 1,
+      "look": 13,
+      "polygon": 3,
+      "polyline": 1,
+      "summary": 11,
+      "svg": 6,
+      "tablist": 1
+    },
+    "src/app/ui/studio/pick-menu.ts": {
+      "[role=option]": 1,
+      "button": 1,
+      "listbox": 1,
+      "look": 12
+    },
+    "src/app/ui/studio/site-view.ts": {
+      "button": 4,
+      "canvas": 1,
+      "copy": 1,
+      "disclosure": 1,
+      "look": 8,
+      "path": 2,
+      "summary": 1,
+      "svg": 2
+    },
+    "src/app/ui/studio/studio-panel.ts": {
+      "[role=tooltip]": 1,
+      "button": 18,
+      "input": 3,
+      "look": 14
+    },
+    "src/app/ui/studio/tool-icon.ts": {
+      "path": 1,
+      "svg": 1
+    },
+    "src/app/ui/tour-overlay.ts": {
+      "button": 5,
+      "circle": 2,
+      "dialog": 1,
+      "look": 14,
+      "path": 1,
+      "svg": 2
+    },
+    "src/app/ui/version-badge.ts": {
+      "button": 3,
+      "look": 10,
+      "menu": 1,
+      "path": 5,
+      "rect": 4,
+      "svg": 3
+    },
+    "src/app/ui/widgets/camera-compass.ts": {
+      "button": 1,
+      "look": 3,
+      "path": 3,
+      "svg": 1
+    },
+    "src/styles.scss": {
+      "look": 18,
+      "rule for a plain element": 8
+    }
+  }
+}

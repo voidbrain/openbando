@@ -63,9 +63,10 @@ test('a map without any evidence row fails', (t) => {
   assert.match(output, /no row/);
 });
 
-test('a repository without a map passes and says so', (t) => {
+// It passed until the map was written; from F-056-T02 the map exists, so losing it is a failure.
+test('a repository without a map fails and says so', (t) => {
   const { status, output } = check(t, null);
-  assert.equal(status, 0, output);
+  assert.equal(status, 1, output);
   assert.match(output, /no threat map/i);
 });
 

@@ -1,4 +1,6 @@
-import { expect, test, type Locator, type Page } from '@playwright/test';
+import { expect, test, type Locator, type Page } from './coverage';
+import { readFile } from 'node:fs/promises';
+import type { SiteSpec } from '../src/app/core/site-spec';
 
 const yard = {
   version: 1,
@@ -37,7 +39,7 @@ const yard = {
   ],
 };
 
-async function openEditor(page: Page, site: object = yard): Promise<void> {
+async function importYard(page: Page, site: object = yard): Promise<void> {
   await page.addInitScript(() => localStorage.setItem('openbando-welcome', JSON.stringify({ completed: true })));
   await page.goto('/');
   await page.locator('app-welcome-panel footer').getByRole('button', { name: 'Open the bandos', exact: true }).click();
@@ -46,11 +48,25 @@ async function openEditor(page: Page, site: object = yard): Promise<void> {
     .locator('input[type=file]')
     .first()
     .setInputFiles({ name: 'yard.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(site)) });
-  await studio
-    .locator('.card')
+}
+
+async function openEditor(page: Page, site: object = yard): Promise<void> {
+  await importYard(page, site);
+  await page
+    .locator('app-studio-panel .card')
     .filter({ hasText: yard.name })
     .getByRole('button', { name: 'Edit', exact: true })
     .click();
+}
+
+async function exportNormalized(page: Page): Promise<unknown> {
+  const card = page.locator('app-studio-panel .card').filter({ hasText: yard.name });
+  const downloading = page.waitForEvent('download');
+  await card.getByRole('button', { name: 'Export', exact: true }).click();
+  const path = await (await downloading).path();
+  expect(path).not.toBeNull();
+  const spec = JSON.parse((await readFile(path!)).toString()) as SiteSpec;
+  return { ...spec, id: '', createdAt: 0, buildings: spec.buildings.map((b) => ({ ...b, id: '' })) };
 }
 
 // B-075: a slow redraw must not decide who gets a press. The mode counts from the moment it is picked, so each case
@@ -89,10 +105,23 @@ async function openGround(page: Page): Promise<[{ x: number; y: number }, { x: n
 
 test('a press on a building right after Debug coordinates is ticked reads the ground', async ({ page }) => {
   test.setTimeout(180_000);
-  await openEditor(page);
+  await importYard(page);
+  const before = await exportNormalized(page);
+  await page
+    .locator('app-studio-panel .card')
+    .filter({ hasText: yard.name })
+    .getByRole('button', { name: 'Edit', exact: true })
+    .click();
   const b = await walls(page);
   await pickAndPress(page, debug(page), { x: b.x + b.width * 0.75, y: b.y + b.height / 2 });
-  await expect(page.locator('.debug-readout')).toHaveText(/x 3\.\d+ · y .+ · z -?0\.\d+ m/);
+  const readout = page.locator('.debug-readout');
+  await expect(readout).toHaveText(/x 3\.\d+ · y .+ · z -?0\.\d+ m/);
+  await expect(readout).toHaveText(/^x -?\d+\.\d{2} · y -?\d+\.\d{2} · z -?\d+\.\d{2} m$/);
+  const bar = page.locator('app-bando-editor > .bar');
+  await expect(bar.getByTitle('Undo (Ctrl+Z)', { exact: true })).toBeDisabled();
+  await bar.getByRole('button', { name: 'Save', exact: true }).click();
+  await bar.getByRole('button', { name: '← Bandos', exact: true }).click();
+  expect(await exportNormalized(page)).toEqual(before);
 });
 
 test('a press on open ground right after Debug coordinates is ticked reads the ground', async ({ page }) => {
@@ -108,10 +137,94 @@ test('a press in the plan right after Measure is picked sets the first point', a
   await openEditor(page);
   const [first, second] = await openGround(page);
   await pickAndPress(page, measure(page), first);
+  await expect(page.locator('[data-pk^="meas:"]')).toHaveCount(0);
   await page.mouse.click(second.x, second.y);
   await expect(page.locator('app-bando-editor svg.ov line', { hasText: 'Click to select · drag to move' })).toHaveCount(
     1,
   );
+});
+
+test('Measure snaps to corners, chains angles, drags a shared end knob and deletes or clears', async ({ page }) => {
+  test.setTimeout(180_000);
+  await openEditor(page);
+  await measure(page).click();
+  const b = await walls(page);
+  const svg = page.locator('app-bando-editor svg.ov');
+
+  // Hover near a building corner: the magnet ring and its label appear.
+  await page.mouse.move(b.x + 2, b.y + 2);
+  await expect(svg.locator('text[fill="#ffe066"]')).toHaveText('corner');
+
+  // Chain two perpendicular segments on open ground; the shared point shows a 90.0° filled angle arc.
+  const first = { x: b.x - 40, y: b.y + b.height + 30 };
+  const second = { x: b.x + b.width + 40, y: b.y + b.height + 30 };
+  const third = { x: second.x, y: b.y - 30 };
+  await page.mouse.click(first.x, first.y);
+  await page.mouse.click(second.x, second.y);
+  await page.mouse.click(third.x, third.y);
+  await expect(page.locator('[data-pk^="meas:"]')).toHaveCount(2);
+  await expect(svg.locator('path[fill="#ffb3f0"]')).toHaveCount(1);
+  await expect(svg.locator('text', { hasText: /^\s*90\.0°\s*$/ })).toHaveCount(1);
+
+  // Right-click ends the chain without opening a context menu.
+  await page.mouse.click(third.x, third.y, { button: 'right' });
+  await expect(page.locator('app-bando-editor .ctx')).toHaveCount(0);
+
+  // Click the middle of the first measure to select it and show its two white end knobs.
+  const seg0 = page.locator('[data-pk="meas:0"]');
+  const seg0Box = (await seg0.boundingBox())!;
+  await page.mouse.click(seg0Box.x + seg0Box.width / 2, seg0Box.y + seg0Box.height / 2);
+  const knobs = svg.locator('circle.mhit[fill="#fff"]');
+  await expect(knobs).toHaveCount(2);
+
+  // Drag the shared end knob: both chained measures follow the moved corner together.
+  const sharedBefore = await seg0.evaluate((el) => ({
+    x: Number(el.getAttribute('x2')),
+    y: Number(el.getAttribute('y2')),
+  }));
+  const sharedKnob = (await knobs.nth(1).boundingBox())!;
+  const kx = sharedKnob.x + sharedKnob.width / 2;
+  const ky = sharedKnob.y + sharedKnob.height / 2;
+  await page.mouse.move(kx, ky);
+  await page.mouse.down();
+  try {
+    await page.mouse.move(kx + 25, ky + 20, { steps: 6 });
+  } finally {
+    await page.mouse.up();
+  }
+  const endsAfter = await page.evaluate(() => {
+    const a = document.querySelector('[data-pk="meas:0"]')!;
+    const c = document.querySelector('[data-pk="meas:1"]')!;
+    return {
+      a2: { x: Number(a.getAttribute('x2')), y: Number(a.getAttribute('y2')) },
+      c1: { x: Number(c.getAttribute('x1')), y: Number(c.getAttribute('y1')) },
+    };
+  });
+  expect(Math.hypot(endsAfter.a2.x - sharedBefore.x, endsAfter.a2.y - sharedBefore.y)).toBeGreaterThan(1);
+  expect(endsAfter.c1.x).toBeCloseTo(endsAfter.a2.x, 3);
+  expect(endsAfter.c1.y).toBeCloseTo(endsAfter.a2.y, 3);
+
+  // Delete removes the selected measure; Clear all removes the rest.
+  const opts = page.locator('app-bando-editor .opts');
+  await opts.getByRole('button', { name: 'Delete', exact: true }).click();
+  await expect(page.locator('[data-pk^="meas:"]')).toHaveCount(1);
+  await expect(svg.locator('path[fill="#ffb3f0"]')).toHaveCount(0);
+  await opts.getByRole('button', { name: 'Clear all', exact: true }).click();
+  await expect(page.locator('[data-pk^="meas:"]')).toHaveCount(0);
+});
+
+test('an indoor measure click on a building is processed once', async ({ page }) => {
+  test.setTimeout(180_000);
+  await openEditor(page);
+  await page.locator('app-bando-editor [data-pk="building:b"]').first().click({ force: true });
+  await page.locator('app-bando-editor > .bar').getByRole('button', { name: 'Indoors', exact: true }).click();
+  await measure(page).click();
+  const floor = page.locator('app-bando-editor [data-pk="building:b"]').first();
+  const fb = (await floor.boundingBox())!;
+  await floor.click({ position: { x: fb.width * 0.3, y: fb.height * 0.4 }, force: true });
+  await expect(page.locator('[data-pk^="meas:"]')).toHaveCount(0);
+  await floor.click({ position: { x: fb.width * 0.7, y: fb.height * 0.4 }, force: true });
+  await expect(page.locator('[data-pk^="meas:"]')).toHaveCount(1);
 });
 
 test('a press in the 3D view right after Measure is picked sets the first point', async ({ page }) => {
@@ -134,11 +247,8 @@ test('typing and ticking still work when the editor cannot be drawn, and the err
   page.on('console', (m) => {
     if (m.type() === 'error') logged.push(m.text());
   });
-  // an inner wall written as { a, c } instead of a pair of points: the app opens the file, drawing it throws
-  const [building] = yard.buildings;
-  const partitions = [{ a: { x: 2, z: 2 }, c: { x: 6, z: 2 } }];
-  const levels = building!.levels.map((l) => ({ ...l, partitions }));
-  await openEditor(page, { ...yard, buildings: [{ ...building!, levels }] });
+  // a tree that is null (import does not check trees): the app opens the file, drawing it throws
+  await openEditor(page, { ...yard, trees: [null] });
   const name = page.locator('[data-tour="inspector"]').getByLabel('name', { exact: true });
   await name.press('End');
   logged.length = 0;

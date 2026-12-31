@@ -219,6 +219,23 @@ export const PANEL_BY_ID: Readonly<Record<PanelId, PanelDef>> = Object.fromEntri
 /** How far a panel steps aside from others opened at the same first place, so a new one never hides the last one exactly. */
 export const CASCADE_STEP = 26;
 
+/** Space kept between a panel and the window's edge when it is fitted to a narrow window. */
+const EDGE_GAP = 4;
+
+/**
+ * Where a panel first opens, across the window: its anchor stepped by the cascade, then pulled inside the window, with
+ * the width capped to it (B-074: at 390 px a fixed left 280 or right 360 left a panel partly outside).
+ */
+export function firstBox(def: PanelDef, cascade: number, viewportWidth: number): { left: number; width: number } {
+  const width = Math.min(def.width ?? 300, Math.max(0, viewportWidth - 2 * EDGE_GAP));
+  const a = def.anchor;
+  let left: number;
+  if (a.center) left = Math.max(8, viewportWidth / 2 - width / 2);
+  else if (a.left !== undefined) left = Math.max(0, a.left + cascade);
+  else left = viewportWidth - Math.max(0, (a.right ?? 0) - cascade) - width;
+  return { left: Math.max(EDGE_GAP, Math.min(left, viewportWidth - EDGE_GAP - width)), width };
+}
+
 /**
  * How many panels sit under this one at the same first place: shown, never dragged, with the same anchor, and opened
  * before it (lower in the stacking order; the list order breaks ties). The panel is moved by that many {@link CASCADE_STEP}s.

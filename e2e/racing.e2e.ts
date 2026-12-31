@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './coverage';
 import AxeBuilder from '@axe-core/playwright';
 
 test.beforeEach(async ({ page }) => {
@@ -16,6 +16,29 @@ test.beforeEach(async ({ page }) => {
 test('two logs: identity colours, race delay, lap gate and portable export/import', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
+  await page.evaluate(() => {
+    const labels: { name: string; color: string }[] = [];
+    const stripe = new WeakMap<CanvasRenderingContext2D, string>();
+    const fillRect = CanvasRenderingContext2D.prototype.fillRect;
+    const fillText = CanvasRenderingContext2D.prototype.fillText;
+    CanvasRenderingContext2D.prototype.fillRect = function (x: number, y: number, w: number, h: number): void {
+      if (this.canvas.width === 1024 && this.canvas.height === 96 && x === 0 && y === 0 && w === 18 && h === 96)
+        stripe.set(this, String(this.fillStyle));
+      fillRect.call(this, x, y, w, h);
+    };
+    CanvasRenderingContext2D.prototype.fillText = function (
+      text: string,
+      x: number,
+      y: number,
+      maxWidth?: number,
+    ): void {
+      if (this.canvas.width === 1024 && this.canvas.height === 96)
+        labels.push({ name: String(text), color: stripe.get(this) ?? '' });
+      if (maxWidth === undefined) fillText.call(this, text, x, y);
+      else fillText.call(this, text, x, y, maxWidth);
+    };
+    Object.assign(window, { __raceLabels: labels });
+  });
   const points = Array.from({ length: 30 }, (_, i) => ({
     lat: 1,
     lon: 1 + i * 0.00001,
@@ -32,6 +55,29 @@ test('two logs: identity colours, race delay, lap gate and portable export/impor
   const panel = page.locator('app-racing-controls');
   await panel.getByLabel('Show racing ghosts', { exact: true }).check();
   await expect(panel.locator('.pilot')).toHaveCount(2);
+  // Speed-trail colours never change pilot identity colours or plain-canvas name labels.
+  const speedTrails = panel.getByLabel('Colour trails by speed', { exact: true });
+  await expect(speedTrails).toBeChecked();
+  await expect(
+    panel.getByText('Speed trails: blue slow → red fast. Drones and labels keep pilot colours.', { exact: true }),
+  ).toBeVisible();
+  const pilots = await panel.locator('.pilot').evaluateAll((rows) =>
+    rows.map((row) => ({
+      name: row.querySelector<HTMLInputElement>('input[type="text"]')!.value,
+      color: row.querySelector<HTMLInputElement>('input[type="color"]')!.value.toLowerCase(),
+    })),
+  );
+  const readLabels = () =>
+    page.evaluate(() =>
+      ((window as unknown as { __raceLabels: { name: string; color: string }[] }).__raceLabels ?? []).slice(-2),
+    );
+  await expect.poll(readLabels).toEqual(pilots);
+  await page.evaluate(() => {
+    (window as unknown as { __raceLabels: unknown[] }).__raceLabels.length = 0;
+  });
+  await speedTrails.uncheck();
+  await expect.poll(readLabels).toEqual(pilots);
+  await speedTrails.check();
   await panel.getByLabel('Start delay (s)', { exact: true }).nth(1).fill('2');
   await panel.getByLabel('Start delay (s)', { exact: true }).nth(1).press('Tab');
   await panel.getByLabel('Closed loop', { exact: true }).first().check();

@@ -1,4 +1,6 @@
-import { expect, test, type Locator, type Page } from '@playwright/test';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { expect, test, type Locator, type Page } from './coverage';
 
 type Point = { x: number; y: number };
 
@@ -108,17 +110,17 @@ interface LineTool {
   options?: (page: Page) => Promise<void>;
 }
 
-const TOOLS: LineTool[] = [
-  { name: 'Fence', id: 'fence', made: 'fence', color: '#ff9f43', line: groundLine },
-  {
+const CASES: Record<string, LineTool> = {
+  fence: { name: 'Fence', id: 'fence', made: 'fence', color: '#ff9f43', line: groundLine },
+  wall: {
     name: 'Wall',
     id: 'wall',
     made: 'wall',
     color: '#e1b12c',
     line: floorLine,
   },
-  { name: 'Road', id: 'road', made: 'road', color: '#b0b8c9', line: groundLine },
-  {
+  road: { name: 'Road', id: 'road', made: 'road', color: '#b0b8c9', line: groundLine },
+  water: {
     name: 'Water line',
     id: 'water',
     made: 'water',
@@ -126,8 +128,8 @@ const TOOLS: LineTool[] = [
     line: groundLine,
     options: (page) => editor(page).locator('.opts').getByRole('button', { name: '∿ Line', exact: true }).click(),
   },
-  { name: 'Tunnel', id: 'tunnel', made: 'under', color: '#9b5de5', line: groundLine },
-  {
+  tunnel: { name: 'Tunnel', id: 'tunnel', made: 'under', color: '#9b5de5', line: groundLine },
+  structure: {
     name: 'Bridge',
     id: 'structure',
     made: 'structure',
@@ -140,11 +142,31 @@ const TOOLS: LineTool[] = [
       await page.getByRole('option', { name: /^Bridge/ }).click();
     },
   },
-];
+};
+
+const editorSource = readFileSync(resolve(__dirname, '../src/app/ui/studio/bando-editor.ts'), 'utf8');
+const lineContextBlock =
+  editorSource.match(/lineContext\s*=\s*computed\([\s\S]*?const lines\s*=([\s\S]*?);/)?.[1] ?? '';
+const EDITOR_LINE_TOOLS = [...lineContextBlock.matchAll(/t\s*===\s*'([^']+)'/g)].map((m) => m[1]!);
+
+test('every line tool listed by the editor has a browser test case', () => {
+  expect(EDITOR_LINE_TOOLS.length).toBeGreaterThan(0);
+  for (const id of EDITOR_LINE_TOOLS) {
+    expect(CASES[id], `missing line-tools test case for "${id}"`).toBeDefined();
+  }
+  expect(Object.keys(CASES).sort()).toEqual([...EDITOR_LINE_TOOLS].sort());
+});
+
+const TOOLS: LineTool[] = EDITOR_LINE_TOOLS.map((id) => CASES[id]).filter((t): t is LineTool => !!t);
 
 const preview = (page: Page, t: LineTool): Locator =>
   plan(page).locator(`[pointer-events="none"][stroke="${t.color}"]:is(line, polyline, polygon)`);
 const made = (page: Page, t: LineTool): Locator => plan(page).locator(`[data-pk^="${t.made}:"]`);
+const undoButton = (page: Page): Locator => editor(page).locator('> .bar').getByTitle('Undo (Ctrl+Z)', { exact: true });
+const groundSelect = (page: Page): Locator =>
+  editor(page)
+    .locator('> .bar label', { hasText: /^\s*ground\b/ })
+    .locator('select');
 
 async function start(page: Page, t: LineTool): Promise<void> {
   await openEditor(page);
@@ -171,6 +193,11 @@ for (const t of TOOLS) {
     await expect(made(page, t)).toHaveCount(1);
     await expect(preview(page, t)).toHaveCount(0);
     expect(await width(made(page, t))).toBeGreaterThan((b.x - a.x) * 0.9);
+    if (t.id === 'water' || t.id === 'tunnel') await expect(groundSelect(page)).toBeVisible();
+    await undoButton(page).click();
+    await expect(made(page, t)).toHaveCount(0);
+    await expect(undoButton(page)).toBeDisabled();
+    if (t.id === 'water' || t.id === 'tunnel') await expect(groundSelect(page)).toHaveCount(0);
   });
 
   test(`${t.name} draws by two clicks with a live preview`, async ({ page }) => {
@@ -195,6 +222,9 @@ for (const t of TOOLS) {
     await page.mouse.move(c.x, c.y, { steps: 4 });
     await expect(preview(page, t)).toHaveCount(0);
     await expect(made(page, t)).toHaveCount(1);
+    await undoButton(page).click();
+    await expect(made(page, t)).toHaveCount(0);
+    await expect(undoButton(page)).toBeDisabled();
   });
 }
 
@@ -300,4 +330,9 @@ for (const t of TOOLS.filter((x) => x.id === 'fence' || x.id === 'road'))
     // both are as long as they were drawn: about half the building, which is 20 m wide
     const half = (await building(page)).width / 2;
     for (const i of [0, 1]) expect(await width(made(page, t).nth(i))).toBeGreaterThan(half * 0.7);
+    await undoButton(page).click();
+    await expect(made(page, t)).toHaveCount(1);
+    await undoButton(page).click();
+    await expect(made(page, t)).toHaveCount(0);
+    await expect(undoButton(page)).toBeDisabled();
   });

@@ -4,10 +4,11 @@
   "parent": "F-043",
   "title": "Line tools draw by click A, live preview, click B, keeping the drag",
   "goal": "Shared two-click handling for Fence, Wall, Road, Water line, Tunnel and Bridge, with a case per tool and the guide reviewed",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "A browser case per line tool draws by two clicks and by drag",
-    "The guide steps that show these tools are reviewed"
+    "The guide steps that show these tools are reviewed",
+    "2026-12-26, verified on main by a reader who did not build it, closed: e2e/line-tools.e2e.ts: Fence, Wall, Road, Water line, Tunnel, Bridge each by drag and by two clicks (CI green in #377 and train #379); line-gesture.spec.ts passes. Guide review in F-043.md; tour.ts names no line tool."
   ],
   "dependsOn": [],
   "resources": [
@@ -40,10 +41,10 @@
   ],
   "effort": {
     "size": "large",
-    "estimate": "6 h agent",
-    "basis": "Shared pointer handling plus six tool cases and a guide review; Large. Estimated 2026-11-26 from the record's scope at the harness 10.21.3 reconcile; no calibration samples exist yet (first hour estimates here). Estimate, not a measurement.",
-    "reviewed": "2026-11-26",
-    "agentHours": 6,
+    "estimate": "0 remaining",
+    "basis": "Shared pointer handling plus six tool cases and a guide review; Large. Estimated 2026-11-26 from the record's scope at the harness 10.21.3 reconcile; no calibration samples exist yet (first hour estimates here). Estimate, not a measurement. Closed 2026-12-26 (verification).",
+    "reviewed": "2026-12-26",
+    "agentHours": 0,
     "ownerHours": 0,
     "baselineAgentHours": 6,
     "estimateAgentHours": 6

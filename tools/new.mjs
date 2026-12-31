@@ -16,8 +16,9 @@ import {
   taskCatalog,
   localDate,
 } from './work-items.mjs';
+import { jobFolder } from './job-folder.mjs';
 import { AUDIT_AREAS } from './check-audits.mjs';
-import { load, neighbours, NEIGHBOURS } from './overlap.mjs';
+import { load, neighbours, NEIGHBOURS, showExisting } from './overlap.mjs';
 
 const PRIORITY = { P1: '🔺 P1', P2: '🔶 P2', P3: '🔹 P3' };
 const HUMAN = ['No', 'Procedure', 'Decision', 'Both'];
@@ -484,13 +485,13 @@ export function accept(root, id, args, date = localDate(Date.now())) {
 }
 
 // F-129-T02: the open steps a new step may repeat, to read now; check:overlap shows them again on the PR.
-function showNeighbours(id) {
+function showNeighbours(id, args) {
+  showExisting(process.cwd(), args);
   // A step file another tool left malformed is skipped by load(); check:work names it.
   const { steps } = load(pathToFileURL(process.cwd() + '/'));
   const made = steps.find((s) => s.id === id);
   const near = made ? neighbours(steps, [made]).get(id).slice(0, NEIGHBOURS) : [];
-  if (!near.length) return;
-  console.log('Nearest open steps to read (a relates note settles one this repeats):');
+  if (near.length) console.log('Nearest open steps to read (a relates note settles one this repeats):');
   for (const { step: s, score } of near) console.log(`  ${s.id}  ${score.toFixed(2)}  ${s.title}`);
 }
 
@@ -665,7 +666,7 @@ export function pr(args) {
 // of AGENTS.md or parallel work; checkBrief names a missing one.
 export const BRIEF_RULES = [
   'Work in your own git worktree created from origin/main after `git fetch`; never edit the primary checkout.',
-  'Install with `npm ci --prefer-offline`; never symlink node_modules.',
+  'Install with `npm ci --prefer-offline`; never symlink node_modules. Run a test suite, a build or a browser run as `node tools/heavy.mjs -- <command>`, one at a time on this machine; locally only the tests your change touches, the whole suite is for CI.',
   // F-147-T01: idle installs in parallel worktrees filled a disk; each lane frees its own.
   "Once your work is committed and pushed, delete your worktree's installs and build output (node_modules, dist, .angular/cache and the like); remove the worktree itself once its branch is merged.",
   'Never touch live services or their install folders.',
@@ -947,7 +948,9 @@ export function audit(root, args, now = Date.now()) {
         reviewed,
         baseline,
         report: `${name}.md`,
-        areas: Object.fromEntries(areas.map((a) => [a, { ...empty }])),
+        areas: Object.fromEntries(
+          areas.map((a) => [a, { ...empty, ...(a === 'documentation' ? { readme: '' } : {}) }]),
+        ),
         findings: [],
       },
       null,
@@ -1032,11 +1035,16 @@ export function release(root, args, date = today(), time = utcTime()) {
     mkdirSync(dirname(file), { recursive: true });
     writeFileSync(file, text);
   }
+  // the lists projects compare themselves with carry the version too (F-173)
+  const lists = join(root, 'tools/harness-files.mjs');
+  if (existsSync(lists)) {
+    const r = spawnSync(process.execPath, [lists], { cwd: root, encoding: 'utf8' });
+    if (r.status !== 0) throw Error(`tools/harness-files.mjs failed: ${r.stderr}`);
+  }
 }
 
-// A night run script (F-119-T10): wait for the start, keep the machine awake until the deadline, stop what an earlier
-// run left, a fresh worktree from origin/main, each stage only when it can end before the deadline, all into one log.
-// Printed: save it outside the session's scratch space and start it in a terminal that outlives the session.
+// A night run script (F-119-T10): wait for the start, stay awake until the deadline, stop what an earlier run left, a
+// fresh worktree from origin/main, each stage only when it can end in time, one log. Save it outside the scratch space.
 const sh = (s) => `'${String(s).replace(/'/g, `'\\''`)}'`;
 const CLOCK = /^(?:[01]\d|2[0-3]):[0-5]\d$/;
 export function checkNight(text) {
@@ -1087,8 +1095,8 @@ export function night(args) {
     '# Cleanup',
     `{ ${one(o, 'cleanup').trim()}; } >> "$LOG" 2>&1`,
     `REPO=${sh(one(o, 'repo'))}`,
-    `WORK="$REPO.worktrees/night-${name}-$(date +%Y%m%d-%H%M)"`,
-    'test ! -e "$WORK" && git -C "$REPO" fetch -q origin && git -C "$REPO" worktree add -q --detach "$WORK" origin/main && cd "$WORK" || {',
+    `WORK="${jobFolder(one(o, 'repo')).replace(/(["$`\\])/g, '\\$1')}/night-${name}-$(date +%Y%m%d-%H%M)"`,
+    'mkdir -p "$(dirname "$WORK")" && test ! -e "$WORK" && git -C "$REPO" fetch -q origin && git -C "$REPO" worktree add -q --detach "$WORK" origin/main && cd "$WORK" || {',
     '  log "stop: no fresh worktree at $WORK"',
     '  exit 1',
     '}',
@@ -1206,7 +1214,7 @@ if (isMain()) {
     if (kind === 'record') {
       const r = record(process.cwd(), target, rest);
       console.log(`Wrote ${r.id} and ${r.step}.`);
-      showNeighbours(r.step);
+      showNeighbours(r.step, rest);
     } else if (kind === 'brief') {
       process.stdout.write(brief([target, ...rest]));
     } else if (kind === 'pr') {
@@ -1238,7 +1246,7 @@ if (isMain()) {
     } else if (kind === 'step') {
       const made = step(process.cwd(), target, rest);
       console.log(`Wrote ${made.id}.`);
-      showNeighbours(made.id);
+      showNeighbours(made.id, rest);
     } else {
       console.log(USAGE);
       process.exitCode = kind ? 1 : 0;
