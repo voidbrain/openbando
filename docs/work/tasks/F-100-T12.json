@@ -8,7 +8,8 @@
   "acceptance": [
     "Every copied file is the one of v18.6.0 (check:freshness)",
     "check:fast runs every light check that CI runs (check:fast-parts), and other-day.yml is in mainWorkflows",
-    "check:fast passes here, the tests and the build in CI"
+    "check:fast passes here, the tests and the build in CI",
+    "2026-12-31, landed (#422). Still to do before it closes: other-day.yml is started once by hand (`gh workflow run other-day.yml`) and its run is read; what fails is a finding for a bug record. Not started today: GitHub's machines are full."
   ],
   "dependsOn": [],
   "resources": [
@@ -46,6 +47,10 @@
     {
       "pr": 422,
       "note": "recorded"
+    },
+    {
+      "pr": 424,
+      "note": "the weekly run is still to be started"
     }
   ]
 }
