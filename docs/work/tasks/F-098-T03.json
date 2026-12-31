@@ -37,5 +37,11 @@
     "basis": "No actual: a lock update inside a longer session, not measured apart.",
     "reviewed": "2026-12-29",
     "agentHours": 0
-  }
+  },
+  "prs": [
+    {
+      "pr": 425,
+      "note": "minimatch updated, step closed"
+    }
+  ]
 }
