@@ -33,9 +33,9 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "0.25 h agent",
-    "basis": "Estimated 2026-12-29. Not a measurement.",
+    "estimate": "0 remaining",
+    "basis": "No actual: a lock update inside a longer session, not measured apart.",
     "reviewed": "2026-12-29",
-    "agentHours": 0.25
+    "agentHours": 0
   }
 }
