@@ -477,47 +477,6 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 ---
 
-### <a id="b-086"></a>[🐞 B-086](#top)
-
-**The README does not name Export 3D nor the moments inside a solid**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0 h | — | — | 🤖 | — | — |
-
-💻 **→** Next: B-086-T01 — Describe Export 3D and the moments inside a solid (Implemented; verification pending).
-
-| | |
-|---|---|
-| **Issue** | Two features on main since 2026-12-22 are missing from the README, and from the area notes: Export 3D (a .glb, an .stl and a JSON for a simulator, F-064) and the Path panel's list of moments where the replay goes through a solid (F-041). The impact map asks for both with a new feature. |
-| **Reproduce** | Search README.md and docs/agents/areas for 'Export 3D', '.glb' or 'inside a solid': nothing. |
-| **Check** | The README says what both do, and the sharing and flights area notes name core/flight/solid-stretches.ts and three/mesh-export.ts, with what a hidden bando's export leaves out. |
-
-**Steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
-|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="b-086-t01"></a>B-086-T01 — Describe Export 3D and the moments inside a solid | — | 0 h | 0 h | Implemented; verification pending | maintenance | PR #392 recorded; PR #412 built |
-| 🟢 Small | **Total** | — | 0 h (0 of 1 steps recorded) | 0 h | 0 of 1 completed | | |
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/B-086.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: B-086-T01: PR #392 recorded; PR #412 built. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-12-28 |
-| Verification | Pending |
-| Reviewed | 2026-12-28 |
-
-</details>
-
----
-
 ## Features and limitations
 
 ### <a id="f-009"></a>[✨ F-009](#top)
@@ -682,7 +641,7 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | PRs |
 |---|---|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-058-t02"></a>F-058-T02 — Built backlog views and the UI baseline | 1.5 h | 0 h | 0 h | Implemented; verification pending | `bricks:F-062-T01` | — | maintenance | PR #320 reconciled to 13.1.1: records as JSON, built views, required checks; UI baseline waits on project-harness:F-139-T04; PR #343 closing sweep 2026-12-21; PR #396 recorded; PR #403 opened by NERV from coding/f-058-t02-15afe4b7 |
+| 🟢 Small | <a id="f-058-t02"></a>F-058-T02 — Built backlog views and the UI baseline | 1.5 h | 0 h | 0 h | Implemented; verification pending | `bricks:F-062-T01` | — | maintenance | PR #320 reconciled to 13.1.1: records as JSON, built views, required checks; UI baseline waits on project-harness:F-139-T04; PR #343 closing sweep 2026-12-21; PR #396 recorded; PR #403 opened by NERV from coding/f-058-t02-15afe4b7; PR #423 read on main |
 | 🟢 Small | **Total** | 8.5 h | 0 h (0 of 4 steps recorded) | 0 h | 3 of 4 completed | | | | |
 
 <details><summary>Done steps (3)</summary>
@@ -702,7 +661,7 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-058-T01: PR #334 closing sweep · F-058-T02: PR #320 reconciled to 13.1.1: records as JSON, built views, required checks; UI baseline waits on project-harness:F-139-T04; PR #343 closing sweep 2026-12-21; PR #396 recorded; PR #403 opened by NERV from coding/f-058-t02-15afe4b7 · F-058-T03: PR #320 featurePlans on, records migrated to JSON and prose, order: queue with backlog-queue adopted · F-058-T04: PR #390 opened by NERV from coding/f-058-t04-4e80ad99; PR #395 recorded; PR #413 read on main. — |
+| PR / evidence | Steps: F-058-T01: PR #334 closing sweep · F-058-T02: PR #320 reconciled to 13.1.1: records as JSON, built views, required checks; UI baseline waits on project-harness:F-139-T04; PR #343 closing sweep 2026-12-21; PR #396 recorded; PR #403 opened by NERV from coding/f-058-t02-15afe4b7; PR #423 read on main · F-058-T03: PR #320 featurePlans on, records migrated to JSON and prose, order: queue with backlog-queue adopted · F-058-T04: PR #390 opened by NERV from coding/f-058-t04-4e80ad99; PR #395 recorded; PR #413 read on main. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-10 |
@@ -1051,7 +1010,7 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟡 Medium | 3.5 h | — | — | 🤖 | — | — |
+| 🔴 Open | 🔹 P3 | 🟡 Medium | 3.25 h | — | — | 🤖 | — | — |
 
 💻 **→** Next: F-100-T05 — The pilot is told when the browser may delete the bandos, and the app asks it not to (Implemented; verification pending).
 
@@ -1066,13 +1025,11 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
 |---|---|---|---|---|---|---|---|
 | 🟢 Small | <a id="f-100-t05"></a>F-100-T05 — The pilot is told when the browser may delete the bandos, and the app asks it not to | — | 0 h | 0.25 h | Implemented; verification pending | maintenance | PR #406 opened by NERV from coding/f-100-t05-d393318a; PR #413 read on main; PR #416 the owner's answers of 2026-12-30; PR #418 an agent's step now |
-| 🟢 Small | <a id="f-100-t09"></a>F-100-T09 — Harness 18.2.0 and 18.3.0: written instructions are counted, the lander can ask first, the switches have their own job | — | 0 h | 0.25 h | Implemented; verification pending | maintenance | PR #419 built |
-| 🟢 Small | <a id="f-100-t10"></a>F-100-T10 — Harness 18.4.0 and 18.5.0: dropped errors, fixed waits and names that do not exist are counted, a repair answers eight lines | — | 0 h | 0 h | Implemented; verification pending | maintenance | PR #420 built; PR #421 correction |
 | 🟡 Medium | <a id="f-100-t11"></a>F-100-T11 — The page check runs: pageCheck and its browser test | — | 0 h | 3 h | Planned | maintenance | — |
 | 🟢 Small | <a id="f-100-t12"></a>F-100-T12 — Harness 18.6.0: every pull request says what it repairs, check:fast is complete, and the tests run once a week on another day | — | 0 h | 0 h | Implemented; verification pending | maintenance | PR #422 recorded |
-| 🟡 Medium | **Total** | — | 0 h (0 of 12 steps recorded) | 3.5 h | 7 of 12 completed | | |
+| 🟡 Medium | **Total** | — | 0 h (0 of 12 steps recorded) | 3.25 h | 9 of 12 completed | | |
 
-<details><summary>Done steps (7)</summary>
+<details><summary>Done steps (9)</summary>
 
 | Effort | Step | Estimate | Actual | Status | PRs |
 |---|---|---|---|---|---|
@@ -1083,6 +1040,8 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 | — | <a id="f-100-t06"></a>F-100-T06 — Harness 16.0.1: dead code, literal colours and private data stop the pull request | — | 0 h | Completed | PR #408 built; PR #413 read on main |
 | — | <a id="f-100-t07"></a>F-100-T07 — Harness 17.0.0: a reading limit that refuses, and no way round the checks | — | 0 h | Completed | PR #409 built; PR #413 read on main |
 | — | <a id="f-100-t08"></a>F-100-T08 — Harness 18.0.1: procedure pages and findings have answers, heavy runs wait their turn | — | 0 h | Completed | PR #410 built; PR #413 read on main |
+| — | <a id="f-100-t09"></a>F-100-T09 — Harness 18.2.0 and 18.3.0: written instructions are counted, the lander can ask first, the switches have their own job | — | 0 h | Completed | PR #419 built; PR #423 read on main |
+| — | <a id="f-100-t10"></a>F-100-T10 — Harness 18.4.0 and 18.5.0: dropped errors, fixed waits and names that do not exist are counted, a repair answers eight lines | — | 0 h | Completed | PR #420 built; PR #421 correction; PR #423 read on main |
 
 </details>
 
@@ -1093,7 +1052,7 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-100-T01: PR #355 recorded; PR #366 derived closing 2026-12-23 · F-100-T02: PR #368 recorded; PR #369 closing sweep 2026-12-23 · F-100-T03: PR #404 built; PR #413 read on main · F-100-T04: PR #404 step planned; PR #405 built; PR #413 read on main · F-100-T05: PR #406 opened by NERV from coding/f-100-t05-d393318a; PR #413 read on main; PR #416 the owner's answers of 2026-12-30; PR #418 an agent's step now · F-100-T06: PR #408 built; PR #413 read on main · F-100-T07: PR #409 built; PR #413 read on main · F-100-T08: PR #410 built; PR #413 read on main · F-100-T09: PR #419 built · F-100-T10: PR #420 built; PR #421 correction · F-100-T12: PR #422 recorded. — |
+| PR / evidence | Steps: F-100-T01: PR #355 recorded; PR #366 derived closing 2026-12-23 · F-100-T02: PR #368 recorded; PR #369 closing sweep 2026-12-23 · F-100-T03: PR #404 built; PR #413 read on main · F-100-T04: PR #404 step planned; PR #405 built; PR #413 read on main · F-100-T05: PR #406 opened by NERV from coding/f-100-t05-d393318a; PR #413 read on main; PR #416 the owner's answers of 2026-12-30; PR #418 an agent's step now · F-100-T06: PR #408 built; PR #413 read on main · F-100-T07: PR #409 built; PR #413 read on main · F-100-T08: PR #410 built; PR #413 read on main · F-100-T09: PR #419 built; PR #423 read on main · F-100-T10: PR #420 built; PR #421 correction; PR #423 read on main · F-100-T12: PR #422 recorded. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-22 |
