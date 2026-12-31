@@ -4,11 +4,15 @@
   "parent": "B-086",
   "title": "Describe Export 3D and the moments inside a solid",
   "goal": "Describe Export 3D and the moments inside a solid",
-  "status": "implemented",
+  "status": "closed",
   "acceptance": [
     "The README says what both do, and the sharing and flights area notes name core/flight/solid-stretches.ts and three/mesh-export.ts, with what a hidden bando's export leaves out.",
     "2026-12-30: README and the sharing and flights area notes describe both, each claim checked against the code by a second reader. Written by Antigravity (Gemini 4 Neon), reviewed by Claude. Nothing is left to check.",
-    "No test: it changes only documents; the code they describe has its own specs."
+    "No test: it changes only documents; the code they describe has its own specs.",
+    "2026-12-31, read on main by a reader who did not build it, closed: #412 is merged. Read beside the code: README.md, \"Export 3D\" (.glb, .stl, .mesh.json, coordinates and bearing only when the place is not hidden) and the moments listed under the drawing; docs/agents/areas/sharing.md names three/mesh-export.ts and what a hidden bando leaves out, docs/agents/areas/flights.md names core/flight/solid-stretches.ts.",
+    "Proof seen: 2026-12-31, README.md and both area notes read on main beside mesh-export.ts and solid-stretches.ts: they say what the code does",
+    "Looked for elsewhere: the pages of all 13 projects were read for this on 2026-12-30 (project-harness F-173-T49); 50 were found that told an older state",
+    "Kept away by: the rule in docs/backlog/documentation.md that a changed tool, route or script brings its page; the reviewer of the pull request judges"
   ],
   "dependsOn": [],
   "resources": [
@@ -28,9 +32,9 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "0.5 h agent",
-    "basis": "Estimated 2026-12-28 at agent speed. Not a measurement.",
-    "reviewed": "2026-12-28",
+    "estimate": "0 remaining",
+    "basis": "Estimated 2026-12-28 at agent speed. Not a measurement. No actual: closed by a reader who did not build it and had no start time. Closed 2026-12-31.",
+    "reviewed": "2026-12-31",
     "agentHours": 0
   },
   "category": "docs",
@@ -42,6 +46,10 @@
     {
       "pr": 412,
       "note": "built"
+    },
+    {
+      "pr": 423,
+      "note": "read on main"
     }
   ],
   "areas": [

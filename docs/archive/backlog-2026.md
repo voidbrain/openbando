@@ -11,7 +11,7 @@ Closed records in this archive, grouped by closing date (Monday–Sunday). Links
 
 | Closing week | Features closed | Bugs closed |
 |---|---:|---:|
-| [2026-12-28 – 2027-01-03](#archive-week-2026-12-28) | 5 | 11 |
+| [2026-12-28 – 2027-01-03](#archive-week-2026-12-28) | 5 | 12 |
 | [2026-12-21 – 2026-12-27](#archive-week-2026-12-21) | 6 | 8 |
 | [2026-12-14 – 2026-12-20](#archive-week-2026-12-14) | 5 | 1 |
 | [2026-11-23 – 2026-11-29](#archive-week-2026-11-23) | 6 | 5 |
@@ -3227,6 +3227,44 @@ Earlier: Add a deferred-scan service/browser test to confirm or refute stale pai
 | Opened | 2026-12-14 |
 | Verification | Pending |
 | Reviewed | 2026-12-14 |
+
+</details>
+
+---
+
+## Closed 2026-12-31
+
+### B-086
+
+**The README does not name Export 3D nor the moments inside a solid**
+
+| Signal | Priority | Status | Effort |
+|:---:|---|---|---|
+| 🔵 | ◻️ P3 | Closed | 🟢 Small |
+
+💻 **→ Human action required: No**<br />Closed 2026-12-31: B-086-T01 is on main (#412): the README and the two area notes say what both do. No test: it changes only documents, read beside the code on 2026-12-31.
+
+| | |
+|---|---|
+| **Issue** | Two features on main since 2026-12-22 are missing from the README, and from the area notes: Export 3D (a .glb, an .stl and a JSON for a simulator, F-064) and the Path panel's list of moments where the replay goes through a solid (F-041). The impact map asks for both with a new feature. |
+| **Reproduce** | Search README.md and docs/agents/areas for 'Export 3D', '.glb' or 'inside a solid': nothing. |
+| **Check** | The README says what both do, and the sharing and flights area notes name core/flight/solid-stretches.ts and three/mesh-export.ts, with what a hidden bando's export leaves out. |
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+**Next action / closure evidence:** Closed 2026-12-31: B-086-T01 is on main (#412): the README and the two area notes say what both do. No test: it changes only documents, read beside the code on 2026-12-31. 2026-12-28: opened; first step B-086-T01.
+
+**Estimates:** No remaining effort.
+
+| Field | Value |
+|---|---|
+| PR / evidence | — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-28 |
+| Verification | Pending |
+| Reviewed | 2026-12-28 |
 
 </details>
 
