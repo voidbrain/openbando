@@ -14,13 +14,15 @@
     "2026-12-21: project-harness:F-140-T01 (first released in Harness v13.0.0) and project-harness:F-139-T04 (v14.1.0) met (externalMet): both closed and in v14.2.2, which openbando runs (2026-12-21 Coordinator gap review, checked in the closing sweep). Built views are adopted (docs/BACKLOG.md git-ignored, backlog-views.yml). What still waits: docs/ui-baseline.json needs Bricks' role map, 🧱 Bricks:F-062-T01 (ui-roles.json, planned on Bricks' main), now in dependsOn",
     "2026-12-28, the UI baseline part is built with F-065-T02: docs/ui-baseline.json, 28 parts, held by check:conventions in CI. Still open: the 241 buttons and 129 inputs named above are not in it, because Bricks' role map (0.41.0) lists no button and no input, and the tool counts only what the map lists; tools/bricks-counts.mjs counts them, but nothing holds them. The move of the parts themselves is F-060",
     "2026-12-29, implemented: docs/controls-baseline.json holds the hand-built buttons (243) and inputs (129), beside docs/ui-baseline.json, which Harness' tool rewrites from Bricks' role map alone; check:conventions runs tools/bricks-counts.mjs --check in CI and fails on a higher count, and on a lower one until the file is lowered in the same PR. The baseline is today's 243 buttons, not the 241 of 2026-12-10: features merged before anything held the count added buttons (one is Export 3D, F-064-T01), and lowering it means moving buttons to Bricks. That move is F-060-T03 to T05, which lower the file as they go",
-    "2026-12-31, read on main by a reader who did not build it, stays implemented. Missing: the move of the hand-built buttons, inputs and tabs to Bricks, which F-060-T03 to F-060-T05 (planned) bring and which lowers the two baselines. The rest holds on main: the views are built and published, docs/BACKLOG.md is ignored, and tools/bricks-counts.mjs --check passes here at 243 buttons and 129 inputs (the owner's line of 2026-12-10 says 241 buttons)."
+    "2026-12-31, read on main by a reader who did not build it, stays implemented. Missing: the move of the hand-built buttons, inputs and tabs to Bricks, which F-060-T03 to F-060-T05 (planned) bring and which lowers the two baselines. The rest holds on main: the views are built and published, docs/BACKLOG.md is ignored, and tools/bricks-counts.mjs --check passes here at 243 buttons and 129 inputs (the owner's line of 2026-12-10 says 241 buttons).",
+    "2026-12-31, the move of the buttons, inputs and tabs is F-060-T03 to F-060-T05; the last one stands in dependsOn now."
   ],
   "dependsOn": [
     "F-058-T01",
     "project-harness:F-139-T04",
     "project-harness:F-140-T01",
-    "bricks:F-062-T01"
+    "bricks:F-062-T01",
+    "F-060-T05"
   ],
   "resources": [
     ".harness.json",
@@ -83,6 +85,10 @@
     {
       "pr": 423,
       "note": "read on main"
+    },
+    {
+      "pr": 424,
+      "note": "names what it waits for"
     }
   ],
   "areas": [
