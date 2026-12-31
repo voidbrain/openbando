@@ -10,7 +10,7 @@
     "tablist",
     "toolbar"
   ],
-  "total": 973,
+  "total": 972,
   "files": {
     "src/app/ui/float-box.ts": {
       "button": 2,
@@ -161,7 +161,7 @@
     },
     "src/app/ui/studio/bando-editor.scss": {
       "copy": 6,
-      "look": 56
+      "look": 55
     },
     "src/app/ui/studio/blocks-box.ts": {
       "[role=tab]": 1,
