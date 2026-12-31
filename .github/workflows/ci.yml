@@ -314,6 +314,15 @@ jobs:
           path: playwright-report/
           retention-days: 7
 
+      # Every page in every view (tools/page-check.mjs), for the reviewer who compares it with the approved picture.
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: page-pictures-${{ matrix.shard }}
+          path: page-pictures/
+          if-no-files-found: ignore
+          retention-days: 7
+
   coverage:
     # Unit, Browser and Combined tables from the unit run and every e2e shard (F-039). Enforced since 2026-11-26: a folder
     # that drops more than coverage.drop points fails here, no longer in check, which ends before the shards do.
