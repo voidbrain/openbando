@@ -1069,7 +1069,8 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 | 🟢 Small | <a id="f-100-t09"></a>F-100-T09 — Harness 18.2.0 and 18.3.0: written instructions are counted, the lander can ask first, the switches have their own job | — | 0 h | 0.25 h | Implemented; verification pending | maintenance | PR #419 built |
 | 🟢 Small | <a id="f-100-t10"></a>F-100-T10 — Harness 18.4.0 and 18.5.0: dropped errors, fixed waits and names that do not exist are counted, a repair answers eight lines | — | 0 h | 0 h | Implemented; verification pending | maintenance | PR #420 built; PR #421 correction |
 | 🟡 Medium | <a id="f-100-t11"></a>F-100-T11 — The page check runs: pageCheck and its browser test | — | 0 h | 3 h | Planned | maintenance | — |
-| 🟡 Medium | **Total** | — | 0 h (0 of 11 steps recorded) | 3.5 h | 7 of 11 completed | | |
+| 🟢 Small | <a id="f-100-t12"></a>F-100-T12 — Harness 18.6.0: every pull request says what it repairs, check:fast is complete, and the tests run once a week on another day | — | 0 h | 0 h | Implemented; verification pending | maintenance | PR #422 recorded |
+| 🟡 Medium | **Total** | — | 0 h (0 of 12 steps recorded) | 3.5 h | 7 of 12 completed | | |
 
 <details><summary>Done steps (7)</summary>
 
@@ -1088,16 +1089,16 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 <details>
 <summary>Next action, estimates and evidence</summary>
 
-[Full notes & evidence](work/records/F-100.md)
+[Full notes & evidence](work/records/F-100.md) · [Notes](work/notes/F-100/)
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-100-T01: PR #355 recorded; PR #366 derived closing 2026-12-23 · F-100-T02: PR #368 recorded; PR #369 closing sweep 2026-12-23 · F-100-T03: PR #404 built; PR #413 read on main · F-100-T04: PR #404 step planned; PR #405 built; PR #413 read on main · F-100-T05: PR #406 opened by NERV from coding/f-100-t05-d393318a; PR #413 read on main; PR #416 the owner's answers of 2026-12-30; PR #418 an agent's step now · F-100-T06: PR #408 built; PR #413 read on main · F-100-T07: PR #409 built; PR #413 read on main · F-100-T08: PR #410 built; PR #413 read on main · F-100-T09: PR #419 built · F-100-T10: PR #420 built; PR #421 correction. — |
+| PR / evidence | Steps: F-100-T01: PR #355 recorded; PR #366 derived closing 2026-12-23 · F-100-T02: PR #368 recorded; PR #369 closing sweep 2026-12-23 · F-100-T03: PR #404 built; PR #413 read on main · F-100-T04: PR #404 step planned; PR #405 built; PR #413 read on main · F-100-T05: PR #406 opened by NERV from coding/f-100-t05-d393318a; PR #413 read on main; PR #416 the owner's answers of 2026-12-30; PR #418 an agent's step now · F-100-T06: PR #408 built; PR #413 read on main · F-100-T07: PR #409 built; PR #413 read on main · F-100-T08: PR #410 built; PR #413 read on main · F-100-T09: PR #419 built · F-100-T10: PR #420 built; PR #421 correction · F-100-T12: PR #422 recorded. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-22 |
 | Verification | Pending |
-| Reviewed | 2026-12-30 |
+| Reviewed | 2026-12-31 |
 
 </details>
 

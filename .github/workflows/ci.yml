@@ -191,6 +191,9 @@ jobs:
       - name: Threat map rows cite a test or an open gap record (F-056)
         run: npm run test:threat-map && npm run check:threat-map
 
+      - name: check:fast runs every light check of this workflow (F-173)
+        run: npm run check:fast-parts
+
       - name: Archive blocks and closure index (F-135, B-160)
         run: npm run check:archive-recap
 

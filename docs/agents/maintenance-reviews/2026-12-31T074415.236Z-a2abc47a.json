@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "reviewed": "2026-12-31T07:44:15.236Z",
+  "inputs": {
+    "AGENTS.md": "82f149bd606aab39e2895e342f916f895fe852cb85571b7b4fc65296379d1278",
+    "design-system/README.md": "23d9b2d2e59ac6716ad200c87d182f0613be6d4888f26a10f7f459478c11955c",
+    "docs/backlog/closure.md": "62047926fa5c05ef2b302eae9c4004355f7c126dc1e8d0582a475dbaf9a3c433",
+    "tools/check-freshness.mjs": "a074165a9ec47c5ceeca7eb849e9eeecfec9033797b14a16addcb98836547f38"
+  },
+  "measurements": {
+    "samples": 8,
+    "latestAt": "2026-12-31T07:44:13.765Z",
+    "operations": {
+      "adoption": {
+        "samples": 0,
+        "durationMs": {
+          "observed": 0,
+          "missing": 0,
+          "median": null
+        },
+        "conflicts": {
+          "observed": 0,
+          "missing": 0,
+          "median": null
+        },
+        "unnecessaryPrompts": {
+          "observed": 0,
+          "missing": 0,
+          "median": null
+        },
+        "repeatedContextLoads": {
+          "observed": 0,
+          "missing": 0,
+          "median": null
+        }
+      },
+      "reconciliation": {
+        "samples": 8,
+        "durationMs": {
+          "observed": 8,
+          "missing": 0,
+          "median": 195641.5
+        },
+        "conflicts": {
+          "observed": 5,
+          "missing": 3,
+          "median": 2
+        },
+        "unnecessaryPrompts": {
+          "observed": 3,
+          "missing": 5,
+          "median": 0
+        },
+        "repeatedContextLoads": {
+          "observed": 2,
+          "missing": 6,
+          "median": 0
+        }
+      }
+    }
+  },
+  "outcomes": [
+    {
+      "kind": "tool",
+      "disposition": "implemented",
+      "target": "tools/check-fast.mjs",
+      "evidence": "Harness 18.6.0 (project-harness F-173): check:fast runs every light check that CI runs, and check:fast-parts refuses it when one is missing"
+    },
+    {
+      "kind": "rule",
+      "disposition": "implemented",
+      "target": "docs/backlog/closure.md",
+      "evidence": "A bug record closes with its proof, not with its merge; the paragraph is the template's, and check:rules reads the three lines"
+    }
+  ]
+}

@@ -24,7 +24,8 @@
   cursor: pointer;
   color: var(--dim);
 }
-.seg button.on {
+.seg button.on,
+.hits button.on {
   background: var(--accent);
   color: var(--accent-ink);
   font-weight: 700;
@@ -391,11 +392,6 @@ input.mini {
   border: 0;
   color: inherit;
   cursor: pointer;
-}
-.hits button.on {
-  background: var(--accent);
-  color: var(--accent-ink);
-  font-weight: 700;
 }
 .hits button:hover {
   background: var(--control-hover);
