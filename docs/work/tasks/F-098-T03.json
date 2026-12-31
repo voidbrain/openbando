@@ -19,10 +19,11 @@
   "id": "F-098-T03",
   "title": "Update domutils in the lock",
   "goal": "No open alert names domutils",
-  "status": "planned",
+  "status": "closed",
   "acceptance": [
     "No open alert names domutils.",
-    "Finding audit-2026-12-28-5 of docs/audits/2026-12-28-full.md."
+    "Finding audit-2026-12-28-5 of docs/audits/2026-12-28-full.md.",
+    "2026-12-31, domutils is 4.1.2 on main and no open alert names it (alert list read today). minimatch, the one alert left (25), goes to 11.0.31 in the lock with what it needs; npm audit on the new lock names nothing. No test: only the list of known advisories shows it. Closed"
   ],
   "resources": [
     ".harness.json",
@@ -33,9 +34,15 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "0.25 h agent",
-    "basis": "Estimated 2026-12-29. Not a measurement.",
+    "estimate": "0 remaining",
+    "basis": "No actual: a lock update inside a longer session, not measured apart.",
     "reviewed": "2026-12-29",
-    "agentHours": 0.25
-  }
+    "agentHours": 0
+  },
+  "prs": [
+    {
+      "pr": 425,
+      "note": "minimatch updated, step closed"
+    }
+  ]
 }
