@@ -11,7 +11,8 @@
     "A press-drag-release draws one piece and starts no chain. Road, Water line, Tunnel and Bridge are unchanged",
     "A click on the last end again (under the shortest length of a piece) adds no piece and keeps the chain; each piece is one undo",
     "Tests committed failing first: src/app/ui/studio/editor/line-gesture.spec.ts and e2e/line-tools.e2e.ts, by clicks and by drag, in the plan and in 3D",
-    "The tips of the two tools say how to stop, in English and Italian; the Editor area note says which tools go on"
+    "The tips of the two tools say how to stop, in English and Italian; the Editor area note says which tools go on",
+    "2027-01-01, seen in a real browser (Chromium on a Mac): in 3D the view moved and zoomed to each finished piece, so the same two clicks drew the next fence some 6 m away. Repaired in src/app/three/site-view.ts, test first (\"the 3D view keeps still between the pieces\"). The test for a second click on a drawn wall now expects the chain to wait. Left: CI"
   ],
   "dependsOn": [],
   "resources": [
