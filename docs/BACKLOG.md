@@ -668,7 +668,7 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 | Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
 |---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟣 Very large | 11.25 h agent + 0.5 h owner | [F-059-T01](#f-059-t01) | [F-058-T02](#f-058-t02) | 🤖 | ⏳ 🧑‍🔧 | — |
+| 🔴 Open | 🔹 P3 | 🟣 Very large | 10.5 h agent + 0.5 h owner | [F-059-T01](#f-059-t01) | [F-058-T02](#f-058-t02) | 🤖 | ⏳ 🧑‍🔧 | — |
 
 💻 **→** Next: F-060-T02 — OpenBando's look on Bricks tokens (Planned).
 
@@ -683,12 +683,12 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 | Effort | Step | Estimate | Actual | Remaining | Status | Depends on | Unlocks | Areas | Who | PRs |
 |---|---|---|---|---|---|---|---|---|:---:|---|
 | 🟡 Medium | <a id="f-060-t02"></a>F-060-T02 — OpenBando's look on Bricks tokens | — | 0 h | 3 h | Planned | — | [F-060-T03](#f-060-t03) | maintenance | 🤖 | — |
-| 🟢 Small | <a id="f-060-t08"></a>F-060-T08 — Bricks goes from 0.41 to 0.42.0 | — | 0 h | 0.75 h | Planned | — | — | maintenance | 🤖 | PR #426 recorded |
+| 🟢 Small | <a id="f-060-t08"></a>F-060-T08 — Bricks goes from 0.41 to 0.42.0 | — | 0 h | 0 h | Implemented; verification pending | — | — | maintenance | 🤖 | PR #426 recorded; PR #427 opened by NERV from coding/f-060-t08-bf5186a5 |
 | 🟡 Medium | <a id="f-060-t03"></a>F-060-T03 — Buttons and icon buttons move to Bricks | — | 0 h | 3 h | Planned | [F-060-T02](#f-060-t02), [F-059-T01](#f-059-t01) | [F-060-T04](#f-060-t04) | maintenance | ⏳ 🤖 | — |
 | 🟡 Medium | <a id="f-060-t04"></a>F-060-T04 — Inputs, selects, toggles and checkboxes move to Bricks | — | 0 h | 3 h | Planned | [F-060-T03](#f-060-t03) | [F-060-T05](#f-060-t05) | maintenance | ⏳ 🤖 | — |
 | 🟡 Medium | <a id="f-060-t05"></a>F-060-T05 — Tabs and toasts move to Bricks | — | 0 h | 1.5 h | Planned | [F-060-T04](#f-060-t04) | [F-058-T02](#f-058-t02), [F-060-T06](#f-060-t06) | maintenance | ⏳ 🤖 | — |
 | 🟢 Small | <a id="f-060-t06"></a>F-060-T06 — Owner: the app looks and works as before | — | 0 h | 0 h agent + 0.5 h owner | Planned | [F-060-T05](#f-060-t05) | — | maintenance | ⏳ 🧑‍🔧 | — |
-| 🟣 Very large | **Total** | — | 0 h (0 of 8 steps recorded) | 11.25 h agent + 0.5 h owner | 2 of 8 completed | | | | | |
+| 🟣 Very large | **Total** | — | 0 h (0 of 8 steps recorded) | 10.5 h agent + 0.5 h owner | 2 of 8 completed | | | | | |
 
 <details><summary>Done steps (2)</summary>
 
@@ -702,11 +702,11 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 <details>
 <summary>Next action, estimates and evidence</summary>
 
-[Full notes & evidence](work/records/F-060.md)
+[Full notes & evidence](work/records/F-060.md) · [Notes](work/notes/F-060/)
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-060-T01: PR #362 opened by NERV · F-060-T07: PR #394 recorded; PR #413 read on main · F-060-T08: PR #426 recorded. — |
+| PR / evidence | Steps: F-060-T01: PR #362 opened by NERV · F-060-T07: PR #394 recorded; PR #413 read on main · F-060-T08: PR #426 recorded; PR #427 opened by NERV from coding/f-060-t08-bf5186a5. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-13 |
