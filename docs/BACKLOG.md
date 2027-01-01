@@ -839,7 +839,7 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 | Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
 |---|---|---|---|---|---|---|---|
 | 🟢 Small | <a id="f-098-t02"></a>F-098-T02 — Bring the always-loaded rules and the procedure files under their rule-load budgets | — | 0 h | 1 h | Planned | maintenance | PR #343 recorded (audit 2026-12-21) |
-| 🟢 Small | <a id="f-098-t04"></a>F-098-T04 — Close the finished records | — | 0 h | 0.25 h | Planned | maintenance | PR #417 read against newer work |
+| 🟢 Small | <a id="f-098-t04"></a>F-098-T04 — Close the finished records | — | 0 h | 0.25 h | Planned | maintenance | PR #417 read against newer work; PR #430 opened by NERV from coding/f-098-t04-eb7b2f51 |
 | 🟡 Medium | **Total** | 1.5 h (1 of 5 steps) | 0 h (0 of 5 steps recorded) | 1.25 h | 3 of 5 completed | | |
 
 <details><summary>Done steps (3)</summary>
@@ -859,7 +859,7 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-098-T01: PR #343 recorded (audit 2026-12-21); PR #347 recorded; PR #369 closing sweep 2026-12-23 · F-098-T02: PR #343 recorded (audit 2026-12-21) · F-098-T03: PR #425 minimatch updated, step closed · F-098-T04: PR #417 read against newer work · F-098-T05: PR #411 built; PR #413 read on main. — |
+| PR / evidence | Steps: F-098-T01: PR #343 recorded (audit 2026-12-21); PR #347 recorded; PR #369 closing sweep 2026-12-23 · F-098-T02: PR #343 recorded (audit 2026-12-21) · F-098-T03: PR #425 minimatch updated, step closed · F-098-T04: PR #417 read against newer work; PR #430 opened by NERV from coding/f-098-t04-eb7b2f51 · F-098-T05: PR #411 built; PR #413 read on main. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-12-21 |
@@ -1048,7 +1048,7 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 | Field | Value |
 |---|---|
-| PR / evidence | Steps: F-041-T01: PR #361 detector and list; PR #369 closing sweep 2026-12-23. — |
+| PR / evidence | Steps: F-041-T01: PR #361 detector and list; PR #369 closing sweep 2026-12-23 · F-041-T02: evidence: 2 entries, newest 2026-10-30 Prototypes (tools/prototypes/, not part of the app or CI) on the demo flight against the owner's three moments, as site shifts (x east, z south): 0:27.6 = (-14, +2.6), low; 1:13.1 = +7.7 across the greenhouse (z); 1:35.9 = -4.9 across the store (x). Geometric (align-collisions.ts, the simulator's collider): the path passes through solids in six stretches, only one an owner's moment (1:35.9; the greenhouse is an open frame); the cheapest clearing shift there is 0.9 m out and 3.5 m down against ~5 m out observed, and 4 m up costs almost the same: a detector of impossible stretches, not a measure. Visual (visual-probe.e2e.ts): the model rendered from the replay's FPV camera on a grid of shifts (+-16 m, four heights), edges compared with the video frame. Unshifted scores -0.05 / 0.07 / 0.14, best 0.24 / 0.31 / 0.26: at 0:27.6 x -10, z +10, 3 m lower; at 1:13.1 z +4 (half of +7.7) plus 12 m along the tunnel; at 1:35.9 x -8 (-4.9 observed). Right direction every time, 3-4 m off on the axis it sees, blind along the view and along repeated structure (the 4.6 m ribs). Cost: about 1.7 min per moment (1156 renders, headless). Pathfinding: the fusion is map matching, a Viterbi search over candidate shifts per fix (costs for distance from the GPS, height dearer; for being inside a solid, high but finite; for a poor video match; the shift changes only slowly). Confidence: both signals agree = go (automatic pins, undoable); one sure, the other neutral = propose (dashed path); they disagree = ask. A vision-language model on frame pairs was considered: hints rather than metres, seconds per call, and it would send frames of a private place to a service; only ever an opt-in experiment.. — |
 | Components | — |
 | Decisions | — |
 | Opened | 2026-10-30 |
