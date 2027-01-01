@@ -370,8 +370,8 @@
       "check": "check:tokens",
       "proof": "tools/rules-proof.test.mjs"
     },
-    "d63a86f2": {
-      "rule": "Rule (the owner, 2026-10-31): every drag previews its result live, in 2D and 3D:",
+    "b6f7d7d7": {
+      "rule": "Rule (the owner, 2026-10-31): every drag previews its result live, in 2D and 3D: the element moves, resizes or",
       "by": "check",
       "check": "e2e/line-tools.e2e.ts",
       "proof": "e2e/line-tools.e2e.ts"
