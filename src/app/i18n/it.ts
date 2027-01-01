@@ -744,8 +744,8 @@ export const IT: Readonly<Record<string, string>> = {
   'Fence options': 'Opzioni di Recinzione',
   'Click both ends, or drag, to draw a free-standing wall or fence':
     'Clicca le due estremità, o trascina, per disegnare un muro o una recinzione',
-  'Click both ends, or drag, to draw a free-standing wall or fence. Select it to edit height or drag its ends.':
-    'Clicca le due estremità, o trascina, per disegnare un muro o una recinzione. Selezionalo per cambiare l’altezza o trascinarne le estremità.',
+  'Click the corners, or drag, to draw free-standing walls or fences. Esc or right-click stops. Select one to edit height or drag its ends.':
+    'Clicca gli angoli, o trascina, per disegnare muri o recinzioni. Esc o clic destro per fermarti. Selezionane uno per cambiare l’altezza o trascinarne le estremità.',
   'Material': 'Materiale',
   'Material: {0}': 'Materiale: {0}',
   'Masonry wall': 'Muro in muratura',
@@ -969,8 +969,8 @@ export const IT: Readonly<Record<string, string>> = {
     'Disegna il contorno a mano (uno stagno, una vasca), o lungo una linea centrale (un canale, un fosso)',
   'Width of the canal, metres': 'Larghezza del canale, metri',
   'Drag along the course of the canal.': 'Trascina lungo il percorso del canale.',
-  'Click both ends inside the building, or drag, to draw an interior wall.':
-    'Clicca le due estremità dentro l’edificio, o trascina, per disegnare un muro interno.',
+  'Click the corners inside the building, or drag, to draw interior walls. Esc or right-click stops.':
+    'Clicca gli angoli dentro l’edificio, o trascina, per disegnare muri interni. Esc o clic destro per fermarti.',
   'Click both ends of the bridge, or drag from one to the other. Select it to change height, width, style.':
     'Clicca le due estremità del ponte, o trascina dall’una all’altra. Selezionalo per cambiarne altezza, larghezza e stile.',
   'Click both ends of a canal or ditch, or drag along its course: the water follows the line at the width above. Select it (click its edge) to change it.':

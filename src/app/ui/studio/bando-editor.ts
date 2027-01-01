@@ -1285,7 +1285,7 @@ export class BandoEditor {
         ? `Click a touching building to merge it into “${this.b()!.name}”.`
         : 'Click the building to keep, then the one to merge into it.';
     if (t === 'fence')
-      return 'Click both ends, or drag, to draw a free-standing wall or fence. Select it to edit height or drag its ends.';
+      return 'Click the corners, or drag, to draw free-standing walls or fences. Esc or right-click stops. Select one to edit height or drag its ends.';
     if (t === 'void') return 'Drag a hole in the selected floor (on the ground floor tick “water” for a basin).';
     if (t === 'column') return 'Click inside the building to place a column on this floor; drag to move.';
     if (t === 'cut' || t === 'wing')
@@ -1345,7 +1345,7 @@ export class BandoEditor {
       return this.b() ? `Click a wall of “${this.b()!.name}” to add a ${t}.` : 'Select a building first.';
     if (t === 'wall')
       return this.b()
-        ? 'Click both ends inside the building, or drag, to draw an interior wall.'
+        ? 'Click the corners inside the building, or drag, to draw interior walls. Esc or right-click stops.'
         : 'Select a building first.';
     if (t === 'measure')
       return 'Click points: each one continues the chain (B of one is A of the next); click the same point twice, Esc or right-click to stop. Click a line to select it, drag to move it, Delete removes it.';
@@ -3426,7 +3426,7 @@ export class BandoEditor {
   protected up(e: PointerEvent): void {
     const d = this.drag();
     if (this.line.hold(d, e)) return;
-    this.drag.set(null);
+    this.line.chain(d); // ends the drag; a fence or wall drawn by clicks goes on from its last end
     this.magnetHit.set(false);
     this.dragPlacement.set(null);
     (e.currentTarget as Element | null)?.releasePointerCapture?.(e.pointerId);

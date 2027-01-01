@@ -159,6 +159,9 @@ test('every line tool listed by the editor has a browser test case', () => {
 
 const TOOLS: LineTool[] = EDITOR_LINE_TOOLS.map((id) => CASES[id]).filter((t): t is LineTool => !!t);
 
+/** The tools whose clicks go on from the last end until Esc or a right-click. */
+const CHAINS = ['fence', 'wall'];
+
 const preview = (page: Page, t: LineTool): Locator =>
   plan(page).locator(`[pointer-events="none"][stroke="${t.color}"]:is(line, polyline, polygon)`);
 const made = (page: Page, t: LineTool): Locator => plan(page).locator(`[data-pk^="${t.made}:"]`);
@@ -215,8 +218,19 @@ for (const t of TOOLS) {
     await expect(made(page, t)).toHaveCount(0);
     await page.mouse.click(b.x, b.y);
     await expect(made(page, t)).toHaveCount(1);
-    await expect(preview(page, t)).toHaveCount(0);
     expect(await width(made(page, t))).toBeGreaterThan((b.x - a.x) * 0.9);
+    if (CHAINS.includes(t.id)) {
+      // a fence or wall goes on from B: the next piece waits there until Esc
+      await expect(preview(page, t)).toHaveCount(1);
+      await page.keyboard.press('Escape');
+      await expect(preview(page, t)).toHaveCount(0);
+      await expect(made(page, t)).toHaveCount(1);
+      await undoButton(page).click();
+      await expect(made(page, t)).toHaveCount(0);
+      await expect(undoButton(page)).toBeDisabled();
+      return;
+    }
+    await expect(preview(page, t)).toHaveCount(0);
     // the line is finished: the pointer draws nothing more, and the next click starts a new one
     const [c] = await t.line(page, 1);
     await page.mouse.move(c.x, c.y, { steps: 4 });
@@ -274,12 +288,50 @@ test('the second click may land on something already drawn', async ({ page }) =>
   await page.mouse.click(a.x, a.y);
   await page.mouse.click(b.x, b.y);
   await expect(made(page, wall)).toHaveCount(1);
+  await page.mouse.click(b.x, b.y, { button: 'right' }); // ends the chain: the next click is a new A
+  await expect(preview(page, wall)).toHaveCount(0);
   const [c] = await floorLine(page, 1);
   await page.mouse.click(c.x + (b.x - a.x) / 2, c.y);
   await page.mouse.click((a.x + b.x) / 2, a.y); // on the first wall
   await expect(made(page, wall)).toHaveCount(2);
   await expect(preview(page, wall)).toHaveCount(0);
 });
+
+for (const id of CHAINS)
+  test(`${id} clicks go round corners: each piece starts where the last ended, until a right-click`, async ({
+    page,
+  }) => {
+    test.setTimeout(180_000);
+    const t = TOOLS.find((x) => x.id === id)!;
+    await start(page, t);
+    const [a, b] = await t.line(page, 0);
+    const [, d] = await t.line(page, 1);
+    await page.mouse.click(a.x, a.y);
+    await page.mouse.click(b.x, b.y);
+    await page.mouse.click(d.x, d.y); // the second piece runs from B, not from where this click's A would be
+    await expect(made(page, t)).toHaveCount(2);
+    await expect(preview(page, t)).toHaveCount(1);
+    // a click on the last end again adds no piece and keeps the chain
+    await page.mouse.click(d.x, d.y);
+    await expect(made(page, t)).toHaveCount(2);
+    await expect(preview(page, t)).toHaveCount(1);
+    // the first piece ends where the second starts: together they span A to D
+    const first = await made(page, t)
+      .nth(0)
+      .evaluate((el) => el.getBoundingClientRect().toJSON());
+    const second = await made(page, t)
+      .nth(1)
+      .evaluate((el) => el.getBoundingClientRect().toJSON());
+    expect(Math.abs(first.x + first.width - (second.x + second.width))).toBeLessThan(3);
+    await page.mouse.click(d.x, d.y, { button: 'right' });
+    await expect(preview(page, t)).toHaveCount(0);
+    await expect(toolButton(page, id)).toHaveAttribute('aria-pressed', 'true');
+    await expect(made(page, t)).toHaveCount(2); // the pieces drawn stay
+    await undoButton(page).click();
+    await expect(made(page, t)).toHaveCount(1);
+    await undoButton(page).click();
+    await expect(made(page, t)).toHaveCount(0);
+  });
 
 test('an outline drawn by hand still needs a drag', async ({ page }) => {
   test.setTimeout(180_000);
@@ -320,19 +372,27 @@ for (const t of TOOLS.filter((x) => x.id === 'fence' || x.id === 'road'))
     await page.mouse.click(a.x, a.y);
     await page.mouse.move(b.x, b.y, { steps: 4 });
     await page.mouse.click(b.x, b.y);
+    if (CHAINS.includes(t.id)) {
+      // a fence goes on from B: a third click draws the piece B to D, and a right-click ends the chain
+      await page.mouse.move(d.x, d.y, { steps: 4 });
+      await page.mouse.click(d.x, d.y);
+      await page.mouse.click(d.x, d.y, { button: 'right' });
+      await expect(editor(page).locator('.ctx')).toHaveCount(0);
+    }
     await page.mouse.move(c.x, c.y);
     await page.mouse.down();
     await page.mouse.move(d.x, d.y, { steps: 6 });
     await page.mouse.up();
 
     await page.locator('[data-tour="view-2d"]').click();
-    await expect(made(page, t)).toHaveCount(2);
-    // both are as long as they were drawn: about half the building, which is 20 m wide
+    const pieces = CHAINS.includes(t.id) ? 3 : 2; // a fence: A to B, B to D by the chain, C to D by the drag
+    await expect(made(page, t)).toHaveCount(pieces);
+    // the first and the last are as long as they were drawn: about half the building, which is 20 m wide
     const half = (await building(page)).width / 2;
-    for (const i of [0, 1]) expect(await width(made(page, t).nth(i))).toBeGreaterThan(half * 0.7);
-    await undoButton(page).click();
-    await expect(made(page, t)).toHaveCount(1);
-    await undoButton(page).click();
-    await expect(made(page, t)).toHaveCount(0);
+    for (const i of [0, pieces - 1]) expect(await width(made(page, t).nth(i))).toBeGreaterThan(half * 0.7);
+    for (let left = pieces - 1; left >= 0; left--) {
+      await undoButton(page).click();
+      await expect(made(page, t)).toHaveCount(left);
+    }
     await expect(undoButton(page)).toBeDisabled();
   });

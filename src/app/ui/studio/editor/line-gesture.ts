@@ -4,6 +4,9 @@ import type { Drag, EditorHost } from './editor-host';
 /** A press that moves further than this (screen pixels) is a drag, as in the 3D view. */
 const CLICK_PX = 4;
 
+/** A fence or wall piece shorter than this (metres) is not drawn. */
+const MIN_PIECE = 0.5;
+
 /**
  * Drawing a line by click A, live preview, click B, for every line tool (Fence, Wall, Road, Water line, Tunnel, Bridge).
  * The line stays the editor's `drag`, so the tools' previews and commits are those of a press-drag-release: this only
@@ -55,6 +58,20 @@ export class LineGesture {
     if (!d || !this.startedIn || !['fenceDraw', 'wallDraw', 'bridgeDraw', 'under', 'layer'].includes(d.t)) return false;
     this.phase.set('wait');
     return true;
+  }
+
+  /**
+   * A release finished the piece `d`: the editor's drag is over, except that a fence or an interior wall drawn by
+   * clicks goes on, with the next piece waiting at the end of this one (at its start when the click landed on it
+   * again and drew nothing). A drag, and every other line tool, start no chain.
+   */
+  chain(d: Drag | null): void {
+    this.h.drag.set(null);
+    if (this.phase() !== 'end' || !d || (d.t !== 'fenceDraw' && d.t !== 'wallDraw')) return;
+    if (!this.startedIn || this.context() !== this.startedIn) return;
+    const from = Math.hypot(d.b.x - d.a.x, d.b.z - d.a.z) >= MIN_PIECE ? d.b : d.a;
+    this.h.drag.set({ t: d.t, a: { ...from }, b: { ...from } });
+    this.phase.set('wait');
   }
 
   /** Drop the waiting line; false when there was none. */

@@ -4,7 +4,7 @@
   "parent": "F-043",
   "title": "A fence or a wall drawn by clicks goes on from its last end, until Esc or a right-click",
   "goal": "Going round a plot takes one click per corner, and the corners meet exactly",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "Fence and interior Wall, in the plan and in 3D: after click B the next piece starts at exactly that point and follows the pointer; each next click ends one piece and starts the next",
     "Esc or a right-click drops only the piece that is waiting; the pieces drawn stay. Esc returns to Select, a right-click keeps the tool, as now. Another tool, floor or building ends the chain too",
@@ -36,7 +36,7 @@
     "estimate": "2 h agent",
     "basis": "Estimated 2027-01-01 at agent speed. Not a measurement.",
     "reviewed": "2027-01-01",
-    "agentHours": 2
+    "agentHours": 0
   },
   "category": "code",
   "prs": [
