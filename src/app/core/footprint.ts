@@ -4,10 +4,10 @@
  * builder uses, and they can be edited with two operations only: add a wing (union with a rectangle) and cut a
  * notch (subtract a rectangle). Coordinates are building-local metres, centred on the bounding box.
  */
-export interface Pt {
-  x: number;
-  z: number;
-}
+import type { Vec2 } from './site-spec';
+
+/** A footprint point: the spec's ground-plane point {@link Vec2}, the same type under its geometry name. */
+export type Pt = Vec2;
 
 export interface Rect {
   x0: number;
