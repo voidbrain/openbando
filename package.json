@@ -85,7 +85,7 @@
     "@angular/router": "^22.3.0",
     "@mlc-ai/web-llm": "^0.2.86",
     "@ngrx/signals": "^22.0.1",
-    "@voidbrain/bricks": "0.41.0",
+    "@voidbrain/bricks": "0.42.0",
     "leaflet": "^1.9.4",
     "mp4-muxer": "^5.2.2",
     "rxjs": "~7.8.0",
