@@ -79,19 +79,6 @@ export class GeoService {
     return rows.map((r) => ({ label: r.display_name.split(',').slice(0, 3).join(','), lat: +r.lat, lon: +r.lon }));
   }
 
-  /** Reverse lookup for a map click (Nominatim reverse). Best effort: empty label when nothing is known. */
-  async reverse(lat: number, lon: number): Promise<GeoResult> {
-    try {
-      const url = `${GeoService.NOMINATIM}/reverse?format=jsonv2&lat=${lat}&lon=${lon}`;
-      const res = await fetch(url, { headers: { Accept: 'application/json' } });
-      if (!res.ok) return { label: '', lat, lon };
-      const j = (await res.json()) as { display_name?: string };
-      return { label: (j.display_name ?? '').split(',').slice(0, 3).join(','), lat, lon };
-    } catch {
-      return { label: '', lat, lon };
-    }
-  }
-
   private static lastGood = '';
   private static readonly ENDPOINT_KEY = 'abando-overpass-url';
   private static readonly CACHE = 'abando-overpass-v1';

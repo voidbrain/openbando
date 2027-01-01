@@ -4,9 +4,9 @@
   "parent": "B-065",
   "title": "Alt+click names the new bando \"New bando\" and asks no outside service",
   "goal": "Alt+click names the new bando \"New bando\" and asks no outside service",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
-    "Failing test first: Alt+click on the 3D scene makes no request to the address service; the bando is called \"New bando\" (\"Nuovo bando\") and its name can be changed at once",
+    "Failing test first: Alt+click on the 3D scene makes no request to the address service; the bando is called \"New bando\" (\"Nuovo bando\") and its name can be changed at once (test: src/app/services/site.spec.ts, \"SiteService: Alt+click on the scene\")",
     "The owner said yes to stopping it on 2026-12-30 (B-065-T02). The rule in AGENTS.md for typed coordinates names clicked ones too; a helper that only this lookup used goes"
   ],
   "dependsOn": [
@@ -30,13 +30,17 @@
     "estimate": "0.75 h agent",
     "basis": "Estimated 2026-12-30 at agent speed. Not a measurement.",
     "reviewed": "2026-12-30",
-    "agentHours": 0.75
+    "agentHours": 0
   },
   "category": "code",
   "prs": [
     {
       "pr": 416,
       "note": "the owner's answers of 2026-12-30"
+    },
+    {
+      "pr": 428,
+      "note": "opened by NERV from coding/b-065-t03-712fad69"
     }
   ],
   "areas": [

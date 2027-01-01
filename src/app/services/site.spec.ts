@@ -218,6 +218,38 @@ describe("SiteService: the pilot's path alignment", () => {
   });
 });
 
+describe('SiteService: Alt+click on the scene', () => {
+  beforeEach(() => localStorage.clear());
+
+  it('names the new bando "New bando" and asks no address service', async () => {
+    const fetchSpy = vi.fn(async () => ({ ok: false, status: 500, json: async () => ({}) }));
+    vi.stubGlobal('fetch', fetchSpy);
+    const geo = TestBed.inject(GeoService);
+    const elevation = TestBed.inject(ElevationService);
+    const site = TestBed.inject(SiteService);
+    const areaSpy = vi.spyOn(geo, 'areaData').mockResolvedValue({
+      footprints: [],
+      trees: [],
+      roads: [],
+      surfaces: [],
+      waters: [],
+      structures: [],
+      partial: false,
+    });
+    const elevSpy = vi.spyOn(elevation, 'fetchBase').mockRejectedValue(new Error('offline'));
+    try {
+      await site.generateFromPoint(45.4642, 9.19);
+      const asked = fetchSpy.mock.calls.map((c) => String((c as unknown[])[0]));
+      expect(asked.filter((u) => u.includes('nominatim'))).toEqual([]);
+      expect(site.active().name).toBe('New bando');
+    } finally {
+      areaSpy.mockRestore();
+      elevSpy.mockRestore();
+      vi.unstubAllGlobals();
+    }
+  });
+});
+
 describe('SiteService: real terrain base heights', () => {
   beforeEach(() => {
     localStorage.clear();

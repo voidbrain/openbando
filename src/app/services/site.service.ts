@@ -346,10 +346,9 @@ export class SiteService {
     await this.generateFromPoint(lat, lon);
   }
 
-  /** Reverse-geocode a clicked coordinate and generate there. */
+  /** Generate at a clicked coordinate: named "New bando", no address lookup (the coordinates stay on this device). */
   async generateFromPoint(lat: number, lon: number, scale = 1): Promise<void> {
-    const hit = await this.geo.reverse(lat, lon);
-    await this.generate({ label: hit.label || `${lat.toFixed(5)}, ${lon.toFixed(5)}`, lat, lon }, { scale });
+    await this.generate({ label: 'New bando', lat, lon }, { scale });
   }
 
   // ---- editing ----
