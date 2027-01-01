@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "id": "F-043-T02",
+  "parent": "F-043",
+  "title": "A fence or a wall drawn by clicks goes on from its last end, until Esc or a right-click",
+  "goal": "Going round a plot takes one click per corner, and the corners meet exactly",
+  "status": "planned",
+  "acceptance": [
+    "Fence and interior Wall, in the plan and in 3D: after click B the next piece starts at exactly that point and follows the pointer; each next click ends one piece and starts the next",
+    "Esc or a right-click drops only the piece that is waiting; the pieces drawn stay. Esc returns to Select, a right-click keeps the tool, as now. Another tool, floor or building ends the chain too",
+    "A press-drag-release draws one piece and starts no chain. Road, Water line, Tunnel and Bridge are unchanged",
+    "A click on the last end again (under the shortest length of a piece) adds no piece and keeps the chain; each piece is one undo",
+    "Tests committed failing first: src/app/ui/studio/editor/line-gesture.spec.ts and e2e/line-tools.e2e.ts, by clicks and by drag, in the plan and in 3D",
+    "The tips of the two tools say how to stop, in English and Italian; the Editor area note says which tools go on"
+  ],
+  "dependsOn": [],
+  "resources": [
+    "src/app/ui/studio/editor/line-gesture.ts",
+    "src/app/ui/studio/editor/line-gesture.spec.ts",
+    "src/app/ui/studio/bando-editor.ts",
+    "src/app/i18n/it.ts",
+    "e2e/line-tools.e2e.ts"
+  ],
+  "capabilities": [
+    "bounded-edit"
+  ],
+  "privacy": "Neutral content only; no secrets, tokens or personal data in Git. Fixtures are invented.",
+  "validation": [
+    "The checks in AGENTS.md, \"Checks before you finish\"; CI"
+  ],
+  "escalation": [
+    "Material scope growth or effort increase goes to the owner before adoption"
+  ],
+  "effort": {
+    "size": "medium",
+    "estimate": "2 h agent",
+    "basis": "Estimated 2027-01-01 at agent speed. Not a measurement.",
+    "reviewed": "2027-01-01",
+    "agentHours": 2
+  },
+  "category": "code",
+  "prs": [],
+  "areas": [
+    "editor"
+  ]
+}
