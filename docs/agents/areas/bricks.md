@@ -2,7 +2,7 @@
 
 Area notes for OpenBando ([index](../areas.md)). Read before you replace a hand-built part or a design token with one of 🧱 Bricks (`@voidbrain/bricks`). More: [design tokens, requests, what stays](bricks-tokens.md).
 
-The Bricks column was read on 2026-12-22 from Bricks' `main` at release 0.40.0: source and style guide, not tried here. The package is installed since 2026-12-28 (0.41.0) for its role map only: `check:conventions` holds the parts it lists to `docs/ui-baseline.json`, a count that may only go down; no screen uses a Bricks part yet. "R1" to "R8" are [requests to Bricks](bricks-tokens.md#requests-to-bricks). Before you adopt a part, read its entry in Bricks' `docs/STYLE-GUIDE.md`.
+The Bricks column was read on 2026-12-22 from Bricks' `main` at release 0.40.0: source and style guide, not tried here. The package is installed since 2026-12-28 (0.42.0 since 2027-01-01) for its role map only: `check:conventions` holds the parts it lists to `docs/ui-baseline.json`, a count that may only go down; no screen uses a Bricks part yet. "R1" to "R8" are [requests to Bricks](bricks-tokens.md#requests-to-bricks). Before you adopt a part, read its entry in Bricks' `docs/STYLE-GUIDE.md`.
 
 ## Counts
 
