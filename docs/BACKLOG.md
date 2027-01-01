@@ -768,6 +768,58 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 ---
 
+### <a id="f-098"></a>[✨ F-098](#top)
+
+**Reconcile to Harness 14.9.0 and bring the rule files under their load budgets**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔶 P2 | 🟢 Small | 1 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: F-098-T02 — Bring the always-loaded rules and the procedure files under their rule-load budgets (Planned).
+
+| | |
+|---|---|
+| **Issue** | Audit 2026-12-21: openbando is on Harness 14.2.2 while the template is at 14.9.0 (seven releases, 25 copied tools and pages changed); Grover and Hobo reconciled to 14.9.0 in the owner's full sweep of 2026-12-20, openbando did not. check:rule-load warns: always-loaded rules 3,914 tokens (budget 3,500), docs/backlog/records.md 2,017, docs/agents/areas/editor.md 3,102 and docs/agents/areas/flights.md 2,599 (budget 2,000 each). |
+| **Reproduce** | npm run check:freshness lists the template files changed since v14.2.2; npm run check:rule-load prints the four budget warnings. |
+| **Check** | check-harness --strict matches v14.9.0 (or the newest release then), every copied file byte-identical with the tag, adapted files carry the template diff with every project line kept; check:rule-load passes with no budget warning; checks and CI green. |
+
+**Feature steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="f-098-t02"></a>F-098-T02 — Bring the always-loaded rules and the procedure files under their rule-load budgets | — | 0 h | 1 h | Planned | maintenance | PR #343 recorded (audit 2026-12-21) |
+| 🟢 Small | **Total** | 1.5 h (1 of 5 steps) | 0 h (0 of 5 steps recorded) | 1 h | 4 of 5 completed | | |
+
+<details><summary>Done steps (4)</summary>
+
+| Effort | Step | Estimate | Actual | Status | PRs |
+|---|---|---|---|---|---|
+| — | <a id="f-098-t01"></a>F-098-T01 — Copy the changed files from v14.9.0, reconcile the adapted ones and move the stamp | 1.5 h | 0 h | Completed | PR #343 recorded (audit 2026-12-21); PR #347 recorded; PR #369 closing sweep 2026-12-23 |
+| — | <a id="f-098-t03"></a>F-098-T03 — Update domutils in the lock | — | 0 h | Completed | PR #425 minimatch updated, step closed |
+| — | <a id="f-098-t04"></a>F-098-T04 — Close the finished records | — | 0 h | Completed | PR #417 read against newer work; PR #430 opened by NERV from coding/f-098-t04-eb7b2f51 |
+| — | <a id="f-098-t05"></a>F-098-T05 — Export 3D says when a file could not be written | — | 0 h | Completed | PR #411 built; PR #413 read on main |
+
+</details>
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/F-098.md) · [Notes](work/notes/F-098/)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: F-098-T01: PR #343 recorded (audit 2026-12-21); PR #347 recorded; PR #369 closing sweep 2026-12-23 · F-098-T02: PR #343 recorded (audit 2026-12-21) · F-098-T03: PR #425 minimatch updated, step closed · F-098-T04: PR #417 read against newer work; PR #430 opened by NERV from coding/f-098-t04-eb7b2f51 · F-098-T05: PR #411 built; PR #413 read on main. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-12-21 |
+| Verification | Pending |
+| Reviewed | 2026-12-22 |
+
+</details>
+
+---
+
 ### <a id="f-040"></a>[✨ F-040](#top)
 
 **Adjust the replay drone's position in 3D, height included**
@@ -811,106 +863,6 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 | Components | — |
 | Decisions | — |
 | Opened | 2026-10-30 |
-| Verification | Pending |
-| Reviewed | 2026-10-31 |
-
-</details>
-
----
-
-### <a id="f-098"></a>[✨ F-098](#top)
-
-**Reconcile to Harness 14.9.0 and bring the rule files under their load budgets**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔶 P2 | 🟡 Medium | 1.25 h | — | — | 🤖 | — | — |
-
-💻 **→** Next: F-098-T02 — Bring the always-loaded rules and the procedure files under their rule-load budgets (Planned).
-
-| | |
-|---|---|
-| **Issue** | Audit 2026-12-21: openbando is on Harness 14.2.2 while the template is at 14.9.0 (seven releases, 25 copied tools and pages changed); Grover and Hobo reconciled to 14.9.0 in the owner's full sweep of 2026-12-20, openbando did not. check:rule-load warns: always-loaded rules 3,914 tokens (budget 3,500), docs/backlog/records.md 2,017, docs/agents/areas/editor.md 3,102 and docs/agents/areas/flights.md 2,599 (budget 2,000 each). |
-| **Reproduce** | npm run check:freshness lists the template files changed since v14.2.2; npm run check:rule-load prints the four budget warnings. |
-| **Check** | check-harness --strict matches v14.9.0 (or the newest release then), every copied file byte-identical with the tag, adapted files carry the template diff with every project line kept; check:rule-load passes with no budget warning; checks and CI green. |
-
-**Feature steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
-|---|---|---|---|---|---|---|---|
-| 🟢 Small | <a id="f-098-t02"></a>F-098-T02 — Bring the always-loaded rules and the procedure files under their rule-load budgets | — | 0 h | 1 h | Planned | maintenance | PR #343 recorded (audit 2026-12-21) |
-| 🟢 Small | <a id="f-098-t04"></a>F-098-T04 — Close the finished records | — | 0 h | 0.25 h | Planned | maintenance | PR #417 read against newer work; PR #430 opened by NERV from coding/f-098-t04-eb7b2f51 |
-| 🟡 Medium | **Total** | 1.5 h (1 of 5 steps) | 0 h (0 of 5 steps recorded) | 1.25 h | 3 of 5 completed | | |
-
-<details><summary>Done steps (3)</summary>
-
-| Effort | Step | Estimate | Actual | Status | PRs |
-|---|---|---|---|---|---|
-| — | <a id="f-098-t01"></a>F-098-T01 — Copy the changed files from v14.9.0, reconcile the adapted ones and move the stamp | 1.5 h | 0 h | Completed | PR #343 recorded (audit 2026-12-21); PR #347 recorded; PR #369 closing sweep 2026-12-23 |
-| — | <a id="f-098-t03"></a>F-098-T03 — Update domutils in the lock | — | 0 h | Completed | PR #425 minimatch updated, step closed |
-| — | <a id="f-098-t05"></a>F-098-T05 — Export 3D says when a file could not be written | — | 0 h | Completed | PR #411 built; PR #413 read on main |
-
-</details>
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/F-098.md) · [Notes](work/notes/F-098/)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: F-098-T01: PR #343 recorded (audit 2026-12-21); PR #347 recorded; PR #369 closing sweep 2026-12-23 · F-098-T02: PR #343 recorded (audit 2026-12-21) · F-098-T03: PR #425 minimatch updated, step closed · F-098-T04: PR #417 read against newer work; PR #430 opened by NERV from coding/f-098-t04-eb7b2f51 · F-098-T05: PR #411 built; PR #413 read on main. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-12-21 |
-| Verification | Pending |
-| Reviewed | 2026-12-22 |
-
-</details>
-
----
-
-### <a id="f-043"></a>[✨ F-043](#top)
-
-**Line tools also draw by click A, live preview, click B (keeping the drag)**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0 h | — | — | — | — | — |
-
-💻 **→** Next: all steps closed; verify and close the record.
-
-| | |
-|---|---|
-| **Issue** | Line tools also draw by click A, live preview, click B (keeping the drag). |
-| **Reproduce** | Editor: Fence, Wall, Road, Water line, Tunnel and Bridge; click A, move, click B; also drag. |
-| **Check** | Both gestures draw once with live preview; Esc/right-click cancels the pending segment. |
-
-**Feature steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | PRs |
-|---|---|---|---|---|---|---|
-| — | **Total** | 6 h | 0 h (0 of 1 steps recorded) | 0 h | 1 of 1 completed | |
-
-<details><summary>Done steps (1)</summary>
-
-| Effort | Step | Estimate | Actual | Status | PRs |
-|---|---|---|---|---|---|
-| — | <a id="f-043-t01"></a>F-043-T01 — Line tools draw by click A, live preview, click B, keeping the drag | 6 h | 0 h | Completed | PR #377 implemented |
-
-</details>
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/F-043.md)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: F-043-T01: PR #377 implemented. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-10-31 |
 | Verification | Pending |
 | Reviewed | 2026-10-31 |
 
@@ -1054,6 +1006,55 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 | Opened | 2026-10-30 |
 | Verification | Pending |
 | Reviewed | 2026-12-22 |
+
+</details>
+
+---
+
+### <a id="f-043"></a>[✨ F-043](#top)
+
+**Line tools also draw by click A, live preview, click B (keeping the drag)**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🔴 Open | 🔹 P3 | 🟡 Medium | 2 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: F-043-T02 — A fence or a wall drawn by clicks goes on from its last end, until Esc or a right-click (Planned).
+
+| | |
+|---|---|
+| **Issue** | Line tools also draw by click A, live preview, click B (keeping the drag). |
+| **Reproduce** | Editor: Fence, Wall, Road, Water line, Tunnel and Bridge; click A, move, click B; also drag. |
+| **Check** | Both gestures draw once with live preview; Esc/right-click cancels the pending segment. |
+
+**Feature steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟡 Medium | <a id="f-043-t02"></a>F-043-T02 — A fence or a wall drawn by clicks goes on from its last end, until Esc or a right-click | — | 0 h | 2 h | Planned | editor | PR #431 recorded |
+| 🟡 Medium | **Total** | 6 h (1 of 2 steps) | 0 h (0 of 2 steps recorded) | 2 h | 1 of 2 completed | | |
+
+<details><summary>Done steps (1)</summary>
+
+| Effort | Step | Estimate | Actual | Status | PRs |
+|---|---|---|---|---|---|
+| — | <a id="f-043-t01"></a>F-043-T01 — Line tools draw by click A, live preview, click B, keeping the drag | 6 h | 0 h | Completed | PR #377 implemented |
+
+</details>
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/F-043.md) · [Notes](work/notes/F-043/)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: F-043-T01: PR #377 implemented · F-043-T02: PR #431 recorded. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-10-31 |
+| Verification | Pending |
+| Reviewed | 2026-10-31 |
 
 </details>
 

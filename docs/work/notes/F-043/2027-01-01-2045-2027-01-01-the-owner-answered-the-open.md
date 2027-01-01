@@ -1,0 +1,1 @@
+2027-01-01: the owner answered the open question: the next piece continues by itself from where the last one ended, for fences and interior walls. Roads, water lines, tunnels and bridges stay as they are. Built in F-043-T02.
