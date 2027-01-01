@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "reviewed": "2027-01-01T22:40:42.656Z",
+  "inputs": {
+    "docs/agents/areas/editor.md": "c3ef7ae48ee9063689ea504b002247cba95b7e469cc4b30a3cc8c55f24cd8bfe"
+  },
+  "measurements": {
+    "samples": 8,
+    "latestAt": "2026-12-31T07:44:13.765Z",
+    "operations": {
+      "adoption": {
+        "samples": 0,
+        "durationMs": {
+          "observed": 0,
+          "missing": 0,
+          "median": null
+        },
+        "conflicts": {
+          "observed": 0,
+          "missing": 0,
+          "median": null
+        },
+        "unnecessaryPrompts": {
+          "observed": 0,
+          "missing": 0,
+          "median": null
+        },
+        "repeatedContextLoads": {
+          "observed": 0,
+          "missing": 0,
+          "median": null
+        }
+      },
+      "reconciliation": {
+        "samples": 8,
+        "durationMs": {
+          "observed": 8,
+          "missing": 0,
+          "median": 195641.5
+        },
+        "conflicts": {
+          "observed": 5,
+          "missing": 3,
+          "median": 2
+        },
+        "unnecessaryPrompts": {
+          "observed": 3,
+          "missing": 5,
+          "median": 0
+        },
+        "repeatedContextLoads": {
+          "observed": 2,
+          "missing": 6,
+          "median": 0
+        }
+      }
+    }
+  },
+  "outcomes": [
+    {
+      "kind": "rule",
+      "disposition": "implemented",
+      "target": "docs/agents/areas/editor.md",
+      "evidence": "The line-tool rule now says that a Fence or interior Wall drawn by clicks goes on from its last end until Esc or a right-click (F-043-T02); held by src/app/ui/studio/editor/line-gesture.spec.ts and e2e/line-tools.e2e.ts"
+    }
+  ]
+}

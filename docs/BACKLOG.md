@@ -870,6 +870,55 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 
 ---
 
+### <a id="f-043"></a>[✨ F-043](#top)
+
+**Line tools also draw by click A, live preview, click B (keeping the drag)**
+
+| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
+|---|---|---|---|---|---|:---:|:---:|:---:|
+| 🟡 Implemented | 🔹 P3 | 🟢 Small | 0 h | — | — | 🤖 | — | — |
+
+💻 **→** Next: F-043-T02 — A fence or a wall drawn by clicks goes on from its last end, until Esc or a right-click (Implemented; verification pending).
+
+| | |
+|---|---|
+| **Issue** | Line tools also draw by click A, live preview, click B (keeping the drag). |
+| **Reproduce** | Editor: Fence, Wall, Road, Water line, Tunnel and Bridge; click A, move, click B; also drag. |
+| **Check** | Both gestures draw once with live preview; Esc/right-click cancels the pending segment. |
+
+**Feature steps**
+
+| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
+|---|---|---|---|---|---|---|---|
+| 🟢 Small | <a id="f-043-t02"></a>F-043-T02 — A fence or a wall drawn by clicks goes on from its last end, until Esc or a right-click | — | 0 h | 0 h | Implemented; verification pending | editor | PR #431 recorded; PR #432 opened by NERV from coding/f-043-t02-4e47dbf8 |
+| 🟢 Small | **Total** | 6 h (1 of 2 steps) | 0 h (0 of 2 steps recorded) | 0 h | 1 of 2 completed | | |
+
+<details><summary>Done steps (1)</summary>
+
+| Effort | Step | Estimate | Actual | Status | PRs |
+|---|---|---|---|---|---|
+| — | <a id="f-043-t01"></a>F-043-T01 — Line tools draw by click A, live preview, click B, keeping the drag | 6 h | 0 h | Completed | PR #377 implemented |
+
+</details>
+
+<details>
+<summary>Next action, estimates and evidence</summary>
+
+[Full notes & evidence](work/records/F-043.md) · [Notes](work/notes/F-043/)
+
+| Field | Value |
+|---|---|
+| PR / evidence | Steps: F-043-T01: PR #377 implemented · F-043-T02: PR #431 recorded; PR #432 opened by NERV from coding/f-043-t02-4e47dbf8. — |
+| Components | — |
+| Decisions | — |
+| Opened | 2026-10-31 |
+| Verification | Pending |
+| Reviewed | 2026-10-31 |
+
+</details>
+
+---
+
 ### <a id="f-026"></a>[✨ F-026](#top)
 
 **Rework the panels' "?" tips: what they cover, checked automatically**
@@ -1006,55 +1055,6 @@ Current work ledger, reviewed 23 December 2026 against main `39a8ad4` (closing s
 | Opened | 2026-10-30 |
 | Verification | Pending |
 | Reviewed | 2026-12-22 |
-
-</details>
-
----
-
-### <a id="f-043"></a>[✨ F-043](#top)
-
-**Line tools also draw by click A, live preview, click B (keeping the drag)**
-
-| Status | Priority | Effort | Remaining | Depends on | Unlocks | Agent | Procedures | Decisions |
-|---|---|---|---|---|---|:---:|:---:|:---:|
-| 🔴 Open | 🔹 P3 | 🟡 Medium | 2 h | — | — | 🤖 | — | — |
-
-💻 **→** Next: F-043-T02 — A fence or a wall drawn by clicks goes on from its last end, until Esc or a right-click (Planned).
-
-| | |
-|---|---|
-| **Issue** | Line tools also draw by click A, live preview, click B (keeping the drag). |
-| **Reproduce** | Editor: Fence, Wall, Road, Water line, Tunnel and Bridge; click A, move, click B; also drag. |
-| **Check** | Both gestures draw once with live preview; Esc/right-click cancels the pending segment. |
-
-**Feature steps**
-
-| Effort | Step | Estimate | Actual | Remaining | Status | Areas | PRs |
-|---|---|---|---|---|---|---|---|
-| 🟡 Medium | <a id="f-043-t02"></a>F-043-T02 — A fence or a wall drawn by clicks goes on from its last end, until Esc or a right-click | — | 0 h | 2 h | Planned | editor | PR #431 recorded |
-| 🟡 Medium | **Total** | 6 h (1 of 2 steps) | 0 h (0 of 2 steps recorded) | 2 h | 1 of 2 completed | | |
-
-<details><summary>Done steps (1)</summary>
-
-| Effort | Step | Estimate | Actual | Status | PRs |
-|---|---|---|---|---|---|
-| — | <a id="f-043-t01"></a>F-043-T01 — Line tools draw by click A, live preview, click B, keeping the drag | 6 h | 0 h | Completed | PR #377 implemented |
-
-</details>
-
-<details>
-<summary>Next action, estimates and evidence</summary>
-
-[Full notes & evidence](work/records/F-043.md) · [Notes](work/notes/F-043/)
-
-| Field | Value |
-|---|---|
-| PR / evidence | Steps: F-043-T01: PR #377 implemented · F-043-T02: PR #431 recorded. — |
-| Components | — |
-| Decisions | — |
-| Opened | 2026-10-31 |
-| Verification | Pending |
-| Reviewed | 2026-10-31 |
 
 </details>
 
