@@ -4,7 +4,7 @@
   "parent": "B-061",
   "title": "The ground-plane point has one type: Vec2 of site-spec.ts and Pt of footprint.ts",
   "goal": "One concept has one type",
-  "status": "planned",
+  "status": "implemented",
   "acceptance": [
     "Vec2 and Pt, the same { x, z }, are one type imported everywhere, or the entry in docs/entities.json says why there are two",
     "check:conventions refuses a second declaration of the kept type",
@@ -30,7 +30,7 @@
     "estimate": "0.5 h agent",
     "basis": "Estimated 2026-12-30 at agent speed. Not a measurement.",
     "reviewed": "2026-12-30",
-    "agentHours": 0.5
+    "agentHours": 0
   },
   "category": "code",
   "areas": [
@@ -40,6 +40,10 @@
     {
       "pr": 414,
       "note": "recorded"
+    },
+    {
+      "pr": 429,
+      "note": "opened by NERV from coding/b-061-t02-3bf713fe"
     }
   ]
 }
