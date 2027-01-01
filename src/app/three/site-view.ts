@@ -461,7 +461,8 @@ export class SiteViewRenderer {
   setSelection(sel: SitePick | null): void {
     this.selection = sel;
     this.refreshSelection();
-    if (this.box && !this.transform) {
+    // not while drawing: each finished piece is selected, and the next click must land where the pointer shows
+    if (this.box && !this.transform && this.mode !== 'draw') {
       this.box.box.getCenter(this.target);
       this.dist = Math.max(25, Math.min(300, this.box.box.getSize(new THREE.Vector3()).length() * 2));
     }
