@@ -19,11 +19,12 @@
   "id": "F-098-T04",
   "title": "Close the finished records",
   "goal": "The nine finished records are closed; F-021 and F-041 are within their size",
-  "status": "planned",
+  "status": "closed",
   "acceptance": [
     "The nine finished records are closed; F-021 and F-041 are within their size.",
     "Finding audit-2026-12-28-10 of docs/audits/2026-12-28-full.md.",
-    "2026-12-30, read on main: of the nine finished records only F-043 is left, and F-021 is closed. Left: decide on F-043, whose steps are all closed, and bring F-041 (about 1,895 tokens) under 1,500"
+    "2026-12-30, read on main: of the nine finished records only F-043 is left, and F-021 is closed. Left: decide on F-043, whose steps are all closed, and bring F-041 (about 1,895 tokens) under 1,500",
+    "2027-01-01, closed: F-041 is under its size (#430), and F-043 is no finished record any more: the owner answered its question and F-043-T02 builds it"
   ],
   "resources": [
     ".harness.json",
@@ -34,10 +35,10 @@
   ],
   "effort": {
     "size": "small",
-    "estimate": "0.25 h agent",
-    "basis": "Estimated 2026-12-29. Not a measurement. Lowered 2026-12-30 from 0.5 h: two records are left of ten.",
+    "estimate": "0 remaining",
+    "basis": "No actual: parts of several sessions and queue jobs, not measured.",
     "reviewed": "2026-12-30",
-    "agentHours": 0.25
+    "agentHours": 0
   },
   "prs": [
     {
